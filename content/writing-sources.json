@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T09:16:51.000Z",
+  "updatedAt": "2026-11-29T12:55:07.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,20 @@
   ],
   "telegram": [
     {
+      "id": "5310",
+      "title": "我還記得 allen 老師一開始有做一個這個 https://yokar.net/zh-TW/ 就是一個 youtube 版本的聚合器，聚合了電影動漫等",
+      "description": "我還記得 allen 老師一開始有做一個這個 https://yokar.net/zh-TW/ 就是一個 youtube 版本的聚合器，聚合了電影動漫等",
+      "url": "https://t.me/pdzeng_talk/5310",
+      "publishedAt": "2026-11-29T12:55:07.000Z",
+      "preview": {
+        "targetUrl": "https://yokar.net/zh-TW",
+        "siteName": "優可線上看",
+        "title": "優可線上看 - 動漫、電影、戲劇免費看，正版授權同步更新",
+        "description": "優可線上看 匯集全球正版授權，熱門動漫、電影、戲劇一網打盡。每日同步更新，精彩好戲零時差！",
+        "imageUrl": "https://cdn4.telesco.pe/file/a0H192R6Ny94KRBxL9038wHXgBwGkhrU3x3XQa-xgTkld-T-mtz-bZd0G6Q-F1ey1YBPjhSfCsBx60BVO3ivieS5PFzQ4PPOJzFJCyX7K2PSxi24FeRRLjP4zsj3_Y1zU9ZRSwkTbR2NHI4lTGWputV-qg2sUj9PjV5sc4QiFOy6F4f6HW-XWCY7_zZOLwGinfzIf-vAFQrrZeD9sYefkCnKzv6fGaWrCuS7wNZJD8TyK9uBD-0HvdUymM_Q_3wmg-NBTW6n339u2cXiaQBT0YXs7l9jCXi0Za8XOgbJbprZfT98r8B440oqNo5x_zpNcJlCdw1uapOFGr_gD9gkXw.jpg"
+      }
+    },
+    {
       "id": "5309",
       "title": "沒領到 https://t.me/c/2631914757/287",
       "description": "沒領到 https://t.me/c/2631914757/287",
@@ -271,7 +285,7 @@
         "siteName": "Google Flow Music",
         "title": "他有個 https://www.flowmusic.app/ 我覺得做出來還行耶",
         "description": "Google Flow Music is a generative AI platform for creating, remixing, and sharing studio-quality songs. Direct music videos, vibe-code new instruments, and personalize your sound effortlessly.",
-        "imageUrl": "https://cdn4.telesco.pe/file/k3gtl__O4sKkmfYGHCoUkp_gYzi7tNu-To8up3yROF3JQfDxais8_iE3WJJbytCZSeD7AOFAfvlWCevk2aq68MjUpEjrGg8A4N9qY-Wm3ATHFeIyUXEFkomYjEM4qZPGmJlcWQg-cPvM06JuaRzqP9N2C31Xdn3TEtZ0l0ILvqGwjKxsHrunp-dg19MQ9lo_qwKGjCv3tNG9wpwKMJJFggvjwV95AflNPr5dIkkFfLaSxWB_uc_6OEWVWXvROtwo950lN6Jqh0VFqRjHqU-5FeQgD4iX6witqSkf_5LYpoTSc9b5hiwOnaKueW6RsL_m_EeqpETk-nx2modTmZ9vqQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/qPD1prxVOP0KiJu1z5GbgCFyTHcMg7p4UAvRtH9w76EFdbPc_ZxQE5B6OZt7PvaLvvZo6is6g9ckPE6kwLs6x-bBlUWVOiJz3qEOBs8EWdmP8SP6shCHDH5oVoYUBP9B0NW_1Rnswx5YTc0QZJxwO0664SC5ET05O4k7QhpFNP5uQfWX5_eTmT_HuE_53QXBvaEAgBwpEAfM1s5Pyp4PEdCtKY27_TTrJNN4JuymL_VIRpkV1rB9tF8nzuBr5zGFFWKMgWwMMC8fotIkC5kw8KtiQ8MXtar4S38PK4hliafVxF8Sh8lgbTOZ4mx68RSkN60kOeEdQDzFDwOghCS0eA.jpg"
       }
     },
     {
