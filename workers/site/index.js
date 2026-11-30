@@ -1,6 +1,10 @@
 // Workers Static Assets html_handling redirects extensionless paths to their trailing-slash form with a 307
+import { apexTarget } from "../redirects.js";
+
 export default {
   async fetch(request, env) {
+    const target = apexTarget(new URL(request.url).pathname);
+    if (target) return Response.redirect(target, 301);
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 307) return res;
     return new Response(res.body, { status: 308, headers: res.headers });
