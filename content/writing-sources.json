@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T12:55:07.000Z",
+  "updatedAt": "2026-11-30T00:39:43.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,20 @@
   ],
   "telegram": [
     {
+      "id": "5311",
+      "title": "https://youtube.com/post/UgkxjCbxb-E6nm_-kImi8EGS-kSJ0rDoCo3A?si=OEuMpiwfId2oT7G2",
+      "description": "https://youtube.com/post/UgkxjCbxb-E6nm_-kImi8EGS-kSJ0rDoCo3A?si=OEuMpiwfId2oT7G2",
+      "url": "https://t.me/pdzeng_talk/5311",
+      "publishedAt": "2026-11-30T00:39:43.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5311",
+        "siteName": "Telegram",
+        "title": "https://youtube.com/post/UgkxjCbxb-E6nm_-kImi8EGS-kSJ0rDoCo3A?si=OEuMpiwfId2oT7G2",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/lHtIhobj345uqEwrsgmiM5uzR9309uOx1RGkylyf1tNdQrPd13QWl58R7j-TJmt-knke_EOD_qYdO5PthHwxMYApoR06ZDZfweDI0shH3CCTfQn0I3mZXXHY3LUuP5ClW9COiF_2HH21_NWEdR6A4tjmT48UsHrBQozyuY87U0ShYueClT2i3QRsE1aw9bi_Z_I4xnLkmRnnJ8pY7eCESZeAGsX5g09rmMwmPzY9f9qdl_XwcN-1B_hg1bZTNAwSFydDbr2IYmG7kwXxv_ga_MWaccMZelFT50JVN1yjxdWn2qEEWS2GoUmIgt2RmdXseF06fHCbaXEq1O0J7Fa8mQ.jpg"
+      }
+    },
+    {
       "id": "5310",
       "title": "我還記得 allen 老師一開始有做一個這個 https://yokar.net/zh-TW/ 就是一個 youtube 版本的聚合器，聚合了電影動漫等",
       "description": "我還記得 allen 老師一開始有做一個這個 https://yokar.net/zh-TW/ 就是一個 youtube 版本的聚合器，聚合了電影動漫等",
@@ -209,7 +223,7 @@
         "siteName": "Lulumifish",
         "title": "炭治郎｜人物誌・作品選集",
         "description": "從留下來的片段，重新讀他的貨幣、借貸與流動性思考。",
-        "imageUrl": "https://cdn4.telesco.pe/file/hfBKPJ3anFUF6QZ9dog3yVjQejo86ydnDQqFhNpK-HAygZxCj3rRJR0LWB_5-ffHSw0xpX70FVo7Z_C6-pDY5PzdQ4I7zKtj2zdkBA8kqS8C7iawVWYzDxDRwa5uGa3rLl1HrkDirzLXlutRvP4qrtTEh4WSxsYm5JUXtrgR6hmjE9Y4t4IRujhC_nkH31O3lrjNs3LH3cdUSaR2RMLMs5qvtlq3WU-rdtpNIA3AqpYrWnYTY6Qt8vT_0auqGUIkcNoO3J3mYsD1KFuZUtQmwhigLsAxfd_66Q7ns95VZgouPTfJZ_eX-36ILAHKAZRQlAxidBq96nZHBXw3OohXwA.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/BGEnc8O1KsmK2Ch3Xwf4UspueyCT4gsabwlsOnQOcDGx5MCyVZElg90RRhgmVuxN8kJCApFR8fbUBLjVclnnappZdbpRxOF4fb6TSN-lkWUTa_Kuk7NLIy4XVe72bTe1_D7JFG94kiccf4A-8RKZFg0pedt_cd7hkhTgLO2GKdREAu5T7dpo4DMaKsUz5Z9nL2xKwmVdHY-HwzL-dvH0F6fEt0wP8LPi1C2ccp6eJ2oDZvfDpHxls9ShMFxj44TB9YZKMjNqXKiJsoJLgr5pTom6leTLI0pIDZIVY3ZeMpLD5pQ9epYbkFydLYTudvEXZZwjMHXw0AR5Yaxpatgo0g.jpg"
       }
     },
     {
