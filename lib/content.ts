@@ -1,5 +1,6 @@
 import { writing, projects, work } from "#content";
 import type { Writing, Project, Work } from "#content";
+import substackOriginalsBySlug from "./substack-originals.json";
 
 export type { Writing, Project, Work };
 
@@ -7,12 +8,7 @@ export const allWriting = writing;
 export const allProjects = projects;
 
 // Local copies of essays that live on Substack; their old URLs forward to the original
-const substackOriginals = new Map([
-  ["harness-2026-04", "https://pdzeng.substack.com/p/ai-harness"],
-  ["busy-but-nothing-done-2026-feb-mar", "https://pdzeng.substack.com/p/fd5"],
-  ["2026-01-monthly", "https://pdzeng.substack.com/p/01"],
-  ["2025-year-in-review", "https://pdzeng.substack.com/p/2025"],
-]);
+const substackOriginals = new Map<string, string>(Object.entries(substackOriginalsBySlug));
 
 export const published = [...writing]
   .filter((w) => !w.draft && !substackOriginals.has(w.slug))
