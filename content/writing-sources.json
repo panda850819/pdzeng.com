@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T11:54:36.000Z",
+  "updatedAt": "2026-11-30T14:20:56.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,48 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5320",
+      "title": "BaaRai/ARTEX 🔗 https://github.com/BaaRai/ARTEX #github",
+      "description": "BaaRai/ARTEX 🔗 https://github.com/BaaRai/ARTEX #github",
+      "url": "https://t.me/pdzeng_talk/5320",
+      "publishedAt": "2026-11-30T14:20:56.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/BaaRai/ARTEX",
+        "siteName": "GitHub",
+        "title": "GitHub - BaaRai/ARTEX: Actively maintained ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence…",
+        "description": "Actively maintained ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0. - BaaRai/ARTEX",
+        "imageUrl": "https://cdn4.telesco.pe/file/srn73tIW2rDqQ489bG00cBzdFc4qncDEzArYUNOOV1HZYWgzMQ5lzWooUdNNxV4FmeaBE7HtoqLisvnlD56znLIQ8KsanXsrCy9yOPngiVR3nPhoXWbg9SQFFeDC-AaPAjhQcSMyWm2PBCAB379z3ohH9h61T44BQVkayosBsUR2jjK30mi6s4dOxGQrFq2efP6XjJLChEmdBtb0E40DJ8_GNiDJO_v2k0lw2pzc6uJIE118EE3vCEY3j_7Ps9s2kU316KWafMlajKMZqzhBON-3JnHBDA6vnHnMCTER05aB_VTAHTWN0RmKhuB92simraHP-jj4BycK8L_yNPoHfw.jpg"
+      }
+    },
+    {
+      "id": "5319",
+      "title": "mattpocock/dictionary-of-ai-coding 🔗 https://github.com/mattpocock/dictionary-of-ai-coding #gith…",
+      "description": "mattpocock/dictionary-of-ai-coding 🔗 https://github.com/mattpocock/dictionary-of-ai-coding #github",
+      "url": "https://t.me/pdzeng_talk/5319",
+      "publishedAt": "2026-11-30T14:20:55.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "siteName": "GitHub",
+        "title": "GitHub - mattpocock/dictionary-of-ai-coding: AI coding jargon, explained in plain English.",
+        "description": "AI coding jargon, explained in plain English. Contribute to mattpocock/dictionary-of-ai-coding development by creating an account on GitHub.",
+        "imageUrl": "https://cdn4.telesco.pe/file/r3R-eItLJG1KGOANGCPU2ouajNJPYo34FRrGWPPlvoxy7QzkulpvvrcKBVV7t3WnaZkabTCok_1ln1ibZx9uTERgCf6NO9Toxmlr_gMjFt4vj6RF6LS2MHTgtMnBrZ2nO6Xkl8ZEw5PUzq1YJiSUgdRPwC3oGXjTB-ZsuBbRdZpVd5VHwc3-mLwrvNsl1La_FRaswMgOfddQ-29I_BG-PCDCOIsaM_Xw5OlwuK4Uuk3NVMwXJo2E1vy34eCvAQwsZP_De3fk1Jn-N6HKMbMuMLxg91WzPs7SFokvPo0-75WEzbsyNYtrHFx7i90bFBbFO3u7jtGT3t5mkamnYOrZRg.jpg"
+      }
+    },
+    {
+      "id": "5318",
+      "title": "hehonghui/awesome-english-ebooks 🔗 https://github.com/hehonghui/awesome-english-ebooks #github",
+      "description": "hehonghui/awesome-english-ebooks 🔗 https://github.com/hehonghui/awesome-english-ebooks #github",
+      "url": "https://t.me/pdzeng_talk/5318",
+      "publishedAt": "2026-11-30T14:20:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/hehonghui/awesome-english-ebooks",
+        "siteName": "GitHub",
+        "title": "GitHub - hehonghui/awesome-english-ebooks: 经济学人(含音频)、纽约客、卫报、连线、大西洋月刊等英语杂志免费下载,支持epub、mobi、pdf格式, 每周更新",
+        "description": "经济学人(含音频)、纽约客、卫报、连线、大西洋月刊等英语杂志免费下载,支持epub、mobi、pdf格式, 每周更新 - hehonghui/awesome-english-ebooks",
+        "imageUrl": "https://cdn4.telesco.pe/file/NLgTeyCaQuJyTnoUfL0pqVLH2QD39z8OH2avpooTI7nXsAaxNdK9tnrsqb0R26XXVnMt28NPrre51ko7n0lEFsjyhkTBQFnlCH1l_w0b4BgOI6iP6YiCl737CbSMrA7oFvSm0fF9z7K86TO1mOO2vafdrmhYyEqXLp_lTX1O-jRKDfLdtFvFGGSTGQG6mA5nSSbXI3qfxcMC1BiLvgWQupsD1VCbyJT-gGL_RqZzIFcSuWLk_-yY8eflxGAXsJyvUaKAoo8Kk7raBvxKod-9Z_HgVQ5oP0h-mftj_RjT5NgTW2YUHL-TCTGowOLXT-RaD_YJx1YXP41cPQx8FBDLtg.jpg"
+      }
+    },
     {
       "id": "5317",
       "title": "https://app.sentrix.vip/r/MKZ8T7VX",
