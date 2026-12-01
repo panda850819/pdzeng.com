@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T15:18:28.000Z",
+  "updatedAt": "2026-12-01T00:45:42.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5322",
+      "title": "https://x.com/menglayer/status/2127411345943609487?a=rCVCA4EZQCU5Tqz_UDY&s=46",
+      "description": "https://x.com/menglayer/status/2127411345943609487?a=rCVCA4EZQCU5Tqz_UDY&s=46",
+      "url": "https://t.me/pdzeng_talk/5322",
+      "publishedAt": "2026-12-01T00:45:42.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/menglayer/status/2127411345943609487?a=rCVCA4EZQCU5Tqz_UDY&s=46",
+        "siteName": "X (formerly Twitter)",
+        "title": "陈小萌 (@MengLayer) on X",
+        "description": "31%固定年化躺平套利指南 👇",
+        "imageUrl": "https://cdn4.telesco.pe/file/sjaDTUmgY7o-dlFw2AcZ0IWEaee3h6FcYxa3vN48KzaDHmCequcLT_HsAZcvzEglF8_6qrmGSCIaS2SiJAZWvYMc6ekmP--z3Ig8laWmGbxjXiKTIoyFYds_8qm_WFNw6NOtp0xPwVZLuzGD_3LNe7C6s0NpUC3fhQidHeXwP3oE9J7kK1pMpUA1f6c2RPtPR6XXh33eAPU3go0AJTEp-UzOxW6_ZxX9DOy9XBCdEXV445ayCC1XXWmb3L2RroMoM9uQLbIxreWIspJtLlJSvQpyqDsS9UKjurBh66KXvo87oCnGmyaNocR1LQflw80F5bJNV1nNcvaW1CZ3sqmJQQ.jpg"
+      }
+    },
     {
       "id": "5321",
       "title": "https://x.com/kaepora/status/2127356379153211694?a=iTiCzq_o4BZzX8I4JY4&s=46",
