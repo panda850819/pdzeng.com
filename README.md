@@ -80,7 +80,7 @@ CV data is maintained in `lib/cv-data.ts`. The older [personal-cv](https://githu
 - **Manual**: `bun run deploy` (needs `wrangler login` once per machine).
 - PRs run `.github/workflows/ci.yml` (typecheck + build) as a merge gate.
 
-Current worker URL: https://pdzeng-com.pandap-d819.workers.dev — the pdzeng.com custom domain switches over at cutover (see `docs/plans/pdzeng-rebuild.md`, deferred T08: 301 worker on blog.pdzeng.com + DNS).
+Production: https://pdzeng.com (apex). `www.pdzeng.com` 301-redirects to the apex.
 
 ## SEO / GEO
 
