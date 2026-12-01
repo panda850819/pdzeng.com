@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T00:45:42.000Z",
+  "updatedAt": "2026-12-01T01:13:13.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5323",
+      "title": "https://ethskills.com",
+      "description": "https://ethskills.com",
+      "url": "https://t.me/pdzeng_talk/5323",
+      "publishedAt": "2026-12-01T01:13:13.000Z",
+      "preview": {
+        "targetUrl": "https://ethskills.com/",
+        "siteName": "Ethskills",
+        "title": "https://ethskills.com",
+        "description": "The missing knowledge between AI agents and production Ethereum.",
+        "imageUrl": "https://cdn4.telesco.pe/file/K5g9zjl29B1qC_6nv-CgESAZkJ0ibDNyHPzmxh6p4oIBqfmp4VSjCneqkpHe-aD7CUiHYa8V8Dcd8aBaw8H1O63KKeLaA4ds7Ys6CwyxyOEMEnXArQY_Vj85pmKiX7SS39Pwf8RplcUxGZWeu6fi92q15fC5g4tvEbcjDrf9TneKDj2F-phly9_dxkyUd8gnpwxg_OB2hKXhS_wi1jm7zUDs0ZaRfUyFRMIpjgosEMEe9UKTQgJpLsqz21qYdw55o80ezEWqt0hlPJrPQrDJBj0axLJgAHXAgO3TWHVoF37F-MTvGLlY-QeycLtO24t5ANz6PZI7eb7s9Q53pI7m6Q.jpg"
+      }
+    },
     {
       "id": "5322",
       "title": "https://x.com/menglayer/status/2127411345943609487?a=rCVCA4EZQCU5Tqz_UDY&s=46",
