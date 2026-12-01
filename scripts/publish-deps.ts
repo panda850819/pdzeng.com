@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { CommandRunner } from "./publish-git";
 
-// bun.lock is the lockfile of record (CI and deploy install from it); pnpm-lock.yaml is stale.
+// bun.lock is the lockfile of record (CI and deploy install from it).
 const MANIFESTS = ["package.json", "bun.lock"];
 const STAMP = join("node_modules", ".publish-writing-deps");
 
