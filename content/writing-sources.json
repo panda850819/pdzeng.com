@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T01:13:13.000Z",
+  "updatedAt": "2026-12-01T05:41:52.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5324",
+      "title": "分享博文 做不完美的软件",
+      "description": "分享博文 做不完美的软件",
+      "url": "https://t.me/pdzeng_talk/5324",
+      "publishedAt": "2026-12-01T05:41:52.000Z",
+      "preview": {
+        "targetUrl": "https://blog.jihuayu.com/never-perfect",
+        "siteName": "浮生纪梦",
+        "title": "做不完美的软件",
+        "description": "大梦一场，浮生今歇",
+        "imageUrl": "https://cdn4.telesco.pe/file/vMIIGghK8zTu7VSOJQC_Vs19Llh2h1JaCccfEiz6B_5lHH8rxiohIjyii6P0rbuOyt99q25htgaOvl-Y10H82KFJkokCrldGD6QXC7kvVtvlqHO3prQ_T8EqoY8_ocDRv8kECqac3_BQjxCgeeu9HgH7DLBCBA5NspH93nGMApzMwJVHwPVN0arfOs5r3qBg6tZ-ODAhh7-vUukZ7maV73SosU5C-rO2RRqpyV1j17ktbg-Tx1M-kg4Chmsl91oOswiQsMKwYxivcTjTigMHFJPIkK4xmn67Oswae93BdUTV8q2Rm8mFKMsrKry6cg0YYhkFVFcQUsB-AarM4_VBIQ.jpg"
+      }
+    },
     {
       "id": "5323",
       "title": "https://ethskills.com",
