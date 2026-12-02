@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T00:49:53.000Z",
+  "updatedAt": "2026-12-02T03:49:31.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,9 +143,23 @@
   ],
   "telegram": [
     {
+      "id": "5331",
+      "title": "Flotify 1.1.0 更新，增加了 notch 组件, widget 变为可选，更加丰富的交互设计，更省屏幕空间 请到发布群下载: https://t.me/+lXZ6B_hgz6JmM…",
+      "description": "Flotify 1.1.0 更新，增加了 notch 组件, widget 变为可选，更加丰富的交互设计，更省屏幕空间 请到发布群下载: https://t.me/+lXZ6B_hgz6JmMGQ0",
+      "url": "https://t.me/pdzeng_talk/5331",
+      "publishedAt": "2026-12-02T03:49:31.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5331",
+        "siteName": "Telegram",
+        "title": "Flotify 1.1.0 更新，增加了 notch 组件, widget 变为可选，更加丰富的交互设计，更省屏幕空间 请到发布群下载: https://t.me/+lXZ6B_hgz6JmM…",
+        "description": "",
+        "imageUrl": "https://cdn4.telesco.pe/file/BSrtaK26jWBp1xuKr8Oc6Rz6ioaaIk5lFl_xRWKJ5U3mZuuZ99Qik7Y_wfg-Rqb6d5k9OqXo61hydwTtx_iGEBkG9BeYceIOe3_QC9uVZvkZenVsAbBYRw8kOxQ3PAHjfIGaS6Shc4Xdr1NY9T-9f2zZ6SrTWGi4dwHTp8xO0jMMsnhR_ShFWDq91zlde8_hsM16uyZW0CyWpnqC4oi5jW4hm8CXVqo1bXbZekRGLjx8Nq7u85JIuxOPL1Z1S523pAmY5TJEgWuziDrwoT2WID-ZyMWprqZNF8p7EZupoWlcaO1MhbNZxu40lMRQ_hn_2dkqtWtvdHNJbRisQgP-uw"
+      }
+    },
+    {
       "id": "5330",
-      "title": "https://laravel.com/blog/introducing-laravel-for-rust",
-      "description": "https://laravel.com/blog/introducing-laravel-for-rust",
+      "title": "https://laravel.com/blog/introducing-laravel-for-rust 沒想到我們的 laravel 搞了十幾年最終也是在 ai 浪潮上改成 rust",
+      "description": "https://laravel.com/blog/introducing-laravel-for-rust 沒想到我們的 laravel 搞了十幾年最終也是在 ai 浪潮上改成 rust",
       "url": "https://t.me/pdzeng_talk/5330",
       "publishedAt": "2026-12-02T00:49:53.000Z",
       "preview": {
