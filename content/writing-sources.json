@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T23:30:50.000Z",
+  "updatedAt": "2026-12-02T00:49:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5330",
+      "title": "https://laravel.com/blog/introducing-laravel-for-rust",
+      "description": "https://laravel.com/blog/introducing-laravel-for-rust",
+      "url": "https://t.me/pdzeng_talk/5330",
+      "publishedAt": "2026-12-02T00:49:53.000Z",
+      "preview": {
+        "targetUrl": "https://laravel.com/blog/introducing-laravel-for-rust",
+        "siteName": "Laravel",
+        "title": "Introducing Laravel Rust | Laravel Blog",
+        "description": "Laravel Rust is in beta, with routing, typed validation, models, queues, durable workflows, mail, broadcasting, and Inertia in idiomatic Rust.",
+        "imageUrl": "https://cdn4.telesco.pe/file/ZgGeQ14jgjC4eazcJzCkDoKIaEiWIlvXoMWk95CLwwdKFgQabKLzFoNGI9hIZs8BJ5cDtW2WzceDqr99clOClq6wmeRVmZNMCyLqnu59l7DoWyYFjA-e0lRyahsL3fJ4gf7fE-geL5CXr8m5jDF6eXhDtAJxZPmIxJe7RKU0heJAMnXAekAs7SVBpiJhjLI-jG19EC3QPdJhRcWBz5Yl6w_kJLgZ98QTil1MdgnUvfv3S5dc3njd-FtMw3ehcf78CrVoLT-s7zZerNaYTgQQikNfg4gT0DEHfh1YkBLKiW7OK6ykb7-QPn8KOGq-nx44Yo9cnh6rFYLDrVLn2oDSeg.jpg"
+      }
+    },
     {
       "id": "5329",
       "title": "🟧 黑客讨论: Warren Buffett 去世 🔥 文章摘要: 可乐照喝、老房子照住，他活到 96 岁！被誉为“奥马哈先知”的 Warren Buffett 去世，享年 96 岁；12 月…",
