@@ -181,7 +181,7 @@
         "siteName": "Laravel",
         "title": "Introducing Laravel Rust | Laravel Blog",
         "description": "Laravel Rust is in beta, with routing, typed validation, models, queues, durable workflows, mail, broadcasting, and Inertia in idiomatic Rust.",
-        "imageUrl": "https://cdn4.telesco.pe/file/ZgGeQ14jgjC4eazcJzCkDoKIaEiWIlvXoMWk95CLwwdKFgQabKLzFoNGI9hIZs8BJ5cDtW2WzceDqr99clOClq6wmeRVmZNMCyLqnu59l7DoWyYFjA-e0lRyahsL3fJ4gf7fE-geL5CXr8m5jDF6eXhDtAJxZPmIxJe7RKU0heJAMnXAekAs7SVBpiJhjLI-jG19EC3QPdJhRcWBz5Yl6w_kJLgZ98QTil1MdgnUvfv3S5dc3njd-FtMw3ehcf78CrVoLT-s7zZerNaYTgQQikNfg4gT0DEHfh1YkBLKiW7OK6ykb7-QPn8KOGq-nx44Yo9cnh6rFYLDrVLn2oDSeg.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/BB09W7w4PyHocIOeqak3fr2HaCsf6ZMt_N2xLXw7BEFvJ4kD8gJpDf_3qAbDHGdWHgxxKqB3euSmlY-K39qLQyLzqGoC-BEwcTNgDOZzVh43yRYenRZ_WIEFrgHqgR53CW3_tQB1U139w95bWS8OqI4lx_w720tvv9X1rAW8oshJOlo8gMtRyAkudoNYSeMP3BMPr-XG17KXy86ZPqOagwyOa8HLKVKDuZTtBTzckakxIPThU7VuuXR1z-OjQ70JYGpm9FYlpHX4gxcgtcW4Bfkf2fjcjwBD7RqyfRkgAM2PNnAfMRPuvO4pzgHioFNDEtxO8J3MMNtRL9lRhBKkrg.jpg"
       }
     },
     {
@@ -272,7 +272,7 @@
         "siteName": "Ethskills",
         "title": "https://ethskills.com",
         "description": "The missing knowledge between AI agents and production Ethereum.",
-        "imageUrl": "https://cdn4.telesco.pe/file/JUI_NXtCeDGB11vc4DUHDlH42t5pMcEb91wz7nExGyRgPmceH84fUKcZket8TSV9brizrlfPned9LInBymc0PfdsNZkvb5uxQ6atGecNBwEY53UU4yCKKTNAhazfFxJAWE0TIbSNw8-FmyKMdwDnhMCSIlrygMXWEuCOxNKfY05urgan0w40EUWzk6PCILb2s6LcUdihjrWhApmc4WgGOIaSbPbNrSvwxhCCM9Nox_Fm-vhcKK_GH-Hp4S6K4F2_WUcnk3JTF_JmdzbpVmlNdyj3GyzBAJxMcYq8OWYJxtjewkbRM1gNRFd8H7lqLLyIpG6f-onGC5NkG31ogR1T0A.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/XDKxtSaWpLetltKkmUp3_rZEZslSLFv6FBSSdIMPuaQjYRz-P_3z-HZc-e89Hs40HPP8PiWciElBR6bmU0ErnRZR51rlopJFN6ifeOOLTmq0i0vRa81yCQymwszU7rZGYICzuvZoEXX3LDflK6DA-fKJ7N3jZ4KO1LCyyJeAeVJuaGU1M4JouRql2ZWF8ErsPwsi6Fv6-e11ACGhJDP9gIfQh3R9tt7DG6WpgGyaO7t6h6dLriJvL2I4H6QWLIEb5o9J7PfAyBPNPWd_mk-LUqIX46PiYLsoHk5sSqkJvfFZm93zxU54g-8paCJUlfgC_BodsI45DVtN5oDtW3ow5Q.jpg"
       }
     },
     {
@@ -313,8 +313,7 @@
         "targetUrl": "https://github.com/BaaRai/ARTEX",
         "siteName": "GitHub",
         "title": "GitHub - BaaRai/ARTEX: ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings.…",
-        "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0. - BaaRai/ARTEX",
-        "imageUrl": "https://cdn4.telesco.pe/file/vnPOarjkZuSGElT-NoZ2m-_XeJ3_EoLEheWOV0DLgPaAmFY5G9oIqMBEjpi4Q1oUfAn6wcnfiONNnERDj3uALPoR4kYr5HevCVyOfsg8S1Su-MlOzwm3MBiJkgJ3qdX0MzXF9y0PC9IG4KSz_1kaCznhwK5kQCvf9sh_kWBzSTFpXumh2N8H3jAPBkgcJsX3wCPCp0e1M3VGMtDd7574EJe0WzLoFDa_CAlbNKlIrV6hbmPhiEbNWMw1yR5A8clxbUUocbXylazj365tnPDQhtj3SfE3MGLFgY8tZSL2xLqanq4PTWr38JXembu8RR3txh4J2uEc-HZs9hto4-XiAw.jpg"
+        "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0. - BaaRai/ARTEX"
       }
     },
     {
