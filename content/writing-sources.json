@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T10:18:01.000Z",
+  "updatedAt": "2026-12-03T13:02:25.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,13 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5344",
+      "title": "https://www.nput.foundation",
+      "description": "https://www.nput.foundation",
+      "url": "https://t.me/pdzeng_talk/5344",
+      "publishedAt": "2026-12-03T13:02:25.000Z"
+    },
     {
       "id": "5343",
       "title": "老老實實地賺錢，很枯燥吧",
