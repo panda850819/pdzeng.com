@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:33:14.000Z",
+  "updatedAt": "2026-12-03T04:50:22.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,20 @@
   ],
   "telegram": [
     {
+      "id": "5333",
+      "title": "https://grok.com/guides/bot",
+      "description": "https://grok.com/guides/bot",
+      "url": "https://t.me/pdzeng_talk/5333",
+      "publishedAt": "2026-12-03T04:50:22.000Z",
+      "preview": {
+        "targetUrl": "https://grok.com/guides/bot",
+        "siteName": "Grok",
+        "title": "Grok Bot · Grok Bot Guides",
+        "description": "Practical playbooks for AI teammates.",
+        "imageUrl": "https://cdn4.telesco.pe/file/kFLDR7JLOj7jtj7ACYBs5IJhu21BxGuu6O7Dyw7ol3Vitz9sXfNQqwMZ5ZLjGpIepJ_8lhKp1LPy7LUlnZ5oab9Nr7E99XFOm_z06O-OtdHEqpYU8xvhtkO-7xVrqeoSLTcddJcdBGk6kwwx6SdH-u5grViv1CnPmyWMo_lx2MM-KY3eJJ81vTNtxLsO5dNDY2CwtaARDDt0CEdqxqRc69w1af9pQudisqK6D1C2eqTwCkSfWa228C9mKL7ntCd4ZON8dKBZ-vP7ZaYRkMUcJEmgkXQkujNA0n_rEf3fmoxgtBeNLkUZocaowrElEjI9Qp2mO2qH2LshC_gjLNdR6Q.jpg"
+      }
+    },
+    {
       "id": "5332",
       "title": "https://t.me/c/2631914757/289",
       "description": "https://t.me/c/2631914757/289",
@@ -153,7 +167,7 @@
         "siteName": "Telegram",
         "title": "https://t.me/c/2631914757/289",
         "description": "",
-        "imageUrl": "https://cdn5.telesco.pe/file/SkQnjHuQxwmIY7b6V4T-Mk3qK36-nKEnhkuwjTW3-9Lj4mUaQDZ_JgmlYdMADNYJIw4Sz_21tlbOlQdYsKL_1_gKMaBmFOW8XuFKiZ9KiSxmdqjZ8cdwMESfLygR8HKI8xFu7HODYrz3zI1WAk6d0rij9JxzYlxuwmqA38N93S0euH71daBp7q-1qakE0J8bIGnPRFLT_QF45-8kOiLztRpS9H3NbqkGFsP0TgZX7Sy2jYgdVYAucmpAej_LqAS9vDj1oF0H1YO0mnCn4xLzz3ExzOn4OK_N1CO08aE-J8liUrTMu6jZD3MLrV7sC0jU1Km22CWJi-qmJxzmMGkInQ.jpg"
+        "imageUrl": "https://cdn5.telesco.pe/file/dAj5jWYmk4qLQDszb0RtMgz5_8Yi_W1CGCflqqCCc_MwMgaSeojRlvTHD3VuGtOrgVHNo_ZmJfQ9FMVo6b6QzRHKFFzshRBTViChshobxZgn7-EVX5NSrUyzR4fC8GhT2DFzJL6Svq9ZB78RhCULNqm6EMu9t5zrfUpPFKJ4IvJ_g4XaEhWnn9MXYIkjMteN4Rya9GFgR5BXmigPLn-pt0WiC7dhAdhmeSgTLZS56JWFMh_ibldP9C_c90iOP4FlcvrYRyo8YHEYecwzsRap270clwVmI5zM-kXlaXnJvkIFLIakPAQk_AgoCBVfkEG1uFqn-Fz8b7QJ46FJ2nom1g.jpg"
       }
     },
     {
@@ -10770,7 +10784,7 @@
       "publishedAt": "2023-10-14T10:44:26.000Z",
       "replies": 79,
       "reposts": 463,
-      "likes": 3507,
+      "likes": 3505,
       "preview": {
         "targetUrl": "https://x.com/PandaZeng1/status/1713143722161107119",
         "siteName": "X",
