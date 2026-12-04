@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T05:45:36.000Z",
+  "updatedAt": "2026-12-04T06:59:51.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5348",
+      "title": "Herdr App 都还没开始用，Rex 就来了，从 onboarding 来看，体验明显更优秀 ¡ https://www.superlogical.com/rex",
+      "description": "Herdr App 都还没开始用，Rex 就来了，从 onboarding 来看，体验明显更优秀 ¡ https://www.superlogical.com/rex",
+      "url": "https://t.me/pdzeng_talk/5348",
+      "publishedAt": "2026-12-04T06:59:51.000Z",
+      "preview": {
+        "targetUrl": "https://superlogical.com/rex",
+        "siteName": "Superlogical",
+        "title": "Rex. The magical, modern terminal.",
+        "description": "A terminal that makes every machine feel local, built by the makers of Ghostty. Free, on Mac, iPhone and iPad, and Windows.",
+        "imageUrl": "https://cdn4.telesco.pe/file/Bw-ouEl2yCmNUg0_5y3IyXjHeRom4TVpQxKVmthYFxzm0yxDXy502xtrnm81LbPlQYBnF8P78jyaR56svfZ5DUCF7o0ghqp5HpbXONAZs8he_I-kLrvkMHKememcui2oODS4YifaiT_C9XFu9LQSsS3bA1jK7W9VjyRhPhcyAJsnNZLIifDELM_ugHL2jWo2Tj1GqxocY7iwvzeMhriVZdZALiWLhNwQ-3qwirl9J4Rwkq14YId85cua-30SOOaKgTMSk--RW3r4SdrNjA-hgUMEvu2LuulwxF0nR-KqRKRM93xZCzW5juFUTuEVcJmxyzomHsrDdyYdY5ZIQ2ChOg.jpg"
+      }
+    },
     {
       "id": "5347",
       "title": "https://ai.sat.cool/assessment/5d86d391-3ad1-45b7-9448-7517d8ddce7f/result/#s2 給有想嚕的朋友去做，你可以直接讓你…",
