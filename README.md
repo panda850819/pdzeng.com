@@ -1,6 +1,6 @@
 # pdzeng.com
 
-Personal site — home / about / projects / writing / cv. Glass-liquid showcase shell, readable article pages, bilingual frame (English UI, Traditional Chinese content).
+Personal site — home / about / projects / writing / cv / uses. Glass-liquid showcase shell, readable article pages, bilingual frame (English UI, Traditional Chinese content).
 
 **Stack**: Next 16 (App Router, `output: 'export'`) · Tailwind 4 · Motion · Velite · Bun · Cloudflare Workers Static Assets.
 

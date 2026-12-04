@@ -5,6 +5,8 @@ export const pages = [
   { href: "/about/", label: "關於" },
 ] as const;
 
+export const footerOnlyPages = [{ href: "/uses/", label: "工具" }] as const;
+
 // Header nav only; the footer keeps the shorter page list
 export const navPages = [...pages, { href: "/cv/", label: "履歷" }] as const;
 
