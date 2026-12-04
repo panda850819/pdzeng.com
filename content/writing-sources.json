@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:02:25.000Z",
+  "updatedAt": "2026-12-04T02:30:07.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5345",
+      "title": "https://git-wrapped.com/",
+      "description": "https://git-wrapped.com/",
+      "url": "https://t.me/pdzeng_talk/5345",
+      "publishedAt": "2026-12-04T02:30:07.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5345",
+        "siteName": "Telegram",
+        "title": "https://git-wrapped.com/",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/iF2rs_brwM0fjeeeM3lg1gHjy5fAyWvFpIqcTip18mi3Z1e5zeqNqV_vk5kfI8h3Gp_EzveYkvefflPLifE1tH7ir4EuN8cQ6vlzqWcMdMiGl9EtDe24TYmc7SS8InGtnT3KhBrbryYoanLFMKD3QPMbdnJBZlqVXwmYxG3wEiAENe6E8y76EMh0Qp4HAQwYu9DU1EweK1Qx-e6jVPW4ag75Gq9tzZKE1peVIeK4Q_ZnqgEL1GekTmzgOTCvczeLaDuCt3pw6Ds7YcnRx57N0zC30BhFzULEG_M7RX-HUd9lT1NdJNqkHfAYMF-1APZ3ovoq869qi38nrCO3c3SjyQ.jpg"
+      }
+    },
     {
       "id": "5344",
       "title": "https://www.nput.foundation",
