@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { jsonLdScriptProps, personJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "關於",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-6">
+      <script {...jsonLdScriptProps(personJsonLd)} />
       <h1 className="display-tracking font-display text-4xl font-semibold">關於</h1>
       <div className="article mt-8" lang="zh-Hant">
         <p>
