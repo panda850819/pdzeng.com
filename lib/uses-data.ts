@@ -47,7 +47,7 @@ export const usesSections: UsesSection[] = [
     id: "team",
     title: "AI Team",
     label: "AI 團隊",
-    intro: "一組各有分工的 Bot，每個只管自己那一塊。",
+    intro: "Grok Bot 團隊：一組各有分工的 Bot，每個只管自己那一塊。",
     items: [
       { name: "執行長", alias: "Elon Musk", use: "統籌優先順序，把事情派給對的 Bot。" },
       { name: "工程長", alias: "Allen", use: "負責開發、維運、設計原型，以及 PR 與部署。" },
