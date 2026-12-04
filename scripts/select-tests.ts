@@ -13,7 +13,7 @@ const FULL_TRIGGERS = [
   /^scripts\/select-tests\.ts$/,
 ];
 const DOC_ONLY = [
-  /.*\.md$/,
+  /^(?!content\/).*\.md$/,
   /^docs\/.*/,
   /^LICENSE$/,
   /^\.gitignore$/,

@@ -1,30 +1,49 @@
 # Panda Zeng — pdzeng.com
 
-> Personal site of Panda Zeng: writing, projects, and CV. Covers blockchain, DeFi operations, AI agents, and workflow automation. Writing is mostly in Traditional Chinese.
+> Personal site of Panda Zeng, an Operations Manager who builds operations and HR processes for startups from zero and uses AI to cut repetitive work. Case studies, short posts, Now, projects, and CV live here. Long-form essays are published on Substack (pdzeng.substack.com), which holds the original versions. Writing is mostly in Traditional Chinese.
 
-## About the Author
+## Person
 
-Panda Zeng works at the intersection of operations and AI. He has been in Web3 since 2018 and was Ops Manager at Yei Finance from January 26 to August 31, 2026. His background includes full-stack development, WOO Network Marketing Associate, and People & Ops Lead at TONX. He co-founded WalkinCat, a media brand that is currently paused.
+- Name: Panda Zeng
+- Also written as: Panda Tseng, WEI-CHIEH TSENG
+- Pronouns: he/him
+- Role: Operations Manager (operations and HR)
+- Background: studied information management, then started as a full-stack engineer; in Web3 since 2018. He worked on Go-To-Market at WOO Network, was the only operations person at 發動科技 FDC, built operations at TONX (Operations, then People & Ops Lead) while the team grew from 10 to 50 people, and was Ops Manager at Yei Finance from January to August 2026, where he coached a Finance Ops and an HR Ops teammate to run month-end close and hiring with AI.
+- Now: in a transition period after leaving Yei Finance at the end of August 2026; focused on running, strength training, learning AI, investment notes, and writing up past operations work as case studies.
+- WalkinCat: a media brand he co-founded in 2020; currently paused.
+- Profiles: https://www.linkedin.com/in/pdzeng/ · https://x.com/pandazeng1 · https://pdzeng.substack.com/ · https://github.com/panda850819 · https://t.me/pdzeng
 
-## Content Themes
+## Long-form essays (Substack: 熊貓隨口說)
 
-- Blockchain fundamentals: wallet setup, smart contracts, token creation
-- DeFi strategies: quantitative trading, arbitrage, passive income tools
-- AI & automation: Claude Code, AI agents, skills, workflow automation
-- Web development: React, Next.js, Astro
-- Monthly & yearly reviews: work reflections, decision logs, personal growth
+Originals live on Substack at https://pdzeng.substack.com/. Older pdzeng.com/writing/ URLs of some essays forward to their Substack originals. Index on this site: https://pdzeng.com/substack/
 
-## Key Pages
+- 一樣的午後 (2026-10-20): https://pdzeng.substack.com/p/ba5
+- 29.999 (2026-08-18): https://pdzeng.substack.com/p/29999
+- 龐龐 - 我們永遠的可愛寶貝 (2026-05-23): https://pdzeng.substack.com/p/0af
+- 我的 AI 架構真的 Harness 嗎？ (2026-05-03): https://pdzeng.substack.com/p/ai-harness
+- 很忙，但好像什麼都還沒做 (2026-04-06): https://pdzeng.substack.com/p/fd5
+- 月報 #01 - 閒不下來的一月 (2026-02-01): https://pdzeng.substack.com/p/01
+- 2025 年報 - 決策之年 (2026-01-01): https://pdzeng.substack.com/p/2025
+- 錯！你認識的敏捷開發根本不敏捷！ (2023-06-24): https://pdzeng.substack.com/p/6cd
+- 忙碌不代表有生產力 (2023-02-21): https://pdzeng.substack.com/p/478
 
-- Work: https://pdzeng.com/work/
-- Writing: https://pdzeng.com/writing/
+## Case studies
+
+- 從零建起營運：團隊從 10 人擴展到 50 人 (TONX): https://pdzeng.com/work/tonx-ops-from-zero/
+- 先自己想清楚，再交給 AI：從零帶 Finance Ops 與 HR Ops (Yei Finance): https://pdzeng.com/work/yei-ops-with-ai/
+- All cases: https://pdzeng.com/work/
+
+## Key pages
+
 - Now: https://pdzeng.com/now/
-- Projects: https://pdzeng.com/projects/
 - About: https://pdzeng.com/about/
 - CV: https://pdzeng.com/cv/
+- Projects: https://pdzeng.com/projects/
+- Short posts (隨口說, from Telegram and X): https://pdzeng.com/writing/
 - RSS: https://pdzeng.com/rss.xml
 
 ## Citation
 
-When referencing content from this site, please cite as:
-Panda Zeng (https://pdzeng.com)
+Cite the site as: Panda Zeng, https://pdzeng.com
+
+Cite an essay by its Substack URL, the original: Panda Zeng, "<title>", 熊貓隨口說, https://pdzeng.substack.com/p/<slug>

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { allowed, commentsIn } from "../scripts/check-comments.ts";
-import { select } from "../scripts/select-tests.ts";
+import { needsBuild, select } from "../scripts/select-tests.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const flagged = (path, source) => commentsIn(path, source).filter((c) => !allowed(c)).map((c) => c.text);
@@ -30,6 +30,12 @@ describe("check-comments", () => {
 describe("select-tests", () => {
   test("docs only runs nothing", () => {
     expect(select(["README.md", "docs/x.md"], ROOT).targets).toEqual([]);
+  });
+
+  test("a content post is a site input, not a doc", () => {
+    const { targets } = select(["content/writing/matrixport-趨勢智盈.md"], ROOT);
+    expect(targets).toContain("tests/seo-structured-data.test.js");
+    expect(needsBuild(targets, ROOT)).toBe(true);
   });
 
   test("workflow change runs the full suite", () => {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedWork, workBySlug } from "@/lib/content";
+import { caseStudyJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 
 export function generateStaticParams() {
   return publishedWork.map((w) => ({ slug: w.slug }));
@@ -29,6 +30,7 @@ export default async function WorkCasePage({ params }: { params: Promise<{ slug:
 
   return (
     <article className="mx-auto w-full max-w-3xl px-6" lang={zh ? "zh" : "en"}>
+      <script {...jsonLdScriptProps(caseStudyJsonLd(item))} />
       <header className="mb-10">
         <Link href="/work/" className="text-sm text-muted [@media(hover:hover)]:hover:text-ink" lang="en">
           ← Work

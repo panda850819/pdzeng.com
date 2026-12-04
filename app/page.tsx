@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Route } from "@/components/route";
 import { Signature } from "@/components/signature";
 import { TerminalIntro } from "@/components/terminal-intro";
+import { jsonLdScriptProps, personJsonLd } from "@/lib/json-ld";
 import { jobs, offWork } from "@/lib/home-data";
 import { nowSummary } from "@/lib/now-data";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="home" lang="zh-Hant">
+      <script {...jsonLdScriptProps(personJsonLd)} />
       <section className="hero t1" data-hdr aria-label="Panda Zeng">
         <Route dot />
         <h1 className="vh">Panda Zeng</h1>
