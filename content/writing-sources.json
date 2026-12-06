@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T02:40:53.000Z",
+  "updatedAt": "2026-12-06T09:40:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5355",
+      "title": "ibelick/skills 🔗 https://github.com/ibelick/skills #github",
+      "description": "ibelick/skills 🔗 https://github.com/ibelick/skills #github",
+      "url": "https://t.me/pdzeng_talk/5355",
+      "publishedAt": "2026-12-06T09:40:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/ibelick/skills",
+        "siteName": "GitHub",
+        "title": "GitHub - ibelick/skills: Making things with agents.",
+        "description": "Making things with agents. Contribute to ibelick/skills development by creating an account on GitHub.",
+        "imageUrl": "https://cdn4.telesco.pe/file/BF-GdPUsBZMn4pVffMfFHWIcs4xjQ62d0DX1tkXLz_dCcy_6i_ByYw1TYXlbmWLn4eqY55wD99czY_E2D40FvxkUdokxEYevCwgNUcMd12EqBoNmjxe0WuLpP8UNMPF7A1Ru-cmnp6qpjNWzFQLKcZ002AiQeKeBKJKOilmDlhVDPSlaZrdzKMqw9F9KC9mCG5wlPzQZqlubk2xhnWBqf5QOZwfgKuiS204L-A-Bo24eDhC12Us6SbgEonjdJdhVSggl8XbvLhHp4IRFWmMBZSlXFRCEKwWElK9dS4VsbkLPypni-RbsQlIqsgwRFu4wMQ-84S7Ydf2vQIbLaxQNtw.jpg"
+      }
+    },
     {
       "id": "5354",
       "title": "https://fixupx.com/onevcat/status/2129027192650858950",
