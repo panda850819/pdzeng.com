@@ -50,3 +50,28 @@ out/index.html: 1 個 <h1>，文字 = Panda Zeng，用 AI 幫公司成長的 Ope
 
 ## When ／ 時間或 commit
 2026-12-07 22:09 Asia/Taipei
+
+# hero 小標籤改用公司 favicon
+
+## What was verified ／ 驗證項目
+首頁 hero 的 TONX、Yei Finance、WOO Network 小標籤改顯示自架的 favicon（public/logos/*.png，64x64），Murmur 維持字母 M。圖示尺寸與圓角跟原本字母標記一樣，亮暗兩種模式都看得清楚。
+
+## Command ／ 指令
+```
+bun run build && bun run typecheck && bun test
+bun scripts/check-comments.ts --diff origin/main
+bun scripts/check-comments.ts --baseline .comment-baseline --base origin/main
+ego-browser：127.0.0.1:4319 服務 out/，390x844 與 1440x900 各截亮、暗
+```
+
+## Result ／ 結果
+```
+build exit 0；typecheck exit 0
+bun test: 303 pass, 0 fail（16 files）
+check-comments: PASS（diff 與 baseline）
+三個 chip 的 <img> src = /logos/tonx.png、/logos/yei-finance.png、/logos/woo-network.png，naturalWidth 64
+.mark 盒子：390 寬 13.44px、1440 寬 20.16px，img 與 Murmur span 同尺寸，border-radius 50%
+```
+
+## When ／ 時間或 commit
+2026-12-07 22:18 Asia/Taipei

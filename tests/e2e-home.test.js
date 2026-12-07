@@ -101,8 +101,19 @@ describe("static export of the home page", () => {
     expect(html).not.toContain("wei-chieh-tseng");
   });
 
-  test("no photos on the home page", () => {
-    expect(html).not.toContain("<img");
+  test("the job chips show self-hosted company logos and the Murmur chip keeps its letter", () => {
+    const chips = [...main.matchAll(/<a class="chip"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
+    const logoOf = (label) => chips.find((chip) => chip.endsWith(label))?.match(/<img [^>]*src="([^"]+)"/)?.[1];
+    expect(logoOf("TONX")).toBe("/logos/tonx.png");
+    expect(logoOf("Yei Finance")).toBe("/logos/yei-finance.png");
+    expect(logoOf("WOO Network")).toBe("/logos/woo-network.png");
+    for (const src of ["/logos/tonx.png", "/logos/yei-finance.png", "/logos/woo-network.png"]) {
+      expect(readFileSync(join(OUT, src)).subarray(1, 4).toString()).toBe("PNG");
+    }
+    const murmur = chips.find((chip) => chip.endsWith("Murmur"));
+    expect(murmur).toContain('<span class="mark" aria-hidden="true">M</span>');
+    expect(murmur).not.toContain("<img");
+    expect(html.match(/<img /g)?.length).toBe(3);
   });
 
   test("JSON-LD and description are updated", () => {

@@ -4,6 +4,7 @@ import { isMurmurTalk, type UnifiedWritingItem } from "@/lib/writing";
 export type Job = {
   company: string;
   href?: string;
+  logo?: string;
   role: string;
   period: string;
 };
@@ -14,11 +15,11 @@ export type OffWork = {
 };
 
 export const jobs: Job[] = [
-  { company: "Yei Finance", href: "http://yei.finance/", role: "Ops Manager", period: "2026" },
-  { company: "TONX", href: "https://tonx.ai/", role: "People & Ops Lead", period: "2025" },
-  { company: "TONX", href: "https://tonx.ai/", role: "Operations", period: "2023–2025" },
+  { company: "Yei Finance", href: "http://yei.finance/", logo: "/logos/yei-finance.png", role: "Ops Manager", period: "2026" },
+  { company: "TONX", href: "https://tonx.ai/", logo: "/logos/tonx.png", role: "People & Ops Lead", period: "2025" },
+  { company: "TONX", href: "https://tonx.ai/", logo: "/logos/tonx.png", role: "Operations", period: "2023–2025" },
   { company: "發動科技 FDC", role: "COO", period: "2022–2023" },
-  { company: "WOO Network", href: "https://woo.org/", role: "Marketing Associate", period: "2021–2022" },
+  { company: "WOO Network", href: "https://woo.org/", logo: "/logos/woo-network.png", role: "Marketing Associate", period: "2021–2022" },
   { company: "WalkinCat", href: "http://instagram.com/walkincat2020", role: "Co-Founder", period: "2020–" },
   { company: "YuStar", role: "Full-Stack Engineer", period: "2018–2020" },
 ];
@@ -30,21 +31,24 @@ export const offWork: OffWork[] = [
   { title: "投資", detail: "寫給自己的筆記：長期持有、複利，也研究 DeFi 收益" },
 ];
 
+export type ChipMark = { kind: "logo"; src: string } | { kind: "letter"; text: string };
+
 export type HeroPart =
   | { kind: "lead"; text: string }
   | { kind: "key"; text: string; href?: string }
-  | { kind: "chip"; label: string; href: string; mark: string };
+  | { kind: "chip"; label: string; href: string; mark: ChipMark };
 
 const jobChip = (company: string): HeroPart => {
-  const href = jobs.find((job) => job.company === company)?.href;
-  if (!href) throw new Error(`hero chip ${company} has no link in jobs`);
-  return { kind: "chip", label: company, href, mark: company[0] };
+  const job = jobs.find((j) => j.company === company);
+  if (!job?.href) throw new Error(`hero chip ${company} has no link in jobs`);
+  if (!job.logo) throw new Error(`hero chip ${company} has no logo in jobs`);
+  return { kind: "chip", label: company, href: job.href, mark: { kind: "logo", src: job.logo } };
 };
 
 const projectChip = (title: string): HeroPart => {
   const project = allProjects.find((p) => p.title === title);
   if (!project?.url) throw new Error(`hero chip ${title} has no project url`);
-  return { kind: "chip", label: title, href: project.url, mark: title[0] };
+  return { kind: "chip", label: title, href: project.url, mark: { kind: "letter", text: title[0] } };
 };
 
 export const heroLines: HeroPart[][] = [

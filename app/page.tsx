@@ -42,9 +42,13 @@ function Part({ part }: { part: HeroPart }) {
     case "chip":
       return (
         <a className="chip" href={part.href} target="_blank" rel="noreferrer">
-          <span className="mark" aria-hidden="true">
-            {part.mark}
-          </span>
+          {part.mark.kind === "logo" ? (
+            <img className="mark" src={part.mark.src} alt="" aria-hidden="true" width={64} height={64} />
+          ) : (
+            <span className="mark" aria-hidden="true">
+              {part.mark.text}
+            </span>
+          )}
           {part.label}
         </a>
       );
