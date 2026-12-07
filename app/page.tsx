@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Route } from "@/components/route";
-import { Signature } from "@/components/signature";
 import { TerminalIntro } from "@/components/terminal-intro";
 import { jsonLdScriptProps, personJsonLd } from "@/lib/json-ld";
-import { jobs, offWork } from "@/lib/home-data";
-import { nowSummary } from "@/lib/now-data";
+import { heroLines, jobs, latestWriting, offWork, WEB3_SINCE, writingStats, type HeroPart } from "@/lib/home-data";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
+import { unifiedWriting } from "@/lib/writing";
+import { writingHeadline } from "@/lib/writing-display";
+import sources from "@/content/writing-sources.json";
 
 // Home only: OG/Twitter set in the root layout would override every child page's derived og:title
 export const metadata: Metadata = {
@@ -21,84 +21,146 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
+const stats = writingStats(sources);
+const latest = latestWriting(unifiedWriting());
+const newest = [...latest.essays, ...latest.posts].map((item) => item.publishedAt).sort().at(-1);
+const day = (iso: string) => iso.slice(0, 10);
+const SOURCE_LABEL = { substack: "Substack", telegram: "Telegram", x: "X" } as const;
+
+function Part({ part }: { part: HeroPart }) {
+  switch (part.kind) {
+    case "lead":
+      return <span className="lead">{part.text}</span>;
+    case "key":
+      return part.href ? (
+        <Link className="key" href={part.href}>
+          {part.text}
+        </Link>
+      ) : (
+        <span className="key">{part.text}</span>
+      );
+    case "chip":
+      return (
+        <a className="chip" href={part.href} target="_blank" rel="noreferrer">
+          <span className="mark" aria-hidden="true">
+            {part.mark}
+          </span>
+          {part.label}
+        </a>
+      );
+  }
+}
+
+function SectionHead({ n, title, aside, id }: { n: string; title: string; aside: string; id: string }) {
+  return (
+    <div className="sh">
+      <span className="n">{n}</span>
+      <h2 id={id}>{title}</h2>
+      <span className="r">{aside}</span>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="home" lang="zh-Hant">
+    <div className="home t1" lang="zh-Hant">
       <script {...jsonLdScriptProps(personJsonLd)} />
-      <section className="hero t1" data-hdr aria-label="Panda Zeng">
-        <Route dot />
-        <h1 className="vh">Panda Zeng</h1>
-        <div className="hero-main">
-          <div className="hero-sig">
-            <Signature id="sig-hero" />
-          </div>
-          <p className="hero-role" lang="en">
-            Operations Manager
-          </p>
-        </div>
-        <Link className="now" href="/now/">
-          <span className="kicker">Now</span>
-          {nowSummary}
-        </Link>
+      <section className="hero" aria-label="Panda Zeng">
+        {heroLines.map((line, i) => {
+          const Line = i === 0 ? "h1" : "p";
+          return (
+            <Line key={i} className="stmt">
+              {line.map((part, j) => (
+                <Part key={j} part={part} />
+              ))}
+            </Line>
+          );
+        })}
+        <p className="stats">
+          <b>{stats.shortPosts}</b> 則短貼<i>·</i>
+          <b>{stats.essays}</b> 篇長文<i>·</i>Web3 <b>{WEB3_SINCE}</b> 至今
+        </p>
       </section>
 
-      <section className="duel" aria-label="工作與工作之外">
-        <div className="half work-half" data-hdr>
-          <div className="inner">
-            <h2>
-              <span className="eyebrow">Work</span>工作
-            </h2>
-            <ul className="rows jobs">
-              {jobs.map((job) => (
-                <li key={`${job.company}-${job.role}`}>
-                  <b>
-                    {job.href ? (
-                      <a className="co" href={job.href} target="_blank" rel="noreferrer">
-                        {job.company}
-                        <i aria-hidden="true">↗</i>
-                      </a>
-                    ) : (
-                      job.company
-                    )}
-                  </b>
-                  <span>{job.role}</span>
-                  <time>{job.period}</time>
-                </li>
-              ))}
-            </ul>
-            <Link className="g-link" href="/work/">
-              看完整經歷
-            </Link>
-          </div>
-          <span className="vs" aria-hidden="true">
-            <span>vs.</span>
-          </span>
-        </div>
-        <div className="half off-half" data-hdr>
-          <div className="inner">
-            <h2>
-              <span className="eyebrow">Off work</span>工作之外
-            </h2>
-            <ul className="rows offs">
-              {offWork.map((item) => (
-                <li key={item.title}>
-                  <b>{item.title}</b>
-                  <span>{item.detail}</span>
-                </li>
-              ))}
-            </ul>
-            <Link className="g-link" href="/writing/">
-              讀我寫的東西
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="lately t1" data-hdr aria-label="熊貓隨口說">
-        <div className="inner">
-          <Link className="g-link" href="/substack/">
-            熊貓隨口說 →
+      <div className="split">
+        <section className="sec work" aria-labelledby="h-work">
+          <SectionHead n="01" title="工作" aside={`${jobs.length} 段經歷`} id="h-work" />
+          <ul className="rows jobs">
+            {jobs.map((job) => (
+              <li key={`${job.company}-${job.role}`}>
+                {job.href ? (
+                  <a className="co" href={job.href} target="_blank" rel="noreferrer">
+                    {job.company}
+                    <i aria-hidden="true">↗</i>
+                  </a>
+                ) : (
+                  <span className="co">{job.company}</span>
+                )}
+                <span className="ro">{job.role}</span>
+                <time>{job.period}</time>
+              </li>
+            ))}
+          </ul>
+          <Link className="more" href="/work/">
+            看完整經歷 →
           </Link>
+        </section>
+
+        <section className="sec off" aria-labelledby="h-off">
+          <SectionHead n="02" title="工作之外" aside={`${offWork.length} 件事`} id="h-off" />
+          <ul className="rows offs">
+            {offWork.map((item) => (
+              <li key={item.title}>
+                <b>{item.title}</b>
+                <span>{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section className="sec writing" aria-labelledby="h-writing">
+        <SectionHead n="03" title="寫作" aside={newest ? `最新 ${day(newest)}` : ""} id="h-writing" />
+        <div className="wr">
+          <div className="essays">
+            <div className="ch">
+              <h3>文章</h3>
+              <Link href="/substack/">全部 →</Link>
+            </div>
+            <ol>
+              {latest.essays.map((item, i) => (
+                <li key={item.id}>
+                  <span className="i">{String(i + 1).padStart(2, "0")}</span>
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    <span className="t">{item.title}</span>
+                    {item.description && <span className="d">{item.description}</span>}
+                    <time dateTime={day(item.publishedAt)}>
+                      {day(item.publishedAt)} · {SOURCE_LABEL[item.source]}
+                    </time>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="posts">
+            <div className="ch">
+              <h3>隨口說</h3>
+              <Link href="/writing/">全部 →</Link>
+            </div>
+            <ol>
+              {latest.posts.map((item) => (
+                <li key={item.id}>
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    <span className="m">
+                      <time dateTime={day(item.publishedAt)}>{day(item.publishedAt)}</time>
+                      <em>{SOURCE_LABEL[item.source]}</em>
+                    </span>
+                    <span className="p">{writingHeadline(item)}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
       <TerminalIntro />

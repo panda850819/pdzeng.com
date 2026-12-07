@@ -18,11 +18,10 @@ function read(rel) {
 }
 
 describe("static export of /now and /work", () => {
-  test("every page links to /work/ from the header, and home links /now/", () => {
+  test("every page links to /work/ from the header", () => {
     for (const rel of Object.values(PAGES)) {
       expect(read(rel)).toContain('href="/work/"');
     }
-    expect(read("index.html")).toContain('href="/now/"');
   });
 
   test("/now/ shows its update date and links the TONX case", () => {

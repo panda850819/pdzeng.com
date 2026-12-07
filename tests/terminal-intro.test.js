@@ -27,7 +27,7 @@ describe("terminal intro in the static export", () => {
   test("the overlay is not server-rendered; the hero is", () => {
     expect(html).not.toContain("data-terminal-intro");
     expect(html).not.toContain("Last login:");
-    expect(html).toContain('clip-path="url(#sig-hero)"');
+    expect(html).toMatch(/<h1 class="stmt">.*Panda，用 AI 幫公司成長的 Operator。.*<\/h1>/);
   });
 
   test("the overlay code is not in any script the homepage loads up front", () => {
