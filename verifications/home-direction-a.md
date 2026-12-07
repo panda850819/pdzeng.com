@@ -1,0 +1,30 @@
+# Verification: 首頁方向 A（#63）
+
+## What was verified ／ 驗證項目
+首頁改成方向 A：hero 一句話由 `lib/home-data.ts` 的 `heroLines` 渲染，小標籤連到 TONX、Yei Finance、WOO Network（網址取自 `jobs`）和 Murmur（取自 `content/projects/murmur.md`）；畫面上沒有「Operations Manager」，也沒有 Now 卡、簽名和路線圖。數字列由 `writingStats` 從 `content/writing-sources.json` 算出（Telegram＋X＝短貼，Substack＝長文）。區塊編號 01 工作、02 工作之外（暗色卡片）、03 寫作。寫作區由 `latestWriting` 取最新 3 篇 Substack 和 4 則隨口說，日期由新到舊，「全部 →」分別連到 `/substack/` 和 `/writing/`。開場動畫的旗標改存 localStorage，同一個瀏覽器的新分頁不再播放。390×844 和 1440×900、亮暗兩種模式都截圖檢查過。
+
+## Command ／ 指令
+```bash
+bun run typecheck
+bun run build
+bun test
+bun scripts/check-comments.ts --diff origin/main
+bun scripts/check-comments.ts --baseline .comment-baseline --base origin/main
+python3 -m http.server 4363 --bind 127.0.0.1 -d out
+ego-browser nodejs < shots.mjs   # 390×844、1440×900，亮／暗，第一屏、工作、寫作區，量 scrollWidth
+ego-browser nodejs < ac4.mjs     # 清掉旗標 → 第一次載入播動畫；開新分頁 → 不播
+```
+
+## Result ／ 結果
+```
+typecheck exit 0；build exit 0（首頁靜態輸出）
+bun test: 303 pass, 0 fail（16 files）
+check-comments --diff: PASS (0 problems)；--baseline: PASS (0 problems)
+390 light/dark: scrollWidth 390；1440 light/dark: scrollWidth 1440
+工作之外卡片底色：亮 oklch(0.2382 0.01694 120)；暗 oklch(0.28332 0.01664 119.1)（比頁面的 olive 亮一階）
+AC-4: { firstVisitIntro: true, flag: { local: '1', session: null }, newTabIntro: false }
+數字列：930 則短貼 · 10 篇長文 · Web3 2018 至今（telegram 793 + x 137；substack 10）
+```
+
+## When ／ 時間或 commit
+2026-12-07 21:00 Asia/Taipei（0959d7a）
