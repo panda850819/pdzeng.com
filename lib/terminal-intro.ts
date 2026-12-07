@@ -1,4 +1,4 @@
-// The homepage terminal intro plays once per browser session, and never for reduced motion.
+// The homepage terminal intro plays once per browser, and never for reduced motion.
 export const INTRO_KEY = "pdzeng:terminal-intro";
 
 export const shouldPlayIntro = ({ seen, reduced }: { seen: boolean; reduced: boolean }) => !seen && !reduced;
