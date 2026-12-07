@@ -3,8 +3,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
 import { PERSON_ID, blogPostingJsonLd, personJsonLd } from "../lib/json-ld";
-import { substackArticles } from "../lib/substack-articles";
 import substackOriginals from "../lib/substack-originals.json";
+import sources from "../content/writing-sources.json";
 
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "out");
@@ -132,7 +132,7 @@ describe("llms.txt reflects the current site", () => {
   test("lists every Substack essay and key URL", () => {
     const text = llms();
     const urls = [
-      ...substackArticles.map((a) => a.url),
+      ...sources.substack.map((a) => a.url),
       ...Object.values(substackOriginals),
       `${SITE}/now/`,
       `${SITE}/work/`,

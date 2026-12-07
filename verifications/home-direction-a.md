@@ -75,3 +75,29 @@ check-comments: PASS（diff 與 baseline）
 
 ## When ／ 時間或 commit
 2026-12-07 22:18 Asia/Taipei
+
+# /substack/ 訂閱連結上移、文章清單改讀 writing-sources
+
+## What was verified ／ 驗證項目
+AC-7：/substack/ 的「到 Substack 訂閱 →」移到副標下方，390 與 1440 第一屏都看得到；文章清單改讀 `content/writing-sources.json` 的 Substack 筆數（10 篇），最新一篇是〈管理隨筆 #1〉。顯示日期由 UTC 換成台北時間，與刪掉的 `lib/substack-articles.ts` 原有 9 篇日期一致。
+
+## Command ／ 指令
+```
+bun run build && bun run typecheck && bun test
+bun scripts/check-comments.ts --diff origin/main
+bun scripts/check-comments.ts --baseline .comment-baseline --base origin/main
+ego-browser：127.0.0.1:4319 服務 out/，/substack/ 在 390x844 與 1440x900 各截亮、暗
+```
+
+## Result ／ 結果
+```
+build exit 0；typecheck exit 0
+bun test: 305 pass, 0 fail（16 files）
+check-comments: PASS（diff 與 baseline）
+訂閱連結 top/bottom：390 亮 228/272、390 暗 225/269（視窗高 844）；1440 亮 225/269、1440 暗 224/268（視窗高 900）
+四張截圖 main li = 10，第一篇 = 管理隨筆 #1：空降之後，我花兩週跟每個人 1 on 1；scrollWidth = 視窗寬，無水平捲動
+10 篇台北日期：2026.10.30、10.20、08.18、05.23、05.03、04.06、02.01、01.01、2023.06.24、02.21；後 9 篇與舊檔相同
+```
+
+## When ／ 時間或 commit
+2026-12-07 22:25 Asia/Taipei

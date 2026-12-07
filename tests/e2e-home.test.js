@@ -219,15 +219,40 @@ describe("/substack/ lists 熊貓隨口說", () => {
   const html = read("substack/index.html");
   const main = mainOf(html);
 
-  test("nine Substack posts, grouped 2026 then 2023", () => {
-    expect(main.match(/<li /g)?.length).toBe(9);
+  const items = [...main.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  const hrefOf = (li) => li.match(/href="([^"]+)"/)[1];
+  const dateOf = (li) => li.match(/<time[^>]*>([^<]+)<\/time>/)[1];
+
+  test("every Substack essay in writing-sources.json, newest first, grouped 2026 then 2023", () => {
+    expect(items).toHaveLength(sources.substack.length);
+    const newest = [...sources.substack].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    expect(items.map(hrefOf)).toEqual(newest.map((e) => e.url));
+    expect(items[0]).toContain("管理隨筆 #1");
     expect(main.indexOf('id="y2026"')).toBeGreaterThan(-1);
     expect(main.indexOf('id="y2023"')).toBeGreaterThan(main.indexOf('id="y2026"'));
-    expect(main).toMatch(/datetime="2026-10-20"[^>]*>2026\.10\.20<\/time>/i);
-    expect(main).toContain('href="https://pdzeng.substack.com/p/ba5"');
     expect(main).toContain("離職兩個月，那個「到時候」好像來了");
-    expect(main).toContain('href="https://pdzeng.substack.com/p/478"');
-    expect(main).toContain("到 Substack 訂閱 →");
+  });
+
+  test("each essay shows its Taipei date", () => {
+    expect(Object.fromEntries(items.map((li) => [hrefOf(li), dateOf(li)]))).toEqual({
+      "https://pdzeng.substack.com/p/1-1-on-1": "2026.10.30",
+      "https://pdzeng.substack.com/p/ba5": "2026.10.20",
+      "https://pdzeng.substack.com/p/29999": "2026.08.18",
+      "https://pdzeng.substack.com/p/0af": "2026.05.23",
+      "https://pdzeng.substack.com/p/ai-harness": "2026.05.03",
+      "https://pdzeng.substack.com/p/fd5": "2026.04.06",
+      "https://pdzeng.substack.com/p/01": "2026.02.01",
+      "https://pdzeng.substack.com/p/2025": "2026.01.01",
+      "https://pdzeng.substack.com/p/6cd": "2023.06.24",
+      "https://pdzeng.substack.com/p/478": "2023.02.21",
+    });
+    expect(main).toMatch(/datetime="2026-10-20"[^>]*>2026\.10\.20<\/time>/i);
+  });
+
+  test("the subscribe link comes before the first essay", () => {
+    const subscribe = main.indexOf("到 Substack 訂閱 →");
+    expect(subscribe).toBeGreaterThan(-1);
+    expect(subscribe).toBeLessThan(main.indexOf("<li"));
   });
 
   test("no subscriber-only label", () => {

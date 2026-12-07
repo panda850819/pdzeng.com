@@ -31,7 +31,6 @@ lib/content.ts	4f9ca077946d03f0f76a041e43b2442539ba595d
 lib/github.ts	0b88b3e428726d6558824df8f6c0b98741969ff3
 lib/site-links.ts	f4de2ed10cec946b1316f7a5cdf8073dc302404b
 lib/site-meta.ts	49cf59f15570b30701dd88cbfe13a568f3c95882
-lib/substack-articles.ts	882ff0b0f198f22cf42e55c0eb47127bd0b4b911
 lib/terminal-intro.ts	0b9e3fd2e87a561db3671199a10b525722ccc90d
 scripts/check-writing-snapshot.ts	4bd72d9fa627ea2a94008892cfc4558a7bb23c51
 scripts/gen-favicon.mjs	8a51c8b4b8147c9ca38994ab43f60964cec2c288

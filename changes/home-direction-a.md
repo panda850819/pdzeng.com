@@ -8,6 +8,7 @@
 - 區塊編號 01 工作、02 工作之外、03 寫作；工作之外放進暗色卡片。
 - 開場動畫的旗標從 `sessionStorage` 改成 `localStorage`，每個瀏覽器只播一次；reduced motion 仍然不播。
 - 刪掉改版後沒有人用的東西：hero 簽名、Route 圓點、Now 卡、`lately` 區塊、`nowSummary`、`motion.tsx` 裡的 hero 和 duel 動畫、`motion-ok` class，以及對應的 CSS。
+- /substack/：「到 Substack 訂閱 →」移到副標下方，第一屏就看得到；文章清單改讀 `content/writing-sources.json`（跟首頁同一份），日期換成台北時間，補上〈管理隨筆 #1〉。刪掉手寫的 `lib/substack-articles.ts`，`public/llms.txt` 也補上這篇。
 
 ## 為什麼
 
