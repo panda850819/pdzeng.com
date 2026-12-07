@@ -4,7 +4,7 @@ import { TerminalIntro } from "@/components/terminal-intro";
 import { jsonLdScriptProps, personJsonLd } from "@/lib/json-ld";
 import { heroLines, jobs, latestWriting, offWork, WEB3_SINCE, writingStats, type HeroPart } from "@/lib/home-data";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
-import { unifiedWriting } from "@/lib/writing";
+import { taipeiDate, unifiedWriting } from "@/lib/writing";
 import { writingHeadline } from "@/lib/writing-display";
 import sources from "@/content/writing-sources.json";
 
@@ -24,7 +24,6 @@ export const metadata: Metadata = {
 const stats = writingStats(sources);
 const latest = latestWriting(unifiedWriting());
 const newest = [...latest.essays, ...latest.posts].map((item) => item.publishedAt).sort().at(-1);
-const day = (iso: string) => iso.slice(0, 10);
 const SOURCE_LABEL = { substack: "Substack", telegram: "Telegram", x: "X" } as const;
 
 function Part({ part }: { part: HeroPart }) {
@@ -124,7 +123,7 @@ export default function Home() {
       </div>
 
       <section className="sec writing" aria-labelledby="h-writing">
-        <SectionHead n="03" title="寫作" aside={newest ? `最新 ${day(newest)}` : ""} id="h-writing" />
+        <SectionHead n="03" title="寫作" aside={newest ? `最新 ${taipeiDate(newest)}` : ""} id="h-writing" />
         <div className="wr">
           <div className="essays">
             <div className="ch">
@@ -138,8 +137,8 @@ export default function Home() {
                   <a href={item.url} target="_blank" rel="noreferrer">
                     <span className="t">{item.title}</span>
                     {item.description && <span className="d">{item.description}</span>}
-                    <time dateTime={day(item.publishedAt)}>
-                      {day(item.publishedAt)} · {SOURCE_LABEL[item.source]}
+                    <time dateTime={taipeiDate(item.publishedAt)}>
+                      {taipeiDate(item.publishedAt)} · {SOURCE_LABEL[item.source]}
                     </time>
                   </a>
                 </li>
@@ -156,7 +155,7 @@ export default function Home() {
                 <li key={item.id}>
                   <a href={item.url} target="_blank" rel="noreferrer">
                     <span className="m">
-                      <time dateTime={day(item.publishedAt)}>{day(item.publishedAt)}</time>
+                      <time dateTime={taipeiDate(item.publishedAt)}>{taipeiDate(item.publishedAt)}</time>
                       <em>{SOURCE_LABEL[item.source]}</em>
                     </span>
                     <span className="p">{writingHeadline(item)}</span>

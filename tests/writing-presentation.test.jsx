@@ -52,3 +52,9 @@ test("renders one Telegram grid heading when preview text is the fallback", () =
   expect(html.match(/<h2/g)).toHaveLength(1);
   expect(html.match(/A readable preview title/g)).toHaveLength(1);
 });
+
+test("shows a post published after 16:00 UTC on the next Taipei day", async () => {
+  const { taipeiDate } = await import("@/lib/writing");
+  expect(taipeiDate("2026-12-06T16:30:00.000Z")).toBe("2026-12-07");
+  expect(taipeiDate("2026-12-06T15:59:00.000Z")).toBe("2026-12-06");
+});

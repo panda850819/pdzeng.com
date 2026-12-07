@@ -101,3 +101,15 @@ check-comments: PASS（diff 與 baseline）
 
 ## When ／ 時間或 commit
 2026-12-07 22:25 Asia/Taipei
+
+## What was verified ／ 驗證項目（首頁日期改用台北時間）
+首頁寫作區的日期原本直接截 UTC 字串，台北凌晨 0–8 點發的文會顯示成前一天。改用 `taipeiDate`，並加一個跨日的單元測試（16:30 UTC 顯示為隔天）。
+
+## Command ／ 指令
+`bun run build && bun run typecheck && bun test && bun scripts/check-comments.ts --diff origin/main`
+
+## Result ／ 結果
+build exit 0、typecheck exit 0、bun test 306 pass 0 fail、check-comments PASS (0 problems)。
+
+## When ／ 時間或 commit
+2026-12-07 22:21 Asia/Taipei
