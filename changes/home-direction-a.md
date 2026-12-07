@@ -2,7 +2,7 @@
 
 ## 做了什麼
 
-- Hero 改成一句話：`Panda，用 AI 幫公司成長的 Operator。` 前東家 TONX、Yei Finance、WOO Network 和開源專案 Murmur 做成可點的小標籤，連結從 `jobs` 和 `allProjects` 查，查不到就讓 build 失敗。不寫現職。
+- Hero 改成一句話：`Panda Zeng，用 AI 幫公司成長的 Operator。` 前東家 TONX、Yei Finance、WOO Network 和開源專案 Murmur 做成可點的小標籤，連結從 `jobs` 和 `allProjects` 查，查不到就讓 build 失敗。不寫現職。
 - 資料單一來源在 `lib/home-data.ts`：`HeroPart` 三種（lead、key、chip），`heroLines` 是一行一個陣列；`app/page.tsx` 用一個 switch 把 part 對到元素。
 - 數字列（短貼數、長文數、Web3 起始年）和寫作區（最新 3 篇 Substack、最新 4 則隨口說）由 `writingStats` 和 `latestWriting` 兩個純函式從 `content/writing-sources.json` 算出，不寫死。
 - 區塊編號 01 工作、02 工作之外、03 寫作；工作之外放進暗色卡片。

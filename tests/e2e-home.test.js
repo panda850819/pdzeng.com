@@ -34,7 +34,7 @@ describe("static export of the home page", () => {
 
   test("the first screen is the hero sentence, its chips and the stats line, with no role title", () => {
     const hero = main.slice(main.indexOf('<section class="hero"'), main.indexOf("</section>"));
-    expect(textOf(hero)).toContain("Panda，用 AI 幫公司成長的 Operator。");
+    expect(textOf(hero)).toContain("Panda Zeng，用 AI 幫公司成長的 Operator。");
     expect(textOf(hero)).toContain("待過TONXYei FinanceWOO Network");
     expect(textOf(hero)).toContain("平常寫隨口說和Substack，也做開源Murmur");
     for (const href of ["https://tonx.ai/", "http://yei.finance/", "https://woo.org/", "https://github.com/panda850819/murmur", "/writing/", "/substack/"]) {

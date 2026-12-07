@@ -28,3 +28,25 @@ AC-4: { firstVisitIntro: true, flag: { local: '1', session: null }, newTabIntro:
 
 ## When ／ 時間或 commit
 2026-12-07 21:00 Asia/Taipei（0959d7a）
+
+# h1 寫全名 Panda Zeng
+
+## What was verified ／ 驗證項目
+首頁 h1 從 `Panda，…` 改成 `Panda Zeng，用 AI 幫公司成長的 Operator。`，名字搜尋對得上；靜態輸出只有一個 h1。
+
+## Command ／ 指令
+```
+bun run build && bun run typecheck && bun test
+grep -o '<h1' out/index.html | wc -l
+bun scripts/check-comments.ts --diff origin/main
+```
+
+## Result ／ 結果
+```
+build exit 0；typecheck exit 0
+bun test: 303 pass, 0 fail（16 files）
+out/index.html: 1 個 <h1>，文字 = Panda Zeng，用 AI 幫公司成長的 Operator。
+```
+
+## When ／ 時間或 commit
+2026-12-07 22:09 Asia/Taipei

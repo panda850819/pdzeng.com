@@ -48,7 +48,7 @@ const projectChip = (title: string): HeroPart => {
 };
 
 export const heroLines: HeroPart[][] = [
-  [{ kind: "key", text: "Panda，用 AI 幫公司成長的 Operator。" }],
+  [{ kind: "key", text: "Panda Zeng，用 AI 幫公司成長的 Operator。" }],
   [{ kind: "lead", text: "待過" }, jobChip("TONX"), jobChip("Yei Finance"), jobChip("WOO Network")],
   [
     { kind: "lead", text: "平常寫" },
