@@ -14,7 +14,7 @@ export function TerminalIntro() {
   useEffect(() => {
     let seen = false;
     try {
-      seen = sessionStorage.getItem(INTRO_KEY) === "1";
+      seen = localStorage.getItem(INTRO_KEY) === "1";
     } catch {}
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!shouldPlayIntro({ seen, reduced })) return;
@@ -24,7 +24,7 @@ export function TerminalIntro() {
       void import("./terminal-intro-overlay").then((m) => {
         if (!live) return;
         try {
-          sessionStorage.setItem(INTRO_KEY, "1");
+          localStorage.setItem(INTRO_KEY, "1");
         } catch {}
         setOverlay(() => m.TerminalIntroOverlay);
       });

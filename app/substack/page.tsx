@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { substackArticles } from "@/lib/substack-articles";
+import { taipeiDate, unifiedWriting } from "@/lib/writing";
 
 export const metadata: Metadata = {
   title: "熊貓隨口說",
@@ -8,20 +8,34 @@ export const metadata: Metadata = {
 
 const dotted = (iso: string) => iso.replaceAll("-", ".");
 
+const essays = unifiedWriting()
+  .filter((item) => item.source === "substack")
+  .map((item) => ({ ...item, date: taipeiDate(item.publishedAt) }));
+
 export default function SubstackPage() {
-  const years = [...new Set(substackArticles.map((post) => post.date.slice(0, 4)))];
+  const years = [...new Set(essays.map((post) => post.date.slice(0, 4)))];
 
   return (
     <div className="mx-auto w-full max-w-3xl px-6" lang="zh-Hant">
       <h1 className="display-tracking font-display text-4xl font-semibold">熊貓隨口說</h1>
       <p className="mt-3 text-sm text-muted">文章都發在 Substack，這裡依年份整理。</p>
+      <p className="mt-1">
+        <a
+          href="https://pdzeng.substack.com/"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-11 items-center text-base font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+        >
+          到 Substack 訂閱 →
+        </a>
+      </p>
       {years.map((year) => (
         <section key={year} className="mt-8 border-t border-line pt-4 sm:grid sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-6" aria-labelledby={`y${year}`}>
           <h2 id={`y${year}`} className="font-display text-xl font-semibold tabular-nums sm:pt-3 sm:text-2xl">
             {year}
           </h2>
           <ol>
-            {substackArticles
+            {essays
               .filter((post) => post.date.startsWith(year))
               .map((post) => (
                 <li key={post.url} className="flex flex-col border-t border-line py-3 first:border-t-0 sm:flex-row sm:gap-5">
@@ -37,23 +51,13 @@ export default function SubstackPage() {
                     >
                       {post.title}
                     </a>
-                    <p className="text-sm text-muted">{post.subtitle}</p>
+                    <p className="text-sm text-muted">{post.description}</p>
                   </div>
                 </li>
               ))}
           </ol>
         </section>
       ))}
-      <p className="mt-8 text-sm text-muted">
-        <a
-          href="https://pdzeng.substack.com/"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4"
-        >
-          到 Substack 訂閱 →
-        </a>
-      </p>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { INTRO_KEY, lastLoginLine, shouldPlayIntro } from "@/lib/terminal-intro"
 const OUT = join(import.meta.dir, "..", "out");
 
 describe("terminal intro rules", () => {
-  test("plays once per session and never for reduced motion", () => {
+  test("plays until seen and never for reduced motion", () => {
     expect(shouldPlayIntro({ seen: false, reduced: false })).toBe(true);
     expect(shouldPlayIntro({ seen: true, reduced: false })).toBe(false);
     expect(shouldPlayIntro({ seen: false, reduced: true })).toBe(false);
@@ -27,7 +27,7 @@ describe("terminal intro in the static export", () => {
   test("the overlay is not server-rendered; the hero is", () => {
     expect(html).not.toContain("data-terminal-intro");
     expect(html).not.toContain("Last login:");
-    expect(html).toContain('clip-path="url(#sig-hero)"');
+    expect(html).toMatch(/<h1 class="stmt">.*Panda Zeng，用 AI 幫公司成長的 Operator。.*<\/h1>/);
   });
 
   test("the overlay code is not in any script the homepage loads up front", () => {
@@ -40,5 +40,14 @@ describe("terminal intro in the static export", () => {
     const chunks = readdirSync(join(OUT, "_next/static/chunks")).filter((f) => f.endsWith(".js"));
     const lazy = chunks.filter((f) => readFileSync(join(OUT, "_next/static/chunks", f), "utf8").includes("ti-sig"));
     expect(lazy.length).toBe(1);
+  });
+
+  test("the seen flag lives in localStorage, so a new tab or session in the same browser skips the intro", () => {
+    const chunks = readdirSync(join(OUT, "_next/static/chunks")).filter((f) => f.endsWith(".js"));
+    const loader = chunks.map((f) => readFileSync(join(OUT, "_next/static/chunks", f), "utf8")).filter((src) => src.includes(INTRO_KEY));
+    expect(loader.length).toBe(1);
+    expect(loader[0]).toContain(`localStorage.getItem(`);
+    expect(loader[0]).toContain(`localStorage.setItem(`);
+    expect(loader[0]).not.toContain("sessionStorage");
   });
 });

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { OG_TAGLINE } from "../lib/site-meta.ts";
+import sources from "../content/writing-sources.json";
 
 const OUT = join(import.meta.dir, "..", "out");
 
@@ -20,22 +21,54 @@ const DROPPED_CTA = "缺個會" + "打雜的嗎？來聊聊";
 
 // The exported HTML of <main>, so header and footer links don't leak into home assertions
 const mainOf = (html) => html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
+const textOf = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/g, "")
+    .replace(/<span [^>]*aria-hidden="true"[^>]*>[^<]*<\/span>/g, "")
+    .replace(/<[^>]*>/g, "")
+    .replaceAll("&amp;", "&");
 
 describe("static export of the home page", () => {
   const html = read("index.html");
   const main = mainOf(html);
 
-  test("the hero carries the signature SVG and the Now card", () => {
-    expect(main).toMatch(/<svg class="sig[^"]*" viewBox="-80 30 650 270" role="img" aria-label="Panda 的簽名">/);
-    expect(main).toContain('clip-path="url(#sig-hero)"');
-    expect(main).toContain("轉換期：跑步、重訓、學 AI、寫投資筆記");
-    expect(main).toContain('href="/now/"');
+  test("the first screen is the hero sentence, its chips and the stats line, with no role title", () => {
+    const hero = main.slice(main.indexOf('<section class="hero"'), main.indexOf("</section>"));
+    expect(textOf(hero)).toContain("Panda Zeng，用 AI 幫公司成長的 Operator。");
+    expect(textOf(hero)).toContain("待過TONXYei FinanceWOO Network");
+    expect(textOf(hero)).toContain("平常寫隨口說和Substack，也做開源Murmur");
+    for (const href of ["https://tonx.ai/", "http://yei.finance/", "https://woo.org/", "https://github.com/panda850819/murmur", "/writing/", "/substack/"]) {
+      expect(hero).toContain(`href="${href}"`);
+    }
+    expect(hero.indexOf('class="stats"')).toBeGreaterThan(hero.indexOf("Murmur"));
+    expect(textOf(main)).not.toContain("Operations Manager");
+    expect(main).not.toContain("hero-role");
+    expect(main).not.toContain('class="now"');
+    expect(main).not.toContain("<svg");
   });
 
-  test("the hero shows the Operations Manager positioning under the signature, server-rendered", () => {
-    expect(main).toContain('<p class="hero-role" lang="en">Operations Manager</p>');
-    expect(main.indexOf('class="hero-role"')).toBeGreaterThan(main.indexOf('clip-path="url(#sig-hero)"'));
-    expect(main).toContain('<h1 class="vh">Panda Zeng</h1>');
+  test("the stats line counts Telegram plus X as short posts and Substack as essays", () => {
+    const stats = textOf(main.slice(main.indexOf('class="stats"'), main.indexOf("</p>", main.indexOf('class="stats"'))));
+    expect(stats).toContain(`${sources.telegram.length + sources.x.length} 則短貼`);
+    expect(stats).toContain(`${sources.substack.length} 篇長文`);
+    expect(stats).toContain("Web3 2018 至今");
+  });
+
+  test("the writing section lists the newest 3 Substack essays and newest 4 short posts, newest first", () => {
+    const writing = main.slice(main.indexOf('aria-labelledby="h-writing"'));
+    const newest = (items, n) => [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, n).map((item) => item.url);
+    const linksIn = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    const essays = writing.slice(writing.indexOf('class="essays"'), writing.indexOf('class="posts"'));
+    const posts = writing.slice(writing.indexOf('class="posts"'));
+    expect(linksIn(essays)).toEqual(["/substack/", ...newest(sources.substack, 3)]);
+    expect(linksIn(posts)).toEqual(["/writing/", ...newest([...sources.telegram, ...sources.x], 4)]);
+    expect(textOf(essays)).toContain("全部 →");
+    expect(textOf(posts)).toContain("全部 →");
+  });
+
+  test("sections are numbered 01 工作, 02 工作之外, 03 寫作", () => {
+    const heads = [...main.matchAll(/<span class="n">(\d+)<\/span><h2[^>]*>([^<]+)<\/h2>/g)].map((m) => `${m[1]} ${m[2]}`);
+    expect(heads).toEqual(["01 工作", "02 工作之外", "03 寫作"]);
   });
 
   test("home head carries the zh positioning title, description, OG and Twitter tags", () => {
@@ -55,8 +88,7 @@ describe("static export of the home page", () => {
     expect(main).not.toContain('class="name-row');
   });
 
-  test("work vs. off work renders from the typed data", () => {
-    expect(main).toContain("vs.");
+  test("work and off work render from the typed data", () => {
     for (const s of ["Yei Finance", "People &amp; Ops Lead", "WOO Network", "YuStar", "2018–2020", "發動科技 FDC", "COO", "zone 2"]) {
       expect(main).toContain(s);
     }
@@ -65,20 +97,23 @@ describe("static export of the home page", () => {
   test("contact links point at the new handles", () => {
     expect(html).toContain('href="https://t.me/pdzeng"');
     expect(html).toContain('href="https://www.linkedin.com/in/pdzeng/"');
-    expect(html).not.toContain("pdzeng_talk");
+    expect(html).not.toContain('href="https://t.me/pdzeng_talk"');
     expect(html).not.toContain("wei-chieh-tseng");
   });
 
-  test("no photos on the home page", () => {
-    expect(html).not.toContain("<img");
-  });
-
-  test("最近寫的 is down to one 熊貓隨口說 link to /substack/", () => {
-    expect(main).not.toContain('aria-labelledby="wr-h"');
-    expect(main).not.toContain("最近寫的");
-    const lately = main.slice(main.indexOf('class="lately'));
-    expect(lately.match(/<a /g)?.length).toBe(1);
-    expect(lately).toMatch(/href="\/substack\/"[^>]*>熊貓隨口說 →<\/a>/);
+  test("the job chips show self-hosted company logos and the Murmur chip keeps its letter", () => {
+    const chips = [...main.matchAll(/<a class="chip"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
+    const logoOf = (label) => chips.find((chip) => chip.endsWith(label))?.match(/<img [^>]*src="([^"]+)"/)?.[1];
+    expect(logoOf("TONX")).toBe("/logos/tonx.png");
+    expect(logoOf("Yei Finance")).toBe("/logos/yei-finance.png");
+    expect(logoOf("WOO Network")).toBe("/logos/woo-network.png");
+    for (const src of ["/logos/tonx.png", "/logos/yei-finance.png", "/logos/woo-network.png"]) {
+      expect(readFileSync(join(OUT, src)).subarray(1, 4).toString()).toBe("PNG");
+    }
+    const murmur = chips.find((chip) => chip.endsWith("Murmur"));
+    expect(murmur).toContain('<span class="mark" aria-hidden="true">M</span>');
+    expect(murmur).not.toContain("<img");
+    expect(html.match(/<img /g)?.length).toBe(3);
   });
 
   test("JSON-LD and description are updated", () => {
@@ -184,15 +219,40 @@ describe("/substack/ lists 熊貓隨口說", () => {
   const html = read("substack/index.html");
   const main = mainOf(html);
 
-  test("nine Substack posts, grouped 2026 then 2023", () => {
-    expect(main.match(/<li /g)?.length).toBe(9);
+  const items = [...main.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  const hrefOf = (li) => li.match(/href="([^"]+)"/)[1];
+  const dateOf = (li) => li.match(/<time[^>]*>([^<]+)<\/time>/)[1];
+
+  test("every Substack essay in writing-sources.json, newest first, grouped 2026 then 2023", () => {
+    expect(items).toHaveLength(sources.substack.length);
+    const newest = [...sources.substack].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    expect(items.map(hrefOf)).toEqual(newest.map((e) => e.url));
+    expect(items[0]).toContain("管理隨筆 #1");
     expect(main.indexOf('id="y2026"')).toBeGreaterThan(-1);
     expect(main.indexOf('id="y2023"')).toBeGreaterThan(main.indexOf('id="y2026"'));
-    expect(main).toMatch(/datetime="2026-10-20"[^>]*>2026\.10\.20<\/time>/i);
-    expect(main).toContain('href="https://pdzeng.substack.com/p/ba5"');
     expect(main).toContain("離職兩個月，那個「到時候」好像來了");
-    expect(main).toContain('href="https://pdzeng.substack.com/p/478"');
-    expect(main).toContain("到 Substack 訂閱 →");
+  });
+
+  test("each essay shows its Taipei date", () => {
+    expect(Object.fromEntries(items.map((li) => [hrefOf(li), dateOf(li)]))).toEqual({
+      "https://pdzeng.substack.com/p/1-1-on-1": "2026.10.30",
+      "https://pdzeng.substack.com/p/ba5": "2026.10.20",
+      "https://pdzeng.substack.com/p/29999": "2026.08.18",
+      "https://pdzeng.substack.com/p/0af": "2026.05.23",
+      "https://pdzeng.substack.com/p/ai-harness": "2026.05.03",
+      "https://pdzeng.substack.com/p/fd5": "2026.04.06",
+      "https://pdzeng.substack.com/p/01": "2026.02.01",
+      "https://pdzeng.substack.com/p/2025": "2026.01.01",
+      "https://pdzeng.substack.com/p/6cd": "2023.06.24",
+      "https://pdzeng.substack.com/p/478": "2023.02.21",
+    });
+    expect(main).toMatch(/datetime="2026-10-20"[^>]*>2026\.10\.20<\/time>/i);
+  });
+
+  test("the subscribe link comes before the first essay", () => {
+    const subscribe = main.indexOf("到 Substack 訂閱 →");
+    expect(subscribe).toBeGreaterThan(-1);
+    expect(subscribe).toBeLessThan(main.indexOf("<li"));
   });
 
   test("no subscriber-only label", () => {

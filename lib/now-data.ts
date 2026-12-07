@@ -1,8 +1,5 @@
 export const nowUpdated = "2026-10";
 
-// One line for the home hero card.
-export const nowSummary = "轉換期：跑步、重訓、學 AI、寫投資筆記";
-
 export const now = [
   { title: "轉換期", detail: "8 月底離開 Yei Finance。30 歲這年，想把一些時間從工作裡拿回來，先找回健康和運動。" },
   {
