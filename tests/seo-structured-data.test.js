@@ -37,7 +37,7 @@ describe("Person JSON-LD on home and /about/", () => {
     expect(person["@id"]).toBe(`${SITE}/#person`);
     expect(person.name).toBe("Panda Zeng");
     expect(person.alternateName).toEqual(["Panda Tseng", "WEI-CHIEH TSENG"]);
-    expect(typeof person.jobTitle).toBe("string");
+    expect(person.jobTitle).toBe("Operator");
     expect(person.sameAs.length).toBeGreaterThan(0);
     for (const url of person.sameAs) expect(url).toMatch(/^https:\/\//);
     expect(person.sameAs).toEqual(
