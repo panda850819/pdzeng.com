@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T04:58:00.000Z",
+  "updatedAt": "2026-12-07T06:00:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5360",
+      "title": "luna61ouo/landline-agent 🔗 https://github.com/luna61ouo/landline-agent #github",
+      "description": "luna61ouo/landline-agent 🔗 https://github.com/luna61ouo/landline-agent #github",
+      "url": "https://t.me/pdzeng_talk/5360",
+      "publishedAt": "2026-12-07T06:00:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/luna61ouo/landline-agent",
+        "siteName": "GitHub",
+        "title": "GitHub - luna61ouo/landline-agent: Let an AI make phone calls through your own landline — it gets the call ready, you approve,…",
+        "description": "Let an AI make phone calls through your own landline — it gets the call ready, you approve, it dials. Gemini Live voice, transcripts and recordings, built on landline-hub. - luna61ouo/landline-agent",
+        "imageUrl": "https://cdn4.telesco.pe/file/pCFSjN89HBmNwoB3D19CNEzulTorMWGKmjwPUwDkWN3bWDex8XnijU9wa3njr5lGDpMRKeB2FCZnyFayzReda_CacZh_CjsntG7iZzNlaM-K9-xQqqJDjebgUcvp6942QfXaf8TjbyVQ5rQq4rjt4pKIBfCOVyhcCAB53FoDygglyUVAj7kRjKXFkcCzBOd67sikPU9eGJZJ6FLR81czE-LYAIv59gGG0KS5W0bG9ZpxGTON7TZZwBteUsREADSVsyY8K7HfWbXbM6kjMykHcCTaMeDuAz6Y8_H2F7llvDEizdsTBu5Bid-Y9IEXC9ynPbJHUelpJ3DkIMnwY3dl8Q.jpg"
+      }
+    },
     {
       "id": "5359",
       "title": "google 現在只看到學生優惠",
