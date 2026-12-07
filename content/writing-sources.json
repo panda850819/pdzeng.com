@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T08:18:03.000Z",
+  "updatedAt": "2026-12-07T15:50:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5362",
+      "title": "lxyeternal/Trace 🔗 https://github.com/lxyeternal/Trace #github",
+      "description": "lxyeternal/Trace 🔗 https://github.com/lxyeternal/Trace #github",
+      "url": "https://t.me/pdzeng_talk/5362",
+      "publishedAt": "2026-12-07T15:50:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/lxyeternal/Trace",
+        "siteName": "GitHub",
+        "title": "GitHub - lxyeternal/Trace: Free, open-source alternative to Timing for macOS. Automatically records the apps, windows, files and…",
+        "description": "Free, open-source alternative to Timing for macOS. Automatically records the apps, windows, files and web pages you use, and keeps everything on your Mac. Native SwiftUI, English and 简体中文. - lxyete...",
+        "imageUrl": "https://cdn4.telesco.pe/file/nyoGl1FB8eJWH65gP2hKtPaeDa0m6xYw34XIcjGTN6O1B64tzUy6nLR9YP5ePPyZiGA8fHGYyy2yolYnenundYQjQzJq6WMG4yppVzzO9uuM5wxKSuJhJi6UF8Nkad9TgzUekp9OkQiAzn3mxZ-EVBWQHHFvMXoTMNDJcxK86nZoeL1zuy7FwJUVOLwDUdsCLYFLTCxAc-MhQO0awSb3OhPse72xziM1oaMaE3Yg6QbK7Ba9kHyYuDCkuFgLwF4vT788EpWrfw-N7J5182-x1qHwi61eaa4m06YFLRY8pqAf2N09rL3FwOHoetHmGx8hv1yOpmipQBzYyMCLoOVPzA.jpg"
+      }
+    },
     {
       "id": "5361",
       "title": "因為 X 的 Interface 有改過，所以打了幾個補丁把 Xbird 也更新了 https://github.com/panda850819/xbird",
