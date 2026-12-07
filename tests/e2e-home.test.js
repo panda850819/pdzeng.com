@@ -21,7 +21,6 @@ const DROPPED_CTA = "缺個會" + "打雜的嗎？來聊聊";
 
 // The exported HTML of <main>, so header and footer links don't leak into home assertions
 const mainOf = (html) => html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
-// The accessible text: scripts and aria-hidden marks dropped, tags stripped, entities for & decoded
 const textOf = (html) =>
   html
     .replace(/<script[\s\S]*?<\/script>/g, "")
@@ -98,7 +97,6 @@ describe("static export of the home page", () => {
   test("contact links point at the new handles", () => {
     expect(html).toContain('href="https://t.me/pdzeng"');
     expect(html).toContain('href="https://www.linkedin.com/in/pdzeng/"');
-    // the old channel is no contact link any more; single posts in it are still linked from 隨口說
     expect(html).not.toContain('href="https://t.me/pdzeng_talk"');
     expect(html).not.toContain("wei-chieh-tseng");
   });

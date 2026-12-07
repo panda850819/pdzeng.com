@@ -30,7 +30,6 @@ export const offWork: OffWork[] = [
   { title: "投資", detail: "寫給自己的筆記：長期持有、複利，也研究 DeFi 收益" },
 ];
 
-// The hero sentence: lead words in the soft ink, keys in full ink, chips as raised pills.
 export type HeroPart =
   | { kind: "lead"; text: string }
   | { kind: "key"; text: string; href?: string }
@@ -65,13 +64,11 @@ export const WEB3_SINCE = 2018;
 
 type SourceCounts = { telegram: readonly unknown[]; x: readonly unknown[]; substack: readonly unknown[] };
 
-// 短貼 are Telegram plus X, 長文 are Substack essays, counted straight from the synced snapshot.
 export const writingStats = (sources: SourceCounts) => ({
   shortPosts: sources.telegram.length + sources.x.length,
   essays: sources.substack.length,
 });
 
-// `items` arrives newest first (unifiedWriting), so the latest of each kind is a prefix.
 export const latestWriting = (items: UnifiedWritingItem[]) => ({
   essays: items.filter((item) => item.source === "substack").slice(0, 3),
   posts: items.filter(isMurmurTalk).slice(0, 4),
