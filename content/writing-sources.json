@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T06:00:53.000Z",
+  "updatedAt": "2026-12-07T08:18:03.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5361",
+      "title": "因為 X 的 Interface 有改過，所以打了幾個補丁把 Xbird 也更新了 https://github.com/panda850819/xbird",
+      "description": "因為 X 的 Interface 有改過，所以打了幾個補丁把 Xbird 也更新了 https://github.com/panda850819/xbird",
+      "url": "https://t.me/pdzeng_talk/5361",
+      "publishedAt": "2026-12-07T08:18:03.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/panda850819/xbird",
+        "siteName": "GitHub",
+        "title": "GitHub - panda850819/xbird: Unofficial, script-friendly X CLI powered by Bun",
+        "description": "Unofficial, script-friendly X CLI powered by Bun. Contribute to panda850819/xbird development by creating an account on GitHub.",
+        "imageUrl": "https://cdn4.telesco.pe/file/qGquAwJlHbCdyaA-X_gwFz6izMD3se1FRNOVwHC-5zrDCBc2tSskDcBGIELr7svKhV59AfImiikuldLRPWUXy-i34koc9oBhohhFcMPonrDWW7OAOBAdUYb4WAd0vZSuwQFNt6zA8nrvLTrIqAxZ77X9NCH8PzhrScy1-wgaVzV6Ni6rCzep1iNVjIACvMSICyGSJr97h4_oMgIwJeUvOfOPFbavD55tWbIWDMxprW6-QK94WjklhoyxJDPfAFmXojCZYiU9rg3iY_5YzAMatrIZBYFbJu7GyNvY0UaiVY-ofgZcupyYgm3pm1NKvmLokCsS-Db0yRXN7GDpNwvUTw.jpg"
+      }
+    },
     {
       "id": "5360",
       "title": "luna61ouo/landline-agent 🔗 https://github.com/luna61ouo/landline-agent #github",
