@@ -47,6 +47,13 @@ describe("uses data", () => {
     }
   });
 
+  test("the CEO drawer is titled 執行長 only", () => {
+    const ceo = usesSections.find((s) => s.id === "team")?.items.find((i) => i.name === "執行長");
+    expect(ceo).toBeDefined();
+    expect(ceo?.alias).toBeUndefined();
+    expect(`${ceo?.name}${ceo?.alias ?? ""}${ceo?.use}`).not.toMatch(/Elon/i);
+  });
+
   test.each(FORBIDDEN.map((r) => [String(r), r]))("never mentions %s", (_, pattern) => {
     expect(strings.filter((s) => pattern.test(s))).toEqual([]);
   });
@@ -73,6 +80,7 @@ describe("static export of /uses/", () => {
       expect(html).toMatch(new RegExp(`<h2 id="uses-${s.id}"`));
       for (const item of s.items) expect(html).toContain(item.use);
     }
+    expect(html).not.toMatch(/Elon/i);
   });
 
   test("is in the sitemap and linked from the footer", () => {

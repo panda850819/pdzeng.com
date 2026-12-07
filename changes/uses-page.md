@@ -10,6 +10,7 @@
 - 桌機（≥1024px）左欄區塊標題 sticky、右欄三欄櫃子；手機單欄，抽屜按鈕高 64px。
 - 接線：footer 頁面清單加「工具」（`lib/site-links.ts` 的 `footerOnlyPages`）、`app/sitemap.ts` 加 `/uses/`、頁面 metadata 有 title／description／canonical。
 - 測試 `tests/uses.test.js`：資料禁字清單、每區至少一項、每項恰好一句、輸出 HTML 的按鈕／面板對應、sitemap 與 footer 連結。
+- 執行長只寫職稱，不放個人姓名（Panda 2026-12-07 決定）；測試鎖定資料與靜態 HTML 都不含該姓名。
 
 ## 為什麼只接 footer
 
