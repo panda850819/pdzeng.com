@@ -1,13 +1,13 @@
 # Panda Zeng — pdzeng.com
 
-> Personal site of Panda Zeng, an Operations Manager who builds operations and HR processes for startups from zero and uses AI to cut repetitive work. Case studies, short posts, Now, projects, and CV live here. Long-form essays are published on Substack (pdzeng.substack.com), which holds the original versions. Writing is mostly in Traditional Chinese.
+> Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Case studies, short posts, Now, projects, and CV live here. Long-form essays are published on Substack (pdzeng.substack.com), which holds the original versions. Writing is mostly in Traditional Chinese.
 
 ## Person
 
 - Name: Panda Zeng
 - Also written as: Panda Tseng, WEI-CHIEH TSENG
 - Pronouns: he/him
-- Role: Operations Manager (operations and HR)
+- Role: Operator who uses AI to help companies grow (background: operations and HR)
 - Background: studied information management, then started as a full-stack engineer; in Web3 since 2018. He worked on Go-To-Market at WOO Network, was the only operations person at 發動科技 FDC, built operations at TONX (Operations, then People & Ops Lead) while the team grew from 10 to 50 people, and was Ops Manager at Yei Finance from January to August 2026, where he coached a Finance Ops and an HR Ops teammate to run month-end close and hiring with AI.
 - Now: in a transition period after leaving Yei Finance at the end of August 2026; focused on running, strength training, learning AI, investment notes, and writing up past operations work as case studies.
 - WalkinCat: a media brand he co-founded in 2020; currently paused.
