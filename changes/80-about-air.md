@@ -1,0 +1,13 @@
+# /about 鬆開間距、header 加入工具
+
+## 做了什麼
+
+- 副標併入 H1 第二行，同字級、灰色（`.about-tagline` 改為 H1 內的 span）。標題字級隨寬度縮放：手機 28px，桌機 36px。
+- 標題到內文 120px（桌機）／64px（手機）。
+- 文章欄上限 36rem，內文 16px/1.75、muted 色；首段保持墨色、放大，隨寬度縮放。
+- 兩欄改 1.2fr : 1fr，欄距 `clamp(3rem, 12vw, 13rem)`；每筆經歷間距 1.75rem；數據與聯絡區上距 6rem。
+- `lib/site-links.ts`：/uses（工具）併進 `pages`，header 與頁尾都有；刪掉只剩它一項的 `footerOnlyPages`。
+
+## 不碰
+
+頁面外層容器、全站 H1 規則與 token、/uses 與 /writing 內容、既有文字事實、workflows、部署、密鑰。
