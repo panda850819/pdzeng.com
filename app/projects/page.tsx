@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ProjectCover } from "@/components/project-cover";
 import { allProjects } from "@/lib/content";
 import { githubRepos, openSourceRepos } from "@/lib/github";
 
@@ -49,7 +48,13 @@ export default function ProjectsPage() {
             return (
               <li key={p.title}>
                 <a href={p.url} target="_blank" rel="noreferrer" className="proj-tile">
-                  <ProjectCover title={p.title} />
+                  {p.cover ? (
+                    <img className="cover" src={p.cover} alt="" width={1200} height={750} loading="lazy" />
+                  ) : (
+                    <div className="cover cover-plain" aria-hidden="true">
+                      <p className="cover-word">{p.title}</p>
+                    </div>
+                  )}
                   <div className="proj-tile-head">
                     <span className="proj-mark" aria-hidden="true">
                       {p.title[0]}

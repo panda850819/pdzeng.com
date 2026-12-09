@@ -1390,66 +1390,40 @@ a.about-co:focus-visible {
   display: block;
 }
 .cover {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
+  object-fit: cover;
   border-radius: 1rem;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2rem 2.25rem;
-  transition: transform 200ms ease;
+  transition:
+    translate 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    scale 320ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 @media (hover: hover) {
   .proj-tile:hover .cover {
-    transform: translateY(-2px);
+    translate: 0 -3px;
   }
 }
-.cover-terminal {
-  background: #141513;
-  color: #d9dbd2;
-  font: 400 clamp(0.75rem, 0.6rem + 0.5vw, 0.95rem)/2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+  .proj-tile:hover .cover {
+    translate: none;
+  }
 }
-.cover-terminal p {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cover-prompt {
-  color: #7d8076;
-}
-.cover-voice {
-  background: linear-gradient(160deg, #eef0ea, #dfe3d8);
-  color: #1f211c;
-}
-.cover-brand,
 .cover-plain {
-  background: linear-gradient(160deg, #efe6d8, #e2d4bf);
-  color: #2b2419;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
 }
-.cover-head,
 .cover-word {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 1rem + 1.8vw, 2.4rem);
   font-weight: 600;
-  line-height: 1.25;
-}
-.cover-sub {
-  margin-top: 0.75rem;
-  font-size: 0.9375rem;
-  opacity: 0.7;
-}
-.cover-wave {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  height: 44px;
-  margin-top: 1.75rem;
-}
-.cover-wave span {
-  width: 5px;
-  border-radius: 3px;
-  background: currentColor;
-  opacity: 0.55;
+  color: var(--color-ink);
 }
 .proj-tile-head {
   display: flex;

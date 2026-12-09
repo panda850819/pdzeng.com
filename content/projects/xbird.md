@@ -5,5 +5,6 @@ url: "https://github.com/panda850819/xbird"
 featured: true
 order: 1
 techs: ["TypeScript", "Bun", "CLI"]
+cover: "/projects/xbird.webp"
 locale: "zh-TW"
 ---
