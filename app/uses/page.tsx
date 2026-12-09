@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { UsesCabinet } from "@/components/uses-cabinet";
 import { usesSections, usesUpdated } from "@/lib/uses-data";
 
 export const metadata: Metadata = {
@@ -15,10 +14,28 @@ export default function UsesPage() {
         <h1 className="display-tracking font-display text-4xl font-semibold" lang="en">
           Uses
         </h1>
-        <p className="mt-4 text-muted">我實際在用的服務與工具。每格抽屜放一樣東西，拉開就看到它負責什麼。</p>
+        <p className="mt-4 text-muted">我實際在用的服務與工具，以及各自負責什麼。</p>
         <p className="mt-2 text-sm text-faint tabular-nums">{`更新於 ${usesUpdated}`}</p>
       </header>
-      <UsesCabinet sections={usesSections} />
+      {usesSections.map((section) => (
+        <section key={section.id} className="uses-sec" aria-labelledby={`uses-${section.id}`}>
+          <h2 id={`uses-${section.id}`} className="text-xl font-semibold">
+            {section.title}
+          </h2>
+          <p className="mt-2 text-muted">{section.intro}</p>
+          <ul className="uses-grid">
+            {section.items.map((item) => (
+              <li key={`${item.name}-${item.alias ?? ""}`} className="uses-tile">
+                <h3 className="uses-name">
+                  {item.name}
+                  {item.alias && <span className="uses-alias">{item.alias}</span>}
+                </h3>
+                <p className="uses-use">{item.use}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

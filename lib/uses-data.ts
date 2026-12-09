@@ -7,7 +7,6 @@ export type UsesItem = {
 export type UsesSection = {
   id: string;
   title: string;
-  label: string;
   intro: string;
   items: UsesItem[];
 };
@@ -17,8 +16,7 @@ export const usesUpdated = "2026-12";
 export const usesSections: UsesSection[] = [
   {
     id: "infra",
-    title: "Infrastructure",
-    label: "基礎設施",
+    title: "基礎設施",
     intro: "讓服務和網站一直在線的底層。",
     items: [
       { name: "VPS", use: "跑需要全天在線的常駐服務與 Bot。" },
@@ -30,8 +28,7 @@ export const usesSections: UsesSection[] = [
   },
   {
     id: "dev",
-    title: "Development",
-    label: "開發",
+    title: "開發",
     intro: "每天寫程式會打開的東西。",
     items: [
       { name: "Mac Mini", use: "主要的開發機，本機的 agent 也跑在這台。" },
@@ -45,8 +42,7 @@ export const usesSections: UsesSection[] = [
   },
   {
     id: "team",
-    title: "AI Team",
-    label: "AI 團隊",
+    title: "AI 團隊",
     intro: "Grok Bot 團隊：一組各有分工的 Bot，每個只管自己那一塊。",
     items: [
       { name: "執行長", use: "統籌優先順序，把事情派給對的 Bot。" },
@@ -65,8 +61,7 @@ export const usesSections: UsesSection[] = [
   },
   {
     id: "daily",
-    title: "Everyday",
-    label: "日常工具",
+    title: "日常工具",
     intro: "寫字、排行程、聯絡用的日常工具。",
     items: [
       { name: "Markdown 筆記", use: "筆記和知識庫都用 Markdown 寫，放進 Git 版控。" },

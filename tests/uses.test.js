@@ -33,11 +33,12 @@ const FORBIDDEN = [
   /\d\s*(元|萬|美元|美金|台幣|塊)/,
 ];
 
-const strings = usesSections.flatMap((s) => [s.id, s.title, s.label, s.intro, ...s.items.flatMap((i) => [i.name, i.alias ?? "", i.use])]);
+const strings = usesSections.flatMap((s) => [s.id, s.title, s.intro, ...s.items.flatMap((i) => [i.name, i.alias ?? "", i.use])]);
 
 describe("uses data", () => {
-  test("has the four sections, each with at least one item", () => {
+  test("has the four sections with Chinese titles, each with at least one item", () => {
     expect(usesSections.map((s) => s.id)).toEqual(["infra", "dev", "team", "daily"]);
+    for (const s of usesSections) expect(s.title).toMatch(/[\u4e00-\u9fff]/);
     for (const s of usesSections) expect(s.items.length).toBeGreaterThan(0);
   });
 
@@ -47,7 +48,7 @@ describe("uses data", () => {
     }
   });
 
-  test("the CEO drawer is titled 執行長 only", () => {
+  test("the CEO item is titled 執行長 only", () => {
     const ceo = usesSections.find((s) => s.id === "team")?.items.find((i) => i.name === "執行長");
     expect(ceo).toBeDefined();
     expect(ceo?.alias).toBeUndefined();
@@ -62,22 +63,17 @@ describe("uses data", () => {
 describe("static export of /uses/", () => {
   const html = read("uses/index.html");
 
-  test("every drawer is a button wired to a panel that exists in the markup", () => {
-    const buttons = [...html.matchAll(/<button[^>]*class="drawer-front"[^>]*>/g)].map((m) => m[0]);
-    const total = usesSections.reduce((n, s) => n + s.items.length, 0);
-    expect(buttons.length).toBe(total);
-    for (const b of buttons) {
-      expect(b).toContain('aria-expanded="false"');
-      const target = b.match(/aria-controls="([^"]+)"/)?.[1];
-      expect(target).toBeTruthy();
-      expect(html).toContain(`id="${target}"`);
-    }
+  test("shows every item as static text with nothing to open", () => {
+    expect(html).not.toMatch(/<button[^>]*(aria-expanded|drawer)/);
+    expect(html).not.toContain("全部拉開");
+    const tiles = html.match(/<li class="uses-tile"/g) ?? [];
+    expect(tiles.length).toBe(usesSections.reduce((n, s) => n + s.items.length, 0));
   });
 
-  test("panel text ships in the HTML and each section is labelled by its h2", () => {
+  test("item text ships in the HTML and each section is labelled by its Chinese h2", () => {
     for (const s of usesSections) {
       expect(html).toContain(`aria-labelledby="uses-${s.id}"`);
-      expect(html).toMatch(new RegExp(`<h2 id="uses-${s.id}"`));
+      expect(html).toMatch(new RegExp(`<h2 id="uses-${s.id}"[^>]*>${s.title}</h2>`));
       for (const item of s.items) expect(html).toContain(item.use);
     }
     expect(html).not.toMatch(/Elon/i);
