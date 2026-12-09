@@ -1302,6 +1302,7 @@ p {
   color: var(--color-muted);
 }
 .about-body {
+  max-width: none;
   display: grid;
   gap: 3.5rem;
   margin-top: 2.5rem;
@@ -1364,6 +1365,7 @@ a.about-co:focus-visible {
   color: var(--color-ink);
 }
 .about-section {
+  max-width: none;
   margin-top: 4.5rem;
 }
 .about-facts {
@@ -1421,7 +1423,7 @@ a.about-co:focus-visible {
 }
 @media (min-width: 768px) {
   .about-body {
-    grid-template-columns: minmax(0, 1fr) 13.5rem;
+    grid-template-columns: minmax(0, 1.4fr) minmax(13.5rem, 1fr);
     gap: 3rem;
     align-items: start;
   }
