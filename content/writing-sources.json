@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:30:49.000Z",
+  "updatedAt": "2026-12-09T06:11:48.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,33 @@
   ],
   "telegram": [
     {
+      "id": "5368",
+      "title": "https://www.fsitc.com.tw/act/202612_9838ETF/index.html",
+      "description": "https://www.fsitc.com.tw/act/202612_9838ETF/index.html",
+      "url": "https://t.me/pdzeng_talk/5368",
+      "publishedAt": "2026-12-09T06:11:48.000Z",
+      "preview": {
+        "targetUrl": "https://fsitc.com.tw/act/202612_9838ETF/index.html",
+        "siteName": "www.fsitc.com.tw",
+        "title": "加密科技戰隊 全面到位",
+        "description": ""
+      }
+    },
+    {
+      "id": "5367",
+      "title": "https://luma.com/grok-bot-taipei-1223",
+      "description": "https://luma.com/grok-bot-taipei-1223",
+      "url": "https://t.me/pdzeng_talk/5367",
+      "publishedAt": "2026-12-09T01:35:30.000Z",
+      "preview": {
+        "targetUrl": "https://luma.com/grok-bot-taipei-1223",
+        "siteName": "Luma",
+        "title": "Grok Bot Meetup Taipei · Luma",
+        "description": "歡迎參加台北第一場 Grok Bot Meetup！ 認識 Grok Bot Grok Bot 是能把真實工作做完的 AI 隊友，不只會陪你聊天。 你可以為不同的工作建立不同的 Bot，它們有自己的雲端電腦，登入你的工具之後，就能像你一樣使用…",
+        "imageUrl": "https://cdn4.telesco.pe/file/Q-zDOGXMZJ8ZJVirvCyO6-GelHlz4GxigaQMA35gLbgfvvVtx5DowsgNz8_TXV-sJ3PahxvrSqYUIZ52t9tcsDZs1jM8i8-XLvj0q0TE73H98BxbWFEPXBQWwtaTelL9jVHcOrvDnkUCdkPDqZbXC11seljboMuSADv_NZajSvySIgaLV2Ee4SC1MeTBNWHLEHi5i5BrETMIkxxIKF0X-L2cXk8MazLinRTC25wEF0pgFhkDMvzcB4a9GmlVxkAgcpud838e5Qbkqtz8ayJCA6V06595_QGBeK_10VF4dfnXDqpTB_26dRAW1okuJr1o9aNcHug4-nuoqW-MaR_lPw.jpg"
+      }
+    },
+    {
       "id": "5366",
       "title": "鑽牛角尖在每一件事情上，只會讓自己受傷而已 - 你不需要對每一件事情都有反應 - 隨他們去 這是兩本書籍名稱，雖然我沒有全看完，但標題已經說明了一切",
       "description": "鑽牛角尖在每一件事情上，只會讓自己受傷而已 - 你不需要對每一件事情都有反應 - 隨他們去 這是兩本書籍名稱，雖然我沒有全看完，但標題已經說明了一切",
@@ -181,7 +208,7 @@
         "siteName": "GitHub",
         "title": "GitHub - BeGoodTool/gsc-alchemist: Turn buried GSC impressions into traffic gold. Automatically hunts down your Golden Pages and…",
         "description": "Turn buried GSC impressions into traffic gold. Automatically hunts down your Golden Pages and optimizes them with real impression keywords. - BeGoodTool/gsc-alchemist",
-        "imageUrl": "https://cdn4.telesco.pe/file/uDLCDYPMGAArzWvd4iRIE8V-Bfcl0GO_HtisB6x2eE5eaYqGbqGYCNVE4BDeqkry9hpP303codORGYlwz3B_MRCCuQ4vQ_3Z636PuloLcSeVjoH-i2Uv6WZxmtwNBaTPw1Fdv_fZ8tNi2fA9v_ZifxsZQFA_jAHTrRBi8SYkyAFHZfOzbXMlVOHbpVdFW2P81_Ukh-9hpq_67TBaiGIKFjHft6Yr3kRk0iJxdYMJaK7w7UOcNZSoeH_kjgzQFZp-lpHlun0Ktu144b63aQyjyflkGtRb_dvaHo8x9gmwp0tmxdyYPwI5PC6BzSB4a8Z2UL6P_6gMooEsGH9EIN_cxQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/VMgfEKS3o_9FOn27sbLjXGutBV0v9763r0EbR9Pcv1dKlZdzBGUzPJoanmVfZRSAQbUNyFwIvHI_G8DyZNR86DX0OYs7vOx9-pYWCI26q9GpPawa--XqhenidAy4lmFSFPGZNwakgsXdpvPh6d3rDUabwTIU2zkGQvDexQMjUQhkh3SfvIz_PkR3t66N2OafsJNtIx5YH-gw_FN-_2G9RzwWhFc4f0J9cqcGmewgaeOpBCoF7QDqBwpKPc1JEWuroSQgOkyUTP_-56BsYjUDvvp0mIIjc4qg-4Opg694ktZwiiMt-wqsxOqTM8JL9t-vTvnmZqhZlL6fS2t4_FyRLg.jpg"
       }
     },
     {
@@ -223,7 +250,7 @@
         "siteName": "GitHub",
         "title": "GitHub - luna61ouo/landline-agent: Let an AI make phone calls through your own landline — it gets the call ready, you approve,…",
         "description": "Let an AI make phone calls through your own landline — it gets the call ready, you approve, it dials. Gemini Live voice, transcripts and recordings, built on landline-hub. - luna61ouo/landline-agent",
-        "imageUrl": "https://cdn4.telesco.pe/file/M9RjaDUeDwxQfFhi3-62a2vkvVlXFTnkWJJwSBAHaoQ3NjOx-DKGJsxV--2fsuAISxoy7-yLRGs0h-XodjGlAdODez5aosRbBkr_GH4NEn-HeNUis1_12lP73OUg48v0o9WRd8403ULtEKBx642l6da1wn4_gBquS9a8S6AF1DGvbzd6kabZhMhOf2cvb1nIR43BjkaHZ9gSDkn5gTua0aCFdB0x0K-95wyd2gfQ_Qt16b3d2_8arVdjnVM61JtHD1LWXslGTAQALQGip_ShPes8l6zV8jdBUPGLf_PMSUm_GjAA8TG2OVnSpJPVxs6Qcm9IW_C_D4jgWrNiOrZ3Ug.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/MkTkhyrlww_udf6l7OLoVS0IHxYVW6xonKcOyp6nKhGmNClBwgnDcxNQmkrI6827s0cDbGbmSN4JBKKaNK40NaLE2CfysEFyVZw9PiiNBV-3tSqeTuOt9QCnN8UmxhWSJopYsUmPCCMnDH0Hrut5hfepnAiGgoUqsAowC2wFx5AjOJYpZagx0LdQkEAwEg-MFqX-b-Kli_ADulf9IMUjGgpjWKnUMuIOaQ0yHHBGE-sIc1gA6XVgXgBVju5X_BMS0NRFb3ZJ3RRMb9VPPUqjI1fYeW6QZ0a3R-Dc_we2m3j1_Rd0Qx7GnYdsOP-XivFiuIoJFE5gWM0vR62CR5EprQ.jpg"
       }
     },
     {
@@ -244,7 +271,7 @@
         "siteName": "104人力銀行",
         "title": "台灣總部 - HR Specialist, Employee Relations (員工關係專員)｜必勝客Pizza Hut/肯德基KFC_富利餐飲股份有限公司－104 人力銀行",
         "description": "台北市中山區 - Dispute & Grievance Management｜員工爭議與申訴管理（50%） - 協助...。薪資：待遇面議（經常性薪資達4萬元或以上）。職務類別：人力資源人員。找工作請上104人力銀行。",
-        "imageUrl": "https://cdn4.telesco.pe/file/JUVzttkIIKL2Rk2G0aZeT6FcFFEmJGbrm0-FZUUDhpa_2StayvfrUqJJnHrE2Npp_dbPNIbIy4-pYdUXV26hiGbTaEKD8Cgnm72-85yZDVYculWq3zF5LseOWso_JgJSHPe5lbRznjAi_vOrSuPvL8LcJYNw0DO8EHwKdNzYH-zLaPj2ZPxYZJ5sAUs-IuaWu2mgjyRZOubGTf51ZeV2x5SP2_RRUoLg2dWTgcFv0GzJNHAG_noXPYvIcJZWcR63PqhaQKtu-uoCXmXO4-5FwrwsjYgJQ9byOyCksoAFLJ55GggRk0juEhPAnYfwKyNhFT180Yq5OBMdEgbYr-G8_Q.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/etI1RB3Nr95d5WY5f9vI8YMVikzCb2VGRINyELZ-Y4jeaOG5L0pMRjvfATr9sqk0YSVFc11hetQyWTEiIb76UozlaEhNZxL_kU_0WTYa7smL6nX3gelc2YGVUefwXI-7Xr0mVx6yNel_aFcxein-ujDblGRCdN2C7v8CRm-viTARj1LvP0BnA_ocU5TLXCu8B3j1aEp2CeqnlSqgN-OA04s1zxo5ZRP2pzvXDoWvEnvh5oje__5AGzeUO1euaJ0E6xbmBnEBA3PxjYZj2Fj3LBXxl_fyILZO_bngjhSCVOG0Sdpsyjco16xN3GwF5Q9jPnFlWwRpg5_Aa5jtvgwG7g.jpg"
       }
     },
     {
@@ -258,7 +285,7 @@
         "siteName": "YouTube",
         "title": "全球怎么同时陷入国债危机了？",
         "description": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
-        "imageUrl": "https://cdn4.telesco.pe/file/l4H5OxX6-fvHWNk-bKeOZKeHBxJBsDMfj6fIG7oJXcnqe8ACb3ilUmFgiHXIAdO5moqRF57ohYCrJOcSKHURWwewBEuaFVtA1hGKRvBcEUp_zC9s0qAd0l8PLi9tDMDHpVgMcxTP6AMd-tljMNlhLTkEP4ylgpfeKr4kqvBLs0dPS0UBGdQ0ezSXP90eageqBwidVH86WMgyfFFbQV3AMcKrFoUyJGwf4NxYPjzg9mwim_I5wtlsoNRyDNoZ8txUT6F10qlpsxnARACeDf2iIqLNRE7-n8f75xdVCnb5mIM6q-I1S78at6aG-TWIfXtBUJ0n62K7ZQ3uqAxvfM0e5g.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/YAAZ70IxzHPMm8IJ7APKDy3b5bohFewCVfDMkNtq0iS47WHuO4gje-dMgyLjVVarSCdbW7U-wSHdjuKfE78ACNn0_tByigR-OZc-AgVkvtZLlvlKUCgMPzWURZsfLm_891TkM_Z4DTkz_d9OkZ9OK9RnCiNt4cY05Q-wLwQSNVX9C-Re8GW2sDM3YfjCaOc9X0w_2pDKHw4m4eUNZh5ZNEqQlAttJ6vj_wqL3P40Fe4aGzFrCg74k84Cvk5vCfTKpbz0VzN7-5kixWoObLp1tLdkyEaxPE2eHYmo3DpBYzBdtIZzL3KwpWQja9TrHZkmraNO5kA3_Dy0TL_SgVw-kg.jpg"
       }
     },
     {
@@ -293,7 +320,7 @@
         "siteName": "FixupX",
         "title": "onevcat (@onevcat)",
         "description": "最近一年在公司和自己的项目里都在高强度地使用 agent 写代码。代码是快了，但是其实项目并没有变得更容易维护。 积攒了一些关于稍微大一点儿的项目里如何和 AI 一起工作的经验和思考，基本是关于治理和开发流程的实践，写成了一篇有点长的博客，先发上半部分。 https://onevcat.com/2026/12/surviving-large-codebases-1/",
-        "imageUrl": "https://cdn4.telesco.pe/file/SVEWuH7n3jWO8to0TXYDR779p8M5F4jy2uFAETcd6htnjV7Ewdovus5-fw2lcc1mGtxayPEWoJM0Z-bXS0ET3RJBaz3agh57ouBBoBw8-lxOe2GMQ6IQ57DiiK0Q2iCNEB-_pEVsHiSvIcT50doxHoJvtkfxsOiH7Cq58VPNRrQ4C9DUSaeCtckn-l0T6Cf3tH5NgXBy71V2YkcljJz5QJgxO6s7EE8v4yf0qruns54bMbneABSdqOrekh9iauTysQDZcWqM_m77zqNTUQE9F3XsAJoJwVfxXyyZVedzS0VCfC1RhXdHndDutQsFeUcOXWdrPdek5cg4X8Udkq7p2A.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/OamKFRiyC8wAdmXDNmOoJYvvl8ZuS8SWlvat8HwPO5H5_5z2fAmE-KbNs-lDcPMU42GdOvr6EjjbaTKhNKsLjjuRYrauwQ3FPz9q8-JwS9Ms2h7ZXKOXjtYTd55kuqUFDVetcFPPqlFUOLl-ljpsOYxpfaIKs9wT39osxBb7sf3IMj8_EyVM_j1N9CsXzWD8pUHasgMA3miXP2lghgfget_siUDcU09vHFShyaGZx1ADK4hFlBpeImdSFCJPGKDJtm6zbWpm6CKq-5Pk-4lCNMyN5sx0rxoJ7Y9BfjcQoEBCG1fCd6UU7pd3JNkILnB7kMsQJ3ckxp0PC4YWNo9smw.jpg"
       }
     },
     {
@@ -314,7 +341,7 @@
         "siteName": "X (formerly Twitter)",
         "title": "lauren (@poteto) on X",
         "description": "track your health with grok @bot!",
-        "imageUrl": "https://cdn4.telesco.pe/file/JNbG9SqPXPptIMeD2j7uXMdmeZsYu5Fe4kda6QusTP8ankSxMHOR9VQXycr-0bZZt1QDlkkOFpxmI8BWVAwq0SX2GcR8YdCBO5DDUGdw92q_ejg60_eAXgwqT8gGlxGZUf1C-cHxdU_DINfO-UBdJpC8nnFgwoNvN8LSD-OlnD8VQp0q-TRFSf-HligGTtar5uRZd0kTYPJDk_CFefEFm1o4oy2fQAcKc6bbF7jsHG6qFmDAvzRg2PeO8SbanceC9k7jj9chbA2FZ4lxCjk6uE3o_BziVgc7zBQgWfMZQAglyj-rsOXJGXWbycIZZH4BnwltA2IK84B5LQn2L3i58Q.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/SM4aMrDuiXg48ZARbyxf6Yux4JYMjhXZ5opqLcb_Yan56c2Skl1CnqU7nk1SmftBT9jDQXjkgA_O2KkUDt8I1ZDRB7qY5Ayd3Tjhb3zoEKe28tsRUU0zX1RnGcBVxxvMrZlgup4Xz_SImH1iCYi_EdvnTAWpDw9sMx1z2iAH0mbTqsoM6s4DPeZzK6IPsXyli3vtJElKKjpTqi5JCnJ2Z0WAErm_ITm5_OLdEYW3AqD2dLSQUqUwU1zxSI29QS9sPb3_MMvV8twCoR5qK0MKmAty-VRqjCdiDnItHN2glv9AQPch-zPv2gQR2JeOUWWFfpFAQUtDE5Oak-VH9x3HNw.jpg"
       }
     },
     {
@@ -328,7 +355,7 @@
         "siteName": "X (formerly Twitter)",
         "title": "Linear (@linear) on X",
         "description": "A home for your company’s documents. Draft privately, share with the right people, and organize related documents into nested pages. Bring company-wide knowledge together on Workspace Home, along…",
-        "imageUrl": "https://cdn4.telesco.pe/file/W04s-WV5PZ4GJ-WCZDuREKZmind2kBoz14FJPVxLqUq828P8i1ycxkLJJNf8wOcJcNk-emHCPF6LeiWghkuw-oSkuAepqyTEfG99_28heDih6RYTV2JQw-Qpg0kNihQhGT3c0ET1SAOQr49GvHmsJs50FNV5sesaRepZne3Tshx705USwyqQr2XCh-uos6Idg0reFeLHXomW561055yWxrbm2kVb3lLONMCzjVpLYLl9QTwkBL8u7Yyx6f7n7atfUVekgpEeQR3T--4aSZYmQpLXkb_1PkJIqGKhzPidR8BLMAjJTYZEzIBGFH6yecpyg1_R88DDom7-PZ19vSsr1g.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/WpyvJQsHJY8jKd9rl7YvGdk32jvotJ_6YNH1812qzy_ZaT5PsBpOcdfyfw-poebsg-slUOfMPchZmtjdhtbSwsx0pK4tMX-jT3zIqzQ1OqKfnVdifqxW_tDhFZXP611vrn6a-rWEcTjBgpMjDCXC4_Y_HtnmiK3A41mAw-NdQmQminjVxN_AxqtRnnUgUVOPxRdHjhdt_2QFj38Sbt68sT3ZYOl7-WGgTX_lMWGk3Wn3gIaF-YvFJEIC3VhGTZzKFPqq-QdYU13zk9spqzeLwcg8mGGUlbOmySuG_Eqz7VVQYbr-b5F6eZCWcwu2FtG6NPuWmgXAnpluxUP0ngtTRw.jpg"
       }
     },
     {
@@ -342,7 +369,7 @@
         "siteName": "X (formerly Twitter)",
         "title": "Xuanwo (@xuanwo) on X",
         "description": "实战了一把土豆姐说的要有 ambition ，结果发现这是真的 🤯",
-        "imageUrl": "https://cdn4.telesco.pe/file/Gi3LM3ggBbH6pRYYfqA_7sCwV3t8dyl1MO2BwgpxB4nCdodO8JWMbNmT45HBNOFnyj0iWf7DtakwCvBBJEK7yghyTOhk3ELy4Ycdnoaa8dZxzbDTC6RVT4FPOcnwESIktotEqEBrQ23qQhRjjFZm52w4sCRhbQ8BSpdx9vZjtuAC0rqhxbynt69ALbMCiRvBN7xNq6Hk5bRfC3bk3R9asNR-fRmG-HS1sYvYvlcTOz3YXR1ZJkqhm0BlvEVVxC84M3GD0Ks_Q0pZLgxfQ92P2D8l3eQT1LVGXjCtvH41VMyo7V4D094Na5xz_D2EqZgeKnmoRq5MTbFSMmoDirLEMQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/n3C8Hg_Jaqf6-ZEvTE6GhWH_A7M0WSWwE3TBG_x2MHQRsQMGteA__g_AsQtCPIZ8MhJfIGJjScrdOVtp7fCzeoOir1_Rr0BhGeYVUKIwFGMyFHKl1I650nHi0IDJVejWV6sYJNZ5JzclfHfRSTzJlnucZhix8sxssm9HlFDFZyfpL_ObJ0bX2Y60MSDsG98Ieg-4GuDMrz-AKHWZrMGOZ08nvC_oVrik3dc5IawPZONlmcc0m2lPYbtNJk8TWNT1_Nr6iv2gqJYJuQkfJB9UjiYx0RJHTqovA9KFjVhl4vSWD_l6ftdxpuUQXBHUOoOWScZMgNNLAAP5bcauQj9hog.jpg"
       }
     },
     {
