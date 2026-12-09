@@ -25,7 +25,7 @@ const textOf = (fragment) => fragment.replace(/<!-- -->/g, "").replace(/<[^>]*>/
 
 describe("/about/ layout", () => {
   test("the positioning line sits right under the H1", () => {
-    expect(main()).toMatch(new RegExp(`關於<span class="about-tagline">${POSITIONING}</span></h1>`));
+    expect(main()).toMatch(new RegExp(`關於 Panda<span class="about-tagline">${POSITIONING}</span></h1>`));
   });
 
   test("the first paragraph is the enlarged lead", () => {

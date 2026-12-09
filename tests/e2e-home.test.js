@@ -272,7 +272,7 @@ describe("about and OG image", () => {
     expect(html).not.toContain("CLI tools");
     expect(html).not.toContain("Operations ×");
     expect(html).toContain('href="/now/"');
-    expect(html).toContain('href="/work/yei-ops-with-ai/"');
+    expect(html).not.toMatch(/href="\/work\/[^"]+"/);
     expect(html).toContain("龐龐");
     expect(html).not.toContain(DROPPED_LINE);
     expect(html).toContain(
