@@ -65,10 +65,8 @@ export const usesSections: UsesSection[] = [
   {
     id: "daily",
     title: "日常工具",
-    intro: "寫字、排行程、聯絡用的日常工具。",
+    intro: "寫字、聯絡用的日常工具。",
     items: [
-      { name: "Markdown 筆記", use: "筆記和知識庫都用 Markdown 寫，放進 Git 版控。" },
-      { name: "行事曆", use: "排會議與每週的行程。" },
       { name: "Substack", use: "寫長文、寄電子報。", href: "https://substack.com/" },
       { name: "X", use: "發短想法，追產業動態。", href: "https://x.com/" },
       { name: "Telegram", use: "日常聯絡，也是「隨口說」短文的來源。", href: "https://telegram.org/" },
