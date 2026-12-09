@@ -14,5 +14,5 @@
 `lib/github.ts` 同步邏輯、其他頁面、workflows、部署、密鑰。
 - 第三輪（Panda 2026-12-09 約 23:55：「都換」；約 23:58：「加上」，在另一個 session 轉述）：
   - xbird、WalkinCat 改用做好的封面圖（`public/projects/*.webp`，1200×750），schema 加 `cover`；刪掉 CSS 畫的封面元件。
-  - WalkinCat 說明照官網改成白話加密新手教學，連結改到 walkincat.org，分類改成「內容」。
+  - WalkinCat 說明維持「寫 AI、生產力與 Web3」（Panda 2026-12-10：「寫 AI、生產力與 Web3」），和 /about、履歷一致；連結改到 walkincat.org。
   - header 導覽加「專案」，排在「文章」之後。
