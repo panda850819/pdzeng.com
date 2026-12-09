@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/uses/" },
 };
 
+function iconFile(href: string) {
+  return `${new URL(href).hostname.replace(/^www\./, "")}.png`;
+}
+
 export default function UsesPage() {
   return (
     <div className="uses-page page" lang="zh">
@@ -27,7 +31,14 @@ export default function UsesPage() {
             {section.items.map((item) => (
               <li key={`${item.name}-${item.alias ?? ""}`} className="uses-tile">
                 <h3 className="uses-name">
-                  {item.name}
+                  {item.href ? (
+                    <a className="uses-link" href={item.href} target="_blank" rel="noopener noreferrer">
+                      <img className="uses-icon" src={`/uses-icons/${iconFile(item.href)}`} alt="" width={20} height={20} loading="lazy" />
+                      {item.name}
+                    </a>
+                  ) : (
+                    item.name
+                  )}
                   {item.alias && <span className="uses-alias">{item.alias}</span>}
                 </h3>
                 <p className="uses-use">{item.use}</p>

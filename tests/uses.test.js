@@ -79,6 +79,18 @@ describe("static export of /uses/", () => {
     expect(html).not.toMatch(/Elon/i);
   });
 
+  test("items with an official site link out to it in a new tab; the rest stay plain text", () => {
+    const items = usesSections.flatMap((s) => s.items);
+    const linked = items.filter((i) => i.href);
+    expect(linked.map((i) => i.name)).toEqual(expect.arrayContaining(["Cloudflare", "Tailscale"]));
+    for (const i of linked) {
+      expect(i.href).toMatch(/^https:\/\//);
+      expect(html).toContain(`href="${i.href}" target="_blank" rel="noopener noreferrer"`);
+    }
+    expect(items.find((i) => i.name === "VPS")?.href).toBeUndefined();
+    expect(items.find((i) => i.name === "執行長")?.href).toBeUndefined();
+  });
+
   test("is in the sitemap and linked from the footer", () => {
     expect(read("sitemap.xml")).toContain("<loc>https://pdzeng.com/uses/</loc>");
     expect(read("index.html")).toContain('href="/uses/"');
