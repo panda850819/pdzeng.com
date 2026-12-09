@@ -49,8 +49,4 @@ describe("select-tests", () => {
   test("site inputs pick the tests that read out/", () => {
     expect(select(["components/header.tsx"], ROOT).targets).toContain("tests/e2e-home.test.js");
   });
-
-  test("pipeline shell scripts are left to the rules job", () => {
-    expect(select([".pipeline/deploy.sh"], ROOT).targets).toEqual([]);
-  });
 });

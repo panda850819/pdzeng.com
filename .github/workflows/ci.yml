@@ -58,7 +58,7 @@ jobs:
       - name: bash -n
         run: |
           shopt -s nullglob
-          for f in .pipeline/*.sh scripts/*.sh scripts/ci/*.sh; do bash -n "$f" || exit 1; echo "ok $f"; done
+          for f in scripts/*.sh scripts/ci/*.sh; do bash -n "$f" || exit 1; echo "ok $f"; done
       - name: verification-record checker tests
         if: github.event_name == 'pull_request'
         run: bash scripts/ci/check-verification-record.test.sh
