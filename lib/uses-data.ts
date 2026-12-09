@@ -46,6 +46,7 @@ export const usesSections: UsesSection[] = [
     title: "AI 團隊",
     intro: "Grok Bot 團隊：一組各有分工的 Bot，每個只管自己那一塊。",
     items: [
+      { name: "Grok Bot", use: "整支團隊跑在上面，每個 Bot 各自一個對話與分工。", href: "https://grok.com/product/bot" },
       { name: "執行長", use: "統籌優先順序，把事情派給對的 Bot。" },
       { name: "工程長", alias: "Allen", use: "負責開發、維運、設計原型，以及 PR 與部署。" },
       { name: "研究長", alias: "Alvin", use: "研究加密與 DeFi，產出晨報和中文圈的注意力摘要。" },
