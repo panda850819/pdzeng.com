@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T06:30:20.000Z",
+  "updatedAt": "2026-12-09T08:50:56.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,20 @@
   ],
   "telegram": [
     {
+      "id": "5371",
+      "title": "https://designed-to-scale.vercel.app/#/request-lifecycle/10 一個很好的學習路線圖，且可以互動 剛剛想學一個東西，就讓 AI 透過這種…",
+      "description": "https://designed-to-scale.vercel.app/#/request-lifecycle/10 一個很好的學習路線圖，且可以互動 剛剛想學一個東西，就讓 AI 透過這種方式讓我理解流程跟步驟",
+      "url": "https://t.me/pdzeng_talk/5371",
+      "publishedAt": "2026-12-09T08:50:56.000Z",
+      "preview": {
+        "targetUrl": "https://designed-to-scale.vercel.app/",
+        "siteName": "System Design",
+        "title": "System Design — an interactive course",
+        "description": "An interactive system design course: each idea is an animated diagram you step through — load balancing, caching, sharding, consensus, queues and whole-system designs, from one server to millions of users.",
+        "imageUrl": "https://cdn4.telesco.pe/file/nipuVs1YtumuvtQSBwqAiWlF8YogP53yRp9RXNrdN1wsCCi3KzjoQpeEbwXJSKcrE0B3D8uxjD9RECeVF21xGW5dLNyuPDixL9SX0oy7RSK3kT6u5e5xbZO7r973rqDz4RQcP-Z_2uRtY4EB8eeBHrC-cqrjFhMq5_p7VM_OtLL9vWlKC60V7nHvRNArpwNYPXFKDmI9tVB9NPju-3fCaPf8UFT9iOrG9ukITuyOKktkqmPsgndAR5wY23LUJkFbM1zyvTAuEKplhZ6szOQal56o8LU8gIbFylnchqIcOjsvITUbedKyko8nsXboXtyHGVytrHzcZIEyth4gXnipZQ.jpg"
+      }
+    },
+    {
       "id": "5370",
       "title": "https://markdownpoint.com/",
       "description": "https://markdownpoint.com/",
@@ -215,7 +229,7 @@
         "siteName": "X (formerly Twitter)",
         "title": "Key開発室 (@key_official) on X",
         "description": "ビジュアルアーツ／Key所属のクリエイター麻枝 准の逝去に関してご報告いたします。 https://t.co/sGtslhaF6V",
-        "imageUrl": "https://cdn4.telesco.pe/file/TJXE53JK5yAYYfjWDhO9fqp1rtUpAdIwG4OCtloTokMbF_DMHwO49QGWldaoZIDkKJKB-fbzxI0b2FXy6D2lENCxFilibwk1J64IsOWX0UhkXyPtchlIJvSrJtPjEZrb-LNNpGCuaL9kMG7v95S9r1F0OOidJMmHutY_WchGyGdv6e7OymRNB68jNpLEYfAZHd8Ktke8ZanWKE0qk3ka3_e4j5dVF8hDcmc-UlG_y_3yxY_obvBVD95QYlMpPUB5IY3Zi4fYTTMZjWQW_G4JvPQuyd8VjidX38tmFs-LcZGNkg_Wdosjrz6NX64hIC3EHK22M4OmC4gbWIOH7dm__Q.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/rXPG9ZOqaM1ArB3f72HZYOPohyC0VJoW5hpeF-H-JSTY_8M9vqLsjV7dRQeoG84P1RE6fbuBxWopxcPOGmOFHs3ZP8MG2JcgVFYozy2DZqN39t2OW8XsVzoIzUTJR24q2zlqDGseGwnOIsb1KbIxwi95DCXuuaZmS1j5WSy-OD0ujZWR3R-JkNap6P75YIp8IWoMq0Sv_QkyEu9JIpow1xcZFnOzazdm4QoG15Dr5EUw8mHXIQPMmBfMT8dd2J_C83D4MkkgOhdEjz7WroQcDhL6ioUoJ7sC4TCx02R93dCNgQEA3KbS-P3AMmgLNXoEDTyGCLOSLxiQY8WQpGZleA.jpg"
       }
     },
     {
