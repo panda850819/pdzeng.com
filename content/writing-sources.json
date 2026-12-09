@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T11:58:57.000Z",
+  "updatedAt": "2026-12-09T13:25:47.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,62 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5378",
+      "title": "https://x.com/DotComParker/status/2130074888191041869",
+      "description": "https://x.com/DotComParker/status/2130074888191041869",
+      "url": "https://t.me/pdzeng_talk/5378",
+      "publishedAt": "2026-12-09T13:25:47.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/DotComParker/status/2130074888191041869",
+        "siteName": "X (formerly Twitter)",
+        "title": "Parker 🐐",
+        "description": "X paid me $12,235 in the last 30 days. No algorithm hacks. No engagement groups. Just 6 rules I follow on every single post: 1) The first line is the whole post. If it doesn't stop the scroll, n…",
+        "imageUrl": "https://cdn4.telesco.pe/file/MEV56CxpjlMFJVhEMPgkgkB4xhp-hBQ8SGTztS655O2WUH-OtkBHQmFBPqpwjo0IW10kVtKt4SK2y-yAoIC66SSg7AvRm_9GRVgpYPhm_aD1ZabbEZPM7d3-VK2a9K_ZkwHv1q73gJ9Lyn_8wAtvHFAlSi-DT3kDK17UdXLZWVCnV4Ddd3A_2NT-OtsM25LLOhWBE3HHa1Wk8BGjzNLH1nNj-5OUglhe117pWrkJ0i7Yw9J31HZrl_612HZwnbkZgwWHgSmg2k4RrpsTS076EL6eCI01KiDj48oQOa2eaWxqqCW9_3i_QKlB9Gg_nKSx_SwFHhHob1zIZOvxvSS4HQ.jpg"
+      }
+    },
+    {
+      "id": "5377",
+      "title": "https://xavierforge.dev/",
+      "description": "https://xavierforge.dev/",
+      "url": "https://t.me/pdzeng_talk/5377",
+      "publishedAt": "2026-12-09T13:22:33.000Z",
+      "preview": {
+        "targetUrl": "https://xavierforge.dev/",
+        "siteName": "Xavier's Data Forge",
+        "title": "Home",
+        "description": "新創公司 Head of AI，鍛造 LLM agent、eval、MLOps 工作流，以及 Rust 於 AI 領域的工具。著有《從 Pythonista 到 Rustacean：資料從業者的第一本 Rust 指南》，也是極簡 coding agent「zerostack」的共同維護者。",
+        "imageUrl": "https://cdn4.telesco.pe/file/W8rBQh6BACLyjUu86xItHIKkNGuhA3tBOl_WcDL6Rqr9fymzAne2ohSrEeuha3Pubth1edtc1TSYWHkHTuD5XHtpNQb3ZHze5k-1PZfiUjGKYtiRWEHID5xsrdmPyYKFob6yoV_hnXvcyDVGaQhOvwiX3Pl2-NHnDRPuvkFopJP6Qx4RBFPI6CW5m6-e9g0IrtWPt9c-tFy3l6oIM2iIOmMSWoReLDpJ7a7WAtrUzF_j4ieYJKC9FfnMXS5vtmQUhON-RVvYV-YrpLuQnC4TUVuYnpx9WqXsTfS6qsxtcSfYjKaGF1nHLRACmOKarM3TkHMQJFA28LL_OFpTn-J3pQ.jpg"
+      }
+    },
+    {
+      "id": "5376",
+      "title": "https://poteto.fyi/prompts/",
+      "description": "https://poteto.fyi/prompts/",
+      "url": "https://t.me/pdzeng_talk/5376",
+      "publishedAt": "2026-12-09T13:21:38.000Z",
+      "preview": {
+        "targetUrl": "https://poteto.fyi/prompts",
+        "siteName": "Lauren Tan 工程全书 · poteto.fyi",
+        "title": "X 提示词与教学帖全集（39 条）· Lauren Tan (@poteto)",
+        "description": "完整整理 Lauren Tan (@poteto) 在 X 发布的 39 条提示词教程、实战教学帖、pstack 技能教学与 12 术语词典，默认按点赞最高排序，支持检索筛选与原版英文 Prompt 一键复制。",
+        "imageUrl": "https://cdn4.telesco.pe/file/uRYGenyQRONWCg4IS5fhd3JrEyxGOZgk0cKtlIiQFsAWpmJlBiZYXDTaXiu3rc6OMOJoDeFdsZ6Jb45E1d5HUektbegqKF0f_Y3V3Nd0cV8HHqW908mucRdc5PtB6kv0fW7Pwq1_uOE9pOH6GtsD6IIP1O6uDDuCIVgaT5ur0gnI1S_zNAzFaML06WtdGWiuvR6mC1NffCKe4g8SVLcoV79pXi8K07GJqLS5r03yROjtwKxgVXvr7xGytE-2tdKU8peRBfjvI8F3Lj_xfbtfV_JirNF-7ELpMLUT1cmmFSD7dDKpU-VGfV5fI52z7Dg1v58O6VnukQltJgAvnbdG6w.jpg"
+      }
+    },
+    {
+      "id": "5375",
+      "title": "https://developers.cloudflare.com/cf/ CF CLI 1.0 版本上線",
+      "description": "https://developers.cloudflare.com/cf/ CF CLI 1.0 版本上線",
+      "url": "https://t.me/pdzeng_talk/5375",
+      "publishedAt": "2026-12-09T13:15:32.000Z",
+      "preview": {
+        "targetUrl": "https://developers.cloudflare.com/cf",
+        "siteName": "Cloudflare Docs",
+        "title": "Cloudflare CLI · Cloudflare CLI docs",
+        "description": "Use one command-line interface for the public Cloudflare API and for Workers projects.",
+        "imageUrl": "https://cdn4.telesco.pe/file/MbtXyrCFF1dAaWE4o7uH1v40kcbscb_8_Om5eF8YGkTdMmJyGCkHlVzQDhJFzZDBgcym5dKRnRRiPvI2ezfMDXQmjZBksw5h7Vb-VqyoUhDE1_u4IB-PlWgdL_-8IiQJwh3VTAGN8Bh6qzbj1K5qduPM-sl3YhNBTuEZ1T8rGOfIni4lJT5O-hImv_OXv6FnZKhew0OCAma-mpEDunD_rG3WUZtn96XpmKwvgJeybFsroeyyr1RqXdvECYIH2Y2OlbWPYNIcYPlwXJyumuHMqOuh3eQRQ-Mk5Mz8rsC5BMUAWSxF1d9fy3eO0RbhJKdGl6mZH3OSNNNcLzhs8CM6zg.jpg"
+      }
+    },
     {
       "id": "5374",
       "title": "https://x.com/miles_mazy/status/2130240216644583728?a=sBY8AVD4kKTslxKNKBo&s=20",
