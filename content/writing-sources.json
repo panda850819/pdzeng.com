@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T08:50:56.000Z",
+  "updatedAt": "2026-12-09T10:43:23.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5372",
+      "title": "https://getshepherd.dev/",
+      "description": "https://getshepherd.dev/",
+      "url": "https://t.me/pdzeng_talk/5372",
+      "publishedAt": "2026-12-09T10:43:23.000Z",
+      "preview": {
+        "targetUrl": "https://getshepherd.dev/",
+        "siteName": "Shepherd",
+        "title": "Shepherd — Vibe from anywhere",
+        "description": "Native iOS 27 client for Herdr Server and Rex Server on your Mac, Linux, or WSL2 Host. Built for iPhone, iPad, and iPhone Duo.",
+        "imageUrl": "https://cdn4.telesco.pe/file/NkUpb4T2xV1D8eRhqwIQNR1HeccLZCtrgPqR-o8wbAhnwr85h2tyGUu3DfXgWSXX7RU7ViP4D7Fn2NDimwhSe5BOiAAejTDnH8nHNBK0rU4ueLHH1rTszLfw0zvyprf7DljVLkLr42vcP18iSvY16vzdwM1k4owsdZIbqhhXv5X6t6et5yoXe7BI0gg-7r3oZPHpO34OnQ9ZiS-2qwaTRROZVAOIlMkap3biOERtZOtaAlNeQvlg9xp9iI1TwzFuN0-Y2bFHl1LLZUbS5eLh0nZMIHoSj0r4O2ZOpxxQb_C_Q03bptly_z0k1b3TSTfITP6gx2fG5JFCMnEEuUYo4w.jpg"
+      }
+    },
     {
       "id": "5371",
       "title": "https://designed-to-scale.vercel.app/#/request-lifecycle/10 一個很好的學習路線圖，且可以互動 剛剛想學一個東西，就讓 AI 透過這種…",
