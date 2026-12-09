@@ -1355,3 +1355,68 @@ a.about-co:focus-visible {
 .now-list a:hover {
   text-decoration-color: currentColor;
 }
+
+/* ───────────── /projects/: plain list, no cards, borders or badges ───────────── */
+.proj-list {
+  list-style: none;
+  margin: 4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+.proj-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+.proj-name a,
+a.proj-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: transparent;
+}
+.proj-name a:hover,
+a.proj-name:hover {
+  text-decoration-color: currentColor;
+}
+.proj-desc {
+  margin-top: 0.5rem;
+  max-width: 36rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+.proj-meta {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-faint);
+}
+.proj-oss {
+  margin-top: 6rem;
+}
+.proj-h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.proj-note {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-faint);
+}
+.proj-repos {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2rem 4rem;
+}
+@media (min-width: 768px) {
+  .proj-list,
+  .proj-repos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

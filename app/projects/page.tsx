@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { allProjects } from "@/lib/content";
 import { openSourceRepos } from "@/lib/github";
-import { FadeUp } from "@/components/stagger";
 
 export const metadata: Metadata = {
-  title: "Projects",
-  description: "Current builds and selected past work by Panda Zeng.",
+  title: "專案",
+  description: "Panda Zeng 做過的專案，以及 GitHub 上的開源動態。",
 };
 
 export default function ProjectsPage() {
@@ -13,70 +12,46 @@ export default function ProjectsPage() {
   const repos = openSourceRepos(projects.map((p) => p.url));
 
   return (
-    <div className="page" lang="en">
-      <h1 className="display-tracking font-display text-4xl font-semibold">Projects</h1>
-      <p className="mt-3 mb-10 max-w-xl text-muted">
-        Current builds and selected past work, with status stated plainly.
-      </p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {projects.map((project, i) => (
-          <FadeUp key={project.title} delay={0.05 * Math.min(i, 6)}>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noreferrer"
-              className="surface-1 hairline flex h-full flex-col rounded-lg p-6 transition-[background-color,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-hover"
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="font-display text-lg font-medium">{project.title}</h2>
-                {project.featured && (
-                  <span className="shrink-0 rounded-full bg-bamboo/15 px-2.5 py-0.5 text-xs text-bamboo">
-                    Featured
-                  </span>
-                )}
-              </div>
-              <p className="mt-2 flex-1 text-sm text-muted">{project.description}</p>
-              {project.techs.length > 0 && (
-                <p className="mt-4 text-xs text-faint">{project.techs.join(" · ")}</p>
-              )}
-            </a>
-          </FadeUp>
+    <div className="page" lang="zh-Hant">
+      <h1 className="page-title font-display text-4xl font-semibold">
+        專案
+        <span className="page-tagline">做過的東西，狀態照實寫。</span>
+      </h1>
+
+      <ul className="proj-list">
+        {projects.map((project) => (
+          <li key={project.title}>
+            <h2 className="proj-name">
+              <a href={project.url} target="_blank" rel="noreferrer">
+                {project.title}
+              </a>
+            </h2>
+            <p className="proj-desc">{project.description}</p>
+            {project.techs.length > 0 && <p className="proj-meta">{project.techs.join(" · ")}</p>}
+          </li>
         ))}
-      </div>
+      </ul>
 
       {repos.length > 0 && (
-        <section className="mt-20" aria-labelledby="oss-activity">
-          <FadeUp>
-            <h2 id="oss-activity" className="display-tracking font-display text-2xl font-semibold">
-              Open source activity
-            </h2>
-            <p className="mt-2 mb-6 text-sm text-faint">
-              Synced daily from GitHub — public repos by latest push.
-            </p>
-          </FadeUp>
-          <ul>
+        <section className="proj-oss" aria-labelledby="oss-activity">
+          <h2 id="oss-activity" className="proj-h2">
+            開源動態
+          </h2>
+          <p className="proj-note">每天從 GitHub 同步，依最近更新排序。</p>
+          <ul className="proj-repos">
             {repos.map((repo) => (
-              <li key={repo.url} className="border-t border-line">
-                <a
-                  href={repo.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between"
-                >
-                  <div className="min-w-0">
-                    <span className="text-base text-ink transition-colors duration-150 [@media(hover:hover)]:group-hover:text-bamboo">
-                      {repo.name}
-                    </span>
-                    {repo.description && (
-                      <p className="mt-0.5 max-w-2xl text-sm text-muted">{repo.description}</p>
-                    )}
-                  </div>
-                  <div className="flex shrink-0 items-baseline gap-4 text-sm text-faint tabular-nums">
-                    {repo.language && <span>{repo.language}</span>}
-                    {repo.stars > 0 && <span>★ {repo.stars}</span>}
-                    <time dateTime={repo.pushedAt}>{repo.pushedAt}</time>
-                  </div>
+              <li key={repo.url}>
+                <a className="proj-name" href={repo.url} target="_blank" rel="noreferrer">
+                  {repo.name}
                 </a>
+                {repo.description && (
+                  <p className="proj-desc" lang="en">
+                    {repo.description}
+                  </p>
+                )}
+                <p className="proj-meta tabular-nums">
+                  {[repo.language, repo.stars > 0 ? `★ ${repo.stars}` : null, repo.pushedAt].filter(Boolean).join(" · ")}
+                </p>
               </li>
             ))}
           </ul>
