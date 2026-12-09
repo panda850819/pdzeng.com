@@ -63,4 +63,18 @@ describe("site worker", () => {
   ])("301s legacy path %s to %s before the asset layer", async (path, location) => {
     expectRedirect(await worker.fetch(get(path), untouchedAssets()), location);
   });
+
+  test.each(["/work", "/work/", "/work/tonx-ops-from-zero/", "/work/yei-ops-with-ai"])(
+    "302s paused path %s to /about/",
+    async (path) => {
+      const res = await worker.fetch(get(path), untouchedAssets());
+      expect(res.status).toBe(302);
+      expect(res.headers.get("location")).toBe("https://pdzeng.com/about/");
+    },
+  );
+
+  test("leaves /workshop-like paths alone", async () => {
+    const original = new Response("body", { status: 200 });
+    expect(await worker.fetch(get("/workshop/"), envWith(original))).toBe(original);
+  });
 });

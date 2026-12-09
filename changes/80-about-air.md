@@ -26,3 +26,11 @@
 - sitemap 拿掉 /work/ 與案例；`public/llms.txt` 拿掉 Case studies 段。
 - 測試改為斷言 /work/ 不輸出、任何頁面不連 /work/。
 - 已上線的 /work/ 網址之後會是 404，沒有加轉址。
+
+## 第四輪：/now 改寫、Murmur、轉址（Panda 回饋）
+
+- /now 改中文標題「現在」＋副標，更新到 2026-12；內容依 Panda 2026-12-09 確認：找兼職或全職、減脂進行中、2027 渣打馬半馬 2:30 內、英文、Grok Bot AI 團隊、投資。拿掉「整理案例」「這季刻意不做」「之前」與綠色連結、分隔線。
+- `about-title`／`about-tagline` 改名 `page-title`／`page-tagline`，/about 與 /now 共用。
+- Murmur 改「做過的開源」：首頁 hero 文字、/projects 取消 featured 並註明不再維護。
+- 網站描述拿掉「案例」。
+- /work 與 /work/* 302 轉到 /about/（暫停而非退役，302 不會被瀏覽器長期快取）。

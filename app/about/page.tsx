@@ -18,9 +18,9 @@ export default function AboutPage() {
   return (
     <div className="page page-read">
       <script {...jsonLdScriptProps(personJsonLd)} />
-      <h1 className="about-title font-display text-4xl font-semibold">
+      <h1 className="page-title font-display text-4xl font-semibold">
         關於 Panda
-        <span className="about-tagline">{POSITIONING}</span>
+        <span className="page-tagline">{POSITIONING}</span>
       </h1>
 
       <div className="about-body">

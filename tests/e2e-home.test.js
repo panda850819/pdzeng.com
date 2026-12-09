@@ -36,7 +36,7 @@ describe("static export of the home page", () => {
     const hero = main.slice(main.indexOf('<section class="hero"'), main.indexOf("</section>"));
     expect(textOf(hero)).toContain("Panda Zeng，用 AI 幫公司成長的 Operator。");
     expect(textOf(hero)).toContain("待過TONXYei FinanceWOO Network");
-    expect(textOf(hero)).toContain("平常寫隨口說和Substack，也做開源Murmur");
+    expect(textOf(hero)).toContain("平常寫隨口說和Substack，也做過開源Murmur");
     for (const href of ["https://tonx.ai/", "http://yei.finance/", "https://woo.org/", "https://github.com/panda850819/murmur", "/writing/", "/substack/"]) {
       expect(hero).toContain(`href="${href}"`);
     }
@@ -74,7 +74,7 @@ describe("static export of the home page", () => {
   test("home head carries the zh positioning title, description, OG and Twitter tags", () => {
     const head = html.slice(0, html.indexOf("</head>"));
     expect(head).toContain("<title>Panda Zeng｜用 AI 幫公司成長的 Operator</title>");
-    expect(head).toContain('<meta name="description" content="我是 Panda Zeng，用 AI 幫公司成長的 Operator。在新創做過營運與人資，從 0 建流程，用 AI 讓團隊少做重複工。這裡記錄工作方法、案例與生活。"/>');
+    expect(head).toContain('<meta name="description" content="我是 Panda Zeng，用 AI 幫公司成長的 Operator。在新創做過營運與人資，從 0 建流程，用 AI 讓團隊少做重複工。這裡記錄工作方法與生活。"/>');
     expect(head).toContain('<meta property="og:title" content="Panda Zeng｜用 AI 幫公司成長的 Operator"/>');
     expect(head).toContain('<meta property="og:locale" content="zh_TW"/>');
     expect(head).toContain('<meta property="og:image:alt" content="Panda Zeng｜用 AI 幫公司成長的 Operator · pdzeng.com"/>');

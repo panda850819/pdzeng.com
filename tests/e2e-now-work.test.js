@@ -28,12 +28,13 @@ describe("static export of /now, with /work/ closed", () => {
     }
   });
 
-  test("/now/ shows its update date and sends previous roles to the CV", () => {
+  test("/now/ is current and no longer mentions case studies", () => {
     const html = read(PAGES.now);
-    expect(html).toContain("更新於 2026-10");
-    expect(html).toContain('href="/cv/"');
-    expect(html).toContain("https://x.com/pandazeng1");
-    expect(html).toContain("https://t.me/pdzeng\"");
+    expect(html).toMatch(/<h1[^>]*>現在<span class="page-tagline">/);
+    expect(html).toContain("更新於 2026-12");
+    for (const s of ["找下一份工作", "2027 渣打馬", "英文", "AI 團隊", "投資"]) expect(html).toContain(s);
+    expect(html).toContain('href="/uses/"');
+    expect(html).not.toContain("案例");
   });
 
   test("400M+ is never attributed to Panda personally", () => {
