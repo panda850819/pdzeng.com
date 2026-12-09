@@ -66,7 +66,7 @@ function SectionHead({ n, title, aside, id }: { n: string; title: string; aside:
 
 export default function Home() {
   return (
-    <div className="home t1" lang="zh-Hant">
+    <div className="home page t1" lang="zh-Hant">
       <script {...jsonLdScriptProps(personJsonLd)} />
       <section className="hero" aria-label="Panda Zeng">
         {heroLines.map((line, i) => {

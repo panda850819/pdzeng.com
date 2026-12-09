@@ -16,7 +16,7 @@ export default function SubstackPage() {
   const years = [...new Set(essays.map((post) => post.date.slice(0, 4)))];
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6" lang="zh-Hant">
+    <div className="page page-read" lang="zh-Hant">
       <h1 className="display-tracking font-display text-4xl font-semibold">熊貓隨口說</h1>
       <p className="mt-3 text-sm text-muted">文章都發在 Substack，這裡依年份整理。</p>
       <p className="mt-1">

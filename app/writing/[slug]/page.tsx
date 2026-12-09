@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 // A static export can't answer with a 301, so the old URL ships a page that forwards to Substack
 function MovedToSubstack({ title, url }: { title: string; url: string }) {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6" lang="zh-Hant">
+    <div className="page page-read" lang="zh-Hant">
       <meta httpEquiv="refresh" content={`0; url=${url}`} />
       <Link href="/writing/" className="text-sm text-muted [@media(hover:hover)]:hover:text-ink">
         ← Writing
@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const zh = post.locale === "zh-TW";
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-6" lang={zh ? "zh" : "en"}>
+    <article className="page page-read" lang={zh ? "zh" : "en"}>
       <script {...jsonLdScriptProps(blogPostingJsonLd(post))} />
       <header className="mb-10">
         <Link href="/writing/" className="text-sm text-muted [@media(hover:hover)]:hover:text-ink">

@@ -14,7 +14,7 @@ const hrefFor = (company: string) =>
 
 export default function NowPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6" lang="zh">
+    <div className="page page-read" lang="zh">
       <header>
         <h1 className="display-tracking font-display text-4xl font-semibold" lang="en">
           Now
