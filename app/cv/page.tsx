@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function CvPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6" lang="en">
+    <div className="page page-read" lang="en">
       <header>
         <h1 className="display-tracking font-display text-4xl font-semibold">Panda Zeng</h1>
         <p className="mt-2 text-bamboo">Operations · People &amp; Ops</p>

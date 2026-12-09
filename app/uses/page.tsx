@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function UsesPage() {
   return (
-    <div className="uses-page mx-auto w-full max-w-6xl px-6" lang="zh">
+    <div className="uses-page page" lang="zh">
       <header className="max-w-2xl">
         <h1 className="display-tracking font-display text-4xl font-semibold" lang="en">
           Uses

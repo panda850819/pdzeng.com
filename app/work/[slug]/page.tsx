@@ -29,7 +29,7 @@ export default async function WorkCasePage({ params }: { params: Promise<{ slug:
   const zh = item.locale === "zh-TW";
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-6" lang={zh ? "zh" : "en"}>
+    <article className="page page-read" lang={zh ? "zh" : "en"}>
       <script {...jsonLdScriptProps(caseStudyJsonLd(item))} />
       <header className="mb-10">
         <Link href="/work/" className="text-sm text-muted [@media(hover:hover)]:hover:text-ink" lang="en">

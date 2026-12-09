@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6">
+    <div className="page page-read">
       <script {...jsonLdScriptProps(personJsonLd)} />
       <h1 className="display-tracking font-display text-4xl font-semibold">關於</h1>
       <div className="article mt-8" lang="zh-Hant">
