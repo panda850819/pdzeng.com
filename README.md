@@ -47,6 +47,7 @@ CV data is maintained in `lib/cv-data.ts`. The older [personal-cv](https://githu
 ## Deploy
 
 - **CI (normal path)**: merge PR to `main` → `.github/workflows/deploy.yml` builds with Bun and deploys via wrangler.
+  Its `scope` job (`scripts/ci/deploy-scope.sh`) diffs the push against the last successful deploy: if every changed path is under `content/` the deploy runs in the `content` environment with no approval; anything else (code, workflows, config, or any API doubt) runs in `production` and waits for Panda's approval.
   Requires the Actions secret `CLOUDFLARE_API_TOKEN` (one-time: repo Settings → Secrets → Actions; create it in Cloudflare → My Profile → API Tokens → "Edit Cloudflare Workers" template). `account_id` is in `wrangler.jsonc`.
 - **Manual**: `bun run deploy` (needs `wrangler login` once per machine).
 - PRs run `.github/workflows/ci.yml` (typecheck + build) as a merge gate.
