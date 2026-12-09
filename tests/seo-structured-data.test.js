@@ -81,26 +81,6 @@ describe("BlogPosting author points at the Person @id", () => {
   });
 });
 
-describe("Article JSON-LD on /work/ case pages", () => {
-  const slugs = () => subdirs("work");
-
-  test("there are case pages to check", () => {
-    expect(slugs().length).toBeGreaterThan(0);
-  });
-
-  test("each case page has one Article with headline, description, url and author @id", () => {
-    for (const slug of slugs()) {
-      const articles = ofType(read(`work/${slug}/index.html`), "Article");
-      expect(articles).toHaveLength(1);
-      const [a] = articles;
-      expect(a.headline.length).toBeGreaterThan(0);
-      expect(a.description.length).toBeGreaterThan(0);
-      expect(a.url).toBe(`${SITE}/work/${slug}/`);
-      expect(a.author["@id"]).toBe(PERSON_ID);
-    }
-  });
-});
-
 describe("llms.txt reflects the current site", () => {
   const llms = () => read("llms.txt");
 
@@ -113,7 +93,6 @@ describe("llms.txt reflects the current site", () => {
       "# Panda Zeng",
       "## Person",
       "## Long-form essays",
-      "## Case studies",
       "## Key pages",
       "## Citation",
     ]) {
@@ -135,13 +114,12 @@ describe("llms.txt reflects the current site", () => {
       ...sources.substack.map((a) => a.url),
       ...Object.values(substackOriginals),
       `${SITE}/now/`,
-      `${SITE}/work/`,
-      ...subdirs("work").map((slug) => `${SITE}/work/${slug}/`),
       `${SITE}/projects/`,
       `${SITE}/substack/`,
       `${SITE}/rss.xml`,
     ];
     for (const url of urls) expect(text).toContain(url);
+    expect(text).not.toContain(`${SITE}/work/`);
   });
 
   test("drops the outdated themes", () => {

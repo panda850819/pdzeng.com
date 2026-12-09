@@ -1,5 +1,4 @@
 export const pages = [
-  { href: "/work/", label: "工作" },
   { href: "/writing/", label: "隨口說" },
   { href: "/substack/", label: "文章" },
   { href: "/uses/", label: "工具" },

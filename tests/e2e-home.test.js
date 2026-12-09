@@ -145,7 +145,7 @@ describe("heading outline on every exported page", () => {
 });
 
 describe("every page shares the new header and footer", () => {
-  const pages = ["index.html", "now/index.html", "work/index.html", "about/index.html", "writing/index.html", "substack/index.html", "cv/index.html"];
+  const pages = ["index.html", "now/index.html", "about/index.html", "writing/index.html", "substack/index.html", "cv/index.html"];
 
   for (const rel of pages) {
     test(rel, () => {
@@ -153,7 +153,7 @@ describe("every page shares the new header and footer", () => {
       // header
       expect(html).toContain('class="lockup"');
       expect(html).toContain('aria-label="主選單"');
-      for (const href of ["/work/", "/writing/", "/substack/", "/about/", "/cv/"]) expect(html).toContain(`href="${href}"`);
+      for (const href of ["/writing/", "/substack/", "/uses/", "/about/", "/cv/"]) expect(html).toContain(`href="${href}"`);
       expect(html.match(/href="\/cv\/"[^>]*>履歷<\/a>/g)?.length).toBe(2);
       expect(html).toContain('id="mnav"');
       expect(html).toContain('class="theme-btn"');
@@ -183,7 +183,7 @@ describe("every page shares the new header and footer", () => {
   }
 
   test("the current page is marked in the header", () => {
-    expect(read("work/index.html")).toMatch(/<a aria-current="page" href="\/work\/"|<a href="\/work\/" aria-current="page"/);
+    expect(read("uses/index.html")).toMatch(/aria-current="page" href="\/uses\/"|href="\/uses\/" aria-current="page"/);
     expect(read("about/index.html")).toMatch(/aria-current="page" href="\/about\/"|href="\/about\/" aria-current="page"/);
     expect(read("cv/index.html")).toMatch(/aria-current="page" href="\/cv\/"|href="\/cv\/" aria-current="page"/);
   });

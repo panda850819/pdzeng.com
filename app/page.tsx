@@ -104,7 +104,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <Link className="more" href="/work/">
+          <Link className="more" href="/cv/">
             看完整經歷 →
           </Link>
         </section>

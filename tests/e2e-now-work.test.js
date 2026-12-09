@@ -5,8 +5,8 @@ import { join } from "node:path";
 const OUT = join(import.meta.dir, "..", "out");
 const PAGES = {
   now: "now/index.html",
-  work: "work/index.html",
-  tonx: "work/tonx-ops-from-zero/index.html",
+  home: "index.html",
+  about: "about/index.html",
 };
 
 function read(rel) {
@@ -17,39 +17,23 @@ function read(rel) {
   return readFileSync(file, "utf8");
 }
 
-describe("static export of /now and /work", () => {
-  test("every page links to /work/ from the header", () => {
+describe("static export of /now, with /work/ closed", () => {
+  test("/work/ and its case pages are not exported", () => {
+    expect(existsSync(join(OUT, "work"))).toBe(false);
+  });
+
+  test("no page links to /work/", () => {
     for (const rel of Object.values(PAGES)) {
-      expect(read(rel)).toContain('href="/work/"');
+      expect(read(rel)).not.toContain('href="/work/');
     }
   });
 
-  test("/now/ shows its update date and links the TONX case", () => {
+  test("/now/ shows its update date and sends previous roles to the CV", () => {
     const html = read(PAGES.now);
     expect(html).toContain("更新於 2026-10");
-    expect(html).toContain('href="/work/tonx-ops-from-zero/"');
+    expect(html).toContain('href="/cv/"');
     expect(html).toContain("https://x.com/pandazeng1");
     expect(html).toContain("https://t.me/pdzeng\"");
-  });
-
-  test("/work/ lists the TONX case without a metric badge", () => {
-    const html = read(PAGES.work);
-    expect(html).toContain("團隊從 10 人擴展到 50 人");
-    expect(html).not.toContain("10 → 50");
-    expect(html).toContain('href="/work/tonx-ops-from-zero/"');
-    expect(html).toContain('href="/work/yei-ops-with-ai/"');
-  });
-
-  test("the TONX case page keeps the numbers in prose, with no stat wall", () => {
-    const html = read(PAGES.tonx);
-    for (const s of ["10 人擴展到 50 人", "5 場以上", "400M+", "財務與薪資", "Ops 團隊有三位成員", "https://tonx.ai", "https://kton.io"]) {
-      expect(html).toContain(s);
-    }
-    for (const s of ["https://tons.tg", "https://tons.ai"]) {
-      expect(html).not.toContain(s);
-    }
-    expect(html).not.toContain("10 → 50");
-    expect(html).toContain('lang="zh"');
   });
 
   test("400M+ is never attributed to Panda personally", () => {

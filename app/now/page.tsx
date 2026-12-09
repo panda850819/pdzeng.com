@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { nowUpdated, now, notDoing, previously } from "@/lib/now-data";
-import { publishedWork } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Now",
   description: "What Panda Zeng is focused on right now, and what is deliberately off the list this quarter.",
 };
-
-// A previous role links to its case study once one is published; otherwise the CV covers it.
-const hrefFor = (company: string) =>
-  publishedWork.find((w) => w.company === company)?.permalink ?? "/cv/";
 
 export default function NowPage() {
   return (
@@ -56,7 +51,7 @@ export default function NowPage() {
         <ul>
           {previously.map((p) => (
             <li key={`${p.company}-${p.role}`} className="border-t border-line">
-              <Link href={hrefFor(p.company)} className="group block py-4">
+              <Link href="/cv/" className="group block py-4">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                   <span className="font-display text-base font-medium text-ink transition-colors duration-150 [@media(hover:hover)]:group-hover:text-bamboo">
                     {p.role} <span className="text-muted">· {p.company}</span>

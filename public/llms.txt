@@ -28,12 +28,6 @@ Originals live on Substack at https://pdzeng.substack.com/. Older pdzeng.com/wri
 - 錯！你認識的敏捷開發根本不敏捷！ (2023-06-24): https://pdzeng.substack.com/p/6cd
 - 忙碌不代表有生產力 (2023-02-21): https://pdzeng.substack.com/p/478
 
-## Case studies
-
-- 從零建起營運：團隊從 10 人擴展到 50 人 (TONX): https://pdzeng.com/work/tonx-ops-from-zero/
-- 先自己想清楚，再交給 AI：從零帶 Finance Ops 與 HR Ops (Yei Finance): https://pdzeng.com/work/yei-ops-with-ai/
-- All cases: https://pdzeng.com/work/
-
 ## Key pages
 
 - Now: https://pdzeng.com/now/

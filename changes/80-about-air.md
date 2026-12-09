@@ -18,3 +18,11 @@
 - 欄距縮為 `clamp(2.5rem, 6vw, 6rem)`（1440 寬 120px），原本 173px 太空。
 - 內文依主題分三段，各有小標：「從工程走進 Web3」「一路做營運」「現在」；事實不變，句子重寫讓每段只講一件事。WalkinCat 併入第一段。
 - 先拿掉「案例」：內文兩個案例連結、關鍵數據「TONX 團隊」的連結都移除；`tests/e2e-home.test.js` 改為斷言 /about 不連任何 /work/<slug>/。
+
+## 第三輪：關掉 /work/（Panda 回饋）
+
+- 刪除 `app/work/`（/work/ 與兩篇案例頁不再輸出）；`content/work/*.md` 保留，之後要開回來只需還原路由。
+- 導覽（header、頁尾）拿掉「工作」；首頁「看完整經歷」改連 /cv/；/now/ 的過往職位一律連 /cv/。
+- sitemap 拿掉 /work/ 與案例；`public/llms.txt` 拿掉 Case studies 段。
+- 測試改為斷言 /work/ 不輸出、任何頁面不連 /work/。
+- 已上線的 /work/ 網址之後會是 404，沒有加轉址。
