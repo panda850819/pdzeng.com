@@ -223,14 +223,18 @@ describe("/substack/ lists 熊貓隨口說", () => {
   const hrefOf = (li) => li.match(/href="([^"]+)"/)[1];
   const dateOf = (li) => li.match(/<time[^>]*>([^<]+)<\/time>/)[1];
 
-  test("every Substack essay in writing-sources.json, newest first, grouped 2026 then 2023", () => {
+  test("every Substack essay in writing-sources.json, newest first, numbered from 01", () => {
     expect(items).toHaveLength(sources.substack.length);
     const newest = [...sources.substack].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
     expect(items.map(hrefOf)).toEqual(newest.map((e) => e.url));
     expect(items[0]).toContain("管理隨筆 #1");
-    expect(main.indexOf('id="y2026"')).toBeGreaterThan(-1);
-    expect(main.indexOf('id="y2023"')).toBeGreaterThan(main.indexOf('id="y2026"'));
+    expect(items.map((li) => li.match(/class="art-no"[^>]*>(\d+)</)[1])).toEqual(items.map((_, i) => String(i + 1).padStart(2, "0")));
     expect(main).toContain("離職兩個月，那個「到時候」好像來了");
+  });
+
+  test("the header shows the essay count and the newest date", () => {
+    expect(main).toContain(`${sources.substack.length} 篇`);
+    expect(main).toContain("最新 2026.10.30");
   });
 
   test("each essay shows its Taipei date", () => {
