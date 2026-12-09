@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T06:11:48.000Z",
+  "updatedAt": "2026-12-09T06:30:20.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,34 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5370",
+      "title": "https://markdownpoint.com/",
+      "description": "https://markdownpoint.com/",
+      "url": "https://t.me/pdzeng_talk/5370",
+      "publishedAt": "2026-12-09T06:30:20.000Z",
+      "preview": {
+        "targetUrl": "https://markdownpoint.com/",
+        "siteName": "MarkdownPoint",
+        "title": "MarkdownPoint - Markdown presentation app for Mac and Windows",
+        "description": "A free presentation app for Mac and Windows. Motion graphics built in. 3D with rigid-body physics. Presentations are saved as plain Markdown.",
+        "imageUrl": "https://cdn4.telesco.pe/file/k_3IIurs-uAc57bKvr7hAXJaMexWwLUPE26Yyt5W3XAm7PbUuY20zwDFa3VKW0IuXInSxNPpgsDemRTmK-Z2MgYe0LRkQuvImnUt8YqUlN2QzuoP2puavVzHquhIhq3aMxefldCjUMNJQtWcPLc1shMyMWos5HDHzIH1Ua_0OHYS62mPtwgyYqbqD8n8zQGpIdAj1tcEelHgyCswaxL_OwXGazATqal4Zu1EcrXAcNEnhZ-WDKUdFjd7ETRCwlNZz4DGW2wSy0I-k5565xkyKjnT7j66z8Swog2fsgSdyjUxM3DB5r4_n7TQ27Y-fkNL24LW5DpR4A2UAqrU17p6Yw.jpg"
+      }
+    },
+    {
+      "id": "5369",
+      "title": "▶️ 被收購前跳車！前 Cursor 設計主管為什麼離開矽谷、搬來台北是 Grok Bot 推薦？｜Ryo Lu【塞掐 Side Chat】E435 #youtube https://www.…",
+      "description": "▶️ 被收購前跳車！前 Cursor 設計主管為什麼離開矽谷、搬來台北是 Grok Bot 推薦？｜Ryo Lu【塞掐 Side Chat】E435 #youtube https://www.youtube.com/watch?v=L-bVNuS1x2k",
+      "url": "https://t.me/pdzeng_talk/5369",
+      "publishedAt": "2026-12-09T06:20:19.000Z",
+      "preview": {
+        "targetUrl": "https://youtube.com/watch?v=L-bVNuS1x2k",
+        "siteName": "YouTube",
+        "title": "被收購前跳車！前 Cursor 設計主管為什麼離開矽谷、搬來台北是 Grok Bot 推薦？｜Ryo Lu【塞掐 Side Chat】E435",
+        "description": "*有 CC 字幕，可以在畫面右下角選項開啟* 同步上架各大 Podcast 平台，趕快追蹤起來：https://open.firstory.me/user/sidechat/platforms 你每天打開的 Notion、讓 AI 直接改程式碼的 Cursor，背後都有 Ryo Lu 參與設計。他在舊金山待了將近十年，最後兩年在 Cursor 看著團隊從二十人長到上千人。今年 8 月，就在 SpaceX 完成收購 Cursor 前幾天，他宣布離職、搬到台北，現在每天在自己做的網頁作業系統 ryOS 裡做新東西，從懷舊的…",
+        "imageUrl": "https://cdn4.telesco.pe/file/qtS5DrZdbHeG7FOg3IKU0gMqDvqqbB6LCXtE-G1P3Kyyep1e036ZhYlgnPy_ieUyJ7UsUZHWNFOEFl0l5MJ0xYTNEwBCg8W34vrsfDO1Mb1BnVGMSqUQcXriTy9E4gsqbx6Fu0j0Yrx2TRp73OP0Jw4yMbv60CEFYEzvXUBxlY7OGUr2ltd6Z3ZyTULk_AHOrHF1wz1TobKe0W8lPHpyzB8ZK7Mu_8WXoAc5Cvdwkfm4Q-xWlUX7iyN22o-h4bRXxSopRKtL8eh7-qcgGHEAim5e5MVinsMBN8FQdee1AS7YThY1d6p8k4N_3pqleEFIiIJ2mrkOwgi05PhI-Hkkcg.jpg"
+      }
+    },
     {
       "id": "5368",
       "title": "https://www.fsitc.com.tw/act/202612_9838ETF/index.html",
