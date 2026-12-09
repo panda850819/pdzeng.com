@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:43:23.000Z",
+  "updatedAt": "2026-12-09T11:58:57.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5374",
+      "title": "https://x.com/miles_mazy/status/2130240216644583728?a=sBY8AVD4kKTslxKNKBo&s=20",
+      "description": "https://x.com/miles_mazy/status/2130240216644583728?a=sBY8AVD4kKTslxKNKBo&s=20",
+      "url": "https://t.me/pdzeng_talk/5374",
+      "publishedAt": "2026-12-09T11:58:57.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/miles_mazy/status/2130240216644583728?a=sBY8AVD4kKTslxKNKBo&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "Miles Ma (@miles_mazy) on X",
+        "description": "纳瓦尔反复推荐的书单，按他提及的次数排了个序，顺便简单聊聊每本到底讲了啥： 1. 《无穷的开始》（推荐12次，他评价“遥遥领先”） 物理学家戴维·多伊奇写的，核心观点是“好解释”才是人类进步的源头。只要找到了好的解释，任何符合物理定律的事情都能实现，人类创造知识的潜力没有尽头。 2. 《理性乐观派》（推荐8次） 用历史数据反驳各种末日论。书里认为，人类之所以能越来越好，靠的不是某几个天…",
+        "imageUrl": "https://cdn4.telesco.pe/file/tIckG2nZ93Rcvn_D_6P6Og-UTOrk0EjOQoUAgHhRkgK8fYpTH172vHomi-Ua-QjrZg1PtKnrGCo_1tFehjnzY4Xb79rmTCsUS1XD5lWRTcq8Gi8fwqZIpxTSppdMoSLF8vIBv2id5_Iu4OrJxMo4fW7pawJEG1eTrGS4HDPi34yIxcUM1h396tmUyKrKbvcCUneyPUHXcLhFHIsslSthdNV0oYxSKEiV3RUwQ2mc_YIC8QvLdJhmQbbw80wbrVELiUkHcuO-iB0Ti5n-aKrFdUuybNJylzBVfL3sZxm8W3QRaNrNCEVOJyKdWFJxkkqNzHL_D1Mub-fOnv7OdY746Q.jpg"
+      }
+    },
+    {
+      "id": "5373",
+      "title": "Hermes Agent 終於在大家普及之後推出他們的 1.0 版本 😂",
+      "description": "Hermes Agent 終於在大家普及之後推出他們的 1.0 版本 😂",
+      "url": "https://t.me/pdzeng_talk/5373",
+      "publishedAt": "2026-12-09T11:39:08.000Z"
+    },
     {
       "id": "5372",
       "title": "https://getshepherd.dev/",
