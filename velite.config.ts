@@ -27,6 +27,8 @@ const projects = defineCollection({
     description: s.string(),
     url: s.string().url(),
     featured: s.boolean().default(false),
+    order: s.number().default(99),
+    cover: s.string().optional(),
     techs: s.array(s.string()).default([]),
     locale: s.enum(["zh-TW", "en"]).default("en"),
     content: s.markdown(),

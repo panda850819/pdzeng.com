@@ -1355,3 +1355,157 @@ a.about-co:focus-visible {
 .now-list a:hover {
   text-decoration-color: currentColor;
 }
+
+/* ───────────── /projects/: cover tiles for featured work, a numbered table for the rest ───────────── */
+.proj-sec {
+  margin-top: 5rem;
+}
+.proj-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.proj-sec-head h2 {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.proj-num,
+.proj-count {
+  font: 400 0.75rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--color-faint);
+}
+.proj-count {
+  margin-left: auto;
+}
+.proj-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem 1.5rem;
+}
+.proj-tile {
+  display: block;
+}
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition:
+    translate 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    scale 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (hover: hover) {
+  .proj-tile:hover .cover {
+    translate: 0 -3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+  .proj-tile:hover .cover {
+    translate: none;
+  }
+}
+.cover-plain {
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+}
+.cover-word {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.4rem);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.proj-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.proj-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.3rem;
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.proj-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.proj-stars {
+  margin-left: auto;
+  font: 400 0.8125rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--color-faint);
+}
+.proj-tile .proj-desc {
+  margin-top: 0.375rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+.proj-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.proj-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+  align-items: baseline;
+}
+.proj-row .proj-desc {
+  grid-column: 2 / -1;
+  color: var(--color-muted);
+}
+.proj-row .proj-kind {
+  display: none;
+}
+.proj-row .proj-stars {
+  grid-row: 1;
+  grid-column: 3;
+}
+@media (hover: hover) {
+  .proj-row:hover .proj-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+@media (min-width: 768px) {
+  .proj-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proj-row {
+    grid-template-columns: 3.5rem 13rem minmax(0, 1fr) 9rem 5rem;
+    gap: 1.5rem;
+  }
+  .proj-row .proj-desc,
+  .proj-row .proj-stars {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .proj-row .proj-kind {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .proj-row .proj-stars {
+    text-align: right;
+  }
+}

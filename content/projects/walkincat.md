@@ -1,7 +1,10 @@
 ---
 title: "WalkinCat"
-description: "Media brand co-founded in 2020, focused on AI, productivity tools, and Web3. Currently paused."
-url: "https://www.instagram.com/walkincat2020/"
+description: "2020 年和朋友一起創立的內容品牌，寫 AI、生產力與 Web3。"
+url: "https://walkincat.org/"
 featured: true
-techs: ["Content", "AI", "Web3"]
+order: 2
+techs: ["內容", "AI", "Web3"]
+cover: "/projects/walkincat.webp"
+locale: "zh-TW"
 ---
