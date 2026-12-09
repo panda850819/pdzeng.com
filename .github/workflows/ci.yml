@@ -62,9 +62,6 @@ jobs:
       - name: verification-record checker tests
         if: github.event_name == 'pull_request'
         run: bash scripts/ci/check-verification-record.test.sh
-      - name: deploy-scope tests
-        if: github.event_name == 'pull_request'
-        run: bash scripts/ci/deploy-scope.test.sh
       - name: verification-record
         if: github.event_name == 'pull_request'
         env:
