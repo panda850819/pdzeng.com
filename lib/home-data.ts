@@ -59,7 +59,7 @@ export const heroLines: HeroPart[][] = [
     { kind: "key", text: "隨口說", href: "/writing/" },
     { kind: "lead", text: "和" },
     { kind: "key", text: "Substack", href: "/substack/" },
-    { kind: "lead", text: "，也做開源" },
+    { kind: "lead", text: "，也做過開源" },
     projectChip("Murmur"),
   ],
 ];

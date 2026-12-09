@@ -1163,24 +1163,44 @@ p {
 
 /* ───────────── /about/: positioning subtitle, lead, prose beside a career list, facts, contact ─────────────
    No cards, borders or accent lines: hierarchy comes from size, ink and spacing only. */
-.about-tagline {
-  margin-top: 0.75rem;
-  font-size: 1.125rem;
-  line-height: 1.5;
+.page-title {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem);
+  line-height: 1.28;
+}
+.page-tagline {
+  display: block;
+  font-weight: 500;
   color: var(--color-muted);
 }
 .about-body {
   max-width: none;
   display: grid;
-  gap: 3.5rem;
-  margin-top: 2.5rem;
+  gap: 4rem;
+  margin-top: 4rem;
 }
 .about-prose {
-  max-width: 65ch;
+  max-width: 36rem;
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+.about-prose:lang(zh) {
+  line-height: 1.75;
 }
 .article .about-lead {
-  font-size: 1.3em;
-  line-height: 1.65;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+.article .about-h3 {
+  margin-top: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+.article .about-h3 + p {
+  margin-top: 0.75rem;
 }
 .about-h2 {
   font-family: var(--font-display);
@@ -1194,7 +1214,7 @@ p {
   margin: 1.25rem 0 0;
   padding: 0;
   display: grid;
-  gap: 1.125rem;
+  gap: 1.75rem;
 }
 .about-timeline li {
   display: grid;
@@ -1234,7 +1254,7 @@ a.about-co:focus-visible {
 }
 .about-section {
   max-width: none;
-  margin-top: 4.5rem;
+  margin-top: 6rem;
 }
 .about-facts {
   display: grid;
@@ -1291,11 +1311,47 @@ a.about-co:focus-visible {
 }
 @media (min-width: 768px) {
   .about-body {
-    grid-template-columns: minmax(0, 1.4fr) minmax(13.5rem, 1fr);
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 1fr);
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    margin-top: 7.5rem;
     align-items: start;
   }
   .about-facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* ───────────── /now/: one list of what is in flight, no dividers or accent links ───────────── */
+.now-updated {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-faint);
+}
+.now-list {
+  list-style: none;
+  margin: 4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem;
+}
+.now-item {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.now-list p {
+  margin-top: 0.5rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+.now-list a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-line);
+}
+.now-list a:hover {
+  text-decoration-color: currentColor;
 }

@@ -1,10 +1,8 @@
 app/layout.tsx	2bd7b61a906578c05ef8d588afd1eb73ce990845
-app/now/page.tsx	c39d8d69fcf4faebd8ac8d0281c458de3470b8de
 app/opengraph-image.tsx	a74114449f4cf6d2a886d4eaf0c8b254eda7cb2d
 app/opengraph-image.tsx	b11da9d1afca5fdac2a49b7038e61721311b28ed
 app/opengraph-image.tsx	cf8ef3f90df9be123c88b15bef95ce70a844d707
 app/page.tsx	75c18d8b9c7e5023778e5c068f1851f53e124287
-app/work/page.tsx	c7091b0b2cb0da8f802d940df15905daf5bd2672
 app/writing/[slug]/page.tsx	621a19be7c3e5bb63fd7a1402aa89e9e01ed56e1
 components/favicon-mark.tsx	acd8ea24397f8b9ca1e64a06ddee0f5246541f6e
 components/favicon-mark.tsx	f0702c50395b0d24501e5c3e69c9bea425003f0a

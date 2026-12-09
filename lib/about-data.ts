@@ -22,6 +22,6 @@ export const aboutFacts = (sources: SourceCounts): AboutFact[] => {
     { label: "隨口說短貼", value: String(stats.shortPosts), unit: "則", href: "/writing/" },
     { label: "Substack 長文", value: String(stats.essays), unit: "篇", href: "/substack/" },
     { label: "進入 Web3", value: String(WEB3_SINCE), unit: "年" },
-    { label: "TONX 團隊", value: `${team.from} → ${team.to}`, unit: "人", href: tonx.permalink },
+    { label: "TONX 團隊", value: `${team.from} → ${team.to}`, unit: "人" },
   ];
 };

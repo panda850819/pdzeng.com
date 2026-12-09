@@ -17,6 +17,8 @@ const BLOG_HOST_FILES = {
 };
 
 const LEGACY_SECTIONS = ["/blog", "/notes"];
+
+const PAUSED_SECTIONS = { "/work": `${SITE}/about/` };
 const MOVED_ARTICLE = /^\/(?:blog|writing)\/([^/]+)$/;
 
 export function normalizePath(pathname) {
@@ -44,6 +46,14 @@ const inLegacySection = (path) =>
 export function apexTarget(pathname) {
   const path = normalizePath(pathname);
   return exactTarget(path) ?? (inLegacySection(path) ? ARTICLE_LIST : null);
+}
+
+export function pausedTarget(pathname) {
+  const path = normalizePath(pathname);
+  for (const [section, target] of Object.entries(PAUSED_SECTIONS)) {
+    if (path === section || path.startsWith(`${section}/`)) return target;
+  }
+  return null;
 }
 
 export function blogHostTarget(pathname) {

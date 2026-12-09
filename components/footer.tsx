@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ContactCta } from "@/components/contact-cta";
 import { Route } from "@/components/route";
 import { Signature } from "@/components/signature";
-import { footerOnlyPages, meetingHref, pages, socials } from "@/lib/site-links";
+import { meetingHref, pages, socials } from "@/lib/site-links";
 
-const footerPages = [{ href: "/", label: "首頁" }, ...pages, ...footerOnlyPages];
+const footerPages = [{ href: "/", label: "首頁" }, ...pages];
 
 const feeds = [
   { href: "/rss.xml", label: "RSS" },
