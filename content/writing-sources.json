@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:25:47.000Z",
+  "updatedAt": "2026-12-09T13:44:24.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5379",
+      "title": "https://designeer.xyz/",
+      "description": "https://designeer.xyz/",
+      "url": "https://t.me/pdzeng_talk/5379",
+      "publishedAt": "2026-12-09T13:44:24.000Z",
+      "preview": {
+        "targetUrl": "https://designeer.xyz/",
+        "siteName": "Designeer",
+        "title": "Designeer: Inspiration, resources, tools & portfolios",
+        "description": "Browse design references, reusable resources, practical tools, and portfolios from designers and developers.",
+        "imageUrl": "https://cdn4.telesco.pe/file/B_-mSN4V5uwsB0smWrXfoGVQJDI8OqMpJFSNTVYVjC1L5eVVhxw6L1xoh3Z3SHolLES_1_EGHGUj3vQNI8ZwzQmWdKLdEbMsTCP39_Az50qHP6dj5LgYTIeRtYrdt2K4nab8WYXLxDQHGyVuED47POSs32SDbvRlLANuqKKIT-nN293xskacBWrZZZfzNLKtlQlB_ImenGKd6E34c24AtZa2OvPo8z18c0lhkkap2etawEfu0LnU9waHDsUpErOPuuZmkM_c93gHjGrPeTHz09sKBkyduzt73aHM5lmRb3spSfWFbG9WIoSP6nP4Ph5jO_Rsm89d7XliDr4s6bYiHQ.jpg"
+      }
+    },
     {
       "id": "5378",
       "title": "https://x.com/DotComParker/status/2130074888191041869",
