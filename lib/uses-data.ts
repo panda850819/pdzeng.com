@@ -2,6 +2,7 @@ export type UsesItem = {
   name: string;
   alias?: string;
   use: string;
+  href?: string;
 };
 
 export type UsesSection = {
@@ -20,10 +21,10 @@ export const usesSections: UsesSection[] = [
     intro: "讓服務和網站一直在線的底層。",
     items: [
       { name: "VPS", use: "跑需要全天在線的常駐服務與 Bot。" },
-      { name: "Cloudflare", use: "管 DNS、用 Workers 託管這個靜態網站，也擋掉惡意流量。" },
-      { name: "Tailscale", use: "把自己的幾台機器串成一張私有網路，不必對外開埠。" },
-      { name: "n8n", use: "把重複的手動工作接成自動化流程。" },
-      { name: "GitHub Actions", use: "跑 CI 檢查，合併後自動部署。" },
+      { name: "Cloudflare", use: "管 DNS、用 Workers 託管這個靜態網站，也擋掉惡意流量。", href: "https://www.cloudflare.com/" },
+      { name: "Tailscale", use: "把自己的幾台機器串成一張私有網路，不必對外開埠。", href: "https://tailscale.com/" },
+      { name: "n8n", use: "把重複的手動工作接成自動化流程。", href: "https://n8n.io/" },
+      { name: "GitHub Actions", use: "跑 CI 檢查，合併後自動部署。", href: "https://github.com/features/actions" },
     ],
   },
   {
@@ -31,13 +32,13 @@ export const usesSections: UsesSection[] = [
     title: "開發",
     intro: "每天寫程式會打開的東西。",
     items: [
-      { name: "Mac Mini", use: "主要的開發機，本機的 agent 也跑在這台。" },
-      { name: "Claude Code", use: "寫程式和審查 PR 的主力。" },
-      { name: "herdr", use: "同時管理多個終端機與 coding agent。" },
-      { name: "GitHub", use: "放程式碼、開 PR、做 code review。" },
-      { name: "Bun", use: "套件管理、跑腳本和測試都交給它。" },
-      { name: "Next.js", use: "這個網站的框架，輸出成靜態頁面。" },
-      { name: "Tailwind CSS", use: "寫樣式，配合自訂的顏色與字型變數。" },
+      { name: "Mac Mini", use: "主要的開發機，本機的 agent 也跑在這台。", href: "https://www.apple.com/mac-mini/" },
+      { name: "Claude Code", use: "寫程式和審查 PR 的主力。", href: "https://www.anthropic.com/claude-code" },
+      { name: "herdr", use: "同時管理多個終端機與 coding agent。", href: "https://herdr.dev/" },
+      { name: "GitHub", use: "放程式碼、開 PR、做 code review。", href: "https://github.com/" },
+      { name: "Bun", use: "套件管理、跑腳本和測試都交給它。", href: "https://bun.sh/" },
+      { name: "Next.js", use: "這個網站的框架，輸出成靜態頁面。", href: "https://nextjs.org/" },
+      { name: "Tailwind CSS", use: "寫樣式，配合自訂的顏色與字型變數。", href: "https://tailwindcss.com/" },
     ],
   },
   {
@@ -53,7 +54,7 @@ export const usesSections: UsesSection[] = [
       { name: "法務", alias: "Legal Bot", use: "查台灣的法規與判例，涵蓋合約、消保與勞動法。" },
       { name: "客服物流", use: "處理電商的客服回覆與物流進度。" },
       { name: "社群排程", alias: "Muse Bot", use: "排程並經營社群貼文。" },
-      { name: "品牌", alias: "走路貓", use: "經營區塊鏈與加密主題的品牌內容。" },
+      { name: "品牌", alias: "走路貓", use: "經營區塊鏈與加密主題的品牌內容。", href: "https://walkincat.org/" },
       { name: "品牌", alias: "熊貓隨口說", use: "經營個人品牌在 X 與 Substack 上的內容。" },
       { name: "特價獵人", alias: "Deal Hunter", use: "盯著指定類別的商品，有折扣就通知。" },
       { name: "HR", alias: "Dr Eggbot", use: "建立新的 Bot，整理既有 Bot 的設定與分工。" },
@@ -66,9 +67,9 @@ export const usesSections: UsesSection[] = [
     items: [
       { name: "Markdown 筆記", use: "筆記和知識庫都用 Markdown 寫，放進 Git 版控。" },
       { name: "行事曆", use: "排會議與每週的行程。" },
-      { name: "Substack", use: "寫長文、寄電子報。" },
-      { name: "X", use: "發短想法，追產業動態。" },
-      { name: "Telegram", use: "日常聯絡，也是「隨口說」短文的來源。" },
+      { name: "Substack", use: "寫長文、寄電子報。", href: "https://substack.com/" },
+      { name: "X", use: "發短想法，追產業動態。", href: "https://x.com/" },
+      { name: "Telegram", use: "日常聯絡，也是「隨口說」短文的來源。", href: "https://telegram.org/" },
     ],
   },
 ];

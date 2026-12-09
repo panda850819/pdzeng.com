@@ -1,0 +1,6 @@
+# /uses 工具卡片補上官網連結
+
+- 有公開官網的工具（Cloudflare、Tailscale、n8n、GitHub Actions、Mac Mini、Claude Code、herdr、GitHub、Bun、Next.js、Tailwind CSS、Substack、X、Telegram、走路貓）整張卡片可點，新分頁開官網。
+- 連結項目在名稱前放官方小圖示（20px，存在 `public/uses-icons/`，不在瀏覽時向外部載入），hover 時卡片底色加深。
+- VPS、AI 團隊的 Bot、Markdown 筆記、行事曆這類沒有公開頁面的項目維持純文字。
+- 不加箭頭或網址小字。
