@@ -52,7 +52,7 @@ const jsonLd = {
     ],
     sameAs: [
       "https://github.com/panda850819",
-      "https://x.com/pandazeng1",
+      "https://x.com/pdzeng",
       "https://www.linkedin.com/in/pdzeng/",
     ],
   },

@@ -10,7 +10,7 @@ import { join } from "node:path";
 const OUT = join(import.meta.dir, "..", "content", "writing-sources.json");
 const SUBSTACK_FEED = "https://pdzeng.substack.com/feed";
 const TELEGRAM_CHANNEL = "pdzeng_talk";
-const X_HANDLE = "PandaZeng1";
+const X_HANDLE = "pdzeng";
 const REQUIRE_X = Bun.argv.includes("--require-x");
 
 type Preview = {
@@ -110,7 +110,7 @@ const validateSourceUrl = (value: string, hostname: string) => {
   return value;
 };
 
-const mergeArchive = <T extends SourceItem>(source: string, fresh: T[], previous: T[]) => {
+export const mergeArchive = <T extends SourceItem>(source: string, fresh: T[], previous: T[]) => {
   if (fresh.length === 0 && previous.length > 0) {
     throw new Error(`${source} returned no entries; refusing to replace the archive`);
   }

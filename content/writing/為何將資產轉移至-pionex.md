@@ -145,6 +145,6 @@ https://ftx.com/#a=panda](https://ftx.com/#a=panda)# Pionex 註冊碼 （註冊�
 ### Contact with me
 
 - [Facebook](https://www.facebook.com/pdzeng)
-- [Twitter](https://twitter.com/PandaZeng1)
+- [Twitter](https://x.com/pdzeng)
 - Email : pandap.d819@gmail.com
 - Telegram : pdzeng

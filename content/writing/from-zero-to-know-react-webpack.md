@@ -94,4 +94,4 @@ Hello, I am Panda .
 - Email — kiss851990@gmail.com
 - [GitHub](https://github.com/panda850819)
 - [Facebook](https://www.facebook.com/profile.php?id=100023924749209)
-- [Twitter](https://twitter.com/PandaZeng1)
+- [Twitter](https://x.com/pdzeng)

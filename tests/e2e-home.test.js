@@ -176,7 +176,7 @@ describe("every page shares the new header and footer", () => {
       expect(html).not.toContain(DROPPED_CTA);
       expect(html.slice(html.indexOf('class="fcols"'), html.indexOf("</footer>"))).not.toContain('href="/cv/"');
       for (const gone of ["工作、合作，或只是想聊聊，都歡迎。", "Ops Builder"]) expect(html).not.toContain(gone);
-      for (const href of ["https://x.com/pandazeng1", "https://www.linkedin.com/in/pdzeng/", "https://t.me/pdzeng", "/rss.xml", "https://pdzeng.substack.com/subscribe"]) {
+      for (const href of ["https://x.com/pdzeng", "https://www.linkedin.com/in/pdzeng/", "https://t.me/pdzeng", "/rss.xml", "https://pdzeng.substack.com/subscribe"]) {
         expect(html).toContain(`href="${href}"`);
       }
     });
@@ -205,7 +205,7 @@ describe("/writing/ is 隨口說", () => {
     expect(main).not.toMatch(/<a [^>]*href="https:\/\/[^"]*substack\.com/);
     expect(main).not.toContain('aria-label="Filter writing"');
     expect(main).toContain("https://t.me/pdzeng_talk");
-    expect(main).toContain("https://x.com/PandaZeng1");
+    expect(main).toContain("https://x.com/pdzeng");
     for (const word of ["MurmurTalk", "Essays"]) expect(html).not.toContain(word);
   });
 

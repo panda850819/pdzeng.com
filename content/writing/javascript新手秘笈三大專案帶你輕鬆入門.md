@@ -84,7 +84,7 @@ Thanks for [Milo Chen](https://medium.com/u/e4a05c3cdd1e) ‘s sharing .
 ### Contact with me
 
 - [Facebook](https://www.facebook.com/pdzeng)
-- [Twitter](https://twitter.com/PandaZeng1)
+- [Twitter](https://x.com/pdzeng)
 - Email : pandap.d819@gmail.com
 - Telegram : pdzeng
 

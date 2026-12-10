@@ -142,6 +142,6 @@ If you like my articles , please give me claps and likes on it.
 [**FromZeroToHero-Blockchain**
 *面對於一項不專業的項目，從零開始都是十分的不容易的。 From Zero To Hero 將會帶各位「從零開始直到成為英雄」。*fzth-blockchain.github.io](https://fzth-blockchain.github.io/fzth/)[](https://fzth-blockchain.github.io/fzth/)> Hello , I am Panda , A blockchain Researcher . If you want to contact with me :
 
-- [Twiiter](https://twitter.com/PandaZeng1)
+- [Twiiter](https://x.com/pdzeng)
 - [Facebook](https://www.facebook.com/pdzeng)
 - Email : pandap.d819@gmail.com

@@ -1,12 +1,12 @@
 import { describe, expect, mock, test } from "bun:test";
-import { parseXbirdTweets, syncX } from "../scripts/sync-writing";
+import { mergeArchive, parseXbirdTweets, syncX } from "../scripts/sync-writing";
 
 const tweet = (overrides = {}) => ({
   id: "1900000000000000001",
   text: "Shipping the xbird writing sync",
   createdAt: "Mon Oct 26 08:00:00 +0000 2026",
   conversationId: "1900000000000000001",
-  author: { username: "PandaZeng1", name: "Panda" },
+  author: { username: "pdzeng", name: "Panda" },
   replyCount: 2,
   retweetCount: 3,
   likeCount: 5,
@@ -22,7 +22,7 @@ const previous = [
     id: "1",
     title: "old",
     description: "old",
-    url: "https://x.com/PandaZeng1/status/1",
+    url: "https://x.com/pdzeng/status/1",
     publishedAt: "2026-01-01T00:00:00.000Z",
     replies: 0,
     reposts: 0,
@@ -59,7 +59,7 @@ describe("syncX", () => {
     expect(run).toHaveBeenCalledWith([
       "xbird",
       "user-tweets",
-      "PandaZeng1",
+      "pdzeng",
       "-n",
       "100",
       "--max-pages",
@@ -100,7 +100,7 @@ describe("syncX", () => {
         id: "1900000000000000001",
         title: "Shipping the xbird writing sync",
         description: "Shipping the xbird writing sync",
-        url: "https://x.com/PandaZeng1/status/1900000000000000001",
+        url: "https://x.com/pdzeng/status/1900000000000000001",
         publishedAt: "2026-10-26T08:00:00.000Z",
         replies: 2,
         reposts: 3,
@@ -117,13 +117,13 @@ describe("syncX", () => {
         id: "1900000000000000002",
         title: "Photo post",
         description: "Photo post",
-        url: "https://x.com/PandaZeng1/status/1900000000000000002",
+        url: "https://x.com/pdzeng/status/1900000000000000002",
         publishedAt: "2026-10-25T08:00:00.000Z",
         replies: 2,
         reposts: 3,
         likes: 5,
         preview: {
-          targetUrl: "https://x.com/PandaZeng1/status/1900000000000000002",
+          targetUrl: "https://x.com/pdzeng/status/1900000000000000002",
           siteName: "X",
           title: "",
           description: "",
@@ -141,7 +141,7 @@ describe("syncX", () => {
         error: { code: "AUTHENTICATION_REQUIRED", message: "Missing required credentials" },
         meta: { partial: false },
       }),
-      stderr: "[info] Looking up @PandaZeng1...",
+      stderr: "[info] Looking up @pdzeng...",
     });
 
     expect(() => syncX(previous, { requireX: true, run })).toThrow(
@@ -169,5 +169,17 @@ describe("syncX", () => {
 
     expect(syncX(previous, { requireX: false, run: failing })).toBe(previous);
     expect(syncX(previous, { requireX: false, run: notOk })).toBe(previous);
+  });
+});
+
+describe("mergeArchive", () => {
+  test("dedupes X entries by tweet id, so a changed handle in the URL never duplicates an entry", () => {
+    const archived = { ...previous[0], url: "https://x.com/old-handle/status/1" };
+    const fresh = { ...previous[0], url: "https://x.com/pdzeng/status/1", likes: 9 };
+
+    const merged = mergeArchive("X", [fresh], [archived]);
+
+    expect(merged).toEqual([fresh]);
+    expect(mergeArchive("X", [fresh], merged)).toEqual([fresh]);
   });
 });
