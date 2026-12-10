@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:15:17.000Z",
+  "updatedAt": "2026-12-10T03:29:02.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5383",
+      "title": "https://glass.ramp.com/news/how-we-made-our-ci-3x-faster",
+      "description": "https://glass.ramp.com/news/how-we-made-our-ci-3x-faster",
+      "url": "https://t.me/pdzeng_talk/5383",
+      "publishedAt": "2026-12-10T03:29:02.000Z",
+      "preview": {
+        "targetUrl": "https://glass.ramp.com/news/how-we-made-our-ci-3x-faster",
+        "siteName": "Glass",
+        "title": "How we made our CI 3x faster",
+        "description": "A full build took six minutes. Now it takes 1 min 50 s, and a frontend change is checked in 50 seconds. We moved formatting, linting, type checking and tests onto Bun, and then fixed the things a faster runner could not.",
+        "imageUrl": "https://cdn4.telesco.pe/file/PZtbXjhXEPMbZgFUJf9evS5cfS2fmxqGCAMbofh_x1DMBra_IP3FBm34SAsx7_ErKV-ERVpBDefl4924d_udiQXMXjGI9mdlN3KzjTtZI_fgHwaUNmws2_7V69DiqnXBw9mxdTPGdVAE7xk7Hvwb9OD2TJUsOF8h0siqQ3oC9ULSyZjbV0WcvetZ3j_i1Oapx9rXAWTVk4ph1wW0UrU56rp7RLB4TPDfUb1lj5RpDxeCZv3RU0JWm4J2LpAJ9lxxBwB-AT1lynj3TLbrrfjMw-4ZSHsffh9UAgk4nUwRPACm9XDpVXsFLYe3KYE_rC6YuPbALkHrFcBiYAqBbz1LMQ.jpg"
+      }
+    },
     {
       "id": "5382",
       "title": "https://x.com/poteto/status/2130862011382947984?a=hkYG7Rew0jKWPz7nTN8&s=20 英聽訓練",
