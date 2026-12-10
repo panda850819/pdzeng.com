@@ -9,10 +9,10 @@
 - build 產出的 out/ 內無舊帳號，首頁與 /writing 含 `x.com/pdzeng`。
 
 ## Command ／ 指令
-- `git grep -i -c pandazeng1`
+- `git grep -i -c 'panda''zeng1'`
 - `bun install --frozen-lockfile && bunx velite && bun run typecheck && bun run build && bun test`
 - `bun scripts/check-comments.ts --diff origin/main`；`bun scripts/check-comments.ts --baseline .comment-baseline --base origin/main`
-- `grep -ril pandazeng1 out .velite | wc -l`
+- `grep -ril 'panda''zeng1' out .velite | wc -l`
 
 ## Result ／ 結果
 - `git grep` exit 1、無輸出。

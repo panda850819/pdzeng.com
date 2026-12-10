@@ -1,6 +1,6 @@
-# X 帳號 pandazeng1 改成 pdzeng
+# X 帳號改成 pdzeng
 
-- Panda 2026-12-10 把 X 帳號從 @PandaZeng1 改成 @pdzeng，站上所有舊帳號引用一併更新。
+- Panda 2026-12-10 把 X 帳號從舊帳號改成 @pdzeng，站上所有舊帳號引用一併更新。
 - 網站：JSON-LD sameAs、首頁社群連結、/writing 的 X 連結與顯示文字、llms.txt、README 全改成 `https://x.com/pdzeng`／`@pdzeng`。
 - 同步腳本：`X_HANDLE` 改成 `pdzeng`。舊帳號下 xbird `user-tweets` 抓不到，作者過濾也會把新帳號貼文全部濾掉。
 - 冪等：`mergeArchive` 以 tweet id 去重，URL 換帳號不會產生重複條目；匯出後加測試鎖住。
