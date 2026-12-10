@@ -20,8 +20,8 @@ export default function WritingPage() {
           @pdzeng_talk
         </a>{" "}
         和 X{" "}
-        <a className={linkClass} href="https://x.com/PandaZeng1" target="_blank" rel="noreferrer">
-          @PandaZeng1
+        <a className={linkClass} href="https://x.com/pdzeng" target="_blank" rel="noreferrer">
+          @pdzeng
         </a>{" "}
         上隨手寫下的短貼，每則連回原文。
       </p>

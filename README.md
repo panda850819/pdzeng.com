@@ -20,7 +20,7 @@ Bun is the package manager and script runner everywhere — local and CI. Do not
 ## Writing content
 
 `/writing/` is 隨口說: short posts only. Notes come from `@pdzeng_talk`, and
-top-level public X posts authored by `@PandaZeng1` are archived without replies
+top-level public X posts authored by `@pdzeng` are archived without replies
 or retweets. Substack essays are listed on `/substack/` (文章) instead. Legacy
 Markdown posts remain reachable on-site but do not appear in either index.
 Grid and list views render source-native previews from Telegram link metadata

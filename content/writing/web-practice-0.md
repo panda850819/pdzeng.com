@@ -93,7 +93,7 @@ Hello, I am Panda . 一個大部分時間都沒在寫程式的假工程師Q_Q
 
 - Email — panda@asmond.net
 - [GitHub](https://github.com/panda850819)
-- [Twitter](https://twitter.com/PandaZeng1)
+- [Twitter](https://x.com/pdzeng)
 - [Linkedin](https://www.linkedin.com/in/wei-chieh-tseng-369303161/)
 
 > 如果大家喜歡這篇文章，歡迎多多分享，底下有個鼓掌(連壓可以至50下哦)也歡迎幫忙多多拍手，底下的LikeCoin也歡迎幫忙讚個 :)，記得要登入likecoin哦，也歡迎各位Donate杯咖啡錢 。

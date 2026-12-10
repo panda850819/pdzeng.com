@@ -89,6 +89,6 @@ MOVE 合約 : Move Contract
 大家好，我是 Panda 熊貓，現在是區塊鏈大學聯盟的監事也是 Pionex 派網的城市經理人。[來認識我吧!](https://panda850819.github.io/resume)# 滿懷著熱情與動力去戳破這一切泡沫
 # 區塊鏈社團 / 量化交易 / 教育相關合作
 # 區塊鏈 Dapp 開發 / 網頁開發 若你覺得這篇文章有幫助到您的，可以使用我的邀請碼 [https://ftx.com/#a=](https://ftx.com/#a=1909547)panda。可以註冊派網後，[**https://www.pionex.com/zh-TW/sign?r=iUGCqTXv**](https://www.pionex.cc/zh-CN/sign?r=iUGCqTXv)，之後加我微信驗證後，將會加您進群一起學習!!!想要找我聊派網的網格交易或開單思路的可以透過以下方式找到我：- [Facebook](https://www.facebook.com/pdzeng/) 
-- [Twitter](https://twitter.com/PandaZeng1)
+- [Twitter](https://x.com/pdzeng)
 - Email : pandap.d819@gmail.com
 - Telegram : pdzeng我不亂加好友，請先私訊來歷，謝謝。![](https://cdn-images-1.medium.com/max/800/0*0LxrQoh4pTv_kpbS.png)WECHAT> 以上皆為自己的心路歷程，請勿模仿，若按照我的操作方式導致虧損，本人一概不負責。

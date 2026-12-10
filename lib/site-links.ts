@@ -10,7 +10,7 @@ export const pages = [
 export const navPages = [...pages, { href: "/cv/", label: "履歷" }] as const;
 
 export const socials = [
-  { href: "https://x.com/pandazeng1", label: "X" },
+  { href: "https://x.com/pdzeng", label: "X" },
   { href: "https://www.linkedin.com/in/pdzeng/", label: "LinkedIn" },
   { href: "https://t.me/pdzeng", label: "Telegram" },
 ] as const;

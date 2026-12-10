@@ -43,7 +43,7 @@ describe("Person JSON-LD on home and /about/", () => {
     expect(person.sameAs).toEqual(
       expect.arrayContaining([
         "https://www.linkedin.com/in/pdzeng/",
-        "https://x.com/pandazeng1",
+        "https://x.com/pdzeng",
         "https://pdzeng.substack.com/",
         "https://github.com/panda850819",
         "https://t.me/pdzeng",
