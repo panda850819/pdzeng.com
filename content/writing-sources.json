@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:44:24.000Z",
+  "updatedAt": "2026-12-10T00:05:18.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5380",
+      "title": "快來試試專屬個人 AI 助理 Muse！只要在加入後的 48 小時內至「設定」中兌換我的邀請碼，我們雙方都能各自獲得 10 億枚 Muse 代幣。 代碼：Z6419T https://muse…",
+      "description": "快來試試專屬個人 AI 助理 Muse！只要在加入後的 48 小時內至「設定」中兌換我的邀請碼，我們雙方都能各自獲得 10 億枚 Muse 代幣。 代碼：Z6419T https://muse.ai/join",
+      "url": "https://t.me/pdzeng_talk/5380",
+      "publishedAt": "2026-12-10T00:05:18.000Z",
+      "preview": {
+        "targetUrl": "https://muse.ai/join",
+        "siteName": "Muse",
+        "title": "Muse — Your Personal AI Agent",
+        "description": "Try Muse, your personal AI agent that gets things done. Give Muse a goal or an everyday task and it handles the rest, from finances and health to shopping and the people you care about.",
+        "imageUrl": "https://cdn4.telesco.pe/file/pAYuIrcR84PaOuL_pllGQ9iVfbDbXqNkGbodrLOIcHJcaI9LU_dGvfVQcDyNUuzw3cJrr9zuQRZYKciXgxcBZewi9JA-j-HUVjeL8VNvRbNDD7Gie-2Z3Fz_G634M45Tj5mBzwrZcNlKcnZVeQECZt5hJ66tG9adaaBf_4iPkiy9Mgjxj1chXR7ijEESnUgoO5lBbNPsoj0eqWQOsy2xTG6ddRnVRbLNz9x65QN5Pro4kVaIDz-zCAmsYU7u6XSDo54x920ka4Y5ExFp9YOzsDRNAcS04CNqdeGZSjcB6p_vBySsMBxOhnHZXJuuOxVanX6M5jgubv2ke29Lf26fwA"
+      }
+    },
     {
       "id": "5379",
       "title": "https://designeer.xyz/",
