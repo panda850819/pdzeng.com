@@ -20,7 +20,6 @@ const DOC_ONLY = [
   /^\.comment-baseline$/,
   /^\.github\/(ISSUE_TEMPLATE|PULL_REQUEST_TEMPLATE).*/,
 ];
-const NO_TESTS = [/^\.pipeline\/.*\.sh$/];
 const SITE_INPUTS = [
   /^app\/.*/,
   /^components\/.*/,
@@ -85,12 +84,7 @@ export function select(changed: string[] | null, root: string): { targets: strin
   const closures = new Map(tests.map((t) => [t, importClosure(root, t)]));
   const siteTests = tests.filter((t) => SITE_BUILD_MARK.test(readFileSync(join(root, t), "utf8")));
   const picked = new Set<string>();
-  const skipped: string[] = [];
   for (const c of code) {
-    if (matches(NO_TESTS, c)) {
-      skipped.push(c);
-      continue;
-    }
     if (tests.includes(c)) {
       picked.add(c);
       continue;
@@ -100,8 +94,7 @@ export function select(changed: string[] | null, root: string): { targets: strin
     if (!hits.length) return { targets: [FULL], reason: `${c} 對應不到測試，全跑` };
     for (const h of hits) picked.add(h);
   }
-  const note = skipped.length ? `；${skipped.length} 個由 rules 檢查` : "";
-  return { targets: [...picked].sort(), reason: `${code.length} 個改動檔 → ${picked.size} 個測試檔${note}` };
+  return { targets: [...picked].sort(), reason: `${code.length} 個改動檔 → ${picked.size} 個測試檔` };
 }
 
 export function needsBuild(targets: string[], root: string): boolean {
