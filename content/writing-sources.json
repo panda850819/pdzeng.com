@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:29:02.000Z",
+  "updatedAt": "2026-12-10T15:00:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5384",
+      "title": "duongductrong/Snapzy 🔗 https://github.com/duongductrong/Snapzy #github",
+      "description": "duongductrong/Snapzy 🔗 https://github.com/duongductrong/Snapzy #github",
+      "url": "https://t.me/pdzeng_talk/5384",
+      "publishedAt": "2026-12-10T15:00:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/duongductrong/Snapzy",
+        "siteName": "GitHub",
+        "title": "GitHub - duongductrong/Snapzy: An open-source native macOS screenshot and screen recording app. A CleanShot X alternative.",
+        "description": "An open-source native macOS screenshot and screen recording app. A CleanShot X alternative. - duongductrong/Snapzy",
+        "imageUrl": "https://cdn4.telesco.pe/file/DkdzcRjDmRSBWzOeco9X-UlaS4Zhk1jA2bDnUIYbsLdJ2UIKh_MVZ5TMPy-bxwqO8HyDRMBZYxqAlqw5Y2YJhr7mugIYHyumI1iEvOfi6MCvNJkjnyDkEFt4d9pXpq2t5cupCfUajUtTbiL9z6G8tGj9BRkmQfXpnW4IHthK4KcqEw3Nf_X-sMCUm_9CS9fZdq3SoCmYTnAvJ44E04003ubHZMdOssRKVKJXvg0WU0Len_x-JJroVVKcd3m1O1ZEndOIuKkWFj0ZCJM8Ff9urBASETuECb04ZCI0zFPct5TJAb-TuKXnuRKsguK8pASE-aJsTJQ1AoQBEl-HgiSSfA.jpg"
+      }
+    },
     {
       "id": "5383",
       "title": "https://glass.ramp.com/news/how-we-made-our-ci-3x-faster",
