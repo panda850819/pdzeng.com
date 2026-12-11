@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T15:00:53.000Z",
+  "updatedAt": "2026-12-11T03:53:01.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5385",
+      "title": "https://topwriters.me/",
+      "description": "https://topwriters.me/",
+      "url": "https://t.me/pdzeng_talk/5385",
+      "publishedAt": "2026-12-11T03:53:01.000Z",
+      "preview": {
+        "targetUrl": "https://topwriters.me/",
+        "siteName": "中文创作者刊物榜",
+        "title": "中文创作者刊物榜：Substack 中文 Newsletter 推荐",
+        "description": "精选 Substack 上中文创作者的刊物，按公开订阅量排序，收录 127 份仍在更新的中文 Newsletter，涵盖科技与 AI、书评文化、个人成长、商业职业等主题，可按分类和简繁筛选，帮你找到值得订阅的中文刊物。",
+        "imageUrl": "https://cdn4.telesco.pe/file/m1JC5tGwI17DlX_WWqwF395dM57FtKjXWdBlHyw4avxk9frVt-xmLVpt4eg9-dSMlUrCULV4l8ieZbesZ7PqGpuncQyNb8i_QSUK0FVD9ZUNzzW6zxhAwe7q0GTDYlvHyRd1psUxrVk3kWkCkYHYCQi9YGdxpZExXnI6KqoosXEsoRT-8F5dXk-0BCscGcypBO7BUO8iAwRG3yefw2VWgzCTYEgQQ26LTKTQ_l6ZTWwiVSbZbQUdtiShMaglv9UcuYNQUzVnw-yghY7M_O6SSK-TPBsk4_H-uM2F8fbtC88yvN4juCvWqp9RAS8M2LeYk0LB4BBEKCfx4m5M2Q_NUQ.jpg"
+      }
+    },
     {
       "id": "5384",
       "title": "duongductrong/Snapzy 🔗 https://github.com/duongductrong/Snapzy #github",
