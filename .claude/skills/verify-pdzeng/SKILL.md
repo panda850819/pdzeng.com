@@ -56,10 +56,10 @@ try {
 - `page` has `baseURL` set, so `page.goto("/cv/")` works. Each `open()` is a fresh profile: no stored theme, writing view or intro flag.
 - `step()` appends `PASS|FAIL NN label :: <returned JSON>` to `steps.log` and saves `NN-FAIL.png` on failure. Return the observed values, since the log is the proof.
 - `skipIntro: true` (default) marks the home page's terminal intro (`localStorage["pdzeng:terminal-intro"]`) as seen. Pass `false` only to verify the intro itself.
-- Use stable handles, which are the site's own ARIA names (UI is Traditional Chinese): `getByRole("navigation", { name: "主選單" })`, `getByRole("button", { name: "切換亮暗主題" })`, `getByRole("button", { name: "開啟選單" })`, `getByRole("dialog", { name: "選單" })`, `getByRole("button", { name: "列表檢視" | "格狀檢視" })`, `getByRole("button", { name: "全部拉開" })`. Each feature file lists its handles.
+- Use stable handles, which are the site's own ARIA names (UI is Traditional Chinese): `getByRole("navigation", { name: "主選單" })`, `getByRole("button", { name: "切換亮暗主題" })`, `getByRole("button", { name: "開啟選單" })`, `getByRole("dialog", { name: "選單" })`, `getByRole("button", { name: "列表檢視" | "格狀檢視" })`. Each feature file lists its handles.
 - Redirects and status codes are an HTTP surface: use `$P http <path>`. Do not follow redirects to `https://pdzeng.com/...`, because that is production.
 
-The feature map in `features/README.md` lists every feature and its entry points. Read the matching feature file before you write a journey. Save new journeys in `journeys/` so the next run can reuse them.
+The feature map in `features/README.md` lists every feature and its entry points. Read the matching feature file before you write a journey. Every mapped feature has a proven journey in `journeys/<feature-id>.mjs`. To run them all: `for j in .claude/skills/verify-pdzeng/journeys/*.mjs; do $P journey "$j"; done`. Save new journeys in `journeys/` so the next run can reuse them.
 
 ## Evidence
 

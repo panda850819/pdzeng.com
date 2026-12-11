@@ -1,15 +1,15 @@
 # Site navigation
 
-Every page has a header with the name lockup (link home), five section links (工作, 隨口說, 文章, 關於, 履歷), a contact button, and the theme toggle. The link for the current section is marked. Below 640px the links collapse into a menu sheet that opens from a button and traps focus.
+Every page has a header with the name lockup (link home), six section links (隨口說, 文章, 專案, 工具, 關於, 履歷), a contact button, and the theme toggle. The link for the current section is marked. Below 640px the links collapse into a menu sheet that opens from a button and traps focus.
 
 ## Sub-features
 
-- `nav-desktop` makes each header link load its page.
-- `nav-current` gives the current section's link `aria-current="page"`.
-- `nav-home` takes the `Panda Zeng 首頁` lockup back to `/`.
-- `nav-mobile-open` opens the `選單` sheet from `開啟選單`, with focus on the first page link.
-- `nav-mobile-close` closes the sheet with `關閉選單`, with Esc, or by choosing a link, and returns focus to the menu button.
-- `nav-mobile-trap` keeps Tab and Shift+Tab inside the open sheet.
+- `nav-desktop`: each header link loads its page.
+- `nav-current`: the current section's link has `aria-current="page"`, after both client navigation and a direct load.
+- `nav-home`: the `Panda Zeng 首頁` lockup returns to `/`.
+- `nav-mobile-open`: `開啟選單` opens the `選單` sheet with focus on the first page link.
+- `nav-mobile-trap`: Tab and Shift+Tab stay inside the open sheet.
+- `nav-mobile-close`: Esc closes the sheet and returns focus to the menu button. Choosing a link also closes it.
 
 ## How to get to it (user POV)
 
@@ -23,16 +23,19 @@ Preconditions:
 
 - A live run with `$P doctor` all `ok`.
 
-- **Desktop links.** At `1280×900`, open `/`. For each of `工作 /work/`, `隨口說 /writing/`, `文章 /substack/`, `關於 /about/` and `履歷 /cv/`, click `getByRole("navigation", { name: "主選單" }).getByRole("link", { name })`. The URL ends in that path and the clicked link has `aria-current="page"`.
-- **Home.** Click `getByRole("link", { name: "Panda Zeng 首頁" })`. The URL is `/`.
-- **Mobile open.** At `390×844`, open `/about/`. `主選單` is hidden. Click `getByRole("button", { name: "開啟選單" })`. `getByRole("dialog", { name: "選單" })` is visible, the button has `aria-expanded="true"`, and focus is on the sheet's first link `工作`.
-- **Mobile Esc.** Press `Escape`. The dialog is gone and focus is on `開啟選單`.
-- **Mobile link.** Reopen the sheet and click `履歷` inside the dialog. The URL ends in `/cv/` and the sheet is closed.
-- **Proof.** Capture `desktop-current` (after the 履歷 click), `mobile-open` and `mobile-closed`, and record the URL and `aria-current` per link in `steps.log`.
+- **Desktop links.** At `1280×900`, open `/`. Click each of `隨口說 /writing/`, `文章 /substack/`, `專案 /projects/`, `工具 /uses/`, `關於 /about/` and `履歷 /cv/` in `getByRole("navigation", { name: "主選單" })`. Each time, the URL ends in that path and the link has `aria-current="page"`.
+- **Home.** Click `getByRole("link", { name: "Panda Zeng 首頁" })`. The path is `/`.
+- **Direct load.** `page.goto("/cv/")`. `履歷` has `aria-current="page"`.
+- **Mobile open.** At `390×844`, open `/about/`. `主選單` is hidden. Click `getByRole("button", { name: "開啟選單" })`. `getByRole("dialog", { name: "選單" })` shows, the button has `aria-expanded="true"`, and focus is on `隨口說`.
+- **Trap.** Press Tab once per focusable item in the sheet (11 today). Focus is still inside `#mnav`.
+- **Esc.** Press `Escape`. The dialog hides and focus is on `開啟選單`.
+- **Mobile link.** Reopen the sheet and click `履歷` inside the dialog. The URL ends in `/cv/` and the sheet is hidden.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/site-navigation.mjs`. It writes `site-navigation/desktop/` (9 PASS, `desktop-current`) and `site-navigation/mobile/` (5 PASS, `mobile-open`, `mobile-closed`).
 
 ## Gotchas
 
-- Under 640px the desktop nav is `display:none`, and Playwright's `getByRole` skips hidden elements. Scope mobile clicks to the dialog.
-- The menu button is an `<a href="#mnav" role="button">`. It is a button by role, not by tag.
-- Page transitions animate through `app/template.tsx`. Wait for the URL (`waitForURL`), not a fixed delay.
-- Links are client-side (`next/link`). Also do one `page.goto` of the target, since a direct load hits the Worker and the static file.
+- Under 640px the desktop nav is `display:none`, and `getByRole` skips hidden elements. Scope mobile clicks to the dialog.
+- The menu button is `<a href="#mnav" role="button">`. It is a button by role, not by tag.
+- Page transitions animate through `app/template.tsx`. Wait for the URL, not a fixed delay.
+- `/work/` is no longer in the nav. It redirects to `/about/` (see legacy-redirects).
+- The footer has its own, shorter link list. It is not covered here.
