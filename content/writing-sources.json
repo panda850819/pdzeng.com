@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T09:41:29.000Z",
+  "updatedAt": "2026-12-11T15:22:20.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5389",
+      "title": "https://getinfinitary.com/",
+      "description": "https://getinfinitary.com/",
+      "url": "https://t.me/pdzeng_talk/5389",
+      "publishedAt": "2026-12-11T15:22:20.000Z",
+      "preview": {
+        "targetUrl": "https://getinfinitary.com/",
+        "siteName": "Infinitary",
+        "title": "Infinitary · Your own AI studio",
+        "description": "Infinitary is a free, open source desktop app. A first mate and a crew of AI agents work on your computers, with AI models from subscriptions you already have.",
+        "imageUrl": "https://cdn4.telesco.pe/file/gIJYOt6kHQ4Hzm35slgmq1uVbvBubPEYvfGdVBkemk4CgX02J4CmxLuYrIaVXVEay8fceprQJa9vtaYWrvwTU3bZm2O5aCbe6gnS_g45Ir30Li2_tKvanoV8ouVzrKjusmR4vvcoIr3W7y3wDxLB0KIxkVeOfe0DPeVTh_NLpjO-InZ87erLi7e5PFCLabiUyFFNHPr5f9eRCIjY-kMz1oQWzvWDe8NDUdQTK-Jc--1HN8NDIp_giTDVfxXONu8A2uh-MahZ5410mSPfTtTlktbpqSq3dWqbGyjo3T4ef3USUNTiEBZdaRtnmnwu6iRouZurFUkQmGZy1gBiMsUB8Q.jpg"
+      }
+    },
     {
       "id": "5388",
       "title": "https://dompaminetrading.substack.com/?r=14erib&utm_campaign=subscribe-page-share-screen&utm_med…",
