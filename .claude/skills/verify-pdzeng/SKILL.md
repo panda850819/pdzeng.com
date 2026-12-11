@@ -1,0 +1,83 @@
+---
+name: verify-pdzeng
+description: Launch and drive pdzeng.com (Panda's personal site, a Next static export served by a Cloudflare Worker) as a real local instance with headless Chrome, and capture proof — screenshots, ARIA snapshots, step logs, HTTP status/redirect lines. Use when a change to pages, components, styles, content, the site Worker or its redirects needs to be shown working in the browser, or when filling a verifications/<pr>.md record with run evidence.
+---
+
+# verify-pdzeng
+
+The user-facing surface is the website. Production is `out/` (from `bun run build` = velite + `next build`, `output: "export"`) served by Workers Static Assets with `workers/site/index.js` running first (301s for retired/legacy URLs, 307→308 trailing-slash). This harness reproduces that locally: `wrangler dev` with a per-run copy of `out/`, on a free port, then drives it with Playwright (`playwright-core`, system Chrome, headless, fresh profile per journey).
+
+`bun run dev` (next dev) is NOT production-shaped: no Worker, no redirects, no trailing-slash 308. Do not verify with it.
+
+Everything goes through one helper, run from the repo root:
+
+```bash
+P=.claude/skills/verify-pdzeng/scripts/pdz
+$P launch            # bun install if needed, bun run build, snapshot out/, start wrangler dev, wait until ready
+$P launch --no-build # reuse the current out/ (only when you just built it yourself)
+$P doctor            # read-only health check of the live run
+$P journey .claude/skills/verify-pdzeng/journeys/theme-toggle.mjs   # drive the browser
+$P http /experience  # one line: "<status> <redirect target>"
+$P runs              # list live runs
+$P stop              # tear down the run; evidence stays
+```
+
+With one live run every command finds it; with several, pass the RUN_ID as the last argument or `export PDZ_RUN=<id>`.
+
+## Launch
+
+`$P launch` prints `ready RUN_ID=<id> URL=http://127.0.0.1:<port> EVIDENCE=<dir>` and exits 0 only when both hold:
+- `GET /` returns HTML containing this build's id (`.next/BUILD_ID`), so the static assets are served, and
+- `GET /experience` returns 301, so the Worker is running, not just an asset server.
+
+On failure it prints the tail of the wrangler log, stops what it started and exits non-zero. A build failure leaves its log at `.verify/last-build.log`.
+
+There is no database, login or seed data. Content is checked-in (`content/`, `lib/*-data.ts`), so the instance is always fully populated. Building takes ~30–60s. The first `journey` installs `playwright-core@1.65.2` into `~/.cache/verify-pdzeng/` from bun's cache (no browser download; it uses `/Applications/Google Chrome.app` through `channel: "chrome"`).
+
+Isolation: each run serves its own copy of `out/` (`.verify/runs/<id>/site`) on its own port with its own wrangler state dir, so two runs can live side by side, and rebuilding the repo does not change a running instance. To test new code, run `stop` and then `launch` again (doctor flags a stale snapshot).
+
+## Doctor
+
+`$P doctor` checks, read-only: the wrangler PID is alive; the listening port belongs to that PID's process tree (wrangler → node → workerd); `/` serves the snapshot's build id; the Worker answers `/experience` with `301 https://pdzeng.com/cv/`; the repo's current `.next/BUILD_ID` matches the snapshot (FAIL means your latest build isn't what's being served); the evidence dir exists. Run it first whenever anything looks off. Any FAIL means stop and relaunch rather than drive.
+
+## Drive
+
+Browser journeys are small ES modules in `journeys/`, run with `$P journey <file>`. Import the helpers from `../scripts/lib.mjs`:
+
+```js
+import { open, expect } from "../scripts/lib.mjs";
+const { page, step, capture, done } = await open("<feature-id>", { viewport: { width: 1280, height: 900 }, colorScheme: "dark", skipIntro: true });
+try {
+  await step("what the user does", async () => { await page.goto("/writing/"); /* act + assert */ return { observed: "values" }; });
+  await capture("01-name");            // <name>.png + <name>.aria.txt
+} finally { await done(); }            // writes console-errors.txt, closes Chrome
+```
+
+- `page` has `baseURL` set, so `page.goto("/cv/")` works. Each `open()` is a fresh profile: no stored theme, writing view or intro flag.
+- `step()` appends `PASS|FAIL NN label :: <returned JSON>` to `steps.log` and saves `NN-FAIL.png` on failure. Return the observed values, since the log is the proof.
+- `skipIntro: true` (default) marks the home page's terminal intro (`localStorage["pdzeng:terminal-intro"]`) as seen. Pass `false` only to verify the intro itself.
+- Use stable handles, which are the site's own ARIA names (UI is Traditional Chinese): `getByRole("navigation", { name: "主選單" })`, `getByRole("button", { name: "切換亮暗主題" })`, `getByRole("button", { name: "開啟選單" })`, `getByRole("dialog", { name: "選單" })`, `getByRole("button", { name: "列表檢視" | "格狀檢視" })`, `getByRole("button", { name: "全部拉開" })`. Each feature file lists its handles.
+- Redirects and status codes are an HTTP surface: use `$P http <path>`. Do not follow redirects to `https://pdzeng.com/...`, because that is production.
+
+The feature map in `features/README.md` lists every feature and its entry points. Read the matching feature file before you write a journey. Save new journeys in `journeys/` so the next run can reuse them.
+
+## Evidence
+
+Proof lands in `.verify/evidence/<RUN_ID>/<feature-id>/` (gitignored, kept by `stop`): `steps.log`, `*.png`, `*.aria.txt`, `console-errors.txt`. For HTTP checks, save the output yourself: `$P http /blog | tee -a .verify/evidence/<RUN_ID>/legacy-redirects/http.txt`.
+
+Proof standards:
+- Drive the real user path: click the header button, don't set `data-theme` or `localStorage` yourself. Preloading state counts as setup only and is stated in the step label.
+- Capture the action and the resulting state (a before and an after capture), not just the final screen.
+- Check the side effect too: the stored `localStorage` key, the state after a reload, the `Location` target, not only the pixels.
+- An empty `console-errors.txt` is part of the proof. Investigate any errors in it.
+- Copy the key `steps.log` lines and the evidence path into `verifications/<pr>.md` (format in `verifications/README.md`).
+
+## Cleanup
+
+`$P stop [RUN_ID]` kills only the process tree recorded for that run (wrangler and its node/workerd children, found by PID and never by name), warns if the port still has a listener, and deletes `.verify/runs/<id>/` (snapshot, config, wrangler state, log). It never touches `.verify/evidence/`. Run it after every attempt, failed ones included. `$P runs` shows anything left behind.
+
+## Not covered locally
+
+- `www.pdzeng.com → apex` and the custom-domain route live in Cloudflare config. They are not reproducible here.
+- `workers/blog-redirect/` is a separate Worker for the old blog host. It is covered by `tests/blog-redirect-worker.test.js` and not served by this instance.
+- Deploys (`bun run deploy`, CI) are out of scope. Never run them to verify.

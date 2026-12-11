@@ -1,0 +1,167 @@
+#!/usr/bin/env bash
+# Verification harness for pdzeng.com: a production-shaped local instance (static export + the site Worker
+# under `wrangler dev`) on its own port, plus a headless Chrome journey runner.
+# Usage: pdz launch [--no-build] | doctor [RUN_ID] | journey <file.mjs> [RUN_ID] | http <path> [RUN_ID] | stop [RUN_ID] | runs
+set -euo pipefail
+
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO="$(cd "$SKILL_DIR/../../.." && pwd)"
+VERIFY="$REPO/.verify"
+RUNS="$VERIFY/runs"
+EVIDENCE_ROOT="$VERIFY/evidence"
+PW_VERSION="1.65.2"
+PW_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/verify-pdzeng/pw-$PW_VERSION"
+
+die() { echo "pdz: $*" >&2; exit 1; }
+
+# PID and every process under it (wrangler -> node -> workerd)
+tree() {
+  local p="$1" c
+  echo "$p"
+  for c in $(pgrep -P "$p" 2>/dev/null); do tree "$c"; done
+}
+
+owns_port() { # $1 port, $2 root pid
+  local l t
+  for l in $(lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null); do
+    for t in $(tree "$2"); do [[ "$l" == "$t" ]] && return 0; done
+  done
+  return 1
+}
+
+# The run to act on: explicit arg, else $PDZ_RUN, else the only live run.
+resolve_run() {
+  local id="${1:-${PDZ_RUN:-}}"
+  if [[ -z "$id" ]]; then
+    local live=()
+    for d in "$RUNS"/*/; do [[ -f "$d/state" ]] && live+=("$(basename "$d")"); done
+    [[ ${#live[@]} -eq 1 ]] || die "name a RUN_ID or set PDZ_RUN (live runs: ${live[*]:-none})"
+    id="${live[0]}"
+  fi
+  [[ -f "$RUNS/$id/state" ]] || die "no live run $id"
+  echo "$id"
+}
+
+load_state() { # shellcheck disable=SC1090
+  source "$RUNS/$1/state"
+}
+
+ensure_playwright() {
+  if [[ ! -f "$PW_DIR/node_modules/playwright-core/package.json" ]]; then
+    mkdir -p "$PW_DIR"
+    (cd "$PW_DIR" && echo '{"private":true}' > package.json && bun add "playwright-core@$PW_VERSION" >/dev/null)
+  fi
+}
+
+cmd_launch() {
+  local build=1
+  [[ "${1:-}" == "--no-build" ]] && build=0
+  command -v bun >/dev/null || die "bun not on PATH"
+  command -v wrangler >/dev/null || die "wrangler not on PATH"
+  cd "$REPO"; mkdir -p "$VERIFY"
+  [[ -d node_modules ]] || bun install >/dev/null
+  if [[ $build -eq 1 ]]; then
+    bun run build > "$VERIFY/last-build.log" 2>&1 || { mkdir -p "$VERIFY"; tail -30 "$VERIFY/last-build.log"; die "build failed"; }
+  fi
+  [[ -f out/index.html && -f .next/BUILD_ID ]] || die "no build in out/ (run without --no-build)"
+
+  local id port dir
+  id="$(date +%Y%m%d-%H%M%S)-$$"
+  dir="$RUNS/$id"
+  mkdir -p "$dir" "$EVIDENCE_ROOT/$id"
+  # Snapshot the export so a later build in the repo can't change what this instance serves
+  cp -R out "$dir/site"
+  cp .next/BUILD_ID "$dir/BUILD_ID"
+  port="$(bun -e 'const s=Bun.listen({hostname:"127.0.0.1",port:0,socket:{data(){}}});console.log(s.port);s.stop(true)')"
+  cat > "$dir/wrangler.jsonc" <<JSON
+{
+  "name": "pdzeng-com-verify",
+  "compatibility_date": "2026-07-01",
+  "main": "$REPO/workers/site/index.js",
+  "assets": {
+    "directory": "$dir/site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/_next/*"]
+  }
+}
+JSON
+  WRANGLER_SEND_METRICS=false nohup wrangler dev -c "$dir/wrangler.jsonc" --ip 127.0.0.1 --port "$port" \
+    --persist-to "$dir/state-wrangler" --show-interactive-dev-session=false --log-level info \
+    > "$dir/wrangler.log" 2>&1 < /dev/null &
+  local pid=$!
+  printf 'RUN_ID=%s\nPID=%s\nPORT=%s\nURL=http://127.0.0.1:%s\nBUILD_ID=%s\nEVIDENCE=%s\n' \
+    "$id" "$pid" "$port" "$port" "$(cat "$dir/BUILD_ID")" "$EVIDENCE_ROOT/$id" > "$dir/state"
+
+  # Ready = the worker answers a redirect AND the home page serves this build's id
+  for _ in $(seq 1 60); do
+    if kill -0 "$pid" 2>/dev/null \
+      && curl -fsS "http://127.0.0.1:$port/" 2>/dev/null | grep -q "$(cat "$dir/BUILD_ID")" \
+      && [[ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/experience")" == 301 ]]; then
+      echo "ready RUN_ID=$id URL=http://127.0.0.1:$port EVIDENCE=$EVIDENCE_ROOT/$id"
+      return 0
+    fi
+    kill -0 "$pid" 2>/dev/null || { tail -30 "$dir/wrangler.log"; cmd_stop "$id"; die "wrangler exited"; }
+    sleep 1
+  done
+  tail -30 "$dir/wrangler.log"; cmd_stop "$id"; die "not ready after 60s"
+}
+
+cmd_doctor() {
+  local id; id="$(resolve_run "${1:-}")"; load_state "$id"
+  local ok=1
+  check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; ok=0; fi; }
+  check "wrangler pid $PID alive" "kill -0 $PID 2>/dev/null"
+  # wrangler hands the socket to workerd, a child of $PID; accept any listener in our process tree
+  check "port $PORT owned by this run" "owns_port $PORT $PID"
+  check "home serves build $BUILD_ID" "curl -fsS $URL/ | grep -q $BUILD_ID"
+  check "worker answers (/experience -> 301 /cv/)" "[[ \$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' $URL/experience) == '301 https://pdzeng.com/cv/' ]]"
+  check "repo build matches snapshot (else relaunch to test new code)" "[[ \$(cat $REPO/.next/BUILD_ID 2>/dev/null) == $BUILD_ID ]]"
+  check "evidence dir exists" "[[ -d $EVIDENCE ]]"
+  echo "RUN_ID=$RUN_ID URL=$URL EVIDENCE=$EVIDENCE"
+  [[ $ok -eq 1 ]]
+}
+
+cmd_journey() {
+  local file="${1:?journey file}"; local id; id="$(resolve_run "${2:-}")"; load_state "$id"
+  [[ "$file" = /* ]] || file="$PWD/$file"
+  [[ -f "$file" ]] || die "no journey $file"
+  ensure_playwright
+  PDZ_URL="$URL" PDZ_EVIDENCE="$EVIDENCE" PDZ_RUN_DIR="$RUNS/$id" PDZ_PW="$PW_DIR/node_modules/playwright-core" \
+    bun "$file"
+}
+
+cmd_http() {
+  local path="${1:?path}"; local id; id="$(resolve_run "${2:-}")"; load_state "$id"
+  curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "$URL$path"
+}
+
+cmd_stop() {
+  local id; id="$(resolve_run "${1:-}")"; load_state "$id"
+  # Kill only the process tree this run started; never by name
+  if kill -0 "$PID" 2>/dev/null; then
+    local pids; pids="$(tree "$PID")"
+    kill -TERM $pids 2>/dev/null || true
+    for _ in 1 2 3 4 5; do kill -0 $pids 2>/dev/null || break; sleep 1; done
+    kill -KILL $pids 2>/dev/null || true
+  fi
+  if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+    echo "pdz: port $PORT still has a listener; inspect with lsof -nP -iTCP:$PORT" >&2
+  fi
+  rm -rf "$RUNS/$id"   # instance + scratch only; evidence stays in $EVIDENCE
+  echo "stopped $id; evidence kept at $EVIDENCE"
+}
+
+cmd_runs() {
+  for d in "$RUNS"/*/; do [[ -f "$d/state" ]] && { grep -E '^(RUN_ID|URL)=' "$d/state" | tr '\n' ' '; echo; }; done 2>/dev/null || true
+}
+
+case "${1:-}" in
+  launch) shift; cmd_launch "$@" ;;
+  doctor) shift; cmd_doctor "$@" ;;
+  journey) shift; cmd_journey "$@" ;;
+  http) shift; cmd_http "$@" ;;
+  stop) shift; cmd_stop "$@" ;;
+  runs) cmd_runs ;;
+  *) sed -n '2,4p' "$0"; exit 2 ;;
+esac
