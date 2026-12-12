@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:22:20.000Z",
+  "updatedAt": "2026-12-12T03:34:54.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,19 @@
   ],
   "telegram": [
     {
+      "id": "5390",
+      "title": "Anthropic 被納入納斯達克100 而 coreweave 被踢掉了 https://t.me/trad_fin_cn/5030",
+      "description": "Anthropic 被納入納斯達克100 而 coreweave 被踢掉了 https://t.me/trad_fin_cn/5030",
+      "url": "https://t.me/pdzeng_talk/5390",
+      "publishedAt": "2026-12-12T03:34:54.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/trad_fin_cn/5030",
+        "siteName": "Telegram",
+        "title": "tradfi_cn",
+        "description": "*纳斯达克 - ANTHROPIC纳入纳斯达克100指数 *纳斯达克 - COREWEAVE被移出纳斯达克100指数 $ANT • $CRWV @trad_fin_cn"
+      }
+    },
+    {
       "id": "5389",
       "title": "https://getinfinitary.com/",
       "description": "https://getinfinitary.com/",
@@ -209,7 +222,7 @@
         "siteName": "中文创作者刊物榜",
         "title": "中文创作者刊物榜：Substack 中文 Newsletter 推荐",
         "description": "精选 Substack 上中文创作者的刊物，按公开订阅量排序，收录 127 份仍在更新的中文 Newsletter，涵盖科技与 AI、书评文化、个人成长、商业职业等主题，可按分类和简繁筛选，帮你找到值得订阅的中文刊物。",
-        "imageUrl": "https://cdn4.telesco.pe/file/m1JC5tGwI17DlX_WWqwF395dM57FtKjXWdBlHyw4avxk9frVt-xmLVpt4eg9-dSMlUrCULV4l8ieZbesZ7PqGpuncQyNb8i_QSUK0FVD9ZUNzzW6zxhAwe7q0GTDYlvHyRd1psUxrVk3kWkCkYHYCQi9YGdxpZExXnI6KqoosXEsoRT-8F5dXk-0BCscGcypBO7BUO8iAwRG3yefw2VWgzCTYEgQQ26LTKTQ_l6ZTWwiVSbZbQUdtiShMaglv9UcuYNQUzVnw-yghY7M_O6SSK-TPBsk4_H-uM2F8fbtC88yvN4juCvWqp9RAS8M2LeYk0LB4BBEKCfx4m5M2Q_NUQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/DrMNaXWOtRuUwJuWVQBKD7H51cI9DiF_uGtEYzOVwyNIjlVMHHlD-kKVfOHyTdve55kAR32PY9hWsHwX9VhQb2HRISA3S5-i5QPtJZsJLYcvAWB_6CSCHRPTiV0CWdvJrMLJRq8AWEIimjLEyQ6ya4W6zJBJp1nSCRIqBuaHVw_4J1bMuPeyQqVtLZpVcGXmOcLG3VT9_zpyIT4QbUvgeJkzO2QIy2Ori_mj0apdN4MyEF4UnoKlHA2guOHfJ9qBlIbU8lf3XY-eWUo9s-fNqXENbAkZUkfJl43sSML7DacNmG8hcqiiO0GZlt9TPGzqApNvDdZ7nFkvWJfFeeKTOA.jpg"
       }
     },
     {
