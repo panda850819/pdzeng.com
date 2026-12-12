@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T03:34:54.000Z",
+  "updatedAt": "2026-12-12T10:08:55.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5392",
+      "title": "https://icsda.org.tw/dalibo-cve-2026-136494/",
+      "description": "https://icsda.org.tw/dalibo-cve-2026-136494/",
+      "url": "https://t.me/pdzeng_talk/5392",
+      "publishedAt": "2026-12-12T10:08:55.000Z"
+    },
+    {
+      "id": "5391",
+      "title": "破 PB 啦！",
+      "description": "破 PB 啦！",
+      "url": "https://t.me/pdzeng_talk/5391",
+      "publishedAt": "2026-12-12T10:03:46.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5391",
+        "siteName": "Telegram",
+        "title": "破 PB 啦！",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/NHhvYLNqWglhLxSESRvvLKJ5yOY8QwVW-UdSsUsNCChubhxduRh05AI7Mh-nmIHt5d_LC-5DH6HH_GwWOb8Fq9QJmMAL49l5npOcFjmdu1Q2Lz_OwoeE35w5dN6nKSv8Fv7ocRTHvJ6if74sTvnqxTl_o9N0wUu41-cNx0rEfLUkGtFpbWa_oqiWg1dp1kxMmmIowjZ06IsSJCRvLFyWKNJdywgb_VrvMiD4iGHdX1edKULeTCIteO-G3FLwrviLqpAKwreybgiM5UAmCjzfEvI10oXFiD7L3dSZmcABdOS9OxUroOP_qv5HhgXVsFyRx78uPYfYDIotE4M_sOrkNQ.jpg"
+      }
+    },
     {
       "id": "5390",
       "title": "Anthropic 被納入納斯達克100 而 coreweave 被踢掉了 https://t.me/trad_fin_cn/5030",
