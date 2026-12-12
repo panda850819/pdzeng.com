@@ -237,7 +237,7 @@
         "siteName": "Glass",
         "title": "How we made our CI 3x faster",
         "description": "A full build took six minutes. Now it takes 1 min 50 s, and a frontend change is checked in 50 seconds. We moved formatting, linting, type checking and tests onto Bun, and then fixed the things a faster runner could not.",
-        "imageUrl": "https://cdn4.telesco.pe/file/ltl7HIb3FidRdciON8zGLqPb3fj8t3sfSeMBCdbgPsNo0QdOdKc2P_OOUdmBaa_koGjFjTWYOH0WByGkey2PZkTJSq-SXefQskoRT0vsSn9Bj9slG111taVOoYOtwsLVdnnDfIrxLP1ynGl5fxhrfk6KfVtWwFZPwjfJ3JWAGZaoqsUPYPNUlQxw6d3JBLMioIAakPAjpCpIziEyWEBDA47C9wae9WXdAwgFxXaWGm7kmy0VxkgdicXMxm_KxLQrxFomczS-XxXQL3bH_62xg_JLdDiUb36ruwr9NwsLFPXlK2pAOL1q0J0daYoXG1444pkW0eRaVkDFJQRAofrPYQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/sBm5ysZ3ZKIS4hucJDMwnda8hsX_cTKQcdM0DXiPGXQrOYUENlPEpTxU-cLTes0qLpmYXN41cWAmNt3oasbEwM6bqQSSqhW2vXvzpCBYiO5HMdV4qL01oGFFExgB1JgKXPLsAk6MbtV6Tr1K5xAvvrA4xOEtPMRESile751nX63KbpBXiEbAlmKBIQccAEwq3qvHbn7MfiyUHDFQwwXX1V1XsHhSWqheY2R-LBnyUkKWMbm-iCi3tAEL6IOeI_TUO2TYbEv5SIjeV6VetnJ-PcnOVmVjXarp84qh2AV1GaBtRZS6vateMdFR_GzbWqANYp5e_RU5gtu8zfQgpVLJvg.jpg"
       }
     },
     {
