@@ -319,14 +319,17 @@ describe("寫作 tabs, status line and dates", () => {
     }
   });
 
-  test("the home status band sits right under the hero and books a call on Calendly", () => {
+  test("the home availability line sits inside the hero and books a call on Calendly", () => {
     const main = mainOf(read("index.html"));
-    const band = main.slice(main.indexOf('<section class="status t2"'), main.indexOf("</section>", main.indexOf('<section class="status t2"')));
-    expect(main.indexOf('class="status t2"')).toBeGreaterThan(main.indexOf('class="hero"'));
-    expect(main.indexOf('class="status t2"')).toBeLessThan(main.indexOf('class="split"'));
-    expect(textOf(band)).toBe("2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。");
-    expect(band).toMatch(/href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>約個 Call 聊聊/);
-    expect(band).toContain("data-hdr");
+    const hero = main.slice(main.indexOf('class="hero"'), main.indexOf("</section>", main.indexOf('class="hero"')));
+    const line = hero.slice(hero.indexOf('<p class="avail"'), hero.indexOf("</p>", hero.indexOf('<p class="avail"')));
+    expect(line).not.toBe("");
+    expect(main).not.toContain('class="status');
+    expect(textOf(line)).toBe("2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。");
+    expect(line).toMatch(/href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>約個 Call 聊聊/);
+    const en = mainOf(read("en/index.html"));
+    const enLine = en.slice(en.indexOf('<p class="avail"'), en.indexOf("</p>", en.indexOf('<p class="avail"')));
+    expect(textOf(enLine)).toMatch(/adoption\. Any/);
   });
 
   test("Yei Finance reads as a finished role on home and /about/", () => {

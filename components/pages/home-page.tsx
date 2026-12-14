@@ -79,6 +79,16 @@ export function HomePage({ locale }: { locale: Locale }) {
             </Line>
           );
         })}
+        <p className="avail">
+          <span className="pulse" aria-hidden="true" />
+          <span className="avail-main">{AVAILABILITY[locale].text}</span>
+          {locale === "en" && " "}
+          {AVAILABILITY[locale].lead}
+          <ExtLink className="avail-link" href={meetingHref} locale={locale}>
+            {AVAILABILITY[locale].call}
+          </ExtLink>
+          {AVAILABILITY[locale].tail}
+        </p>
         <p className="stats">
           <b>{stats.shortPosts}</b>
           {t.shortPosts}
@@ -89,20 +99,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           {t.web3[0]}
           <b>{WEB3_SINCE}</b>
           {t.web3[1]}
-        </p>
-      </section>
-
-      <section className="status t2" data-hdr aria-label={t.status}>
-        <p>
-          <span className="status-main">
-            <span className="pulse" aria-hidden="true" />
-            {AVAILABILITY[locale].text}
-          </span>
-          {AVAILABILITY[locale].lead}
-          <ExtLink className="status-link" href={meetingHref} locale={locale}>
-            {AVAILABILITY[locale].call}
-          </ExtLink>
-          {AVAILABILITY[locale].tail}
         </p>
       </section>
 

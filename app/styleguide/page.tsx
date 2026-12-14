@@ -19,8 +19,9 @@ const colors = [
 
 const typeScale = [
   ["text-3xl", "40", "Display — 選單大字"],
-  ["text-2xl", "24→36", "頁標題、首頁 hero"],
-  ["text-xl", "20→28", "hero 副行、區塊標題"],
+  ["text-display", "40–72", "Hero — 首頁主標"],
+  ["text-2xl", "24→36", "頁標題"],
+  ["text-xl", "20→28", "區塊標題"],
   ["text-lg", "20", "導言、條目標題"],
   ["text-base", "16", "內文 body copy"],
   ["text-sm", "14", "次要文字、導覽、按鈕"],

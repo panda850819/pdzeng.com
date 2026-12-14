@@ -271,28 +271,23 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["mo
   for (const scheme of ["light", "dark"]) {
     const { page, step, capture, done } = await open(`home-status-${label}-${scheme}`, { viewport, colorScheme: scheme });
     try {
-      await step(`${label} ${scheme}: the availability band sits under the hero in the t2 colours, links Calendly, and paints the header when scrolled under it`, async () => {
+      await step(`${label} ${scheme}: the availability line sits inside the hero, links Calendly, and nothing overflows`, async () => {
         await page.goto("/");
         await page.evaluate(() => document.fonts.ready);
-        const band = page.getByRole("region", { name: "現況" });
-        const text = (await band.textContent()).replace("（開新分頁）", "");
-        const link = band.getByRole("link", { name: /^約個 Call 聊聊\s*（開新分頁）$/ });
+        const line = page.locator(".hero .avail");
+        const text = (await line.textContent()).replace("（開新分頁）", "");
+        const link = line.getByRole("link", { name: /^約個 Call 聊聊\s*（開新分頁）$/ });
         const href = await link.getAttribute("href");
         expect(text === "2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。", text);
         expect(href === "https://calendly.com/pdzeng/meetings", href);
-        const colours = await page.evaluate(() => {
-          const bandBg = getComputedStyle(document.querySelector(".status")).backgroundColor;
-          const pageBg = getComputedStyle(document.body).backgroundColor;
-          const r = document.querySelector(".status").getBoundingClientRect();
-          return { bandBg, pageBg, fullBleed: Math.round(r.left) === 0 && Math.round(r.right) === innerWidth };
-        });
-        expect(colours.bandBg !== colours.pageBg && colours.fullBleed, JSON.stringify(colours));
-        await band.scrollIntoViewIfNeeded();
-        await page.evaluate(() => scrollTo(0, document.querySelector(".status").getBoundingClientRect().top + scrollY - 20));
-        await page.waitForTimeout(300);
-        const hdr = await page.evaluate(() => getComputedStyle(document.querySelector(".hdr")).backgroundColor);
-        expect(hdr === colours.bandBg, `header ${hdr} vs band ${colours.bandBg}`);
-        return { text, href, ...colours, headerOverBand: hdr };
+        const r = await page.evaluate(() => ({
+          band: !!document.querySelector(".status"),
+          h1: parseFloat(getComputedStyle(document.querySelector(".hero h1")).fontSize),
+          align: getComputedStyle(document.querySelector(".hero")).textAlign,
+          scrollWidth: document.documentElement.scrollWidth,
+        }));
+        expect(!r.band && r.align !== "center" && r.scrollWidth <= viewport.width, JSON.stringify(r));
+        return { text, href, ...r };
       });
       await capture(`01-status-${label}-${scheme}`);
       if (label === "mobile") {
