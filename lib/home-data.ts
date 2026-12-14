@@ -35,13 +35,10 @@ export const offWork: OffWork[] = [
   { title: "投資", detail: "寫給自己的筆記：長期持有、複利，也研究 DeFi 收益" },
 ];
 
-export type BriefRun = { text: string; unbroken: boolean };
-
 type ChipMark = { kind: "logo"; src: string } | { kind: "letter"; text: string };
 
 export type HeroPart =
   | { kind: "lead"; text: string }
-  | { kind: "brief"; text: string; runs: BriefRun[] }
   | { kind: "key"; text: string; href?: string }
   | { kind: "chip"; label: string; href: string; mark: ChipMark };
 
@@ -52,17 +49,6 @@ const jobChip = (company: CompanyName): HeroPart => {
   return { kind: "chip", label: company, href: job.href, mark: { kind: "logo", src: job.logo } };
 };
 
-const briefPart = (text: string, unbroken: string[]): HeroPart => {
-  const missing = unbroken.filter((term) => !text.includes(term));
-  if (missing.length) throw new Error(`hero brief has no ${missing.join(", ")}`);
-  const pattern = new RegExp(`(${unbroken.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
-  const runs = text
-    .split(pattern)
-    .filter(Boolean)
-    .map((run) => ({ text: run, unbroken: unbroken.includes(run) }));
-  return { kind: "brief", text, runs };
-};
-
 const projectChip = (title: string): HeroPart => {
   const project = allProjects.find((p) => p.title === title);
   if (!project?.url) throw new Error(`hero chip ${title} has no project url`);
@@ -71,12 +57,6 @@ const projectChip = (title: string): HeroPart => {
 
 export const heroLines: HeroPart[][] = [
   [{ kind: "key", text: "Panda Zeng，用 AI 幫公司成長的 Operator。" }],
-  [
-    briefPart(
-      "在新創從零建營運與人資：在 TONX 把團隊從 10 人帶到 50 人，負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週；在 Yei Finance 帶 2 位成員用 AI 跑月結和招募，月結從預計 2 週縮到 3–5 天。",
-      ["TONX", "10 人", "50 人", "US$22.5M", "2 個月", "3 週", "Yei Finance", "2 位", "AI", "2 週", "3–5 天"],
-    ),
-  ],
   [{ kind: "lead", text: "待過" }, jobChip("TONX"), jobChip("Yei Finance"), jobChip("WOO Network")],
   [
     { kind: "lead", text: "平常寫" },

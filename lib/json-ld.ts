@@ -15,8 +15,17 @@ export const personJsonLd: JsonLd = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: PERSON_NAME,
-  alternateName: ["Panda Tseng", "WEI-CHIEH TSENG"],
+  alternateName: ["Panda Tseng", "WEI-CHIEH TSENG", "熊貓隨口說"],
   jobTitle: "Operator",
+  knowsAbout: [
+    "Company operations",
+    "Go-to-market strategy",
+    "Software development",
+    "AI agents",
+    "Workflow automation",
+    "Blockchain",
+    "DeFi",
+  ],
   url: `${SITE_URL}/`,
   sameAs: [...socials.map((s) => s.href), SUBSTACK_URL, GITHUB_URL],
 };

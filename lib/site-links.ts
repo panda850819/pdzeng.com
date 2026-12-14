@@ -1,6 +1,7 @@
 export const pages = [
   { href: "/writing/", label: "隨口說" },
   { href: "/substack/", label: "文章" },
+  { href: "https://news.pdzeng.com/", label: "新聞" },
   { href: "/projects/", label: "專案" },
   { href: "/uses/", label: "工具" },
   { href: "/about/", label: "關於" },

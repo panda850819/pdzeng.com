@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Analytics } from "@/components/analytics";
 import { Motion } from "@/components/motion";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
+import { PERSON_ID } from "@/lib/json-ld";
 import "./globals.css";
 
 const instrument = Instrument_Serif({
@@ -28,6 +29,8 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: "%s · Panda Zeng" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "./" },
+  // Every page inherits these; og:url resolves per page like the canonical, title and description come from the page
+  openGraph: { url: "./", siteName: "Panda Zeng", locale: "zh_TW", type: "website" },
 };
 
 const jsonLd = {
@@ -37,26 +40,8 @@ const jsonLd = {
   alternateName: "熊貓隨口說",
   url: "https://pdzeng.com",
   inLanguage: ["en", "zh-TW"],
-  author: {
-    "@type": "Person",
-    name: "Panda Zeng",
-    alternateName: ["熊貓隨口說", "Panda Tseng"],
-    url: "https://pdzeng.com",
-    knowsAbout: [
-      "Company operations",
-      "Go-to-market strategy",
-      "Software development",
-      "AI agents",
-      "Workflow automation",
-      "Blockchain",
-      "DeFi",
-    ],
-    sameAs: [
-      "https://github.com/panda850819",
-      "https://x.com/pdzeng",
-      "https://www.linkedin.com/in/pdzeng/",
-    ],
-  },
+  // A reference to the one full Person node (lib/json-ld.ts), so the site never describes Panda twice
+  author: { "@type": "Person", "@id": PERSON_ID, name: "Panda Zeng", url: "https://pdzeng.com/" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
