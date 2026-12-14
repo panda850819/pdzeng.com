@@ -42,6 +42,9 @@ resolve_run() {
   echo "$id"
 }
 
+# Next build ids may start with "-"; match them as a fixed string, never as grep options
+serves_build() { grep -qF -- "$1"; }
+
 load_state() { # shellcheck disable=SC1090
   source "$RUNS/$1/state"
 }
@@ -96,7 +99,7 @@ JSON
   # Ready = the worker answers a redirect AND the home page serves this build's id
   for _ in $(seq 1 60); do
     if kill -0 "$pid" 2>/dev/null \
-      && curl -fsS "http://127.0.0.1:$port/" 2>/dev/null | grep -q "$(cat "$dir/BUILD_ID")" \
+      && curl -fsS "http://127.0.0.1:$port/" 2>/dev/null | serves_build "$(cat "$dir/BUILD_ID")" \
       && [[ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/experience")" == 301 ]]; then
       echo "ready RUN_ID=$id URL=http://127.0.0.1:$port EVIDENCE=$EVIDENCE_ROOT/$id"
       return 0
@@ -114,9 +117,9 @@ cmd_doctor() {
   check "wrangler pid $PID alive" "kill -0 $PID 2>/dev/null"
   # wrangler hands the socket to workerd, a child of $PID; accept any listener in our process tree
   check "port $PORT owned by this run" "owns_port $PORT $PID"
-  check "home serves build $BUILD_ID" "curl -fsS $URL/ | grep -q $BUILD_ID"
+  check "home serves build $BUILD_ID" "curl -fsS $URL/ | serves_build \"\$BUILD_ID\""
   check "worker answers (/experience -> 301 /cv/)" "[[ \$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' $URL/experience) == '301 https://pdzeng.com/cv/' ]]"
-  check "repo build matches snapshot (else relaunch to test new code)" "[[ \$(cat $REPO/.next/BUILD_ID 2>/dev/null) == $BUILD_ID ]]"
+  check "repo build matches snapshot (else relaunch to test new code)" "[[ \$(cat $REPO/.next/BUILD_ID 2>/dev/null) == \"\$BUILD_ID\" ]]"
   check "evidence dir exists" "[[ -d $EVIDENCE ]]"
   echo "RUN_ID=$RUN_ID URL=$URL EVIDENCE=$EVIDENCE"
   [[ $ok -eq 1 ]]
@@ -155,6 +158,8 @@ cmd_stop() {
 cmd_runs() {
   for d in "$RUNS"/*/; do [[ -f "$d/state" ]] && { grep -E '^(RUN_ID|URL)=' "$d/state" | tr '\n' ' '; echo; }; done 2>/dev/null || true
 }
+
+[[ "${BASH_SOURCE[0]}" == "$0" ]] || return 0
 
 case "${1:-}" in
   launch) shift; cmd_launch "$@" ;;
