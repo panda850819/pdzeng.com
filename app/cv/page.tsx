@@ -11,7 +11,7 @@ export default function CvPage() {
     <div className="page page-read" lang="en">
       <header>
         <h1 className="display-tracking font-display text-4xl font-semibold">Panda Zeng</h1>
-        <p className="mt-2 text-bamboo">Operations · People &amp; Ops</p>
+        <p className="mt-2 text-bamboo">Operations · People &amp; Ops · Product Builder</p>
         <p className="mt-5 max-w-2xl text-muted">{summary}</p>
       </header>
 
@@ -29,6 +29,13 @@ export default function CvPage() {
                 <p className="shrink-0 text-sm text-faint tabular-nums">{job.period}</p>
               </div>
               {job.location && <p className="mt-1 text-xs text-faint">{job.location}</p>}
+              {job.highlights && (
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted marker:text-faint">
+                  {job.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>

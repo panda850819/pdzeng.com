@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T00:58:23.000Z",
+  "updatedAt": "2026-12-14T03:50:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,48 @@
   ],
   "telegram": [
     {
+      "id": "5396",
+      "title": "oxc-project/oxc 🔗 https://github.com/oxc-project/oxc #github",
+      "description": "oxc-project/oxc 🔗 https://github.com/oxc-project/oxc #github",
+      "url": "https://t.me/pdzeng_talk/5396",
+      "publishedAt": "2026-12-14T03:50:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/oxc-project/oxc",
+        "siteName": "GitHub",
+        "title": "GitHub - oxc-project/oxc: ⚓",
+        "description": "⚓",
+        "imageUrl": "https://cdn4.telesco.pe/file/Ka_9g2wM79e53v7hVFGMXL2NPPEOPHtx95hAEhLfL0OfmHSElCHNUvbFYlbyNc_E8QqLyu5N6iFW4Z5xh2P6YSZu48B0EE2X9sZdgq1d464TDG2a8Mt7kUlqdddSWWhqfi6BVtPHID1Br_2K-N9l_Itgd8H3W6mYntIO1D0srV3tVoHmzxbgDYVMSJNDy-cm8nhHYuk5ncmQgLuLaQoAR0Yn7o71jtABXeE1LOkLOH6XGd3uxP53iKZkeGtrnbstuyufCUxRyfttbhD0C3gx6bIhp6AqjhXzwEugEGsurhp5c1cTr3lZx9pNPUUlHwVq_Jy9GgJ5KZgDOfHIhwObbg.jpg"
+      }
+    },
+    {
+      "id": "5395",
+      "title": "https://x.com/Liszt639/status/2132110083526131775?a=1uVq1olyZyu5GZpya28&s=20",
+      "description": "https://x.com/Liszt639/status/2132110083526131775?a=1uVq1olyZyu5GZpya28&s=20",
+      "url": "https://t.me/pdzeng_talk/5395",
+      "publishedAt": "2026-12-14T02:56:51.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/Liszt639/status/2132110083526131775?a=1uVq1olyZyu5GZpya28&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "Liszt (@Liszt639) on X",
+        "description": "我让 GPT-6.3 Astra 想办法毁掉一个年轻人 唯一的要求是，让他始终觉得自己在变优秀……",
+        "imageUrl": "https://cdn4.telesco.pe/file/Z6ZTJ2YI98ic0xqNXa3P42HiLwDm-MVaY3wq9hmmXrSdKtOtN0kkZQkPABjFWELWeboZ5giUNy7OG3p-kbwuoyu9uSwfv4HOWlERgWB31hnTJdSU8AyJD1DVQhqsTRkV1dDV7_GhDrVaFoZ2QEYHH3PDHZD6FDtxr-KxTxfDKVQm2JgdPaj1iKW957bTmfqpr5BZOwgZnawSYQiHPCBnv4QAlRG_m-enzFCvT9OVIHc04k4dCQXKA5RU-IGkwyAi8jGwpjNiW_h53rHUkDV3lzMHKM9gcnNE08yVYrbGexoU7hMi_ScS8j1NHbtnHc3xNZP6CuU1OqGDp1CLZLB0UQ.jpg"
+      }
+    },
+    {
+      "id": "5394",
+      "title": "https://x.com/pdzeng/status/2132278996654305323?a=jY35sXZWw89bvojMlZg&s=20",
+      "description": "https://x.com/pdzeng/status/2132278996654305323?a=jY35sXZWw89bvojMlZg&s=20",
+      "url": "https://t.me/pdzeng_talk/5394",
+      "publishedAt": "2026-12-14T02:44:25.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/pdzeng/status/2132278996654305323?a=jY35sXZWw89bvojMlZg&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "pdzeng | 熊貓 (@pdzeng) on X",
+        "description": "剛剛看了下這篇，找了一些工具 如果是 mac 的話可以安裝並且掉用這個來查看 ```brew install smartmontools``` ```smartctl -a disk0 | grep \"Percentage Used\"```",
+        "imageUrl": "https://cdn4.telesco.pe/file/VdMAE6NGyy576rQp4ulJKXUkJ627dzFwaUayJSpvLtxcBjYmLeUxsvgS_u9OXbBdwd3MTYzl4eoULqKW9wzz4peVONECribyOW7NtZFLUfSwf_bu7BVfZSsrjMl2NsTGcys5z5r45Ogd8DBbTHb1cjeNo5_oQ7gnvAS0Fi0kjbptxDwh0OTTIJBbqr4eUnQS6PCo0HX1wVrIu2xdnjgeDddsM4p4X_FmFfUNoKbsVMMI-z26-A6BWAAa76JeCSfuXg4W7gWePZc_rjknpe1ElCYdG-bCkl1gEJPxnX8wly3ip5mstiwaxbCkjxR0MQqqdwtiHmrJCkzOij_oLKOCLQ.jpg"
+      }
+    },
+    {
       "id": "5393",
       "title": "cythilya/career-skills 🔗 https://github.com/cythilya/career-skills #github",
       "description": "cythilya/career-skills 🔗 https://github.com/cythilya/career-skills #github",
@@ -257,7 +299,7 @@
         "siteName": "中文创作者刊物榜",
         "title": "中文创作者刊物榜：Substack 中文 Newsletter 推荐",
         "description": "精选 Substack 上中文创作者的刊物，按公开订阅量排序，收录 127 份仍在更新的中文 Newsletter，涵盖科技与 AI、书评文化、个人成长、商业职业等主题，可按分类和简繁筛选，帮你找到值得订阅的中文刊物。",
-        "imageUrl": "https://cdn4.telesco.pe/file/ZA80qoMI1JlCjOoCaxnKC4FrCS5JRDPWbS7iLKHMT9YDzwqKlHtdJ5J2VPbdSMo4NF_VySLxebsZIDoj7LoeUNneQdsSPpurnBLAqGNxQ2BdsCB-cGJ4cOIpVY5Iw_5k_6s4qoY5SwQhoO2A2U3n4pNLlW5VXH4Op9W_6KYDWuRvp7sPjIHSPMQezKrhyN0pLyLgDpMPovZRiJRskRMq7JqckxJDM1x5xZj_NIZzCJKjiNjyiUFY1axXE3a-5xvZHsSeUrjZW1BYGqeyVjEt9jfG7zPonmhtTb8iaT94YugMkehLZqoG09ofpcsZvXKJEu5HGkUw0IkjetuumDWPew.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/qWe3bmw7kOwMohBWZIry0QwrnO29e2dNUuJ1QwejGSHosyLes74o_964Rq-enpoNoW4HZbOGAvGgExQK7AkCThs-PX82rOBNEwjUPI2R1NbpGeQtHKJcf-cvn3Cp4teIIHzQk-cVX4vDNQmuBgnU1bhvo_CvEOQEHe8RR6y7QZau3DV3vPRc7IiVZbP_i9K5ZKgCKK7_mEiEOiLXs7VLoknnT8WKHS4thQGe3E-OiNLjifeQ6qVQhg5pCw1l4tA3vYKe8aEQ4Hi3wt_nouSjaHLzWgdOYBuxXJIgv_mtRsX7JGVFztdHLTHZug0cWOnpVbt3MmXOqJLFUYJO-KhO5A.jpg"
       }
     },
     {
@@ -285,7 +327,7 @@
         "siteName": "Glass",
         "title": "How we made our CI 3x faster",
         "description": "A full build took six minutes. Now it takes 1 min 50 s, and a frontend change is checked in 50 seconds. We moved formatting, linting, type checking and tests onto Bun, and then fixed the things a faster runner could not.",
-        "imageUrl": "https://cdn4.telesco.pe/file/mid1BZodgPS6R8w0GZy8tUwdx8ttdjLs4F9XIxpvKPR4iKXu40KMn223PHz6doCBS40tgS2YCXOoHBUc_45VoV8K9dyDZa6aZ3hkbK2ehXnRJqtXRWTLK5rgm14gGpqDQm5mBUIbeAEVGfwuhDOUNUoq0BIDdOtMEOd_gIKUO-t0wk_955zsgBXWMD2LR2Abjn0a-ziznSkGGzsg-zszN89hHCYh8fKK2T37eSuTLGmgYFj7JuydORqo7Y40wDrFrynKy4dt4CUuPNT4jDe_eRvkASWZgU3L-8X9VMTpzDfScU4yCox3qesUvWrN-YRPaTt-qCayN3-kTgVYYUVjmQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/nlfvs_2LtMI6RBEvPmmk9BNaCS-JvdVvG4ciaI4X2L-0_sGB86Qz1ye1yvUhtHjYqhjKSEV2jyHA7bREcFzcMH_VuoMVbWrkz28OstiUqvx-fjOONVMo5BKoGwvLz6ABHwBzoGX2T3Bo_y1yEJIjfo_qPSg4WhzxuVPkzVcug6UrdN-YcALABKrt7qs1GCxgVCB5fp9XC8nYhw6rHqOmCV7XxKTdiTT8EwwrP3zLADz_GStFCFjpiVoBGkrVEtJ4RWtAMS4CXNgEYpd4q1tGrJh-cECuaoisw4hoIh8WBIPPVZogSuYUJo8MVUVsOB4M9SNkDbZe04zdyT7t85urZg.jpg"
       }
     },
     {
@@ -10140,7 +10182,7 @@
       "publishedAt": "2026-12-14T00:58:23.000Z",
       "replies": 0,
       "reposts": 0,
-      "likes": 1,
+      "likes": 2,
       "preview": {
         "targetUrl": "https://x.com/Nexuessy/status/2132059478371782772",
         "siteName": "X · @Nexuessy",
