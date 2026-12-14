@@ -35,7 +35,6 @@ export const offWork: OffWork[] = [
   { title: "投資", detail: "寫給自己的筆記：長期持有、複利，也研究 DeFi 收益" },
 ];
 
-/** A run of the hero brief; `unbroken` runs (names, amounts, counts with their unit) never wrap mid-run. */
 export type BriefRun = { text: string; unbroken: boolean };
 
 type ChipMark = { kind: "logo"; src: string } | { kind: "letter"; text: string };
