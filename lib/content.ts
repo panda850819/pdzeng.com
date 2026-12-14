@@ -10,15 +10,6 @@ export const published = [...writing]
   .filter((w) => !w.draft && !substackOriginals.has(w.slug))
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-export const bySlug = (slug: string) => published.find((w) => w.slug === slug);
-
-export const movedToSubstack = writing.flatMap((w) => {
-  const url = substackOriginals.get(w.slug);
-  return url ? [{ slug: w.slug, title: w.title, url }] : [];
-});
-
-export const movedBySlug = (slug: string) => movedToSubstack.find((w) => w.slug === slug);
-
 const publishedWork = [...work].filter((w) => !w.draft).sort((a, b) => a.order - b.order);
 
 export const workBySlug = (slug: string) => publishedWork.find((w) => w.slug === slug);

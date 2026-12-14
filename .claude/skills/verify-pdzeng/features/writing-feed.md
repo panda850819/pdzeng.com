@@ -7,7 +7,7 @@
 - `feed-list`: the default list view shows the newest 24 posts.
 - `feed-grid`: `格狀檢視` switches to cards, and `列表檢視` switches back.
 - `feed-view-persist`: the chosen view survives a reload (`localStorage["writing-view"]`).
-- `feed-more`: `載入更早的短貼` appends 24 more posts. It disappears once every post is shown.
+- `feed-more`: `載入更早的短貼` fetches the next static page `/writing/items/<n>.json` (24 posts each, emitted by `app/writing/items/[page]/route.ts`) and appends it. It disappears once every page is loaded. Only the first 24 posts are in the `/writing/` HTML and its RSC payload.
 - `feed-item`: each post links to its Telegram or X source.
 
 ## How to get to it (user POV)
@@ -25,13 +25,14 @@ Preconditions:
 - **List.** At `1280×900`, open `/writing/`. `getByRole("button", { name: "列表檢視" })` has `aria-pressed="true"`, and the last `main ul` has 24 `li`.
 - **Grid.** Click `getByRole("button", { name: "格狀檢視" })`. It becomes `aria-pressed="true"` and `localStorage["writing-view"]` is `"grid"`.
 - **Persist.** Reload. `格狀檢視` becomes pressed again.
-- **More.** Click `getByRole("button", { name: "載入更早的短貼" })`. There are now 48 items.
+- **More.** Click `getByRole("button", { name: "載入更早的短貼" })`. The page fetches `/writing/items/1.json` (200) and there are now 48 items, the 24 new ones linking to `https://t.me/…` or `https://x.com/…`.
 - **Back to list.** Click `列表檢視`. The stored view is `"list"`.
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/writing-feed.mjs`. It writes 5 PASS lines and the `list`, `grid` and `grid-after-reload` captures.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/writing-feed.mjs`. It writes 5 PASS lines and the `list`, `grid`, `grid-after-reload` and `grid-after-more` captures.
 
 ## Gotchas
 
 - Below 640px the view toggle is hidden (`hidden sm:flex`). Mobile users only get the list.
 - The saved view is applied in `useEffect`, so first paint is always the list. Wait for `aria-pressed="true"` on `格狀檢視`, not a fixed delay.
 - There is no on-page count. Don't assert a total. The number changes with every `sync:writing` commit.
+- `$P http /writing/items/1.json` prints `200`. Pages start at 1; page 0 is inlined in `/writing/`.
 - Post links open Telegram or X. Assert the `href` and never follow it.

@@ -2,7 +2,7 @@
 
 Personal site — home / about / projects / writing / cv / uses. Glass-liquid showcase shell, readable article pages, bilingual frame (English UI, Traditional Chinese content).
 
-**Stack**: Next 16 (App Router, `output: 'export'`) · Tailwind 4 · Motion · Velite · Bun · Cloudflare Workers Static Assets.
+**Stack**: Next 16 (App Router, `output: 'export'`) · Tailwind 4 · GSAP · Lenis · Velite · Bun · Cloudflare Workers Static Assets.
 
 ## Development
 
@@ -22,7 +22,7 @@ Bun is the package manager and script runner everywhere — local and CI. Do not
 `/writing/` is 隨口說: short posts only. Notes come from `@pdzeng_talk`, and
 top-level public X posts authored by `@pdzeng` are archived without replies
 or retweets. Substack essays are listed on `/substack/` (文章) instead. Legacy
-Markdown posts remain reachable on-site but do not appear in either index.
+Markdown posts have no on-site page and do not appear in either index.
 Grid and list views render source-native previews from Telegram link metadata
 or message media, and X media or quoted-post context.
 Telegram keeps authored notes separate from linked content; X keeps media,
@@ -41,7 +41,7 @@ exits 0. A Substack or Telegram failure still fails the run. Pass `--require-x`
 
 Production scheduling is managed outside this repository: the host runs `bun run publish:writing` every 30 minutes from the canonical `main` checkout and pushes only `content/writing-sources.json` when it changed (steps in `scripts/publish-writing.ts`). GitHub Actions builds and deploys after the push; the host does not build the site because that can exhaust its shared memory.
 
-Legacy posts live in `content/writing/*.md` (schema in `velite.config.ts`, `draft: true` hides a post). They stay reachable at `/writing/<slug>/`; never rename a published slug (breaks links and the 301 map).
+Legacy posts live in `content/writing/*.md` (schema in `velite.config.ts`). Every one is either `draft: true` or listed in `lib/substack-originals.json`, so the site builds no `/writing/<slug>/` page: the site Worker 301s Substack originals and sends other old slugs to the redirect map or `/substack/` (`tests/e2e-writing.test.js` fails if a legacy post becomes publishable, since it would need an article route again). Never rename a slug (breaks the 301 map).
 
 Projects live in `content/projects/*.md` (frontmatter only: title, description, url, featured, techs) — these are the curated "Featured" cards.
 

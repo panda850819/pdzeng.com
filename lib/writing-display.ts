@@ -1,15 +1,17 @@
 import type { UnifiedWritingItem } from "@/lib/writing";
 
+type DisplayItem = Pick<UnifiedWritingItem, "title" | "description" | "source" | "preview">;
+
 export const formatDate = (value: string) => value.slice(0, 10);
 
-export const telegramNote = (item: UnifiedWritingItem) =>
+export const telegramNote = (item: DisplayItem) =>
   (item.description || item.title)
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/🔗/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
-export const splitXCopy = (item: UnifiedWritingItem) => {
+export const splitXCopy = (item: DisplayItem) => {
   const text = (item.description || item.title).trim();
   if (text.length <= 96) return { headline: text, body: "" };
   const firstParagraphEnd = text.indexOf("\n\n");
@@ -32,7 +34,7 @@ export const splitXCopy = (item: UnifiedWritingItem) => {
   };
 };
 
-export const writingHeadline = (item: UnifiedWritingItem) => {
+export const writingHeadline = (item: DisplayItem) => {
   if (item.source === "telegram") {
     return telegramNote(item) || item.preview?.title || item.preview?.description || item.title;
   }

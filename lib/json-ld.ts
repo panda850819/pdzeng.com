@@ -10,8 +10,6 @@ type JsonLd = Record<string, unknown>;
 
 const CONTEXT = "https://schema.org";
 
-const authorRef = { "@type": "Person", "@id": PERSON_ID, name: PERSON_NAME } as const;
-
 export const personJsonLd: JsonLd = {
   "@context": CONTEXT,
   "@type": "Person",
@@ -36,21 +34,6 @@ export function aboutPersonJsonLd(cases: CaseInput[]): JsonLd {
       about: { "@type": "Organization", name: c.company },
       description: `${c.role}, ${c.period}`,
     })),
-  };
-}
-
-type PostInput = { title: string; description: string; permalink: string; publishedAt: string; locale: string };
-
-export function blogPostingJsonLd(post: PostInput): JsonLd {
-  return {
-    "@context": CONTEXT,
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    url: `${SITE_URL}${post.permalink}`,
-    datePublished: post.publishedAt,
-    inLanguage: post.locale,
-    author: authorRef,
   };
 }
 
