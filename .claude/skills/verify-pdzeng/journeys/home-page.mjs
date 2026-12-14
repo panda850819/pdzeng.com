@@ -1,6 +1,6 @@
 import { inflateSync } from "node:zlib";
 import { companyUrl } from "../../../../lib/companies.ts";
-import { jobs } from "../../../../lib/home-data.ts";
+import { heroLines, jobs } from "../../../../lib/home-data.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
 const GA_ID = "G-ZV83MTE5NJ";
@@ -161,6 +161,97 @@ for (const scheme of ["light", "dark"]) {
       expect(scripts === 2 && hits.length === 2, `scripts ${scripts} hits ${hits}`);
       return { url: page.url(), scripts, hits };
     });
+  } finally {
+    await done();
+  }
+}
+
+const HERO_BRIEF = heroLines.flat().find((p) => p.kind === "brief").text;
+
+const heroBrief = (page) =>
+  page.evaluate(() => {
+    const brief = document.querySelector(".hero p.brief");
+    const h1 = document.querySelector(".hero h1").getBoundingClientRect();
+    const next = document.querySelector(".hero p.stmt").getBoundingClientRect();
+    const box = brief.getBoundingClientRect();
+    const style = getComputedStyle(brief);
+    const hero = document.querySelector(".hero").getBoundingClientRect();
+    const split = document.querySelector(".split").getBoundingClientRect();
+    return {
+      text: brief.textContent,
+      visible: brief.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+      fontSize: style.fontSize,
+      h1FontSize: getComputedStyle(document.querySelector(".hero h1")).fontSize,
+      width: Math.round(box.width),
+      left: Math.round(box.left),
+      right: Math.round(box.right),
+      viewport: innerWidth,
+      pageScrollWidth: document.documentElement.scrollWidth,
+      gapAfterH1: Math.round(box.top - h1.bottom),
+      gapBeforeNextLine: Math.round(next.top - box.bottom),
+      gapHeroToSplit: Math.round(split.top - hero.bottom),
+    };
+  });
+
+const checkBrief = (r) => {
+  expect(r.text === HERO_BRIEF, `text ${r.text}`);
+  expect(r.visible, "brief not visible");
+  expect(parseFloat(r.fontSize) < parseFloat(r.h1FontSize), `brief ${r.fontSize} vs h1 ${r.h1FontSize}`);
+  expect(r.left >= 0 && r.right <= r.viewport && r.pageScrollWidth <= r.viewport, `overflow ${JSON.stringify(r)}`);
+  expect(r.gapAfterH1 > 0 && r.gapBeforeNextLine > 0 && r.gapHeroToSplit >= 0, `gaps ${JSON.stringify(r)}`);
+  return r;
+};
+
+for (const [label, viewport] of [["desktop", { width: 1280, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
+  for (const scheme of ["light", "dark"]) {
+    const name = `home-hero-brief-${label}-${scheme}`;
+    const { page, step, capture, done } = await open(name, { viewport, colorScheme: scheme });
+    try {
+      await step(`${viewport.width}px ${scheme}: hero brief sits between the h1 and 待過, smaller, inside the viewport`, async () => {
+        await page.goto("/");
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(800);
+        return checkBrief(await heroBrief(page));
+      });
+      await capture(`01-home-${label}-${scheme}`);
+      await page.locator(".hero").screenshot({ path: `${process.env.PDZ_EVIDENCE}/${name}/02-hero-${label}-${scheme}.png` });
+    } finally {
+      await done();
+    }
+  }
+}
+
+{
+  const { page, step, capture, done } = await open("home-hero-brief-intro", { skipIntro: false });
+  try {
+    await step("first visit: terminal intro plays, then the hero brief shows", async () => {
+      await page.goto("/");
+      await page.locator("[data-terminal-intro]").waitFor({ state: "visible" });
+      await page.locator("[data-terminal-intro]").waitFor({ state: "detached", timeout: 15000 });
+      await page.waitForTimeout(300);
+      const seen = await page.evaluate(() => localStorage.getItem("pdzeng:terminal-intro"));
+      expect(seen === "1", `intro flag ${seen}`);
+      return { seen, ...checkBrief(await heroBrief(page)) };
+    });
+    await capture("01-home-after-intro");
+  } finally {
+    await done();
+  }
+}
+
+{
+  const { page, step, capture, done } = await open("home-hero-brief-reduced", { skipIntro: false });
+  try {
+    await step("reduced motion, first visit: no intro, hero brief visible at once", async () => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/");
+      const r = checkBrief(await heroBrief(page));
+      await page.waitForTimeout(600);
+      const intro = await page.locator("[data-terminal-intro]").count();
+      expect(intro === 0, `intro nodes ${intro}`);
+      return { intro, ...r };
+    });
+    await capture("01-home-reduced");
   } finally {
     await done();
   }

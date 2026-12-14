@@ -39,6 +39,7 @@ type ChipMark = { kind: "logo"; src: string } | { kind: "letter"; text: string }
 
 export type HeroPart =
   | { kind: "lead"; text: string }
+  | { kind: "brief"; text: string }
   | { kind: "key"; text: string; href?: string }
   | { kind: "chip"; label: string; href: string; mark: ChipMark };
 
@@ -57,6 +58,12 @@ const projectChip = (title: string): HeroPart => {
 
 export const heroLines: HeroPart[][] = [
   [{ kind: "key", text: "Panda Zeng，用 AI 幫公司成長的 Operator。" }],
+  [
+    {
+      kind: "brief",
+      text: "在新創從零建營運與人資：在 TONX 把團隊從 10 人帶到 50 人，負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週；在 Yei Finance 帶 2 位成員用 AI 跑月結和招募，月結從預計 2 週縮到 3–5 天。",
+    },
+  ],
   [{ kind: "lead", text: "待過" }, jobChip("TONX"), jobChip("Yei Finance"), jobChip("WOO Network")],
   [
     { kind: "lead", text: "平常寫" },

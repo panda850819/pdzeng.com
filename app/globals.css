@@ -760,6 +760,15 @@ p {
   text-wrap: balance;
   word-break: keep-all;
 }
+/* supporting paragraph under the h1: body size and a readable measure, quieter than the statement lines */
+.hero .brief {
+  max-width: 34em;
+  margin: 14px auto 22px;
+  font-size: clamp(15px, 0.3vw + 13.5px, 17px);
+  line-height: 1.85;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
 .hero .key {
   color: var(--fg);
 }
