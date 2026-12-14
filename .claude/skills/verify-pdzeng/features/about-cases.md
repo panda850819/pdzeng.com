@@ -7,6 +7,7 @@
 - `cases-anchors`: `#cases`, `#tonx-ops-from-zero` and `#yei-ops-with-ai` exist, and opening `/about/#<slug>` scrolls that case's title into view.
 - `cases-text`: each case shows its whole case file. The text comes from velite's Work collection, so editing `content/work/<slug>.md` changes the page.
 - `cases-links`: tonx.ai and kton.io under TONX, yei.finance under Yei, each opening in a new tab.
+- `career-links`: the 經歷 column next to the cases links each company to `companyUrl()` from `lib/companies.ts` in a new tab (FDC and YuStar stay plain `span.about-co`), and the intro's WalkinCat link points at the same site.
 - `cases-plain`: no borders on the section, cases or links, in light and dark.
 
 ## How to get to it (user POV)
@@ -23,9 +24,10 @@ Preconditions:
 - **Anchor.** Open `/about/#yei-ops-with-ai`. The heading `getByRole("heading", { level: 3, name: /先自己想清楚/ })` sits below the 76px fixed header (`scroll-margin-top: 6.5rem` on `.about-cases` and `.about-case`) and inside the viewport.
 - **Text.** Read `#tonx-ops-from-zero` and `#yei-ops-with-ai` `innerText`. They contain every non-empty line of the case file body (headings without `##`), plus the frontmatter title, summary, company, role and period.
 - **Links.** `getByRole("link", { name: "tonx.ai" })`, `kton.io` and `yei.finance` have `target="_blank"`.
+- **Career links.** `section[aria-labelledby="about-career"] a.about-co` hrefs equal `companyUrl(name)`; the plain `span.about-co` names equal the `jobs` without a URL.
 - **Plain.** The computed `border-*-width` of `#cases`, each `article.about-case` and its children is `0px`.
 - **Theme.** Click `getByRole("button", { name: "切換亮暗主題" })` and capture the section again in light.
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/about-cases.mjs`. It writes 7 PASS lines, `01-cases-dark`, `02-cases-light` and `03-cases-mobile` (`.png` and `.aria.txt`), and an empty `console-errors.txt`.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/about-cases.mjs`. It writes 8 PASS lines, `01-cases-dark`, `02-cases-light` and `03-cases-mobile` (`.png` and `.aria.txt`), and an empty `console-errors.txt`.
 
 ## Gotchas
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { aboutFacts } from "@/lib/about-data";
+import { companyUrl } from "@/lib/companies";
 import { jobs } from "@/lib/home-data";
 import { aboutCases } from "@/lib/content";
 import { aboutPersonJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
@@ -34,7 +35,7 @@ export default function AboutPage() {
             我是資管出身，第一份工作是全端工程師，幫人力仲介公司做系統，讓上傳資料、下載資料到追蹤媒合狀態，都能在網頁上完成。
           </p>
           <p>
-            碩士念到一半，我決定不把時間花在論文上，回北部學區塊鏈，一邊經營社群一邊投資。2018 年進入 Web3，之後一直待在這個產業；2020 年也和朋友一起創立了 <a href="https://www.instagram.com/walkincat2020/" target="_blank" rel="noreferrer">WalkinCat</a>，寫 AI、生產力與 Web3，目前暫停中。
+            碩士念到一半，我決定不把時間花在論文上，回北部學區塊鏈，一邊經營社群一邊投資。2018 年進入 Web3，之後一直待在這個產業；2020 年也和朋友一起創立了 <a href={companyUrl("WalkinCat")} target="_blank" rel="noreferrer">WalkinCat</a>，寫 AI、生產力與 Web3，目前暫停中。
           </p>
 
           <h2 className="about-h3">一路做營運</h2>

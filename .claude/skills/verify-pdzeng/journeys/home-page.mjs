@@ -1,4 +1,6 @@
 import { inflateSync } from "node:zlib";
+import { companyUrl } from "../../../../lib/companies.ts";
+import { jobs } from "../../../../lib/home-data.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
 const GA_ID = "G-ZV83MTE5NJ";
@@ -135,6 +137,16 @@ for (const scheme of ["light", "dark"]) {
       return rings;
     });
     await page.locator(".hero").screenshot({ path: `${process.env.PDZ_EVIDENCE}/home-page-${scheme}/02-hero-${scheme}.png` });
+
+    await step("hero chips and 工作 list link each company to its site", async () => {
+      const read = (sel) => page.locator(sel).evaluateAll((els) => els.map((a) => ({ name: a.textContent.replace("↗", "").trim(), href: a.getAttribute("href"), target: a.target })));
+      const chips = await read(".hero a.chip");
+      const work = await read(".jobs a.co");
+      for (const l of [...chips.filter((c) => companyUrl(c.name)), ...work]) expect(l.href === companyUrl(l.name) && l.target === "_blank", JSON.stringify(l));
+      const plain = jobs.filter((j) => !companyUrl(j.company)).map((j) => j.company);
+      expect(work.length === jobs.length - plain.length, `work links ${JSON.stringify(work)}`);
+      return { chips: chips.map((c) => `${c.name} → ${c.href}`), work: [...new Set(work.map((l) => `${l.name} → ${l.href}`))], plain };
+    });
 
     await step("GA4 and Cloudflare beacon each requested once (stubbed, nothing sent out)", async () => {
       const attrs = await page.evaluate(() => ({

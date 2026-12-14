@@ -47,7 +47,7 @@ Projects live in `content/projects/*.md` (frontmatter only: title, description, 
 
 The "Open source activity" list on /projects is auto-synced: `.github/workflows/sync-github.yml` runs daily (01:00 Taipei), regenerates `content/github-repos.json` via `scripts/sync-github.ts`, and commits only when something changed — the commit triggers a redeploy. Repos already covered by a Featured card (matched by URL), forks, and archived repos are excluded. Manual refresh: `bun scripts/sync-github.ts` or trigger the workflow from the Actions tab.
 
-CV data is maintained in `lib/cv-data.ts`. The older [personal-cv](https://github.com/panda850819/personal-cv) repo is historical and should not be synced into this site without re-verifying its facts.
+CV data is maintained in `lib/cv-data.ts`. Company sites (CV, home, /about/) live only in `lib/companies.ts`. The older [personal-cv](https://github.com/panda850819/personal-cv) repo is historical and should not be synced into this site without re-verifying its facts.
 
 `docs/redirect-map.json` maps old Astro blog URLs to new ones and is consumed by the domain-cutover worker.
 

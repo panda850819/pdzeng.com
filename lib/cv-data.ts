@@ -1,7 +1,9 @@
+import type { CompanyName } from "@/lib/companies";
+
 export type CvLang = "en" | "zh";
 
 type Role = {
-  company: string;
+  company: CompanyName;
   role: string;
   period: string;
   location: string;

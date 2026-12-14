@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { companyUrl } from "../lib/companies.ts";
 import { OG_TAGLINE } from "../lib/site-meta.ts";
 import sources from "../content/writing-sources.json";
 
@@ -37,7 +38,7 @@ describe("static export of the home page", () => {
     expect(textOf(hero)).toContain("Panda Zeng，用 AI 幫公司成長的 Operator。");
     expect(textOf(hero)).toContain("待過TONXYei FinanceWOO Network");
     expect(textOf(hero)).toContain("平常寫隨口說和Substack，也做過開源Murmur");
-    for (const href of ["https://tonx.ai/", "http://yei.finance/", "https://woo.org/", "https://github.com/panda850819/murmur", "/writing/", "/substack/"]) {
+    for (const href of [...["TONX", "Yei Finance", "WOO Network"].map(companyUrl), "https://github.com/panda850819/murmur", "/writing/", "/substack/"]) {
       expect(hero).toContain(`href="${href}"`);
     }
     expect(hero.indexOf('class="stats"')).toBeGreaterThan(hero.indexOf("Murmur"));

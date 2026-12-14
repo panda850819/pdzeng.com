@@ -1,5 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { companyUrl } from "../../../../lib/companies.ts";
+import { jobs } from "../../../../lib/home-data.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
 const REPO = join(import.meta.dir, "../../../..");
@@ -54,6 +56,16 @@ try {
       expect(links[name] === `https://${name} _blank`, `${name}: ${links[name]}`);
     }
     return links;
+  });
+  await step("經歷 links each company to its site; FDC and YuStar stay plain text", async () => {
+    const career = page.locator('section[aria-labelledby="about-career"]');
+    const links = await career.locator("a.about-co").evaluateAll((els) => els.map((a) => ({ name: a.textContent.trim(), href: a.getAttribute("href"), target: a.target })));
+    for (const l of links) expect(l.href === companyUrl(l.name) && l.target === "_blank", JSON.stringify(l));
+    const plain = await career.locator("span.about-co").allTextContents();
+    expect(JSON.stringify(plain) === JSON.stringify(jobs.filter((j) => !companyUrl(j.company)).map((j) => j.company)), `plain ${plain}`);
+    const intro = await page.getByRole("link", { name: "WalkinCat", exact: true }).first().getAttribute("href");
+    expect(intro === companyUrl("WalkinCat"), `intro WalkinCat ${intro}`);
+    return { linked: [...new Set(links.map((l) => `${l.name} → ${l.href}`))], plain, introWalkinCat: intro };
   });
   await step("no borders anywhere in the section (dark)", async () => {
     const bordered = await page.evaluate(() =>

@@ -1456,14 +1456,17 @@ p {
   font-weight: 500;
   line-height: 1.4;
 }
-a.about-co {
+a.about-co,
+a.cv-co {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
   text-decoration-color: transparent;
 }
 a.about-co:hover,
-a.about-co:focus-visible {
+a.about-co:focus-visible,
+a.cv-co:hover,
+a.cv-co:focus-visible {
   text-decoration-color: currentColor;
 }
 .about-role {
