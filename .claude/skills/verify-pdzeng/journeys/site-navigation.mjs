@@ -79,3 +79,33 @@ const LINKS = [["隨口說", "/writing/"], ["文章", "/substack/"], ["專案", 
     await done();
   }
 }
+
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  const { page, step, done } = await open(`site-navigation/page-enter-${reducedMotion}`);
+  const enter = () =>
+    page.evaluate(() => {
+      const el = document.querySelector(".page-enter");
+      const style = getComputedStyle(el);
+      return { animation: style.animationName, duration: style.animationDuration, transform: style.transform, running: el.getAnimations().length };
+    });
+  try {
+    await page.emulateMedia({ reducedMotion });
+    await step(`prefers-reduced-motion: ${reducedMotion}, direct load /`, async () => {
+      await page.goto("/");
+      const r = await enter();
+      if (reducedMotion === "reduce") expect(r.animation === "none" && r.running === 0 && r.transform === "none", JSON.stringify(r));
+      else expect(r.animation === "page-enter" && r.duration === "0.4s", JSON.stringify(r));
+      return r;
+    });
+    await step(`prefers-reduced-motion: ${reducedMotion}, client navigation to /about/`, async () => {
+      await page.getByRole("navigation", { name: "主選單" }).getByRole("link", { name: "關於" }).click();
+      await page.waitForURL("**/about/");
+      const r = await enter();
+      if (reducedMotion === "reduce") expect(r.animation === "none" && r.running === 0 && r.transform === "none", JSON.stringify(r));
+      else expect(r.animation === "page-enter", JSON.stringify(r));
+      return r;
+    });
+  } finally {
+    await done();
+  }
+}

@@ -10,6 +10,7 @@ Every page has a header with the name lockup (link home), six section links (隨
 - `nav-mobile-open`: `開啟選單` opens the `選單` sheet with focus on the first page link.
 - `nav-mobile-trap`: Tab and Shift+Tab stay inside the open sheet.
 - `nav-mobile-close`: Esc closes the sheet and returns focus to the menu button. Choosing a link also closes it.
+- `page-enter`: `app/template.tsx` wraps every page in `.page-enter`, a CSS keyframe (`app/globals.css`) that slides the page up 12px over 0.4s on each load and client navigation. Under `prefers-reduced-motion: reduce` it has `animation: none`.
 
 ## How to get to it (user POV)
 
@@ -30,12 +31,13 @@ Preconditions:
 - **Trap.** Press Tab once per focusable item in the sheet (11 today). Focus is still inside `#mnav`.
 - **Esc.** Press `Escape`. The dialog hides and focus is on `開啟選單`.
 - **Mobile link.** Reopen the sheet and click `履歷` inside the dialog. The URL ends in `/cv/` and the sheet is hidden.
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/site-navigation.mjs`. It writes `site-navigation/desktop/` (9 PASS, `desktop-current`) and `site-navigation/mobile/` (5 PASS, `mobile-open`, `mobile-closed`).
+- **Page enter.** With `page.emulateMedia({ reducedMotion })`, open `/` and then click `關於`. With `no-preference`, `.page-enter` has `animation-name: page-enter` (0.4s). With `reduce`, it has `animation-name: none`, no running animations and `transform: none`.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/site-navigation.mjs`. It writes `site-navigation/desktop/` (9 PASS, `desktop-current`), `site-navigation/mobile/` (5 PASS, `mobile-open`, `mobile-closed`), and `site-navigation/page-enter-no-preference/` and `site-navigation/page-enter-reduce/` (2 PASS each).
 
 ## Gotchas
 
 - Under 640px the desktop nav is `display:none`, and `getByRole` skips hidden elements. Scope mobile clicks to the dialog.
 - The menu button is `<a href="#mnav" role="button">`. It is a button by role, not by tag.
-- Page transitions animate through `app/template.tsx`. Wait for the URL, not a fixed delay.
+- Page transitions animate through `app/template.tsx` (CSS only). Wait for the URL, not a fixed delay.
 - `/work/` is no longer in the nav. It redirects to `/about/` (see legacy-redirects).
 - The footer has its own, shorter link list. It is not covered here.
