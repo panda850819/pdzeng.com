@@ -20,11 +20,10 @@ env:
 jobs:
   build:
     if: github.event_name == 'pull_request'
-    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","lab","public-isolated"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      # next build needs Node >= 20.9; the lab host ships Node 18.
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
