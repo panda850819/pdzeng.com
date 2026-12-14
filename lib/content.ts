@@ -10,11 +10,15 @@ export const published = [...writing]
   .filter((w) => !w.draft && !substackOriginals.has(w.slug))
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-const publishedWork = [...work].filter((w) => !w.draft).sort((a, b) => a.order - b.order);
+const publishedWork = (locale: "zh-TW" | "en") =>
+  [...work].filter((w) => !w.draft && w.locale === locale).sort((a, b) => a.order - b.order);
 
-export const workBySlug = (slug: string) => publishedWork.find((w) => w.slug === slug);
+export const workBySlug = (slug: string) => publishedWork("zh-TW").find((w) => w.slug === slug);
 
 const shiftHeadings = (html: string, by: number) =>
   html.replace(/<(\/?)h([1-6])\b/g, (_, close: string, level: string) => `<${close}h${Math.min(Number(level) + by, 6)}`);
 
-export const aboutCases = publishedWork.map((w) => ({ ...w, content: shiftHeadings(w.content, 2) }));
+const casesOf = (locale: "zh-TW" | "en") => publishedWork(locale).map((w) => ({ ...w, content: shiftHeadings(w.content, 2) }));
+
+export const aboutCases = casesOf("zh-TW");
+export const aboutCasesEn = casesOf("en");

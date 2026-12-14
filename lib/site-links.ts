@@ -1,14 +1,33 @@
-export const pages = [
-  { href: "/writing/", label: "隨口說" },
-  { href: "/substack/", label: "文章" },
-  { href: "https://news.pdzeng.com/", label: "新聞" },
-  { href: "/projects/", label: "專案" },
-  { href: "/uses/", label: "工具" },
-  { href: "/about/", label: "關於" },
-] as const;
+import { localize, type Locale } from "@/lib/i18n";
 
-// Header nav only; the footer keeps the shorter page list
-export const navPages = [...pages, { href: "/cv/", label: "履歷" }] as const;
+export type NavItem = { key: string; href: string; label: string; external?: boolean; current?: readonly string[] };
+
+const LABELS = {
+  zh: { home: "首頁", writing: "寫作", projects: "專案", about: "關於", news: "新聞", uses: "工具", cv: "履歷" },
+  en: { home: "Home", writing: "Writing", projects: "Projects", about: "About", news: "News", uses: "Uses", cv: "CV" },
+} as const;
+
+const NEWS = "https://news.pdzeng.com/";
+
+export const navPages = (locale: Locale): NavItem[] => {
+  const l = LABELS[locale];
+  return [
+    { key: "writing", href: localize("/substack/", locale), label: l.writing, current: ["/substack/", "/writing/"] },
+    { key: "projects", href: localize("/projects/", locale), label: l.projects, current: ["/projects/"] },
+    { key: "about", href: localize("/about/", locale), label: l.about, current: ["/about/", "/cv/"] },
+    { key: "news", href: NEWS, label: l.news, external: true },
+  ];
+};
+
+export const footerPages = (locale: Locale): NavItem[] => {
+  const l = LABELS[locale];
+  return [
+    { key: "home", href: localize("/", locale), label: l.home },
+    ...navPages(locale),
+    { key: "uses", href: localize("/uses/", locale), label: l.uses },
+    { key: "cv", href: localize("/cv/", locale), label: l.cv },
+  ];
+};
 
 export const socials = [
   { href: "https://x.com/pdzeng", label: "X" },
@@ -16,5 +35,4 @@ export const socials = [
   { href: "https://t.me/pdzeng", label: "Telegram" },
 ] as const;
 
-export const contactHref = "https://t.me/pdzeng";
 export const meetingHref = "https://calendly.com/pdzeng/meetings";

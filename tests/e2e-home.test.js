@@ -22,8 +22,10 @@ const DROPPED_CTA = "缺個會" + "打雜的嗎？來聊聊";
 const jsonLdOf = (html) =>
   [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
+const SR_ONLY = /<span class="sr-only">[^<]*<\/span>/g;
+const NEW_TAB_NOTE = '<span class="sr-only">（開新分頁）</span>';
 // The exported HTML of <main>, so header and footer links don't leak into home assertions
-const mainOf = (html) => html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
+const mainOf = (html) => html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>")).replace(SR_ONLY, "");
 const textOf = (html) =>
   html
     .replace(/<script[\s\S]*?<\/script>/g, "")
@@ -39,7 +41,7 @@ describe("static export of the home page", () => {
     const hero = main.slice(main.indexOf('<section class="hero"'), main.indexOf("</section>"));
     expect(textOf(hero)).toContain("Panda Zeng，用 AI 幫公司成長的 Operator。");
     expect(textOf(hero)).toContain("待過TONXYei FinanceWOO Network");
-    expect(textOf(hero)).toContain("平常寫隨口說和Substack，也做過開源Murmur");
+    expect(textOf(hero)).toContain("平常寫Substack和隨口說，也做過開源Murmur");
     for (const href of [...["TONX", "Yei Finance", "WOO Network"].map(companyUrl), "https://github.com/panda850819/murmur", "/writing/", "/substack/"]) {
       expect(hero).toContain(`href="${href}"`);
     }
@@ -47,7 +49,7 @@ describe("static export of the home page", () => {
     expect(textOf(main)).not.toContain("Operations Manager");
     expect(main).not.toContain("hero-role");
     expect(main).not.toContain('class="now"');
-    expect(main).not.toContain("<svg");
+    expect(hero).not.toContain("<svg");
   });
 
   test("the hero has no supporting paragraph under the h1", () => {
@@ -63,14 +65,14 @@ describe("static export of the home page", () => {
     expect(stats).toContain("Web3 2018 至今");
   });
 
-  test("the writing section lists the newest 3 Substack essays and newest 4 short posts, newest first", () => {
+  test("the writing section lists the newest 3 Substack essays first, then the newest 3 short posts", () => {
     const writing = main.slice(main.indexOf('aria-labelledby="h-writing"'));
     const newest = (items, n) => [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, n).map((item) => item.url);
     const linksIn = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
     const essays = writing.slice(writing.indexOf('class="essays"'), writing.indexOf('class="posts"'));
     const posts = writing.slice(writing.indexOf('class="posts"'));
     expect(linksIn(essays)).toEqual(["/substack/", ...newest(sources.substack, 3)]);
-    expect(linksIn(posts)).toEqual(["/writing/", ...newest([...sources.telegram, ...sources.x], 4)]);
+    expect(linksIn(posts)).toEqual(["/writing/", ...newest([...sources.telegram, ...sources.x], 3)]);
     expect(textOf(essays)).toContain("全部 →");
     expect(textOf(posts)).toContain("全部 →");
   });
@@ -111,7 +113,7 @@ describe("static export of the home page", () => {
   });
 
   test("the job chips show self-hosted company logos and the Murmur chip keeps its letter", () => {
-    const chips = [...main.matchAll(/<a class="chip"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
+    const chips = [...main.matchAll(/<a [^>]*class="chip"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
     const logoOf = (label) => chips.find((chip) => chip.endsWith(label))?.match(/<img [^>]*src="([^"]+)"/)?.[1];
     expect(logoOf("TONX")).toBe("/logos/tonx.png");
     expect(logoOf("Yei Finance")).toBe("/logos/yei-finance.png");
@@ -155,36 +157,48 @@ describe("heading outline on every exported page", () => {
 });
 
 describe("every page shares the new header and footer", () => {
-  const pages = ["index.html", "now/index.html", "about/index.html", "writing/index.html", "substack/index.html", "cv/index.html"];
+  const pages = ["index.html", "now/index.html", "about/index.html", "writing/index.html", "substack/index.html", "cv/index.html", "uses/index.html", "projects/index.html"];
+  const headerOf = (html) => html.slice(html.indexOf('<header class="site-header"'), html.indexOf("</header>"));
+  const footerOf = (html) => html.slice(html.indexOf('<footer class="foot"'), html.indexOf("</footer>"));
+  const navLinks = (fragment) => [...fragment.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => `${m[2]} ${m[1]}`);
 
   for (const rel of pages) {
     test(rel, () => {
       const html = read(rel);
-      // header
+      const header = headerOf(html);
+      const topnav = header.slice(header.indexOf('aria-label="主選單"'), header.indexOf("</nav>"));
       expect(html).toContain('class="lockup"');
-      expect(html).toContain('aria-label="主選單"');
-      for (const href of ["/writing/", "/substack/", "/uses/", "/about/", "/cv/"]) expect(html).toContain(`href="${href}"`);
-      expect(html.match(/href="\/cv\/"[^>]*>履歷<\/a>/g)?.length).toBe(2);
+      expect(navLinks(topnav)).toEqual(["寫作 /substack/", "專案 /projects/", "關於 /about/", "新聞 https://news.pdzeng.com/"]);
+      expect(topnav).toMatch(/href="https:\/\/news\.pdzeng\.com\/" target="_blank" rel="noreferrer">新聞<svg class="icon ext" viewBox="0 0 24 24" aria-hidden="true">.*?<\/svg><span class="sr-only">（開新分頁）<\/span>/);
+      expect(header).not.toContain('href="/uses/"');
+      expect(header).not.toContain('href="/cv/"');
       expect(html).toContain('id="mnav"');
       expect(html).toContain('class="theme-btn"');
+      expect(header).toMatch(/<a class="lang-btn" hrefLang="en" href="\/en\/[^"]*"|<a class="lang-btn" href="\/en\/[^"]*" hrefLang="en"/);
       // the site is zh-Hant first; the menu closes with a real button, not href="#"
       expect(html).toContain('<html lang="zh-Hant"');
       expect(html).toContain('<button type="button" class="close" aria-label="關閉選單">');
       expect(html).not.toContain('class="close" href="#"');
-      // footer
-      expect(html).toContain('<footer class="foot"');
-      expect(html).toContain('clip-path="url(#sig-foot)"');
-      const fcta = html.slice(html.indexOf('class="fcta"'), html.indexOf('class="fcols"'));
-      expect(html).toContain('<section class="fcta" aria-label="預約聊聊">');
-      expect(fcta).not.toContain("fcta-title");
-      expect(fcta).not.toContain("<h2");
-      expect(fcta).toMatch(/<a class="cta" href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>歡迎聊聊<svg/);
-      expect(fcta).not.toContain('class="fcta-note"');
-      expect(fcta.replace(/<[^>]*>/g, "")).not.toContain("calendly.com/pdzeng/meetings");
-      expect(fcta).not.toContain("聯絡我合作");
-      expect(html).toMatch(/<a class="cta" href="https:\/\/t\.me\/pdzeng"[^>]*>聯絡我合作<svg/);
+      const ctas = [...html.matchAll(/<a href="([^"]+)" target="_blank" rel="noreferrer" class="cta">([^<]+)<svg class="icon ext"/g)].map((m) => `${m[2]} ${m[1]}`);
+      expect(new Set(ctas)).toEqual(new Set(["預約聊聊 https://calendly.com/pdzeng/meetings"]));
+      expect(ctas.length).toBe(3);
+      expect(html).not.toContain("聯絡我合作");
+      expect(html).not.toContain("歡迎聊聊");
       expect(html).not.toContain(DROPPED_CTA);
-      expect(html.slice(html.indexOf('class="fcols"'), html.indexOf("</footer>"))).not.toContain('href="/cv/"');
+      const footer = footerOf(html);
+      expect(footer).toContain('clip-path="url(#sig-foot)"');
+      expect(footer).toContain('<section class="fcta" aria-label="預約聊聊">');
+      expect(footer).not.toMatch(/<h[1-6]\b/);
+      const fpages = footer.slice(footer.indexOf('class="fcols"'), footer.indexOf("</ul>", footer.indexOf('class="fcols"')));
+      expect(navLinks(fpages)).toEqual([
+        "首頁 /",
+        "寫作 /substack/",
+        "專案 /projects/",
+        "關於 /about/",
+        "新聞 https://news.pdzeng.com/",
+        "工具 /uses/",
+        "履歷 /cv/",
+      ]);
       for (const gone of ["工作、合作，或只是想聊聊，都歡迎。", "Ops Builder"]) expect(html).not.toContain(gone);
       for (const href of ["https://x.com/pdzeng", "https://www.linkedin.com/in/pdzeng/", "https://t.me/pdzeng", "/rss.xml", "https://pdzeng.substack.com/subscribe"]) {
         expect(html).toContain(`href="${href}"`);
@@ -192,10 +206,24 @@ describe("every page shares the new header and footer", () => {
     });
   }
 
-  test("the current page is marked in the header", () => {
-    expect(read("uses/index.html")).toMatch(/aria-current="page" href="\/uses\/"|href="\/uses\/" aria-current="page"/);
-    expect(read("about/index.html")).toMatch(/aria-current="page" href="\/about\/"|href="\/about\/" aria-current="page"/);
-    expect(read("cv/index.html")).toMatch(/aria-current="page" href="\/cv\/"|href="\/cv\/" aria-current="page"/);
+  test("every link that opens a new tab says so to screen readers", () => {
+    for (const rel of [...pages, "en/index.html", "en/about/index.html"]) {
+      const html = read(rel);
+      const body = html.slice(html.indexOf("<body"));
+      const anchors = [...body.matchAll(/<a [^>]*target="_blank"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
+      expect(anchors.length).toBeGreaterThan(5);
+      const note = rel.startsWith("en/") ? '<span class="sr-only"> (opens in new tab)</span>' : NEW_TAB_NOTE;
+      expect(anchors.filter((inner) => !inner.includes(note))).toEqual([]);
+    }
+  });
+
+  test("the current page is marked in the header; 寫作 stays current on both tabs and 關於 on the CV", () => {
+    const current = (rel) => [...headerOf(read(rel)).matchAll(/<a [^>]*aria-current="page"[^>]*>([^<]+)/g)].map((m) => m[1]);
+    expect(current("substack/index.html")).toEqual(["寫作", "寫作"]);
+    expect(current("writing/index.html")).toEqual(["寫作", "寫作"]);
+    expect(current("about/index.html")).toEqual(["關於", "關於"]);
+    expect(current("cv/index.html")).toEqual(["關於", "關於"]);
+    expect(current("uses/index.html")).toEqual([]);
   });
 });
 
@@ -204,7 +232,7 @@ describe("/writing/ is 隨口說", () => {
   const main = mainOf(html);
 
   test("titled 隨口說 in the page and metadata", () => {
-    expect(main).toMatch(/<h1[^>]*>隨口說<\/h1>/);
+    expect(textOf(main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1])).toBe("隨口說");
     expect(html).toContain("<title>隨口說 · Panda Zeng</title>");
     expect(html).toMatch(/<meta property="og:title" content="隨口說 · Panda Zeng"\/>/);
   });
@@ -219,8 +247,9 @@ describe("/writing/ is 隨口說", () => {
     for (const word of ["MurmurTalk", "Essays"]) expect(html).not.toContain(word);
   });
 
-  test("the header labels /writing/ as 隨口說 and marks it current", () => {
-    expect(html).toMatch(/aria-current="page" href="\/writing\/"[^>]*>隨口說<|href="\/writing\/" aria-current="page"[^>]*>隨口說</);
+  test("the 隨口說 tab is current and the header's 寫作 opens 文章", () => {
+    expect(html).toMatch(/aria-current="page" href="\/writing\/"[^>]*>隨口說</);
+    expect(html).toMatch(/aria-current="page" href="\/substack\/"[^>]*>寫作</);
     expect(html).not.toMatch(/href="\/writing\/"[^>]*>寫作</);
   });
 });
@@ -276,6 +305,105 @@ describe("/substack/ lists 熊貓隨口說", () => {
 
   test("the header marks 文章 as current", () => {
     expect(html).toMatch(/aria-current="page" href="\/substack\/"|href="\/substack\/" aria-current="page"/);
+  });
+});
+
+describe("寫作 tabs, status line and dates", () => {
+  test("文章 and 隨口說 share one tab switch, 文章 first", () => {
+    for (const [rel, current] of [["substack/index.html", "文章"], ["writing/index.html", "隨口說"]]) {
+      const main = mainOf(read(rel));
+      const tabs = main.slice(main.indexOf('<nav class="wtabs"'), main.indexOf("</nav>"));
+      expect([...tabs.matchAll(/href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => `${m[2]} ${m[1]}`)).toEqual(["文章 /substack/", "隨口說 /writing/"]);
+      expect(tabs).toContain(`aria-current="page" href="${current === "文章" ? "/substack/" : "/writing/"}"`);
+      expect(main.indexOf('class="wtabs"')).toBeLessThan(main.indexOf("<h1"));
+    }
+  });
+
+  test("the home status band sits right under the hero and books a call on Calendly", () => {
+    const main = mainOf(read("index.html"));
+    const band = main.slice(main.indexOf('<section class="status t2"'), main.indexOf("</section>", main.indexOf('<section class="status t2"')));
+    expect(main.indexOf('class="status t2"')).toBeGreaterThan(main.indexOf('class="hero"'));
+    expect(main.indexOf('class="status t2"')).toBeLessThan(main.indexOf('class="split"'));
+    expect(textOf(band)).toBe("2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。");
+    expect(band).toMatch(/href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>約個 Call 聊聊/);
+    expect(band).toContain("data-hdr");
+  });
+
+  test("Yei Finance reads as a finished role on home and /about/", () => {
+    for (const rel of ["index.html", "about/index.html", "en/index.html", "en/about/index.html"]) {
+      expect(mainOf(read(rel))).toContain("2026.01–08");
+      expect(mainOf(read(rel))).not.toMatch(/<time>2026<\/time>/);
+    }
+  });
+
+  test("the hero logos carry no preload hint into pages that prefetch home", () => {
+    for (const img of mainOf(read("index.html")).match(/<img [^>]*class="mark"[^>]*>/g)) expect(img).toContain('fetchPriority="low"');
+    for (const rel of ["index.txt", "__next._tree.txt", "about/index.html", "cv/index.html"]) {
+      if (existsSync(join(OUT, rel))) expect(read(rel)).not.toMatch(/HL\["\/logos\//);
+    }
+    expect(read("about/index.html")).not.toMatch(/rel="preload"[^>]*logos/);
+  });
+});
+
+describe("English pages", () => {
+  const EN = ["en/index.html", "en/about/index.html", "en/projects/index.html", "en/substack/index.html", "en/writing/index.html", "en/uses/index.html", "en/now/index.html", "en/cv/index.html"];
+
+  test.each(EN)("%s renders the English chrome and points back to its Chinese twin", (rel) => {
+    const html = read(rel);
+    const zh = `/${rel.replace(/^en\//, "").replace(/index\.html$/, "")}`;
+    const header = html.slice(html.indexOf('<header class="site-header"'), html.indexOf("</header>"));
+    expect(header).toContain('lang="en"');
+    expect(header).toContain('aria-label="Main"');
+    expect(header).toMatch(/>Writing</);
+    expect(header).toMatch(new RegExp(`class="lang-btn"[^>]*href="${zh}"|href="${zh}"[^>]*class="lang-btn"`));
+    expect(html).toContain(`<link rel="alternate" hrefLang="zh-Hant" href="https://pdzeng.com${zh}"/>`);
+    expect(html).toContain(`<link rel="alternate" hrefLang="en" href="https://pdzeng.com/${rel.replace(/index\.html$/, "")}"/>`);
+    expect(html).toContain('<meta property="og:locale" content="en_US"/>');
+    expect(html).toMatch(/<a href="https:\/\/calendly\.com\/pdzeng\/meetings" target="_blank" rel="noreferrer" class="cta">Book a call<svg/);
+    const main = mainOf(html);
+    expect(main).toMatch(/^<main[^>]*><div[^>]*><div [^>]*lang="en"/);
+  });
+
+  test("every main page in both languages keeps the OG image and its own og:url", () => {
+    for (const rel of [...EN, ...EN.map((r) => r.replace(/^en\//, ""))]) {
+      const html = read(rel);
+      expect(html, rel).toMatch(/<meta property="og:image" content="https:\/\/pdzeng\.com\/opengraph-image[^"]*"\/>/);
+      expect(html, rel).toContain(`<meta property="og:url" content="https://pdzeng.com/${rel.replace(/index\.html$/, "")}"/>`);
+    }
+  });
+
+  test("Chinese pages name their English twin", () => {
+    expect(read("about/index.html")).toContain('<link rel="alternate" hrefLang="en" href="https://pdzeng.com/en/about/"/>');
+    expect(read("cv/index.html")).toContain('<link rel="alternate" hrefLang="en" href="https://pdzeng.com/en/cv/"/>');
+  });
+
+  test("the sitemap lists both languages and the old /cv/en/ is gone from the build", () => {
+    const sitemap = read("sitemap.xml");
+    for (const path of ["/en/", "/en/about/", "/en/cv/", "/en/writing/"]) expect(sitemap).toContain(`<loc>https://pdzeng.com${path}</loc>`);
+    expect(sitemap).not.toContain("/cv/en/");
+    expect(existsSync(join(OUT, "cv/en/index.html"))).toBe(false);
+  });
+
+  test("the English home keeps the same structure in English", () => {
+    const main = mainOf(read("en/index.html"));
+    expect(textOf(main)).toContain("Panda Zeng, an operator who uses AI to help companies grow.");
+    expect(textOf(main)).toContain("Open since September 2026");
+    const heads = [...main.matchAll(/<span class="n">(\d+)<\/span><h2[^>]*>([^<]+)<\/h2>/g)].map((m) => `${m[1]} ${m[2]}`);
+    expect(heads).toEqual(["01 Work", "02 Outside work", "03 Writing"]);
+  });
+});
+
+describe("404", () => {
+  const html = read("404.html");
+  const main = mainOf(html);
+
+  test("is Traditional Chinese with the site's .cta buttons and an English line", () => {
+    expect(main).toContain('lang="zh-Hant"');
+    expect(main).toMatch(/<a class="cta" href="\/">回首頁<\/a>/);
+    expect(main).toMatch(/<a class="cta cta-ghost" href="\/substack\/">到文章找找<\/a>/);
+    expect(main).toContain("This page has moved or never existed.");
+    expect(html).not.toContain("blog.pdzeng.com");
+    expect(main).not.toContain("Browse writing");
   });
 });
 

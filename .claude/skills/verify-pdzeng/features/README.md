@@ -29,12 +29,12 @@ Each feature file starts with an H1 and one paragraph of user-visible behavior, 
 
 ## Features
 
-- [Home page](./home-page.md) covers the home page's text contrast in light and dark, the dark-mode ring on hero logo marks, and the GA4 and Cloudflare Web Analytics scripts (production build only). Journey: `home-page.mjs`.
+- [Home page](./home-page.md) covers the home page's 現況 band, mobile compaction and job dates, its text contrast in light and dark, the dark-mode ring on hero logo marks, and the GA4 and Cloudflare Web Analytics scripts (production build only). Journey: `home-page.mjs`.
 - [Theme toggle](./theme-toggle.md) covers the 亮暗 button, persistence across reload and navigation, and the system default. Journey: `theme-toggle.mjs`.
-- [Site navigation](./site-navigation.md) covers the desktop header nav and current-page marker, plus the mobile menu sheet's focus trap and Esc. Journey: `site-navigation.mjs`.
+- [Site navigation](./site-navigation.md) covers the desktop header nav (寫作, 專案, 關於, 新聞↗) and current-page marker, the 寫作 tabs, the footer list and CTA, the `/en/` language switch, plus the mobile menu sheet's focus trap and Esc. Journey: `site-navigation.mjs`.
 - [Writing feed](./writing-feed.md) covers `/writing/` 隨口說: list and grid views, the persisted view, and load-more. Journey: `writing-feed.mjs`.
 - [Uses page](./uses-page.md) covers `/uses/` 工具: sectioned tool tiles, vendor links, and icons. Journey: `uses-page.mjs`.
 - [About cases](./about-cases.md) covers the 案例 section on `/about/`: the TONX and Yei case anchors, their full text and outbound links, in light and dark. Journey: `about-cases.mjs`.
-- [CV page](./cv-page.md) covers `/cv/` (Chinese, default) and `/cv/en/`: the header and `中文 / EN` switch, each role with its highlights (TONX grouped as one company), and the Achievements, Education and Skills sections. Journey: `cv-page.mjs`.
+- [CV page](./cv-page.md) covers `/cv/` (Chinese, default) and `/en/cv/`: the header and the site language switch, each role with its highlights (TONX grouped as one company), and the Achievements, Education and Skills sections. Journey: `cv-page.mjs`.
 - [Motion](./motion.md) covers Lenis smooth scrolling, the footer signature reveal, the home page's terminal intro, reduced motion, and that GSAP/Lenis load after hydration rather than in the initial JS. Journey: `motion.mjs`.
-- [Legacy redirects](./legacy-redirects.md) covers the Worker's 301s for retired pages, the old blog and moved essays, the 301s from the old `/work` case pages to `/about/` anchors, the 308 trailing slash, and the 404 page. Journey: `legacy-redirects.mjs`.
+- [Legacy redirects](./legacy-redirects.md) covers the Worker's 301s for retired pages, the old blog and moved essays, the 301s from the old `/work` case pages to `/about/` anchors, the `/cv/en/` → `/en/cv/` 301, the 308 trailing slash, and the 404 page. Journey: `legacy-redirects.mjs`.

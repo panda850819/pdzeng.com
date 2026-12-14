@@ -19,7 +19,9 @@ try {
     await page.goto("/about/");
     await toggle.waitFor();
     expect((await theme()) === "(system)", "a theme was already stored");
-    return { theme: await theme(), bg: await bg() };
+    const pressed = await toggle.getAttribute("aria-pressed");
+    expect(pressed === "true", `aria-pressed ${pressed} under system dark`);
+    return { theme: await theme(), bg: await bg(), ariaPressed: pressed };
   });
   await capture("01-before");
   const before = await bg();
@@ -27,6 +29,8 @@ try {
   await step("click 亮暗 -> light", async () => {
     await toggle.click();
     await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
+    const pressed = await toggle.getAttribute("aria-pressed");
+    expect(pressed === "false", `aria-pressed ${pressed} after switching to light`);
     const after = await bg();
     expect(after !== before, `body background did not change (${after})`);
     return { theme: await theme(), stored: await page.evaluate(() => localStorage.getItem("theme")), bg: after };
@@ -40,7 +44,7 @@ try {
   });
 
   await step("navigate to /cv/ keeps light", async () => {
-    await page.getByRole("navigation", { name: "主選單" }).getByRole("link", { name: "履歷" }).click();
+    await page.locator("footer").getByRole("link", { name: "履歷", exact: true }).click();
     await page.waitForURL("**/cv/");
     expect((await theme()) === "light", `theme on /cv/: ${await theme()}`);
     return { url: page.url(), theme: await theme() };

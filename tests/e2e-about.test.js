@@ -22,7 +22,7 @@ const sectionOf = (id) => {
   const start = m.lastIndexOf("<section", m.indexOf(`id="${id}"`));
   return m.slice(start, m.indexOf("</section>", start));
 };
-const textOf = (fragment) => fragment.replace(/<!-- -->/g, "").replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&#x26;", "&");
+const textOf = (fragment) => fragment.replace(/<span class="sr-only">[^<]*<\/span>/g, "").replace(/<!-- -->/g, "").replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&#x26;", "&");
 
 describe("/about/ layout", () => {
   test("the positioning line sits right under the H1", () => {
@@ -38,6 +38,13 @@ describe("/about/ layout", () => {
     const items = [...sectionOf("about-career").matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => textOf(m[1]));
     expect(items).toEqual(jobs.map((job) => `${job.period}${job.company}${job.role}`));
     expect(sectionOf("about-career")).toContain('href="/cv/"');
+  });
+
+  test("the CV is one obvious click under the title", () => {
+    const m = main();
+    const cv = m.slice(m.indexOf('<p class="about-cv">'), m.indexOf("</p>", m.indexOf('<p class="about-cv">')));
+    expect(cv).toMatch(/<a class="cta cta-ghost" href="\/cv\/">看履歷 →<\/a>/);
+    expect(m.indexOf('class="about-cv"')).toBeLessThan(m.indexOf('class="about-body"'));
   });
 
   test("key facts are computed from the writing snapshot and the TONX case", () => {

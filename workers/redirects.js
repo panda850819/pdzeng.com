@@ -8,6 +8,7 @@ export const ARTICLE_LIST = `${SITE}/substack/`;
 const RETIRED_PAGES = {
   "/experience": `${SITE}/cv/`,
   "/bookmarks": HOME,
+  "/cv/en": `${SITE}/en/cv/`,
 };
 
 const BLOG_HOST_FILES = {

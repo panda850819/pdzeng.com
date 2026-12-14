@@ -1,8 +1,5 @@
 import { GLYPH } from "@/components/signature";
-
-// Hex equivalents of the site tokens (satori has no oklch): --olive, --neon.
-const OLIVE = "#282c20";
-const NEON = "#b6f36a";
+import { NEON, OLIVE } from "@/lib/brand-colors";
 
 // Glyph bounds are x -66.7..546, y 52.8..282.3; the swash is dropped because it vanishes at 16px.
 const VIEW = { x: -76, y: 43, width: 632, height: 249 };

@@ -25,6 +25,7 @@ const projects = defineCollection({
   schema: s.object({
     title: s.string(),
     description: s.string(),
+    descriptionEn: s.string().optional(),
     url: s.string().url(),
     featured: s.boolean().default(false),
     order: s.number().default(99),

@@ -35,6 +35,7 @@ const TAIL = `
 - Projects: https://pdzeng.com/projects/
 - Short posts (隨口說, from Telegram and X): https://pdzeng.com/writing/
 - RSS: https://pdzeng.com/rss.xml
+- English versions of the main pages: https://pdzeng.com/en/ (also /en/about/, /en/cv/, /en/projects/, /en/substack/, /en/writing/, /en/now/, /en/uses/)
 
 ## Citation
 

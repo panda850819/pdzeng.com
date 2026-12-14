@@ -137,3 +137,30 @@ describe("site worker", () => {
     expect(await worker.fetch(get("/workshop/"), envWith(original))).toBe(original);
   });
 });
+
+describe("site worker: English pages", () => {
+  const html = (status = 200) =>
+    new Response('<!DOCTYPE html><html lang="zh-Hant"><body>hi</body></html>', { status, headers: { "content-type": "text/html; charset=utf-8" } });
+
+  test.each(["/en/", "/en/about/", "/en/cv/"])("serves %s with <html lang=\"en\">", async (path) => {
+    const res = await worker.fetch(get(path), envWith(html()));
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('<html lang="en">');
+  });
+
+  test.each(["/", "/about/", "/enroll/"])("leaves %s in zh-Hant", async (path) => {
+    const original = html();
+    expect(await worker.fetch(get(path), envWith(original))).toBe(original);
+  });
+
+  test("leaves a 404 under /en/ alone and non-HTML files untouched", async () => {
+    const missing = html(404);
+    expect(await worker.fetch(get("/en/nope/"), envWith(missing))).toBe(missing);
+    const json = new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+    expect(await worker.fetch(get("/en/data.json"), envWith(json))).toBe(json);
+  });
+
+  test.each(["/cv/en", "/cv/en/"])("301s the old English CV %s to /en/cv/", async (path) => {
+    expectRedirect(await worker.fetch(get(path), untouchedAssets()), "https://pdzeng.com/en/cv/");
+  });
+});

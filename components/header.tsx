@@ -4,14 +4,37 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ContactCta } from "@/components/contact-cta";
+import { ExtLink } from "@/components/ext-link";
+import { Icon } from "@/components/icon";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { HTML_LANG, localeOf, localize, ui, zhPathOf } from "@/lib/i18n";
 import { setScrollLocked } from "@/lib/scroll-lock";
-import { navPages, socials } from "@/lib/site-links";
+import { navPages, socials, type NavItem } from "@/lib/site-links";
+import { LangSwitch } from "@/components/lang-switch";
 
-const isCurrent = (pathname: string, href: string) => pathname.startsWith(href);
+const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const isCurrent = (pathname: string, item: NavItem) =>
+  !item.external && (item.current ?? []).some((prefix) => withSlash(zhPathOf(pathname)).startsWith(prefix));
+
+function NavLink({ item, pathname, locale }: { item: NavItem; pathname: string; locale: "zh" | "en" }) {
+  if (item.external)
+    return (
+      <ExtLink href={item.href} locale={locale} arrow>
+        {item.label}
+      </ExtLink>
+    );
+  return (
+    <Link href={item.href} aria-current={isCurrent(pathname, item) ? "page" : undefined}>
+      {item.label}
+    </Link>
+  );
+}
 
 export function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
+  const locale = localeOf(pathname);
+  const t = ui[locale];
+  const items = navPages(locale);
   const [open, setOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLAnchorElement>(null);
@@ -87,34 +110,37 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[locale];
+  }, [locale]);
+
   const close = () => {
     setOpen(false);
     menuBtnRef.current?.focus();
   };
 
   return (
-    <header className="site-header" lang="zh-Hant">
+    <header className="site-header" lang={HTML_LANG[locale]}>
       <div className="hdr" ref={stripRef} aria-hidden="true" />
-      <Link className="lockup" href="/" aria-label="Panda Zeng 首頁">
+      <Link className="lockup" href={localize("/", locale)} aria-label={t.homeLabel}>
         <span className="s">Panda</span>
         <span className="g">ZENG</span>
       </Link>
-      <nav className="topnav" aria-label="主選單">
-        {navPages.map(({ href, label }) => (
-          <Link key={href} href={href} aria-current={isCurrent(pathname, href) ? "page" : undefined}>
-            {label}
-          </Link>
+      <nav className="topnav" aria-label={t.mainNav}>
+        {items.map((item) => (
+          <NavLink key={item.key} item={item} pathname={pathname} locale={locale} />
         ))}
       </nav>
       <div className="topright">
-        <ContactCta />
-        <ThemeToggle />
+        <ContactCta locale={locale} />
+        <LangSwitch pathname={pathname} />
+        <ThemeToggle locale={locale} />
         <a
           ref={menuBtnRef}
           className="menu-btn"
           href="#mnav"
           role="button"
-          aria-label="開啟選單"
+          aria-label={t.openMenu}
           aria-controls="mnav"
           aria-expanded={open}
           onClick={(e) => {
@@ -128,9 +154,7 @@ export function Header() {
             setOpen(true);
           }}
         >
-          <svg viewBox="0 0 18 12" aria-hidden="true">
-            <path d="M1 2h16M7 10h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
+          <Icon name="menu" />
         </a>
       </div>
       <div
@@ -139,38 +163,36 @@ export function Header() {
         id="mnav"
         role="dialog"
         aria-modal="true"
-        aria-label="選單"
+        aria-label={t.menu}
         onClick={(e) => {
           const target = e.target as HTMLElement;
           if (target === e.currentTarget || target.closest("a")) setOpen(false);
         }}
       >
-        <button type="button" className="close" aria-label="關閉選單" onClick={close}>
+        <button type="button" className="close" aria-label={t.closeMenu} onClick={close}>
           <span aria-hidden="true">×</span>
         </button>
-        <span className="kicker">頁面</span>
+        <span className="kicker">{t.pages}</span>
         <ul className="pages">
-          {navPages.map(({ href, label }) => (
-            <li key={href}>
-              <Link href={href} aria-current={isCurrent(pathname, href) ? "page" : undefined}>
-                {label}
-              </Link>
+          {items.map((item) => (
+            <li key={item.key}>
+              <NavLink item={item} pathname={pathname} locale={locale} />
             </li>
           ))}
         </ul>
         <ul className="social">
           <li>
-            <span className="kicker">找我</span>
+            <span className="kicker">{t.findMe}</span>
           </li>
           {socials.map(({ href, label }) => (
             <li key={href}>
-              <a href={href} target="_blank" rel="noreferrer">
+              <ExtLink href={href} locale={locale}>
                 {label}
-              </a>
+              </ExtLink>
             </li>
           ))}
         </ul>
-        <ContactCta />
+        <ContactCta locale={locale} />
       </div>
     </header>
   );

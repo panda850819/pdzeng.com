@@ -1,14 +1,13 @@
 import { ImageResponse } from "next/og";
 import { GLYPH } from "@/components/signature";
 import { OG_ALT } from "@/lib/site-meta";
+import { NEON, OLIVE } from "@/lib/brand-colors";
 
 export const dynamic = "force-static";
 export const alt = OG_ALT;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const OLIVE = "#282c20";
-const NEON = "#b6f36a";
 
 export default function OgImage() {
   return new ImageResponse(

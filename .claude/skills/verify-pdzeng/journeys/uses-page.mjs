@@ -4,9 +4,10 @@ const { page, step, capture, done } = await open("uses-page");
 const tiles = page.locator(".uses-tile");
 
 try {
-  await step("open /uses/ from the header", async () => {
+  await step("open /uses/ from the footer (工具 left the header)", async () => {
     await page.goto("/");
-    await page.getByRole("navigation", { name: "主選單" }).getByRole("link", { name: "工具" }).click();
+    expect((await page.getByRole("navigation", { name: "主選單" }).getByRole("link", { name: "工具" }).count()) === 0, "工具 still in the header");
+    await page.locator("footer").getByRole("link", { name: "工具", exact: true }).click();
     await page.waitForURL("**/uses/");
     await page.getByRole("heading", { level: 1, name: "Uses" }).waitFor();
     return { url: new globalThis.URL(page.url()).pathname };
@@ -44,7 +45,7 @@ try {
         return { href: a.href, target: a.target, rel: a.rel, icon: img?.getAttribute("src"), loaded: !!img && img.naturalWidth > 0 };
       }),
     );
-    const bad = links.filter((l) => !l.href.startsWith("https://") || l.target !== "_blank" || !l.rel.includes("noopener") || !l.loaded);
+    const bad = links.filter((l) => !l.href.startsWith("https://") || l.target !== "_blank" || !l.rel.includes("noreferrer") || !l.loaded);
     expect(links.length > 0, "no linked tiles");
     expect(bad.length === 0, `bad links: ${JSON.stringify(bad.slice(0, 3))}`);
     return { linked: links.length, brokenIcons: 0 };

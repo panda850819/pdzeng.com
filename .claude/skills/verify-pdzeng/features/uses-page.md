@@ -6,12 +6,12 @@
 
 - `uses-sections`: every section has a heading, an intro and at least one tile.
 - `uses-tile`: every tile has a name and a use line.
-- `uses-link`: linked tiles point to an `https://` vendor URL, with `target="_blank"` and `rel="noopener noreferrer"`.
+- `uses-link`: linked tiles point to an `https://` vendor URL, with `target="_blank"` and `rel="noreferrer"` (which implies noopener) and a `.sr-only` `（開新分頁）` note.
 - `uses-icon`: each link's icon `/uses-icons/<host>.png` loads (no broken image).
 
 ## How to get to it (user POV)
 
-- Choose `工具` in the header, or in the mobile menu sheet.
+- Choose `工具` in the footer (it left the header). English: `/en/uses/`.
 - Open `/uses/` directly.
 
 ## Driving it with pdz
@@ -20,10 +20,10 @@ Preconditions:
 
 - A live run with `$P doctor` all `ok`.
 
-- **Reach it.** Open `/` and click `工具` in `主選單`. The URL ends in `/uses/` and the h1 `Uses` is visible.
+- **Reach it.** Open `/`, check `主選單` has no `工具`, and click `工具` in `footer`. The URL ends in `/uses/` and the h1 `Uses` is visible.
 - **Sections.** Every `section.uses-sec` has an `h2` and at least one `.uses-tile`. Today that is 4 sections and 29 tiles.
 - **Tiles.** Every tile has non-empty `.uses-name` and `.uses-use`.
-- **Links and icons.** Force every `.uses-icon` to eager loading and wait for each image. Every `a.uses-link` is https, opens in `_blank`, includes `noopener`, and its icon has `naturalWidth > 0`. Today that is 17 links.
+- **Links and icons.** Force every `.uses-icon` to eager loading and wait for each image. Every `a.uses-link` is https, opens in `_blank`, includes `noreferrer`, and its icon has `naturalWidth > 0`. Today that is 17 links.
 - **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/uses-page.mjs`. It writes 4 PASS lines and the `uses-top` and `uses-bottom` captures.
 
 ## Gotchas

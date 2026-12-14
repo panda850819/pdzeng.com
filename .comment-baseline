@@ -2,7 +2,6 @@ app/layout.tsx	2bd7b61a906578c05ef8d588afd1eb73ce990845
 app/page.tsx	75c18d8b9c7e5023778e5c068f1851f53e124287
 components/favicon-mark.tsx	acd8ea24397f8b9ca1e64a06ddee0f5246541f6e
 components/favicon-mark.tsx	f0702c50395b0d24501e5c3e69c9bea425003f0a
-components/favicon-mark.tsx	ffc9ce8c33220648c98d5d6966779090fca10f56
 components/header.tsx	110757c3773f24f7c2d88e9a219bbb79a166b43d
 components/header.tsx	1127aa7025cc6fa3bdfe23324cb440bdaa8d4ce2
 components/header.tsx	2109aaaf96af34dfd8104b2e09dc9ed9d86f1ecb
@@ -21,7 +20,6 @@ components/terminal-intro.tsx	7410e6cb3bd55649ff7e9a40747193f6199d6563
 components/theme-toggle.tsx	64f9d1b7e51744a84639d262bcbab6ef54d3f0da
 lib/content.ts	4f9ca077946d03f0f76a041e43b2442539ba595d
 lib/github.ts	0b88b3e428726d6558824df8f6c0b98741969ff3
-lib/site-links.ts	f4de2ed10cec946b1316f7a5cdf8073dc302404b
 lib/site-meta.ts	49cf59f15570b30701dd88cbfe13a568f3c95882
 lib/terminal-intro.ts	0b9e3fd2e87a561db3671199a10b525722ccc90d
 scripts/check-writing-snapshot.ts	4bd72d9fa627ea2a94008892cfc4558a7bb23c51
@@ -41,8 +39,6 @@ scripts/sync-writing.ts	773eec46f9c23f999dd4c1828f4940ff4530da53
 scripts/sync-writing.ts	99b9441c9696170126443199d0442e1938adfce0
 scripts/sync-writing.ts	cd4465601c3b132545ae0e460314e78a4974be88
 scripts/sync-writing.ts	fdd04a16276cc2fea84994e3281bb899b73e5772
-tests/e2e-home.test.js	104088fe35e99f14bdc705e41f6e5a2aea868aed
-tests/e2e-home.test.js	16ece645852cdd5cfcbbd4cc3327e0a675ebf9ff
 tests/e2e-home.test.js	2b02f0eac233441e69aef70eafb2bcf8eb18433a
 tests/e2e-home.test.js	605c0dd72d42a14026bc53b4bf545bb034d02312
 tests/e2e-home.test.js	bef5667a4e4d79763c8673da07b1fa264461b67c
