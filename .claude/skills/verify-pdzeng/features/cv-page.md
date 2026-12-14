@@ -22,7 +22,7 @@ Preconditions:
 
 - A live run with `$P doctor` all `ok`.
 
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/cv-page.mjs`. It stubs GA4 and the Cloudflare beacon, then writes 8 PASS lines into `cv-page/`: both languages with 9 roles and 26 bullets each, the company links in each (checked against `companyUrl()`), the TONX group in each, and the switch both ways. Captures: `cv-zh-top`, `cv-zh-tonx`, `cv-en-top`. It then writes 2 PASS lines each into `cv-page-light/` and `cv-page-dark/` (Yei Finance hovered, underline shown) with `cv-{zh,en}-experience-{light,dark}` captures.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/cv-page.mjs`. It writes 8 PASS lines into `cv-page/`: both languages with 9 roles and 26 bullets each, the company links in each (checked against `companyUrl()`), the TONX group in each, and the switch both ways. Captures: `cv-zh-top`, `cv-zh-tonx`, `cv-en-top`. It then writes 2 PASS lines each into `cv-page-light/` and `cv-page-dark/` (Yei Finance hovered, underline shown) with `cv-{zh,en}-experience-{light,dark}` captures.
 
 ## Gotchas
 

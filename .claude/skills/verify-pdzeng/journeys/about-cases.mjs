@@ -13,14 +13,13 @@ const cases = readdirSync(WORK)
     const [, front, body] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const field = (key) => front.match(new RegExp(`^${key}: "(.*)"$`, "m"))?.[1];
     const lines = body.split("\n").map((l) => l.replace(/^#+\s*/, "").trim()).filter(Boolean);
-    return { slug: field("slug"), order: Number(front.match(/^order: (\d+)$/m)[1]), fields: ["title", "summary", "company", "role", "period"].map(field), lines };
+    const links = [...front.matchAll(/- label: "(.*)"\n\s+url: "(.*)"/g)].map(([, label, url]) => ({ label, url }));
+    return { slug: field("slug"), order: Number(front.match(/^order: (\d+)$/m)[1]), fields: ["title", "summary", "company", "role", "period"].map(field), lines, links };
   })
   .sort((a, b) => a.order - b.order);
 
-const TRACKERS = /googletagmanager\.com|google-analytics\.com|cloudflareinsights\.com/;
 const HEADER_HEIGHT = 76;
-const { context, page, step, capture, done } = await open("about-cases", { viewport: { width: 1280, height: 900 }, colorScheme: "dark" });
-await context.route(TRACKERS, (route) => route.fulfill({ status: 204, body: "" }));
+const { page, step, capture, done } = await open("about-cases", { viewport: { width: 1280, height: 900 }, colorScheme: "dark" });
 const section = page.locator("#cases");
 
 try {
@@ -48,13 +47,17 @@ try {
       return { lines: c.lines.length, chars: text.replace(/\s/g, "").length };
     });
   }
-  await step("outbound links open in a new tab", async () => {
+  await step("outbound links match the case files, open in a new tab, and Yei's is its lib/companies.ts site", async () => {
     const links = {};
-    for (const name of ["tonx.ai", "kton.io", "yei.finance"]) {
-      const link = section.getByRole("link", { name, exact: true });
-      links[name] = `${await link.getAttribute("href")} ${await link.getAttribute("target")}`;
-      expect(links[name] === `https://${name} _blank`, `${name}: ${links[name]}`);
+    for (const c of cases) {
+      for (const { label, url } of c.links) {
+        const link = page.locator(`#${c.slug}`).getByRole("link", { name: label, exact: true });
+        links[label] = `${await link.getAttribute("href")} ${await link.getAttribute("target")}`;
+        expect(links[label] === `${url} _blank`, `${label}: ${links[label]}`);
+      }
     }
+    expect(JSON.stringify(Object.keys(links)) === JSON.stringify(["tonx.ai", "kton.io", "yei.finance"]), `labels ${Object.keys(links)}`);
+    expect(links["yei.finance"] === `${companyUrl("Yei Finance")} _blank`, `yei.finance: ${links["yei.finance"]}`);
     return links;
   });
   await step("經歷 links each company to its site; FDC and YuStar stay plain text", async () => {

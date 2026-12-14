@@ -6,14 +6,26 @@ if (!PDZ_URL || !PDZ_EVIDENCE || !PDZ_PW) throw new Error("run journeys via `pdz
 const { chromium } = await import(join(PDZ_PW, "index.mjs"));
 
 export const URL = PDZ_URL;
+export const ANALYTICS = /^https?:\/\/([^/]+\.)?(googletagmanager\.com|google-analytics\.com|cloudflareinsights\.com)\//;
 
-export async function open(feature, { viewport = { width: 1280, height: 900 }, skipIntro = true, colorScheme = "dark" } = {}) {
+export async function open(feature, { viewport = { width: 1280, height: 900 }, skipIntro = true, colorScheme = "dark", liveAnalytics = false } = {}) {
   const dir = join(PDZ_EVIDENCE, feature);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const context = await browser.newContext({ viewport, colorScheme, baseURL: URL });
   if (skipIntro) await context.addInitScript(() => localStorage.setItem("pdzeng:terminal-intro", "1"));
+  const analyticsRequested = [];
+  const analyticsStubbed = [];
+  context.on("request", (request) => ANALYTICS.test(request.url()) && analyticsRequested.push(request.url()));
+  if (!liveAnalytics) {
+    await context.route(ANALYTICS, (route) => {
+      analyticsStubbed.push(route.request().url());
+      return route.request().resourceType() === "script"
+        ? route.fulfill({ status: 200, contentType: "text/javascript", body: "" })
+        : route.fulfill({ status: 204, body: "" });
+    });
+  }
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -40,9 +52,12 @@ export async function open(feature, { viewport = { width: 1280, height: 900 }, s
   const done = async () => {
     writeFileSync(join(dir, "console-errors.txt"), errors.join("\n"));
     await browser.close();
+    const summary = `analytics ${liveAnalytics ? "live" : "stubbed"}: requested ${analyticsRequested.length}, stubbed ${analyticsStubbed.length}, sent ${analyticsRequested.length - analyticsStubbed.length}`;
+    writeFileSync(join(dir, "analytics.txt"), [summary, ...analyticsRequested].join("\n") + "\n");
+    console.log(summary);
     console.log(`evidence: ${dir}`);
   };
-  return { browser, context, page, step, capture, done, dir, errors };
+  return { browser, context, page, step, capture, done, dir, errors, analyticsStubbed };
 }
 
 export function expect(cond, msg) {
