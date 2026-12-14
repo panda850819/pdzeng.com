@@ -100,6 +100,8 @@
   --text-2xl--line-height: var(--leading-tight);
   --text-3xl: 2.5rem;
   --text-3xl--line-height: var(--leading-tight);
+  --text-display: clamp(2.5rem, 1rem + 4.2vw, 4.5rem);
+  --text-display--line-height: var(--leading-tight);
 
   /* Line heights: 1 for single-line controls, then these four; CJK prose keeps 1.75 (relaxed). */
   --leading-*: initial;
@@ -797,7 +799,7 @@ p {
   }
 }
 
-/* ───────────── home: one centred sentence, then numbered sections ─────────────
+/* ───────────── home: one left-aligned display sentence, then numbered sections ─────────────
    Lead words sit in the soft ink, the words that matter in full ink; labels are small mono in the faint ink.
    Weights stay at 500 or below. Colours come from the t1 pair, so light and dark both follow the theme. */
 .home {
@@ -818,26 +820,25 @@ p {
 
 .hero {
   padding: var(--spacing-block) 0 var(--spacing-section);
-  text-align: center;
 }
 .hero .stmt {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: var(--text-2xl);
-  line-height: var(--leading-snug);
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
   color: var(--fg);
   text-wrap: balance;
   word-break: keep-all;
 }
-/* the lines under the h1: one step below it, soft ink, room for the chips */
+/* the lines under the h1: supporting copy, soft ink, room for the chips */
 .hero p.stmt {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
   color: var(--color-muted);
 }
 .hero h1 + p.stmt {
-  margin-top: --spacing(6);
+  margin-top: --spacing(8);
 }
 .hero .key {
   color: var(--fg);
@@ -852,7 +853,7 @@ p {
 .hero a.key:hover {
   text-decoration-color: var(--neon);
 }
-/* raised pill: a hairline ring plus two soft shadows, lifted 2px on hover */
+/* flat pill: a faint fill and a hairline ring; hover only deepens the fill */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -862,27 +863,16 @@ p {
   margin: 0 0.2em;
   vertical-align: middle;
   border-radius: 999px;
-  background: linear-gradient(color-mix(in oklch, var(--bg), white 45%), var(--bg));
-  box-shadow:
-    0 0 0 0.5px color-mix(in oklch, var(--fg) 16%, transparent),
-    0 2px 5px color-mix(in oklch, black 9%, transparent),
-    0 9px 18px -5px color-mix(in oklch, black 15%, transparent),
-    inset 0 1px 0 color-mix(in oklch, white 35%, transparent);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
   font-size: 0.8em;
   line-height: 1;
   color: var(--fg);
   white-space: nowrap;
-  transition:
-    translate var(--duration-slow) var(--ease-standard),
-    box-shadow var(--duration-slow) var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--ease-standard);
 }
 .chip:hover {
-  translate: 0 -2px;
-  box-shadow:
-    0 0 0 0.5px color-mix(in oklch, var(--fg) 22%, transparent),
-    0 4px 8px color-mix(in oklch, black 10%, transparent),
-    0 13px 24px -6px color-mix(in oklch, black 19%, transparent),
-    inset 0 1px 0 color-mix(in oklch, white 35%, transparent);
+  background: var(--color-surface-strong);
 }
 .chip:focus-visible {
   outline: 2px solid var(--fg);
@@ -902,7 +892,7 @@ p {
   box-shadow: 0 0 0 1px var(--mark-ring);
 }
 .stats {
-  margin: --spacing(8) 0 0;
+  margin: --spacing(6) 0 0;
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
@@ -916,39 +906,28 @@ p {
   color: var(--color-faint);
 }
 
-/* the one brand moment mid-page: a full-bleed t2 band (olive in light, cream in dark) carrying the availability line */
-.status {
-  margin-inline: calc(50% - 50vw);
-  padding: var(--spacing-block) calc(50vw - 50%);
-  margin-bottom: var(--spacing-section);
-  background: var(--bg);
-  color: var(--fg);
-  text-align: center;
-}
-.status p {
-  margin: 0 auto;
-  max-width: 54rem;
-  font-size: var(--text-lg);
+/* availability: one line in the hero, a neon dot and the Calendly link, no band */
+.avail {
+  margin: --spacing(12) 0 0;
+  font-size: var(--text-base);
   line-height: var(--leading-relaxed);
   color: var(--color-muted);
-  text-wrap: balance;
 }
-.status-main {
-  display: block;
+.avail-main {
   color: var(--fg);
   font-weight: 500;
 }
-.status .pulse {
+.avail .pulse {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   margin-right: --spacing(3);
   vertical-align: 0.1em;
   border-radius: 50%;
-  background: var(--acc);
-  box-shadow: 0 0 0 4px color-mix(in oklch, var(--acc) 22%, transparent);
+  background: var(--neon);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--neon) 25%, transparent);
 }
-.status-link {
+.avail-link {
   color: var(--fg);
   font-weight: 500;
   text-decoration: underline;
@@ -956,8 +935,8 @@ p {
   text-underline-offset: 0.25em;
   text-decoration-color: var(--acc);
 }
-.status-link:hover {
-  color: var(--acc);
+.avail-link:hover {
+  text-decoration-thickness: 3px;
 }
 
 /* numbered section heads: 01 工作 ··· 7 段經歷 */
@@ -1212,9 +1191,6 @@ p {
   }
   .split {
     gap: --spacing(16);
-  }
-  .status {
-    margin-bottom: --spacing(16);
   }
 }
 
@@ -1998,7 +1974,6 @@ a.cv-co:focus-visible {
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
-  .chip:hover,
   .uses-tile:has(.uses-link:hover),
   .proj-tile:hover .cover {
     translate: none;
