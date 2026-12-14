@@ -1,7 +1,7 @@
 import sources from "../content/writing-sources.json";
 
-export type WritingSource = "substack" | "telegram" | "x";
-export type WritingCategory = "writing" | "murmurtalk";
+type WritingSource = "substack" | "telegram" | "x";
+type WritingCategory = "writing" | "murmurtalk";
 
 export type WritingPreview = {
   targetUrl: string;

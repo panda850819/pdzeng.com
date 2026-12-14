@@ -41,7 +41,7 @@ Cite the site as: Panda Zeng, https://pdzeng.com
 Cite an essay by its Substack URL, the original: Panda Zeng, "<title>", 熊貓隨口說, https://pdzeng.substack.com/p/<slug>
 `;
 
-export const substackLines = (essays: SubstackEssay[]) =>
+const substackLines = (essays: SubstackEssay[]) =>
   [...essays]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .map((e) => `- ${e.title} (${taipeiDate(e.publishedAt)}): ${e.url}`);

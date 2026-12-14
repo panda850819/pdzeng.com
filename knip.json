@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    ".claude/skills/verify-pdzeng/journeys/*.mjs",
+    ".claude/skills/verify-pdzeng/scripts/lib.mjs",
+    "docs/qa/**/*.{js,mjs,ts}",
+    "scripts/*.{ts,mjs}",
+    "velite.config.ts"
+  ],
+  "ignoreIssues": {
+    "lib/content.ts": [
+      "unresolved"
+    ]
+  }
+}
