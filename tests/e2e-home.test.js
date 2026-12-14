@@ -23,6 +23,8 @@ const DROPPED_CTA = "缺個會" + "打雜的嗎？來聊聊";
 const HERO_BRIEF =
   "在新創從零建營運與人資：在 TONX 把團隊從 10 人帶到 50 人，負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週；在 Yei Finance 帶 2 位成員用 AI 跑月結和招募，月結從預計 2 週縮到 3–5 天。";
 
+const HERO_BRIEF_UNBROKEN = ["TONX", "10 人", "50 人", "US$22.5M", "2 個月", "3 週", "Yei Finance", "2 位", "AI", "2 週", "3–5 天"];
+
 // The exported HTML of <main>, so header and footer links don't leak into home assertions
 const mainOf = (html) => html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
 const textOf = (html) =>
@@ -51,10 +53,11 @@ describe("static export of the home page", () => {
     expect(main).not.toContain("<svg");
   });
 
-  test("the hero paragraph after the h1 states the TONX and Yei results verbatim in server HTML", () => {
+  test("the hero paragraph after the h1 states the TONX and Yei results verbatim in server HTML, names and figures unbroken", () => {
     const hero = main.slice(main.indexOf('<section class="hero"'), main.indexOf("</section>"));
-    const brief = hero.match(/<p class="brief">([^<]*)<\/p>/);
-    expect(brief?.[1]).toBe(HERO_BRIEF);
+    const brief = hero.match(/<p class="brief">([\s\S]*?)<\/p>/)?.[1] ?? "";
+    expect(textOf(brief)).toBe(HERO_BRIEF);
+    expect([...brief.matchAll(/<span class="nb">([^<]*)<\/span>/g)].map((m) => m[1])).toEqual(HERO_BRIEF_UNBROKEN);
     expect(hero.indexOf('class="brief"')).toBeGreaterThan(hero.indexOf("</h1>"));
     expect(hero.indexOf('class="brief"')).toBeLessThan(hero.indexOf("待過"));
   });

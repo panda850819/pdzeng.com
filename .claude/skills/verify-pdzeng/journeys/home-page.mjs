@@ -190,6 +190,7 @@ const heroBrief = (page) =>
       gapAfterH1: Math.round(box.top - h1.bottom),
       gapBeforeNextLine: Math.round(next.top - box.bottom),
       gapHeroToSplit: Math.round(split.top - hero.bottom),
+      unbroken: [...brief.querySelectorAll(".nb")].map((el) => ({ text: el.textContent, lines: new Set([...el.getClientRects()].map((r) => Math.round(r.top))).size })),
     };
   });
 
@@ -198,6 +199,7 @@ const checkBrief = (r) => {
   expect(r.visible, "brief not visible");
   expect(parseFloat(r.fontSize) < parseFloat(r.h1FontSize), `brief ${r.fontSize} vs h1 ${r.h1FontSize}`);
   expect(r.left >= 0 && r.right <= r.viewport && r.pageScrollWidth <= r.viewport, `overflow ${JSON.stringify(r)}`);
+  expect(r.unbroken.length === 11 && r.unbroken.every((u) => u.lines === 1), `wrapped inside ${JSON.stringify(r.unbroken.filter((u) => u.lines !== 1))}`);
   expect(r.gapAfterH1 > 0 && r.gapBeforeNextLine > 0 && r.gapHeroToSplit >= 0, `gaps ${JSON.stringify(r)}`);
   return r;
 };
@@ -207,7 +209,7 @@ for (const [label, viewport] of [["desktop", { width: 1280, height: 900 }], ["mo
     const name = `home-hero-brief-${label}-${scheme}`;
     const { page, step, capture, done } = await open(name, { viewport, colorScheme: scheme });
     try {
-      await step(`${viewport.width}px ${scheme}: hero brief sits between the h1 and 待過, smaller, inside the viewport`, async () => {
+      await step(`${viewport.width}px ${scheme}: hero brief sits between the h1 and 待過, smaller, inside the viewport, no name or figure split across lines`, async () => {
         await page.goto("/");
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(800);

@@ -769,6 +769,9 @@ p {
   color: var(--ink-soft);
   text-wrap: pretty;
 }
+.hero .brief .nb {
+  white-space: nowrap;
+}
 .hero .key {
   color: var(--fg);
 }

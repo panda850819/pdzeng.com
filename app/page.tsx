@@ -31,7 +31,15 @@ function Part({ part }: { part: HeroPart }) {
     case "lead":
       return <span className="lead">{part.text}</span>;
     case "brief":
-      return part.text;
+      return part.runs.map((run, i) =>
+        run.unbroken ? (
+          <span key={i} className="nb">
+            {run.text}
+          </span>
+        ) : (
+          run.text
+        ),
+      );
     case "key":
       return part.href ? (
         <Link className="key" href={part.href}>
