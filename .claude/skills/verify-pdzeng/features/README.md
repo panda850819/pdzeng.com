@@ -35,5 +35,5 @@ Each feature file starts with an H1 and one paragraph of user-visible behavior, 
 - [Writing feed](./writing-feed.md) covers `/writing/` 隨口說: list and grid views, the persisted view, and load-more. Journey: `writing-feed.mjs`.
 - [Uses page](./uses-page.md) covers `/uses/` 工具: sectioned tool tiles, vendor links, and icons. Journey: `uses-page.mjs`.
 - [About cases](./about-cases.md) covers the 案例 section on `/about/`: the TONX and Yei case anchors, their full text and outbound links, in light and dark. Journey: `about-cases.mjs`.
-- [CV page](./cv-page.md) covers `/cv/`: the header and summary, each role with its highlights, and the Achievements, Education and Skills sections. Journey: `cv-page.mjs`.
+- [CV page](./cv-page.md) covers `/cv/` (Chinese, default) and `/cv/en/`: the header and `中文 / EN` switch, each role with its highlights (TONX grouped as one company), and the Achievements, Education and Skills sections. Journey: `cv-page.mjs`.
 - [Legacy redirects](./legacy-redirects.md) covers the Worker's 301s for retired pages, the old blog and moved essays, the 301s from the old `/work` case pages to `/about/` anchors, the 308 trailing slash, and the 404 page. Journey: `legacy-redirects.mjs`.
