@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { isMurmurTalk, unifiedWriting } from "@/lib/writing";
+import { feedPages } from "@/lib/writing-feed-pages";
 import { WritingList } from "@/components/writing-list";
 
 const title = "隨口說";
@@ -9,7 +9,7 @@ const description = "Panda Zeng 在 Telegram 和 X 上的短貼，連回原文�
 export const metadata: Metadata = { title, description };
 
 export default function WritingPage() {
-  const items = unifiedWriting().filter(isMurmurTalk);
+  const pages = feedPages();
 
   return (
     <div className="page page-read" lang="zh-Hant">
@@ -25,7 +25,7 @@ export default function WritingPage() {
         </a>{" "}
         上隨手寫下的短貼，每則連回原文。
       </p>
-      <WritingList items={items} />
+      <WritingList firstPage={pages[0] ?? []} pageCount={pages.length} />
     </div>
   );
 }

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { MurmurTalkItem, WritingPreview } from "@/lib/writing";
+import type { WritingPreview } from "@/lib/writing";
+import { feedPagePath, type FeedItem, type FeedPage } from "@/lib/writing-feed";
 import { formatDate, splitXCopy, telegramNote, writingHeadline } from "@/lib/writing-display";
 
 type View = "list" | "grid";
 
-function ItemLink({ item, className, children }: { item: MurmurTalkItem; className: string; children: React.ReactNode }) {
+function ItemLink({ item, className, children }: { item: FeedItem; className: string; children: React.ReactNode }) {
   return (
     <a href={item.url} target="_blank" rel="noreferrer" className={className}>
       {children}
@@ -32,7 +33,7 @@ function PreviewImage({ preview, className = "aspect-[16/9]" }: { preview?: Writ
   );
 }
 
-function ItemDate({ item, className = "" }: { item: MurmurTalkItem; className?: string }) {
+function ItemDate({ item, className = "" }: { item: FeedItem; className?: string }) {
   return (
     <time dateTime={item.publishedAt} className={`text-xs text-faint tabular-nums ${className}`}>
       {formatDate(item.publishedAt)}
@@ -54,7 +55,7 @@ function CompactPreview({ preview, showImage = true, primary = false, excludeTex
   );
 }
 
-export function GridCard({ item }: { item: MurmurTalkItem }) {
+export function GridCard({ item }: { item: FeedItem }) {
   if (item.source === "telegram") {
     const headline = writingHeadline(item);
     return (
@@ -82,7 +83,7 @@ export function GridCard({ item }: { item: MurmurTalkItem }) {
   );
 }
 
-function ListRow({ item }: { item: MurmurTalkItem }) {
+function ListRow({ item }: { item: FeedItem }) {
   const note = item.source === "telegram" ? telegramNote(item) : "";
   const xCopy = item.source === "x" ? splitXCopy(item) : null;
   const continuation = xCopy?.body || item.description;
@@ -110,9 +111,11 @@ function ListRow({ item }: { item: MurmurTalkItem }) {
   );
 }
 
-export function WritingList({ items }: { items: MurmurTalkItem[] }) {
+export function WritingList({ firstPage, pageCount }: { firstPage: FeedItem[]; pageCount: number }) {
   const [view, setView] = useState<View>("list");
-  const [visibleCount, setVisibleCount] = useState(24);
+  const [visible, setVisible] = useState(firstPage);
+  const [loadedPages, setLoadedPages] = useState(1);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const savedView = localStorage.getItem("writing-view");
@@ -124,7 +127,16 @@ export function WritingList({ items }: { items: MurmurTalkItem[] }) {
     localStorage.setItem("writing-view", next);
   };
 
-  const visible = items.slice(0, visibleCount);
+  const loadMore = async () => {
+    setLoading(true);
+    const page = await fetch(feedPagePath(loadedPages))
+      .then((res) => (res.ok ? (res.json() as Promise<FeedPage>) : null))
+      .catch(() => null);
+    setLoading(false);
+    if (!page) return;
+    setVisible((current) => [...current, ...page.items]);
+    setLoadedPages((count) => count + 1);
+  };
 
   return (
     <div className="mt-8">
@@ -175,9 +187,11 @@ export function WritingList({ items }: { items: MurmurTalkItem[] }) {
         </ul>
       )}
 
-      {visible.length < items.length && (
+      {loadedPages < pageCount && (
         <button
-          onClick={() => setVisibleCount((count) => count + 24)}
+          onClick={loadMore}
+          disabled={loading}
+          aria-busy={loading}
           className="surface-2 mt-8 w-full rounded-lg py-3 text-sm text-muted transition-colors duration-150 active:scale-[0.99] [@media(hover:hover)]:hover:text-ink"
         >
           載入更早的短貼

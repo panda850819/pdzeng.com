@@ -28,11 +28,21 @@ try {
     return { stored: await stored() };
   });
   await capture("grid-after-reload");
-  await step("load 24 more", async () => {
+  await step("load 24 more from the static feed page", async () => {
+    const firstHrefs = await items.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    const response = page.waitForResponse((res) => new URL(res.url()).pathname === "/writing/items/1.json");
     await page.getByRole("button", { name: "載入更早的短貼" }).click();
+    const feed = await response;
     await page.waitForFunction(() => document.querySelectorAll("main ul:last-of-type > li").length >= 48);
-    return { items: await items.count() };
+    const hrefs = await items.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    const added = hrefs.slice(firstHrefs.length);
+    expect(feed.status() === 200, `feed status ${feed.status()}`);
+    expect((await items.count()) === 48, `items ${await items.count()}`);
+    expect(added.length === 24 && added.every((href) => /^https:\/\/(t\.me|x\.com)\//.test(href)), `added ${JSON.stringify(added)}`);
+    expect(new Set(hrefs).size === hrefs.length, "duplicate hrefs after load");
+    return { feed: `${feed.status()} ${new URL(feed.url()).pathname}`, items: await items.count(), firstAdded: added[0], lastAdded: added.at(-1) };
   });
+  await capture("grid-after-more");
   await step("back to list", async () => {
     await listBtn.click();
     expect((await stored()) === "list", `stored ${await stored()}`);
