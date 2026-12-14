@@ -1,5 +1,7 @@
 # Verification records
 
+> 2026-12-14 起不再新增，證據寫在 PR 本文的「Live-run 證據」段；`verification-record` CI 檢查已移除，以下為歷史說明。
+
 A PR that changes any non-doc path adds `verifications/<pr-number>.md`
 (or `verifications/<slug>.md` before the PR has a number) recording what was
 actually run. The `verification-record` gate
