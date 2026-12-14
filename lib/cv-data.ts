@@ -11,7 +11,7 @@ type Role = {
 };
 
 const summaryEn =
-  "Operations and people leader with 4+ years at Web3 startups: scaled TONX from 10 to 50 people and closed a US$22.5M partnership agreement. A full-stack background lets me write PRDs, lead engineers through delivery, and bring AI agents into everyday team workflows.";
+  "Operations and people leader with 4+ years at Web3 startups: scaled TONX from 10 to 50 people and owned legal and negotiation for a US$22.5M partnership agreement. A full-stack background lets me write PRDs, lead engineers through delivery, and bring AI agents into everyday team workflows.";
 
 const experienceEn: Role[] = [
   {
@@ -44,7 +44,7 @@ const experienceEn: Role[] = [
     period: "2023/07 – 2025/06",
     location: "On-site",
     highlights: [
-      "Closed a US$22.5M multinational partnership agreement for KTON, handling internal and external legal matters and negotiating directly with the counterparty's senior management, cutting the signing timeline from two months to three weeks.",
+      "Owned legal and negotiation for KTON's US$22.5M multinational partnership agreement, handling internal and external legal matters and negotiating directly with the counterparty's senior management, cutting the signing timeline from two months to three weeks.",
       "Resolved an RPC outage crisis and sourced customers for the resulting product, TONX API: when a TON network upgrade halted RPC and node services while a client urgently needed to withdraw funds from its Tonkey multisig treasury, coordinated the client and engineers to switch to self-hosted nodes and an in-house RPC, completing the withdrawal in about 3 hours with zero loss of funds. The company later productized that infrastructure as TONX API (https://tonxapi.com), and I sourced its customers.",
       "Drove launch and business development for TonStake/KTON, the first and largest staking pool on TON (US$400M+ peak assets), and Tonkey: market research, requirements gathering, launch coordination, user feedback, and client onboarding. Sourced partners with key capabilities and brought the founders into negotiations.",
       "Led an emergency migration to GCP without a DevOps team: when the data center went down for an upgrade and power cut, rapidly sourced engineers and drafted the migration plan, completing the cutover with 4 hours of downtime.",
@@ -168,7 +168,7 @@ const experienceZh: Role[] = [
     period: "2023/07 – 2025/06",
     location: "現場",
     highlights: [
-      "主導 KTON 的 US$22.5M 跨國合作協議簽署：代表核心營運團隊，獨立處理內外部法務，並直接和對方高層談判，把關鍵簽約時程從 2 個月縮短到 3 週。",
+      "負責 KTON 的 US$22.5M 跨國合作協議法務與談判：代表核心營運團隊，獨立處理內外部法務，並直接和對方高層談判，把關鍵簽約時程從 2 個月縮短到 3 週。",
       "解決 RPC 中斷危機，並為後續產品 TONX API 開發客戶：TON 網路升級讓 RPC 和節點服務全面暫停，客戶急著從 Tonkey 多簽金庫提領資金；我同時對接客戶和工程師，改用自行部署的節點和自家 RPC，約 3 小時內讓客戶完成提領、資金零損失。之後公司把這套基礎設施做成產品 TONX API（https://tonxapi.com），由我負責開發客戶。",
       "推動 TonStake／KTON 質押服務（TON 上第一個、也是最大的質押池，管理資產峰值 US$400M+）和 Tonkey 的上線與商務拓展：負責市場調研、需求整理、上線協作、用戶回饋和新客戶 onboarding，並找出具備關鍵能力的合作對象，帶創辦人去洽談。",
       "在沒有 DevOps 團隊的情況下，主導緊急遷移到 GCP：機房升級並斷電時，緊急找來工程師、訂出遷移計畫，把服務撤換到 GCP，停機控制在 4 小時內並完成切換。",
@@ -254,7 +254,7 @@ export const cv = {
     name: "曾暐傑 Panda Zeng",
     tagline: "營運 · 人事營運 · Product Builder",
     summary:
-      "在 Web3 新創有 4 年以上的營運與人事管理經驗：在 TONX 主導團隊從 10 人擴編到 50 人，並代表營運團隊完成 US$22.5M 跨國合作協議的簽署。有全端工程背景，能寫 PRD、帶工程團隊交付產品，也把 AI Agent 和知識庫導入團隊的日常工作。擅長在工程、產品與商務之間溝通協調，把從零開始的職能建成能獨立運作的流程和團隊。",
+      "在 Web3 新創有 4 年以上的營運與人事管理經驗：在 TONX 主導團隊從 10 人擴編到 50 人，並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週。有全端工程背景，能寫 PRD、帶工程團隊交付產品，也把 AI Agent 和知識庫導入團隊的日常工作。擅長在工程、產品與商務之間溝通協調，把從零開始的職能建成能獨立運作的流程和團隊。",
     experience: experienceZh,
     achievements: [
       { title: "國際區塊鏈奧林匹亞（IBCOL）亞軍", year: "2019 · 香港" },

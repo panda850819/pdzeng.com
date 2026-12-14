@@ -5,6 +5,7 @@ The CV has two languages: `/cv/` is Traditional Chinese (the default), `/cv/en/`
 ## Sub-features
 
 - `cv-header`: the h1 (`Panda Zeng` / `曾暐傑 Panda Zeng`), the role line, the summary and the `[data-cv-lang-switch]` nav.
+- `cv-kton-wording`: the US$22.5M KTON agreement reads as owning legal and negotiation: zh summary `並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週`, zh TONX bullet starts `負責 KTON 的 US$22.5M 跨國合作協議法務與談判：`, en summary `owned legal and negotiation for a US$22.5M partnership agreement`, en bullet starts `Owned legal and negotiation for KTON's US$22.5M multinational partnership agreement, handling`. Neither page shows the retired wording (the older lead/close/sign phrasings of the same agreement); the journey keeps that list split into string pieces, like `DROPPED_LINE` in `tests/e2e-home.test.js`, so the repo never holds it as one literal. `tests/cv-data.test.js` locks the data.
 - `cv-experience`: one entry per company, newest first. Every role is a `[data-role]` block with title and period.
 - `cv-company-group`: TONX is a single entry with span `2023/07 – 2025/12` and two `h4` roles, People & Ops Lead then Operations.
 - `cv-highlights`: every role except the board seat (`Board Supervisor` / `監事`) has a bullet list; the board seat has none.
@@ -22,7 +23,7 @@ Preconditions:
 
 - A live run with `$P doctor` all `ok`.
 
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/cv-page.mjs`. It writes 8 PASS lines into `cv-page/`: both languages with 9 roles and 26 bullets each, the company links in each (checked against `companyUrl()`), the TONX group in each, and the switch both ways. Captures: `cv-zh-top`, `cv-zh-tonx`, `cv-en-top`. It then writes 2 PASS lines each into `cv-page-light/` and `cv-page-dark/` (Yei Finance hovered, underline shown) with `cv-{zh,en}-experience-{light,dark}` captures.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/cv-page.mjs`. It writes 10 PASS lines into `cv-page/`: both languages with 9 roles and 26 bullets each, the company links in each (checked against `companyUrl()`), the TONX group in each, the KTON wording in each (summary plus the one bullet containing `US$22.5M`), and the switch both ways. Captures: `cv-zh-top`, `cv-zh-tonx`, `cv-en-top`, `cv-en-tonx`. It then writes 2 PASS lines each into `cv-page-light/` and `cv-page-dark/` (Yei Finance hovered, underline shown) with `cv-{zh,en}-experience-{light,dark}` captures.
 
 ## Gotchas
 

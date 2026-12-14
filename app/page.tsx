@@ -30,6 +30,16 @@ function Part({ part }: { part: HeroPart }) {
   switch (part.kind) {
     case "lead":
       return <span className="lead">{part.text}</span>;
+    case "brief":
+      return part.runs.map((run, i) =>
+        run.unbroken ? (
+          <span key={i} className="nb">
+            {run.text}
+          </span>
+        ) : (
+          run.text
+        ),
+      );
     case "key":
       return part.href ? (
         <Link className="key" href={part.href}>
@@ -72,7 +82,7 @@ export default function Home() {
         {heroLines.map((line, i) => {
           const Line = i === 0 ? "h1" : "p";
           return (
-            <Line key={i} className="stmt">
+            <Line key={i} className={line[0].kind === "brief" ? "brief" : "stmt"}>
               {line.map((part, j) => (
                 <Part key={j} part={part} />
               ))}
