@@ -31,7 +31,7 @@ export const offWork: OffWork[] = [
   { title: "投資", detail: "寫給自己的筆記：長期持有、複利，也研究 DeFi 收益" },
 ];
 
-export type ChipMark = { kind: "logo"; src: string } | { kind: "letter"; text: string };
+type ChipMark = { kind: "logo"; src: string } | { kind: "letter"; text: string };
 
 export type HeroPart =
   | { kind: "lead"; text: string }

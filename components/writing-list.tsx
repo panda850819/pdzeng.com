@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import type { MurmurTalkItem, WritingPreview } from "@/lib/writing";
-import { splitXCopy, telegramNote, writingHeadline } from "@/lib/writing-display";
+import { formatDate, splitXCopy, telegramNote, writingHeadline } from "@/lib/writing-display";
 
 type View = "list" | "grid";
-
-const formatDate = (value: string) => value.slice(0, 10);
 
 function ItemLink({ item, className, children }: { item: MurmurTalkItem; className: string; children: React.ReactNode }) {
   return (

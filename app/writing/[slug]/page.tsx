@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { published, bySlug, movedToSubstack, movedBySlug } from "@/lib/content";
 import { blogPostingJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { formatDate } from "@/lib/writing-display";
 
 export function generateStaticParams() {
   return [...published, ...movedToSubstack].map((w) => ({ slug: w.slug }));
@@ -62,7 +63,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-faint">
           <time dateTime={post.publishedAt} className="tabular-nums">
-            {post.publishedAt.slice(0, 10)}
+            {formatDate(post.publishedAt)}
           </time>
           <span aria-hidden>·</span>
           <span>{post.type}</span>

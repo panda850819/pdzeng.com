@@ -7,7 +7,7 @@ export type AboutFact = { label: string; value: string; unit?: string; href?: st
 
 const TEAM_GROWTH = /團隊從 (\d+) 人擴展到 (\d+) 人/;
 
-export const teamGrowth = (summary: string) => {
+const teamGrowth = (summary: string) => {
   const match = summary.match(TEAM_GROWTH);
   if (!match) throw new Error("about facts: the TONX case summary no longer states the team growth");
   return { from: Number(match[1]), to: Number(match[2]) };

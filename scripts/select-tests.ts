@@ -48,7 +48,7 @@ function resolveImport(root: string, from: string, spec: string): string | null 
   return null;
 }
 
-export function importClosure(root: string, entry: string): Set<string> {
+export function importClosure(root: string, entry: string, read = (file: string) => readFileSync(join(root, file), "utf8")): Set<string> {
   const seen = new Set<string>();
   const queue = [entry];
   while (queue.length) {
@@ -56,7 +56,7 @@ export function importClosure(root: string, entry: string): Set<string> {
     if (seen.has(file)) continue;
     seen.add(file);
     if (!/\.(ts|tsx|js|jsx|mjs)$/.test(file)) continue;
-    const source = readFileSync(join(root, file), "utf8");
+    const source = read(file);
     for (const m of source.matchAll(IMPORT)) {
       const target = resolveImport(root, file, m[1] ?? m[2] ?? m[3] ?? m[4]);
       if (target && !seen.has(target)) queue.push(target);
@@ -81,15 +81,20 @@ export function select(changed: string[] | null, root: string): { targets: strin
   const trigger = code.find((c) => matches(FULL_TRIGGERS, c));
   if (trigger) return { targets: [FULL], reason: `改到 ${trigger}，全跑` };
   const tests = testFiles(root);
-  const closures = new Map(tests.map((t) => [t, importClosure(root, t)]));
-  const siteTests = tests.filter((t) => SITE_BUILD_MARK.test(readFileSync(join(root, t), "utf8")));
+  const sources = new Map<string, string>();
+  const read = (file: string) => {
+    if (!sources.has(file)) sources.set(file, readFileSync(join(root, file), "utf8"));
+    return sources.get(file)!;
+  };
+  const closures = new Map(tests.map((t) => [t, importClosure(root, t, read)]));
+  const siteTests = tests.filter((t) => SITE_BUILD_MARK.test(read(t)));
   const picked = new Set<string>();
   for (const c of code) {
     if (tests.includes(c)) {
       picked.add(c);
       continue;
     }
-    const hits = tests.filter((t) => closures.get(t)!.has(c) || readFileSync(join(root, t), "utf8").includes(c));
+    const hits = tests.filter((t) => closures.get(t)!.has(c) || read(t).includes(c));
     if (matches(SITE_INPUTS, c)) hits.push(...siteTests);
     if (!hits.length) return { targets: [FULL], reason: `${c} 對應不到測試，全跑` };
     for (const h of hits) picked.add(h);

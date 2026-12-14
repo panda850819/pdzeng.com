@@ -1,8 +1,8 @@
 import substackOriginals from "../lib/substack-originals.json";
 import legacyArticles from "../docs/redirect-map.json";
 
-export const SITE = "https://pdzeng.com";
-export const HOME = `${SITE}/`;
+const SITE = "https://pdzeng.com";
+const HOME = `${SITE}/`;
 export const ARTICLE_LIST = `${SITE}/substack/`;
 
 const RETIRED_PAGES = {
@@ -21,7 +21,7 @@ const LEGACY_SECTIONS = ["/blog", "/notes"];
 const PAUSED_SECTIONS = { "/work": `${SITE}/about/` };
 const MOVED_ARTICLE = /^\/(?:blog|writing)\/([^/]+)$/;
 
-export function normalizePath(pathname) {
+function normalizePath(pathname) {
   let path;
   try {
     path = decodeURIComponent(pathname);

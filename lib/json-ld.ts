@@ -1,16 +1,16 @@
 import { socials } from "./site-links";
 
-export const SITE_URL = "https://pdzeng.com";
+const SITE_URL = "https://pdzeng.com";
 export const PERSON_ID = `${SITE_URL}/#person`;
-export const PERSON_NAME = "Panda Zeng";
-export const SUBSTACK_URL = "https://pdzeng.substack.com/";
-export const GITHUB_URL = "https://github.com/panda850819";
+const PERSON_NAME = "Panda Zeng";
+const SUBSTACK_URL = "https://pdzeng.substack.com/";
+const GITHUB_URL = "https://github.com/panda850819";
 
 type JsonLd = Record<string, unknown>;
 
 const CONTEXT = "https://schema.org";
 
-export const authorRef = { "@type": "Person", "@id": PERSON_ID, name: PERSON_NAME } as const;
+const authorRef = { "@type": "Person", "@id": PERSON_ID, name: PERSON_NAME } as const;
 
 export const personJsonLd: JsonLd = {
   "@context": CONTEXT,
@@ -34,22 +34,6 @@ export function blogPostingJsonLd(post: PostInput): JsonLd {
     url: `${SITE_URL}${post.permalink}`,
     datePublished: post.publishedAt,
     inLanguage: post.locale,
-    author: authorRef,
-  };
-}
-
-type CaseInput = { title: string; summary: string; permalink: string; locale: string; company: string };
-
-export function caseStudyJsonLd(item: CaseInput): JsonLd {
-  return {
-    "@context": CONTEXT,
-    "@type": "Article",
-    headline: item.title,
-    description: item.summary,
-    url: `${SITE_URL}${item.permalink}`,
-    mainEntityOfPage: `${SITE_URL}${item.permalink}`,
-    inLanguage: item.locale,
-    about: { "@type": "Organization", name: item.company },
     author: authorRef,
   };
 }

@@ -1,4 +1,4 @@
-export type UsesItem = {
+type UsesItem = {
   name: string;
   alias?: string;
   use: string;

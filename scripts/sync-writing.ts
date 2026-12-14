@@ -134,18 +134,19 @@ const syncSubstack = async (): Promise<SourceItem[]> => {
       const url = rawUrl ? validateSourceUrl(rawUrl, "pdzeng.substack.com") : "";
       const publishedAt = new Date(extractTag(item, "pubDate")).toISOString();
       const body = extractTag(item, "description") || extractTag(item, "content:encoded");
+      const description = summarize(body);
       const imageUrl = normalizePreviewImage(extractAttribute(item, "enclosure", "url"));
       return {
         id: extractTag(item, "guid") || url,
         title,
-        description: summarize(body),
+        description,
         url,
         publishedAt,
         preview: {
           targetUrl: url,
           siteName: "Substack",
           title,
-          description: summarize(body),
+          description,
           ...(imageUrl ? { imageUrl } : {}),
         },
       };

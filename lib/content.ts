@@ -23,6 +23,6 @@ export const movedToSubstack = writing.flatMap((w) => {
 
 export const movedBySlug = (slug: string) => movedToSubstack.find((w) => w.slug === slug);
 
-export const publishedWork = [...work].filter((w) => !w.draft).sort((a, b) => a.order - b.order);
+const publishedWork = [...work].filter((w) => !w.draft).sort((a, b) => a.order - b.order);
 
 export const workBySlug = (slug: string) => publishedWork.find((w) => w.slug === slug);
