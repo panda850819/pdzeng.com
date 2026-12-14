@@ -1,10 +1,14 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { open, expect, URL } from "../scripts/lib.mjs";
 
 const REPO = join(import.meta.dir, "../../../..");
 const map = JSON.parse(readFileSync(join(REPO, "docs/redirect-map.json"), "utf8"));
 const originals = JSON.parse(readFileSync(join(REPO, "lib/substack-originals.json"), "utf8"));
+const drafts = readdirSync(join(REPO, "content/writing"))
+  .filter((name) => /^draft:\s*true\s*$/m.test(readFileSync(join(REPO, "content/writing", name), "utf8")))
+  .map((name) => readFileSync(join(REPO, "content/writing", name), "utf8").match(/^slug:\s*"?([^"\n]+)"?\s*$/m)[1]);
+const unbuiltTarget = (slug) => originals[slug] ?? map[`/blog/${slug}`] ?? map[`/notes/${slug}`] ?? "https://pdzeng.com/substack/";
 const { page, step, capture, done, errors } = await open("legacy-redirects");
 
 const head = async (path) => {
@@ -34,6 +38,31 @@ try {
     }
     expect(bad.length === 0, `mismatches: ${bad.slice(0, 5).join("; ")}`);
     return { checked: Object.keys(map).length };
+  });
+  for (const [path, location] of [
+    ["/writing/marathon", "https://pdzeng.com/substack/"],
+    ["/writing/speed-is-a-decision/", "https://pdzeng.com/substack/"],
+    ["/writing/初探區塊鏈", "https://pdzeng.com/substack/"],
+    ["/writing/never-a-post/", "https://pdzeng.com/substack/"],
+  ]) {
+    await step(`unbuilt writing ${path}`, () => redirects(path, 301, location));
+  }
+  await step(`every draft slug at /writing/<slug> and /writing/<slug>/ (${drafts.length})`, async () => {
+    const bad = [];
+    for (const slug of drafts) {
+      for (const path of [`/writing/${slug}`, `/writing/${slug}/`]) {
+        const got = await head(path);
+        if (got.status !== 301 || got.location !== unbuiltTarget(slug)) bad.push(`${path} -> ${got.status} ${got.location}`);
+      }
+    }
+    expect(drafts.length > 0 && bad.length === 0, `mismatches: ${bad.slice(0, 5).join("; ")}`);
+    return { checked: drafts.length * 2 };
+  });
+  await step("/writing/ stays 200 and /writing/<a>/<b> stays 404", async () => {
+    const index = await head("/writing/");
+    const deep = await head("/writing/marathon/extra/");
+    expect(index.status === 200 && deep.status === 404 && deep.location === "", `/writing/: ${index.status}; deep: ${deep.status} ${deep.location}`);
+    return { index: index.status, deep: deep.status };
   });
   for (const [path, location] of [
     ["/work", "https://pdzeng.com/about/#cases"],
