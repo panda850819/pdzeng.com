@@ -29,7 +29,6 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: "%s · Panda Zeng" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "./" },
-  // Every page inherits these; og:url resolves per page like the canonical, title and description come from the page
   openGraph: { url: "./", siteName: "Panda Zeng", locale: "zh_TW", type: "website" },
 };
 
@@ -40,7 +39,6 @@ const jsonLd = {
   alternateName: "熊貓隨口說",
   url: "https://pdzeng.com",
   inLanguage: ["en", "zh-TW"],
-  // A reference to the one full Person node (lib/json-ld.ts), so the site never describes Panda twice
   author: { "@type": "Person", "@id": PERSON_ID, name: "Panda Zeng", url: "https://pdzeng.com/" },
 };
 

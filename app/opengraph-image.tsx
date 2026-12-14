@@ -7,11 +7,9 @@ export const alt = OG_ALT;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Hex equivalents of the site tokens (satori has no oklch): --olive, --neon.
 const OLIVE = "#282c20";
 const NEON = "#b6f36a";
 
-// Signature only: no text, so no font is loaded
 export default function OgImage() {
   return new ImageResponse(
     (
