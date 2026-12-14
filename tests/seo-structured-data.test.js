@@ -3,6 +3,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
 import { PERSON_ID, blogPostingJsonLd, personJsonLd } from "../lib/json-ld";
+import { llmsTxt } from "../lib/llms";
+import { CF_BEACON_TOKEN, GA_MEASUREMENT_ID } from "../lib/site-meta";
 import substackOriginals from "../lib/substack-originals.json";
 import sources from "../content/writing-sources.json";
 
@@ -81,11 +83,59 @@ describe("BlogPosting author points at the Person @id", () => {
   });
 });
 
+const htmlPages = (rel = "") =>
+  readdirSync(join(OUT, rel), { withFileTypes: true }).flatMap((d) => {
+    const path = rel ? `${rel}/${d.name}` : d.name;
+    if (d.isDirectory()) return htmlPages(path);
+    return d.name.endsWith(".html") ? [path] : [];
+  });
+
+describe("analytics in the production build", () => {
+  test("every exported HTML page loads gtag once, with the site's measurement id", () => {
+    const pages = htmlPages();
+    expect(pages.length).toBeGreaterThan(0);
+    for (const rel of pages) {
+      const html = read(rel);
+      const src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+      const ids = [...new Set(html.match(/gtag\/js\?id=G-[A-Z0-9]+/g))];
+      const scripts = html.split(`\\"src\\":\\"${src}\\"`).length - 1;
+      const preloads = html.split(`<link rel="preload" href="${src}" as="script"/>`).length - 1;
+      const configs = (html.match(new RegExp(`gtag\\(\\\\*"config\\\\*",\\\\*"${GA_MEASUREMENT_ID}\\\\*"\\)`, "g")) ?? []).length;
+      expect({ rel, ids, scripts, preloads, configs }).toEqual({ rel, ids: [`gtag/js?id=${GA_MEASUREMENT_ID}`], scripts: 1, preloads: 1, configs: 1 });
+    }
+  });
+
+  test("every exported HTML page loads the Cloudflare beacon once, with the site token", () => {
+    const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+    for (const rel of htmlPages()) {
+      const html = read(rel);
+      const scripts = html.split(`\\"src\\":\\"${beacon}\\"`).length - 1;
+      const preloads = html.split(`<link rel="preload" href="${beacon}" as="script"/>`).length - 1;
+      const tokens = [...new Set(html.match(/token\\*":\\*"[0-9a-f]{32}/g)?.map((m) => m.slice(-32)))];
+      expect({ rel, scripts, preloads, tokens }).toEqual({ rel, scripts: 1, preloads: 1, tokens: [CF_BEACON_TOKEN] });
+    }
+  });
+});
+
 describe("llms.txt reflects the current site", () => {
   const llms = () => read("llms.txt");
 
   test("is served from the build", () => {
-    expect(llms()).toBe(readFileSync(join(ROOT, "public", "llms.txt"), "utf8"));
+    expect(llms()).toBe(llmsTxt());
+  });
+
+  test("lists every Substack essay from writing-sources.json, newest first", () => {
+    const listed = [...llms().matchAll(/^- .+ \((\d{4}-\d{2}-\d{2})\): (https:\/\/pdzeng\.substack\.com\/p\/\S+)$/gm)];
+    const expected = [...sources.substack].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    expect(listed.map((m) => m[2])).toEqual(expected.map((a) => a.url));
+    const dates = listed.map((m) => m[1]);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  test("a new Substack entry shows up first in the generated list", () => {
+    const fresh = { title: "新文章", url: "https://pdzeng.substack.com/p/new", publishedAt: "2099-01-01T00:00:00.000Z" };
+    const text = llmsTxt([...sources.substack, fresh]);
+    expect(text).toContain("Index on this site: https://pdzeng.com/substack/\n\n- 新文章 (2099-01-01): https://pdzeng.substack.com/p/new\n");
   });
 
   test("has the required sections", () => {
