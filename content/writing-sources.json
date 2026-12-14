@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:56:51.000Z",
+  "updatedAt": "2026-12-14T03:50:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5396",
+      "title": "oxc-project/oxc 🔗 https://github.com/oxc-project/oxc #github",
+      "description": "oxc-project/oxc 🔗 https://github.com/oxc-project/oxc #github",
+      "url": "https://t.me/pdzeng_talk/5396",
+      "publishedAt": "2026-12-14T03:50:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/oxc-project/oxc",
+        "siteName": "GitHub",
+        "title": "GitHub - oxc-project/oxc: ⚓",
+        "description": "⚓",
+        "imageUrl": "https://cdn4.telesco.pe/file/Ka_9g2wM79e53v7hVFGMXL2NPPEOPHtx95hAEhLfL0OfmHSElCHNUvbFYlbyNc_E8QqLyu5N6iFW4Z5xh2P6YSZu48B0EE2X9sZdgq1d464TDG2a8Mt7kUlqdddSWWhqfi6BVtPHID1Br_2K-N9l_Itgd8H3W6mYntIO1D0srV3tVoHmzxbgDYVMSJNDy-cm8nhHYuk5ncmQgLuLaQoAR0Yn7o71jtABXeE1LOkLOH6XGd3uxP53iKZkeGtrnbstuyufCUxRyfttbhD0C3gx6bIhp6AqjhXzwEugEGsurhp5c1cTr3lZx9pNPUUlHwVq_Jy9GgJ5KZgDOfHIhwObbg.jpg"
+      }
+    },
     {
       "id": "5395",
       "title": "https://x.com/Liszt639/status/2132110083526131775?a=1uVq1olyZyu5GZpya28&s=20",
@@ -10168,7 +10182,7 @@
       "publishedAt": "2026-12-14T00:58:23.000Z",
       "replies": 0,
       "reposts": 0,
-      "likes": 1,
+      "likes": 2,
       "preview": {
         "targetUrl": "https://x.com/Nexuessy/status/2132059478371782772",
         "siteName": "X · @Nexuessy",
