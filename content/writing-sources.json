@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:30:53.000Z",
+  "updatedAt": "2026-12-14T10:43:07.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5401",
+      "title": "https://x.com/akuai33/status/2132032184437637246?s=20",
+      "description": "https://x.com/akuai33/status/2132032184437637246?s=20",
+      "url": "https://t.me/pdzeng_talk/5401",
+      "publishedAt": "2026-12-14T10:43:07.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/akuai33/status/2132032184437637246?s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "JIN (@akuai33) on X",
+        "description": "Kling 4.5 x Astra 6.3 これははっきり言って、 1年かけてやっと実現できたスタイルですw 海外兄貴の動画を色々と学ばせていただき、 真似させていただきました。 ですので、オリジナルではないです！ OriginalはTapnowのスーパーエリートクリエイター KFさんよりです！ 強すぎます！！ 🔥",
+        "imageUrl": "https://cdn4.telesco.pe/file/hXRX7Nc7Cun8xeBvj3lMycOz_YFdKlXIxD96wqjZ-hbgXuigTe7B9fwyKxiSrTUh_Khj2bvjQqii8Xim1HUrY3AVPd-uSbJnxtNz-iWO76wewLBz0VUeul3uN5va4evHspZHhuZM0qNenGCP2KSYk57CzyRCCgmiAYpeOQgQHy4LPG6Owkq6mAWbnDRD51UBon8CnFU7xBRHLIPYWVunYsSCWlEJ54uJBDDNd7UUW87iPMf5eSkit9S_zQTPMeziBysRmsA_o8VgLvMUTS6ds4ULjGU0InEaelEs883fhvfR9Re_AWrKG0AS-dhmRWtUMH0rfg8kspDJU0V1LHSGoQ.jpg"
+      }
+    },
     {
       "id": "5400",
       "title": "NousResearch/hermes-agent-self-evolution 🔗 https://github.com/NousResearch/hermes-agent-self-evo…",
