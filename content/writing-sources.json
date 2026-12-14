@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:50:53.000Z",
+  "updatedAt": "2026-12-14T07:37:50.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5397",
+      "title": "https://x.com/Litx4i/status/2132330502044709292?a=zEfsvTdPZd3jFO1dOI0&s=20",
+      "description": "https://x.com/Litx4i/status/2132330502044709292?a=zEfsvTdPZd3jFO1dOI0&s=20",
+      "url": "https://t.me/pdzeng_talk/5397",
+      "publishedAt": "2026-12-14T07:37:50.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/Litx4i/status/2132330502044709292?a=zEfsvTdPZd3jFO1dOI0&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "秦潇胤 (@Litx4i) on X",
+        "description": "当原始人获得了无限token 😂",
+        "imageUrl": "https://cdn4.telesco.pe/file/oi7R-z2q3UxKLzeyyalA6en2w7tpblRY2YQgD1yCLdE98aWfmB41Bq_xkbkpOgtEIlfdBQ72Fn7VONaWScUzGFTAk6dpraoEKeY-xlBkZGenxE4nIM_i4tfpe_X3wFbFTvO_yemXESla1EjvBPq60-3hAo7UtCHyjwmcT4DG6YjkZJMyqCLigmzZfmymdCot8uHAfhGys2VY6REvV94YpWgG296vEWV37usdDDSTF65JdPnEBbkP9CPv6k90v3XyS6KdFLpkNQUuJVfowHMqHmCiMibXggWerHuqi9bBtjcINZx71O-R-3YhdpZQpR7WCq42fFeK9TfxNGko6qiOAg.jpg"
+      }
+    },
     {
       "id": "5396",
       "title": "oxc-project/oxc 🔗 https://github.com/oxc-project/oxc #github",
