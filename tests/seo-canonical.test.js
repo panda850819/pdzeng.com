@@ -48,8 +48,9 @@ describe("404 output is noindex and has no canonical", () => {
 const KB = 1024;
 
 const WRITING_HTML_GZIP_MAX = 40 * KB;
-const INITIAL_JS_GZIP_MAX = 260 * KB;
+const INITIAL_JS_GZIP_MAX = 205 * KB;
 const MOTION_LIBRARY = /framer-motion|motion\/react|MotionConfig|motion-dom/;
+const DEFERRED_MOTION_RUNTIME = /GreenSock|ScrollTrigger|lenis-smooth/;
 
 const htmlPages = (rel = "") =>
   readdirSync(join(OUT, rel), { withFileTypes: true }).flatMap((d) => {
@@ -67,7 +68,7 @@ describe("page weight budget (Core Web Vitals)", () => {
 
   const pages = htmlPages();
 
-  test("every page's initial JS stays under budget and ships no second animation library", () => {
+  test("every page's initial JS stays under budget, ships no second animation library and defers GSAP and Lenis", () => {
     expect(pages.length).toBeGreaterThan(0);
     const report = pages.map((page) => {
       const scripts = initialScripts(read(page));
@@ -76,9 +77,11 @@ describe("page weight budget (Core Web Vitals)", () => {
         page,
         gzip: bodies.reduce((sum, body) => sum + gzipSync(body).length, 0),
         motion: scripts.filter((_, i) => MOTION_LIBRARY.test(bodies[i].toString())),
+        deferredRuntime: scripts.filter((_, i) => DEFERRED_MOTION_RUNTIME.test(bodies[i].toString())),
       };
     });
     expect(report.filter((r) => r.gzip > INITIAL_JS_GZIP_MAX)).toEqual([]);
     expect(report.filter((r) => r.motion.length > 0)).toEqual([]);
+    expect(report.filter((r) => r.deferredRuntime.length > 0)).toEqual([]);
   });
 });
