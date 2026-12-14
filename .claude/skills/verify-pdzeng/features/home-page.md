@@ -23,7 +23,7 @@ Preconditions:
 - **Contrast.** 亮暗各開一次 `/`，用 canvas 把每個文字節點的 `color` 與往上疊合的 `background-color` 轉成 sRGB 再算對比，最低值與 Telegram 膠囊都要 ≥ 4.5。
 - **Ring.** 截圖解 PNG，取每個 logo 圓左緣外 1px（描邊）與 3px（小標籤底）的像素；暗色模式描邊對小標籤底、對頁面底都要 ≥ 3:1。
 - **Company links.** `.hero a.chip` 與 `.jobs a.co` 的 href 等於 `companyUrl(公司名)`、`target="_blank"`；`.jobs a.co` 的數量等於有網址的職位數。
-- **Analytics.** 用 `context.route` 攔下 gtag 和 beacon 請求並回空 JS，不送資料出去；各被請求一次、DOM 各一個 script、`dataLayer` 有 `js` 與 `config`；點 `主選單` 的 `關於` 換頁後請求數不變。
+- **Analytics.** `open()` 預設攔下所有分析請求並回空 JS（見 `../SKILL.md` Drive），journey 讀 `analyticsStubbed` 計數，不送資料出去；各被請求一次、DOM 各一個 script、`dataLayer` 有 `js` 與 `config`；點 `主選單` 的 `關於` 換頁後請求數不變。
 - **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/home-page.mjs`. It writes 6 PASS lines per scheme into `home-page-light/` and `home-page-dark/`, with `01-home-*` and `02-hero-*` captures.
 
 ## Gotchas

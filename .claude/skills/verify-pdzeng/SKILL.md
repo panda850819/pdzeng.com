@@ -56,6 +56,7 @@ try {
 - `page` has `baseURL` set, so `page.goto("/cv/")` works. Each `open()` is a fresh profile: no stored theme, writing view or intro flag.
 - `step()` appends `PASS|FAIL NN label :: <returned JSON>` to `steps.log` and saves `NN-FAIL.png` on failure. Return the observed values, since the log is the proof.
 - `skipIntro: true` (default) marks the home page's terminal intro (`localStorage["pdzeng:terminal-intro"]`) as seen. Pass `false` only to verify the intro itself.
+- Analytics are stubbed by default. The production build loads GA4 and the Cloudflare Web Analytics beacon on every page; `open()` answers every request to `googletagmanager.com`, `google-analytics.com` and `cloudflareinsights.com` (the `ANALYTICS` export) with an empty success (scripts get empty JS, anything else 204), so no local visit reaches the real reports and the beacon's port-less CORS answer never lands in `console-errors.txt`. The `<script>` tags still render, so a journey can assert them. `analyticsStubbed` (returned by `open()`) lists the stubbed URLs. Pass `liveAnalytics: true` only when a journey must hit the real services; it then sends real hits from `127.0.0.1` into production reports.
 - Use stable handles, which are the site's own ARIA names (UI is Traditional Chinese): `getByRole("navigation", { name: "主選單" })`, `getByRole("button", { name: "切換亮暗主題" })`, `getByRole("button", { name: "開啟選單" })`, `getByRole("dialog", { name: "選單" })`, `getByRole("button", { name: "列表檢視" | "格狀檢視" })`. Each feature file lists its handles.
 - Redirects and status codes are an HTTP surface: use `$P http <path>`. Do not follow redirects to `https://pdzeng.com/...`, because that is production.
 
@@ -63,13 +64,14 @@ The feature map in `features/README.md` lists every feature and its entry points
 
 ## Evidence
 
-Proof lands in `.verify/evidence/<RUN_ID>/<feature-id>/` (gitignored, kept by `stop`): `steps.log`, `*.png`, `*.aria.txt`, `console-errors.txt`. For HTTP checks, save the output yourself: `$P http /blog | tee -a .verify/evidence/<RUN_ID>/legacy-redirects/http.txt`.
+Proof lands in `.verify/evidence/<RUN_ID>/<feature-id>/` (gitignored, kept by `stop`): `steps.log`, `*.png`, `*.aria.txt`, `console-errors.txt`, `analytics.txt`. `analytics.txt` starts with `analytics stubbed: requested N, stubbed N, sent 0` (sent = requested − stubbed, the requests that went out), then lists each requested URL; `done()` prints the same first line. For HTTP checks, save the output yourself: `$P http /blog | tee -a .verify/evidence/<RUN_ID>/legacy-redirects/http.txt`.
 
 Proof standards:
 - Drive the real user path: click the header button, don't set `data-theme` or `localStorage` yourself. Preloading state counts as setup only and is stated in the step label.
 - Capture the action and the resulting state (a before and an after capture), not just the final screen.
 - Check the side effect too: the stored `localStorage` key, the state after a reload, the `Location` target, not only the pixels.
 - An empty `console-errors.txt` is part of the proof. Investigate any errors in it.
+- `sent 0` in `analytics.txt` is part of the proof too, unless the journey passed `liveAnalytics: true`.
 - Copy the key `steps.log` lines and the evidence path into the PR body's `## Live-run 證據` section. Do not add a `verifications/` file.
 
 ## Cleanup

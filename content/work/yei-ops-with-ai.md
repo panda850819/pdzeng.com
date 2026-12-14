@@ -9,7 +9,7 @@ locale: zh-TW
 order: 2
 links:
   - label: "yei.finance"
-    url: "https://yei.finance"
+    url: "https://www.yei.finance/"
 ---
 
 ## 背景

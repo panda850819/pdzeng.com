@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import matter from "gray-matter";
 import { companies, companyUrl } from "../lib/companies.ts";
 import { cv } from "../lib/cv-data.ts";
 import { jobs } from "../lib/home-data.ts";
@@ -65,5 +66,20 @@ describe("company links", () => {
     const urls = companies.flatMap((c) => ("url" in c ? [c.url] : []));
     const { stdout } = Bun.spawnSync(["git", "grep", "--untracked", "-l", "-F", ...urls.flatMap((u) => ["-e", u]), "--", "app", "components", "lib"], { cwd: ROOT });
     expect(stdout.toString().trim().split("\n")).toEqual(["lib/companies.ts"]);
+  });
+
+  const siteOf = (url) => new URL(url).hostname.replace(/^www\./, "");
+  const WORK = join(ROOT, "content", "work");
+  const cases = readdirSync(WORK)
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => matter(readFileSync(join(WORK, name), "utf8")).data);
+
+  test.each(cases.map((c) => [c.slug, c]))("%s: case links to a company site use its lib/companies.ts URL", (slug, c) => {
+    const own = companyUrl(c.company);
+    if (own) expect(c.links.map((l) => new URL(l.url).href)).toContain(own);
+    for (const link of c.links) {
+      const company = companies.find((co) => "url" in co && siteOf(co.url) === siteOf(link.url));
+      if (company) expect(new URL(link.url).href, `${slug} ${link.label}`).toBe(company.url);
+    }
   });
 });

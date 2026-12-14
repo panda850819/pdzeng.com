@@ -5,7 +5,6 @@ import { open, expect } from "../scripts/lib.mjs";
 
 const GA_ID = "G-ZV83MTE5NJ";
 const CF_TOKEN = "38e7151a756240b685069959ec84a274";
-const TRACKERS = /googletagmanager\.com\/gtag\/js|static\.cloudflareinsights\.com\/beacon\.min\.js/;
 
 function decodePng(buf) {
   const width = buf.readUInt32BE(16);
@@ -101,17 +100,9 @@ async function markRings(page) {
   });
 }
 
-const trackerHits = [];
-async function stubTrackers(context) {
-  await context.route(TRACKERS, (route) => {
-    trackerHits.push(new URL(route.request().url()).host + new URL(route.request().url()).pathname);
-    return route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
-  });
-}
-
 for (const scheme of ["light", "dark"]) {
-  const { context, page, step, capture, done } = await open(`home-page-${scheme}`, { colorScheme: scheme });
-  await stubTrackers(context);
+  const { page, step, capture, done, analyticsStubbed } = await open(`home-page-${scheme}`, { colorScheme: scheme });
+  const trackerHits = () => analyticsStubbed.map((u) => new URL(u).host + new URL(u).pathname);
   try {
     await step(`open / in system ${scheme}`, async () => {
       await page.goto("/");
@@ -154,7 +145,7 @@ for (const scheme of ["light", "dark"]) {
         beacon: [...document.querySelectorAll('script[src*="cloudflareinsights.com/beacon.min.js"]')].map((s) => s.dataset.cfBeacon),
         dataLayer: (window.dataLayer ?? []).map((a) => Array.from(a)[0]),
       }));
-      const hits = [...trackerHits];
+      const hits = trackerHits();
       expect(attrs.gtag.length === 1 && attrs.gtag[0].endsWith(`id=${GA_ID}`), `gtag ${attrs.gtag}`);
       expect(attrs.beacon.length === 1 && JSON.parse(attrs.beacon[0]).token === CF_TOKEN, `beacon ${attrs.beacon}`);
       expect(hits.filter((h) => h.includes("gtag")).length === 1 && hits.filter((h) => h.includes("beacon")).length === 1, `hits ${hits}`);
@@ -166,11 +157,11 @@ for (const scheme of ["light", "dark"]) {
       await page.waitForURL(/\/about\/$/);
       await page.waitForTimeout(800);
       const scripts = await page.evaluate(() => document.querySelectorAll('script[src*="googletagmanager"], script[src*="cloudflareinsights"]').length);
-      expect(scripts === 2 && trackerHits.length === 2, `scripts ${scripts} hits ${trackerHits}`);
-      return { url: page.url(), scripts, hits: [...trackerHits] };
+      const hits = trackerHits();
+      expect(scripts === 2 && hits.length === 2, `scripts ${scripts} hits ${hits}`);
+      return { url: page.url(), scripts, hits };
     });
   } finally {
-    trackerHits.length = 0;
     await done();
   }
 }

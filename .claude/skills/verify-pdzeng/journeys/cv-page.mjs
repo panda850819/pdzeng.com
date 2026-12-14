@@ -1,11 +1,7 @@
 import { companyUrl } from "../../../../lib/companies.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
-const TRACKERS = /googletagmanager\.com|google-analytics\.com|cloudflareinsights\.com/;
-const stubTrackers = (context) => context.route(TRACKERS, (route) => route.fulfill({ status: 204, body: "" }));
-
-const { context, page, step, capture, done } = await open("cv-page");
-await stubTrackers(context);
+const { page, step, capture, done } = await open("cv-page");
 
 async function checkCv(path, name, board) {
   await page.goto(path);
@@ -84,7 +80,6 @@ try {
 
 for (const scheme of ["light", "dark"]) {
   const run = await open(`cv-page-${scheme}`, { colorScheme: scheme });
-  await stubTrackers(run.context);
   try {
     for (const [path, tag] of [["/cv/", "zh"], ["/cv/en/", "en"]]) {
       await run.step(`${path} in system ${scheme}: experience with linked company names, Yei Finance hovered`, async () => {
