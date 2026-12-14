@@ -35,8 +35,16 @@ try {
     expect(bad.length === 0, `mismatches: ${bad.slice(0, 5).join("; ")}`);
     return { checked: Object.keys(map).length };
   });
-  for (const path of ["/work", "/work/", "/work/tonx-ops-from-zero/"]) {
-    await step(`paused section ${path}`, () => redirects(path, 302, "https://pdzeng.com/about/"));
+  for (const [path, location] of [
+    ["/work", "https://pdzeng.com/about/#cases"],
+    ["/work/", "https://pdzeng.com/about/#cases"],
+    ["/work/tonx-ops-from-zero", "https://pdzeng.com/about/#tonx-ops-from-zero"],
+    ["/work/tonx-ops-from-zero/", "https://pdzeng.com/about/#tonx-ops-from-zero"],
+    ["/work/yei-ops-with-ai", "https://pdzeng.com/about/#yei-ops-with-ai"],
+    ["/work/yei-ops-with-ai/", "https://pdzeng.com/about/#yei-ops-with-ai"],
+    ["/work/unknown-case/", "https://pdzeng.com/about/#cases"],
+  ]) {
+    await step(`work case ${path}`, () => redirects(path, 301, location));
   }
   await step("trailing slash /about -> 308 /about/", () => redirects("/about", 308, "/about/"));
   await step("unknown path renders the site 404", async () => {

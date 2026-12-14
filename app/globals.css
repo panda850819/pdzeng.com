@@ -1483,6 +1483,65 @@ a.about-co:focus-visible {
   max-width: none;
   margin-top: 6rem;
 }
+.about-cases,
+.about-case {
+  scroll-margin-top: 6.5rem;
+}
+.about-case {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+}
+.about-case + .about-case {
+  margin-top: 4.5rem;
+}
+.about-case-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+.about-case-summary {
+  margin-top: 0.75rem;
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+.about-case-meta {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+.about-case-body {
+  margin-top: 0.5rem;
+}
+.article.about-case-body h4 {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+.article.about-case-body h4 + p {
+  margin-top: 0.75rem;
+}
+.about-case-links {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.about-case-links a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-line);
+}
+.about-case-links a:hover,
+.about-case-links a:focus-visible {
+  text-decoration-color: currentColor;
+}
 .about-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

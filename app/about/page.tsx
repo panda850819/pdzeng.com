@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { aboutFacts } from "@/lib/about-data";
 import { jobs } from "@/lib/home-data";
-import { jsonLdScriptProps, personJsonLd } from "@/lib/json-ld";
+import { aboutCases } from "@/lib/content";
+import { aboutPersonJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 import { socials } from "@/lib/site-links";
 import { POSITIONING } from "@/lib/site-meta";
 import sources from "@/content/writing-sources.json";
@@ -17,7 +18,7 @@ const facts = aboutFacts(sources);
 export default function AboutPage() {
   return (
     <div className="page page-read">
-      <script {...jsonLdScriptProps(personJsonLd)} />
+      <script {...jsonLdScriptProps(aboutPersonJsonLd(aboutCases))} />
       <h1 className="page-title font-display text-4xl font-semibold">
         關於 Panda
         <span className="page-tagline">{POSITIONING}</span>
@@ -77,6 +78,35 @@ export default function AboutPage() {
           </Link>
         </section>
       </div>
+
+      <section id="cases" className="about-section about-cases" aria-labelledby="about-cases">
+        <h2 id="about-cases" className="about-h2">
+          案例
+        </h2>
+        {aboutCases.map((item) => (
+          <article key={item.slug} id={item.slug} className="about-case" lang="zh-Hant" aria-labelledby={`${item.slug}-title`}>
+            <h3 id={`${item.slug}-title`} className="about-case-title">
+              {item.title}
+            </h3>
+            <p className="about-case-summary">{item.summary}</p>
+            <p className="about-case-meta">
+              {item.company}・{item.role}・{item.period}
+            </p>
+            <div className="article about-prose about-case-body" dangerouslySetInnerHTML={{ __html: item.content }} />
+            {item.links.length > 0 && (
+              <ul className="about-case-links">
+                {item.links.map((link) => (
+                  <li key={link.url}>
+                    <a href={link.url} target="_blank" rel="noreferrer">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </section>
 
       <section className="about-section" aria-labelledby="about-facts">
         <h2 id="about-facts" className="about-h2">
