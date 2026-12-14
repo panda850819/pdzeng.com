@@ -55,7 +55,7 @@ const KTON = {
   "/cv/": ["並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週", "負責 KTON 的 US$22.5M 跨國合作協議法務與談判："],
   "/cv/en/": ["owned legal and negotiation for a US$22.5M partnership agreement", "Owned legal and negotiation for KTON's US$22.5M multinational partnership agreement, handling"],
 };
-const RETIRED_KTON = /主導 KTON|完成 US\$22\.5M|[Cc]losed a US\$22\.5M/;
+const RETIRED_KTON = ["主導" + " KTON", "完成" + " US$22.5M", "Closed" + " a US$22.5M", "closed" + " a US$22.5M"];
 
 const ktonStep = (path) =>
   step(`${path}: the US$22.5M agreement reads as owning legal and negotiation in summary and TONX bullet`, async () => {
@@ -66,7 +66,8 @@ const ktonStep = (path) =>
     const body = await page.locator("main").textContent();
     expect(summary.includes(summaryLine), summary);
     expect(kton.length === 1 && kton[0].trim().startsWith(bulletLine), JSON.stringify(kton));
-    expect(!RETIRED_KTON.test(body), "retired KTON wording on page");
+    const retired = RETIRED_KTON.filter((w) => body.includes(w));
+    expect(retired.length === 0, `retired KTON wording on page: ${retired}`);
     return { summary: summaryLine, bullet: kton[0].trim().slice(0, 90) };
   });
 
