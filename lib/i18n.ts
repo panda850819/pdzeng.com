@@ -79,7 +79,6 @@ export const ui = {
 export const copy = {
   zh: {
     home: {
-      status: "現況",
       work: "工作",
       workAside: " 段經歷",
       off: "工作之外",
@@ -111,7 +110,6 @@ export const copy = {
   },
   en: {
     home: {
-      status: "Availability",
       work: "Work",
       workAside: " roles",
       off: "Outside work",

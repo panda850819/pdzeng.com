@@ -470,13 +470,13 @@ p {
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
-  width: 46px;
+  min-width: 46px;
+  padding-inline: --spacing(2);
   border-radius: 9px;
   cursor: pointer;
   background: var(--cream);
   color: var(--ink-g);
   border: 1px solid var(--ink-g);
-  padding: 0;
 }
 .lang-btn {
   display: inline-flex;
@@ -588,7 +588,7 @@ p {
   }
   .theme-btn,
   .lang-btn {
-    width: 40px;
+    min-width: 40px;
   }
   .menu-btn {
     width: 40px;

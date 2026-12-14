@@ -79,7 +79,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </Line>
           );
         })}
-        <p className="avail" aria-label={t.status}>
+        <p className="avail">
           <span className="pulse" aria-hidden="true" />
           <span className="avail-main">{AVAILABILITY[locale].text}</span>
           {locale === "en" && " "}
