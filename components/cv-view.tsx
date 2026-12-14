@@ -3,7 +3,6 @@ import { cv, type CvLang } from "@/lib/cv-data";
 
 type Role = (typeof cv)[CvLang]["experience"][number];
 
-// Consecutive roles at the same company render as one entry, so a promotion reads as one continuous tenure.
 function groupByCompany(roles: readonly Role[]) {
   const groups: { company: string; roles: Role[] }[] = [];
   for (const role of roles) {
