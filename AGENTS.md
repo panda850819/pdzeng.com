@@ -8,5 +8,5 @@ Panda 的個人網站。開發指令、架構、內容與部署寫在 `README.md
 
 ## 驗證
 
-- PR 改到頁面、元件、樣式、內容的呈現方式、`workers/` 或轉址時，先用 `.claude/skills/verify-pdzeng`（`SKILL.md`）在本機跑一次跟正式站同形狀的實例，跑相關功能的 journey，再把 `steps.log` 的關鍵行與證據路徑寫進 `verifications/<pr>.md`。`bun run dev` 沒有 Worker，不能拿來驗證。
+- PR 改到頁面、元件、樣式、內容的呈現方式、`workers/` 或轉址時，先用 `.claude/skills/verify-pdzeng`（`SKILL.md`）在本機跑一次跟正式站同形狀的實例，跑相關功能的 journey，再把 `steps.log` 的關鍵行與證據路徑寫進 PR 本文的「Live-run 證據」段（panda-home `rules/collab.md`「驗證紀錄」），不另建 `verifications/` 檔。`bun run dev` 沒有 Worker，不能拿來驗證。
 - 改了某個功能的行為，同一支 PR 要一起更新 `.claude/skills/verify-pdzeng/features/` 對應的檔案與 `journeys/` 對應的腳本。
