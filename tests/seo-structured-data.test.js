@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
-import { PERSON_ID, blogPostingJsonLd, personJsonLd } from "../lib/json-ld";
+import { PERSON_ID, personJsonLd } from "../lib/json-ld";
 import { llmsTxt } from "../lib/llms";
 import { CF_BEACON_TOKEN, GA_MEASUREMENT_ID } from "../lib/site-meta";
 import substackOriginals from "../lib/substack-originals.json";
@@ -24,11 +24,6 @@ const jsonLdOf = (html) =>
   [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 const ofType = (html, type) => jsonLdOf(html).filter((node) => node["@type"] === type);
-
-const subdirs = (rel) =>
-  readdirSync(join(OUT, rel), { withFileTypes: true })
-    .filter((d) => d.isDirectory() && existsSync(join(OUT, rel, d.name, "index.html")))
-    .map((d) => d.name);
 
 describe("Person JSON-LD on home and /about/", () => {
   test.each(["index.html", "about/index.html"])("%s", (rel) => {
@@ -66,30 +61,6 @@ describe("Person JSON-LD on home and /about/", () => {
   test("the person id is the same constant the helper exports", () => {
     expect(PERSON_ID).toBe(`${SITE}/#person`);
     expect(personJsonLd["@id"]).toBe(PERSON_ID);
-  });
-});
-
-describe("BlogPosting author points at the Person @id", () => {
-  test("helper output", () => {
-    const node = blogPostingJsonLd({
-      title: "t",
-      description: "d",
-      permalink: "/writing/x/",
-      publishedAt: "2026-01-01T00:00:00.000Z",
-      locale: "zh-TW",
-    });
-    expect(node["@type"]).toBe("BlogPosting");
-    expect(node.url).toBe(`${SITE}/writing/x/`);
-    expect(node.author["@id"]).toBe(PERSON_ID);
-  });
-
-  test("every built /writing/<slug>/ page with a BlogPosting uses that @id", () => {
-    for (const slug of subdirs("writing")) {
-      for (const post of ofType(read(`writing/${slug}/index.html`), "BlogPosting")) {
-        expect(post.author["@id"]).toBe(PERSON_ID);
-        expect(post.headline.length).toBeGreaterThan(0);
-      }
-    }
   });
 });
 

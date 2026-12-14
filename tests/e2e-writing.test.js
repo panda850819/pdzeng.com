@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import matter from "gray-matter";
+import substackOriginals from "../lib/substack-originals.json";
+import worker from "../workers/site/index.js";
 
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "out");
@@ -14,6 +17,14 @@ function read(rel) {
   return readFileSync(file, "utf8");
 }
 
+const unreachableAssets = {
+  ASSETS: {
+    fetch: async () => {
+      throw new Error("asset layer must not be reached");
+    },
+  },
+};
+
 const MOVED = {
   "harness-2026-04": "https://pdzeng.substack.com/p/ai-harness",
   "busy-but-nothing-done-2026-feb-mar": "https://pdzeng.substack.com/p/fd5",
@@ -23,19 +34,29 @@ const MOVED = {
 
 describe("local copies of Substack essays", () => {
   for (const [slug, url] of Object.entries(MOVED)) {
-    test(`/writing/${slug}/ forwards to ${url}`, () => {
+    test(`/writing/${slug}/ has no built page; the site Worker 301s it to ${url}`, async () => {
       expect(sources.substack.map((post) => post.url)).toContain(url);
       expect(existsSync(join(ROOT, "content/writing", `${slug}.md`))).toBe(true);
+      expect(existsSync(join(OUT, "writing", slug))).toBe(false);
 
-      const html = read(`writing/${slug}/index.html`);
-      const head = html.slice(0, html.indexOf("</head>"));
-      expect(head).toContain(`<meta http-equiv="refresh" content="0; url=${url}"/>`);
-      expect(head).toContain(`<link rel="canonical" href="${url}"/>`);
-      expect(html).toContain(`<a class="text-ink underline decoration-line underline-offset-4" href="${url}">到 Substack 閱讀</a>`);
-      expect(html).not.toContain('class="article"');
-      expect(html).not.toContain("BlogPosting");
+      for (const path of [`/writing/${slug}`, `/writing/${slug}/`]) {
+        const res = await worker.fetch(new Request(`https://pdzeng.com${path}`), unreachableAssets);
+        expect(res.status).toBe(301);
+        expect(res.headers.get("location")).toBe(url);
+      }
     });
   }
+});
+
+describe("legacy posts have no on-site article page", () => {
+  test("every content/writing post is a draft or a Substack original", () => {
+    const onSite = readdirSync(join(ROOT, "content/writing"))
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => [file.slice(0, -3), matter(readFileSync(join(ROOT, "content/writing", file), "utf8")).data])
+      .filter(([slug, data]) => data.draft !== true && !Object.hasOwn(substackOriginals, slug))
+      .map(([slug]) => slug);
+    expect(onSite).toEqual([]);
+  });
 });
 
 describe("feeds follow Substack", () => {

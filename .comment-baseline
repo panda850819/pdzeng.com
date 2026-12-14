@@ -3,7 +3,6 @@ app/opengraph-image.tsx	a74114449f4cf6d2a886d4eaf0c8b254eda7cb2d
 app/opengraph-image.tsx	b11da9d1afca5fdac2a49b7038e61721311b28ed
 app/opengraph-image.tsx	cf8ef3f90df9be123c88b15bef95ce70a844d707
 app/page.tsx	75c18d8b9c7e5023778e5c068f1851f53e124287
-app/writing/[slug]/page.tsx	621a19be7c3e5bb63fd7a1402aa89e9e01ed56e1
 components/favicon-mark.tsx	acd8ea24397f8b9ca1e64a06ddee0f5246541f6e
 components/favicon-mark.tsx	f0702c50395b0d24501e5c3e69c9bea425003f0a
 components/favicon-mark.tsx	ffc9ce8c33220648c98d5d6966779090fca10f56

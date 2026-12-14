@@ -28,7 +28,9 @@ try {
     await step(`legacy section ${path}`, () => redirects(path, 301, "https://pdzeng.com/substack/"));
   }
   for (const [slug, target] of Object.entries(originals)) {
-    await step(`moved essay /writing/${slug}`, () => redirects(`/writing/${slug}`, 301, target));
+    for (const path of [`/writing/${slug}`, `/writing/${slug}/`]) {
+      await step(`moved essay ${path}`, () => redirects(path, 301, target));
+    }
   }
   await step(`every redirect-map key (${Object.keys(map).length})`, async () => {
     const bad = [];

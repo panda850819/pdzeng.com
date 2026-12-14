@@ -26,19 +26,19 @@ Preconditions:
 
 - **Retired.** Run `$P http /experience` and `$P http /bookmarks`. They print `301 https://pdzeng.com/cv/` and `301 https://pdzeng.com/`.
 - **Legacy section.** Run `$P http /blog`, `$P http /blog/anything` and `$P http /notes/x`. Each prints `301 https://pdzeng.com/substack/`.
-- **Moved essay.** Run `$P http /writing/harness-2026-04`. It prints `301 https://pdzeng.substack.com/p/ai-harness`.
+- **Moved essay.** Run `$P http /writing/harness-2026-04` and `$P http /writing/harness-2026-04/`. Both print `301 https://pdzeng.substack.com/p/ai-harness`.
 - **Unbuilt writing.** Run `$P http /writing/marathon`, `$P http /writing/speed-is-a-decision/` and `$P http /writing/%E5%88%9D%E6%8E%A2%E5%8D%80%E5%A1%8A%E9%8F%88` (`初探區塊鏈`, percent-encoded as a browser sends it). Each prints `301 https://pdzeng.com/substack/`. Raw UTF-8 bytes first get a 308 to the percent-encoded path from the asset layer. `$P http /writing/` prints `200`, and `$P http /writing/marathon/extra/` prints `404`.
 - **Map entry.** Pick a key from `docs/redirect-map.json` and run `$P http '<key>'`. It prints `301 <value>`. Keys with CJK go in single quotes, and curl percent-encodes them.
 - **Work cases.** Run `$P http /work/`, `$P http /work/tonx-ops-from-zero` and `$P http /work/yei-ops-with-ai/`. They print `301 https://pdzeng.com/about/#cases`, `301 https://pdzeng.com/about/#tonx-ops-from-zero` and `301 https://pdzeng.com/about/#yei-ops-with-ai`. For the raw header, `curl -sI <URL>/work/` shows `location: https://pdzeng.com/about/#cases`.
 - **Slash.** Run `$P http /about`. It prints `308 http://127.0.0.1:<port>/about/`. curl resolves the relative `Location: /about/`, and the journey asserts the raw `/about/`.
 - **404.** Run `$P http /nope/`. It prints `404` with an empty target. In the browser, `/nope/` shows h1 `This page moved or never existed` and a `Back home` link.
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/legacy-redirects.mjs`. It checks all of the above, including every key in `docs/redirect-map.json` (66 today), every `draft: true` slug under `content/writing/` at `/writing/<slug>` and `/writing/<slug>/`, `/writing/` and a path deeper than `/writing/<slug>`, and writes 25 PASS lines plus the `404` capture.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/legacy-redirects.mjs`. It checks all of the above, including every key in `docs/redirect-map.json` (66 today), every `draft: true` slug under `content/writing/` at `/writing/<slug>` and `/writing/<slug>/`, `/writing/` and a path deeper than `/writing/<slug>`, checks every moved essay with and without the trailing slash, and writes 29 PASS lines plus the `404` capture.
 
 ## Gotchas
 
 - The 404 document load logs one `Failed to load resource … 404` console line. The journey drops that expected line and reports its count. Any other console error still fails the proof.
 
 - Never follow these redirects: they point at production `https://pdzeng.com` or Substack. Assert the `Location` only.
-- The build still emits a static meta-refresh page at `/writing/<slug>/` for each slug in `lib/substack-originals.json` (see `tests/e2e-writing.test.js`), but the Worker answers those paths with a 301 first, so the page only shows when the Worker is absent.
+- The build emits no page for slugs in `lib/substack-originals.json`; the Worker's 301 is the only answer for `/writing/<slug>` and `/writing/<slug>/` (see `tests/e2e-writing.test.js`). Without the Worker those paths are a plain 404.
 - `redir-unbuilt-writing` depends on `not_found_handling: "404-page"` in `wrangler.jsonc`: the Worker reacts to the asset layer's 404 status, not to a slug list.
 - `www.pdzeng.com` and the old blog host's Worker (`workers/blog-redirect/`) are not served by this instance. Report them as not reachable locally.
