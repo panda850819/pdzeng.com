@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const OUT = join(import.meta.dir, "..", "out");
 const SITE = "https://pdzeng.com";
@@ -41,5 +42,43 @@ describe("404 output is noindex and has no canonical", () => {
     expect(canonicalsOf(html)).toEqual([]);
     expect(html).not.toContain('rel="canonical"');
     expect(robotsOf(html).some((c) => c.split(",").map((s) => s.trim()).includes("noindex"))).toBe(true);
+  });
+});
+
+const KB = 1024;
+
+const WRITING_HTML_GZIP_MAX = 40 * KB;
+const INITIAL_JS_GZIP_MAX = 260 * KB;
+const MOTION_LIBRARY = /framer-motion|motion\/react|MotionConfig|motion-dom/;
+
+const htmlPages = (rel = "") =>
+  readdirSync(join(OUT, rel), { withFileTypes: true }).flatMap((d) => {
+    const path = rel ? `${rel}/${d.name}` : d.name;
+    if (d.isDirectory()) return path === "_next" ? [] : htmlPages(path);
+    return d.name.endsWith(".html") ? [path] : [];
+  });
+
+const initialScripts = (html) => [...new Set([...html.matchAll(/src="(\/_next\/static\/[^"]+\.js)"/g)].map((m) => m[1]))];
+
+describe("page weight budget (Core Web Vitals)", () => {
+  test(`/writing/ HTML is at most ${WRITING_HTML_GZIP_MAX / KB}KB gzip`, () => {
+    expect(gzipSync(readFileSync(join(OUT, "writing/index.html"))).length).toBeLessThanOrEqual(WRITING_HTML_GZIP_MAX);
+  });
+
+  const pages = htmlPages();
+
+  test("every page's initial JS stays under budget and ships no second animation library", () => {
+    expect(pages.length).toBeGreaterThan(0);
+    const report = pages.map((page) => {
+      const scripts = initialScripts(read(page));
+      const bodies = scripts.map((src) => readFileSync(join(OUT, src)));
+      return {
+        page,
+        gzip: bodies.reduce((sum, body) => sum + gzipSync(body).length, 0),
+        motion: scripts.filter((_, i) => MOTION_LIBRARY.test(bodies[i].toString())),
+      };
+    });
+    expect(report.filter((r) => r.gzip > INITIAL_JS_GZIP_MAX)).toEqual([]);
+    expect(report.filter((r) => r.motion.length > 0)).toEqual([]);
   });
 });
