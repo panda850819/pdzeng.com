@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { companyUrl, type CompanyName } from "@/lib/companies";
 import { cv, type CvLang } from "@/lib/cv-data";
 
 type Role = (typeof cv)[CvLang]["experience"][number];
 
 function groupByCompany(roles: readonly Role[]) {
-  const groups: { company: string; roles: Role[] }[] = [];
+  const groups: { company: CompanyName; roles: Role[] }[] = [];
   for (const role of roles) {
     const last = groups.at(-1);
     if (last && last.company === role.company) last.roles.push(role);
@@ -17,6 +18,16 @@ function spanOf(roles: Role[]) {
   const start = roles.at(-1)!.period.split(" – ")[0];
   const end = roles[0].period.split(" – ")[1];
   return `${start} – ${end}`;
+}
+
+function Company({ name }: { name: CompanyName }) {
+  const url = companyUrl(name);
+  if (!url) return name;
+  return (
+    <a className="cv-co" href={url} target="_blank" rel="noreferrer">
+      {name}
+    </a>
+  );
 }
 
 function Highlights({ items }: { items?: readonly string[] }) {
@@ -71,7 +82,7 @@ export function CvView({ lang }: { lang: CvLang }) {
               <li key={g.company} className="border-b border-line pb-8 last:border-b-0">
                 <div data-role className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                   <h3 className="font-display text-lg font-medium">
-                    {g.roles[0].role} <span className="text-muted">· {g.company}</span>
+                    {g.roles[0].role} <span className="text-muted">· <Company name={g.company} /></span>
                   </h3>
                   <p className="shrink-0 text-sm text-faint tabular-nums">{g.roles[0].period}</p>
                 </div>
@@ -81,7 +92,7 @@ export function CvView({ lang }: { lang: CvLang }) {
             ) : (
               <li key={g.company} className="border-b border-line pb-8 last:border-b-0">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h3 className="font-display text-lg font-medium">{g.company}</h3>
+                  <h3 className="font-display text-lg font-medium"><Company name={g.company} /></h3>
                   <p className="shrink-0 text-sm text-faint tabular-nums">{spanOf(g.roles)}</p>
                 </div>
                 <ol className="mt-4 space-y-6 border-l border-line pl-5">

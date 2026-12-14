@@ -1,3 +1,5 @@
+import { companyUrl } from "@/lib/companies";
+
 type UsesItem = {
   name: string;
   alias?: string;
@@ -56,7 +58,7 @@ export const usesSections: UsesSection[] = [
       { name: "法務", alias: "Legal Bot", use: "查台灣的法規與判例，涵蓋合約、消保與勞動法。" },
       { name: "客服物流", use: "處理電商的客服回覆與物流進度。" },
       { name: "社群排程", alias: "Muse Bot", use: "排程並經營社群貼文。" },
-      { name: "品牌", alias: "走路貓", use: "經營區塊鏈與加密主題的品牌內容。", href: "https://walkincat.org/" },
+      { name: "品牌", alias: "走路貓", use: "經營區塊鏈與加密主題的品牌內容。", href: companyUrl("WalkinCat") },
       { name: "品牌", alias: "熊貓隨口說", use: "經營個人品牌在 X 與 Substack 上的內容。" },
       { name: "特價獵人", alias: "Deal Hunter", use: "盯著指定類別的商品，有折扣就通知。" },
       { name: "HR", alias: "Dr Eggbot", use: "建立新的 Bot，整理既有 Bot 的設定與分工。" },

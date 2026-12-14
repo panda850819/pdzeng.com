@@ -1,6 +1,11 @@
+import { companyUrl } from "../../../../lib/companies.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
-const { page, step, capture, done } = await open("cv-page");
+const TRACKERS = /googletagmanager\.com|google-analytics\.com|cloudflareinsights\.com/;
+const stubTrackers = (context) => context.route(TRACKERS, (route) => route.fulfill({ status: 204, body: "" }));
+
+const { context, page, step, capture, done } = await open("cv-page");
+await stubTrackers(context);
 
 async function checkCv(path, name, board) {
   await page.goto(path);
@@ -24,6 +29,21 @@ async function checkCv(path, name, board) {
   return { path, lang: await page.locator("[lang].page").getAttribute("lang"), roles: roles.length, bullets: others.reduce((n, r) => n + r.bullets, 0) };
 }
 
+const companyLinksStep = (path) =>
+  step(`${path}: company names link to their site once, in a new tab`, async () => {
+    const section = page.locator('section[aria-labelledby="cv-experience"]');
+    const names = [...new Set((await section.locator("h3").allTextContents()).map((t) => t.split(" · ").at(-1).trim()))];
+    const links = await section.locator("a").evaluateAll((els) => els.map((a) => ({ name: a.textContent.trim(), href: a.getAttribute("href"), target: a.target, rel: a.rel })));
+    for (const name of names) {
+      const url = companyUrl(name);
+      const mine = links.filter((l) => l.name === name);
+      if (url) expect(mine.length === 1 && mine[0].href === url && mine[0].target === "_blank" && mine[0].rel === "noreferrer", `${name}: ${JSON.stringify(mine)}`);
+      else expect(mine.length === 0, `${name} should be plain text: ${JSON.stringify(mine)}`);
+    }
+    expect(links.length === names.filter((n) => companyUrl(n)).length, `extra links: ${JSON.stringify(links)}`);
+    return { linked: links.map((l) => `${l.name} → ${l.href}`), plain: names.filter((n) => !companyUrl(n)) };
+  });
+
 const tonxStep = () =>
   step("TONX roles render as one company entry", async () => {
     const tonx = page.locator('section[aria-labelledby="cv-experience"] > ol > li').filter({ has: page.locator("h3", { hasText: /^TONX$/ }) });
@@ -38,6 +58,7 @@ const tonxStep = () =>
 try {
   await step("open /cv/ (Chinese, default)", () => checkCv("/cv/", "曾暐傑 Panda Zeng", "監事"));
   await capture("cv-zh-top");
+  await companyLinksStep("/cv/");
   await tonxStep();
   await page.locator('section[aria-labelledby="cv-experience"] h3', { hasText: /^TONX$/ }).scrollIntoViewIfNeeded();
   await capture("cv-zh-tonx");
@@ -48,6 +69,7 @@ try {
   });
   await step("open /cv/en/ (English)", () => checkCv("/cv/en/", "Panda Zeng", "Board Supervisor"));
   await capture("cv-en-top");
+  await companyLinksStep("/cv/en/");
   await tonxStep();
   await step("switch 中文 goes back to /cv/", async () => {
     await page.locator("[data-cv-lang-switch] a", { hasText: "中文" }).click();
@@ -58,4 +80,26 @@ try {
   });
 } finally {
   await done();
+}
+
+for (const scheme of ["light", "dark"]) {
+  const run = await open(`cv-page-${scheme}`, { colorScheme: scheme });
+  await stubTrackers(run.context);
+  try {
+    for (const [path, tag] of [["/cv/", "zh"], ["/cv/en/", "en"]]) {
+      await run.step(`${path} in system ${scheme}: experience with linked company names, Yei Finance hovered`, async () => {
+        await run.page.goto(path);
+        const section = run.page.locator('section[aria-labelledby="cv-experience"]');
+        await run.page.evaluate(() => scrollTo(0, document.getElementById("cv-experience").getBoundingClientRect().top + scrollY - 100));
+        await run.page.evaluate(() => document.fonts.ready);
+        await section.locator("a.cv-co", { hasText: "Yei Finance" }).hover();
+        const underline = await section.locator("a.cv-co", { hasText: "Yei Finance" }).evaluate((a) => getComputedStyle(a).textDecorationColor === getComputedStyle(a).color);
+        expect(underline, "hovered company link should show its underline");
+        return { scheme: await run.page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), links: await section.locator("a.cv-co").count(), hoverUnderline: underline };
+      });
+      await run.capture(`cv-${tag}-experience-${scheme}`);
+    }
+  } finally {
+    await run.done();
+  }
 }

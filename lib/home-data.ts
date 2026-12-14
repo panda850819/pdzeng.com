@@ -1,28 +1,32 @@
+import { companyUrl, type CompanyName } from "@/lib/companies";
 import { allProjects } from "@/lib/content";
 import { isMurmurTalk, type UnifiedWritingItem } from "@/lib/writing";
 
-export type Job = {
-  company: string;
-  href?: string;
+type JobEntry = {
+  company: CompanyName;
   logo?: string;
   role: string;
   period: string;
 };
+
+export type Job = JobEntry & { href?: string };
 
 export type OffWork = {
   title: string;
   detail: string;
 };
 
-export const jobs: Job[] = [
-  { company: "Yei Finance", href: "http://yei.finance/", logo: "/logos/yei-finance.png", role: "Ops Manager", period: "2026" },
-  { company: "TONX", href: "https://tonx.ai/", logo: "/logos/tonx.png", role: "People & Ops Lead", period: "2025" },
-  { company: "TONX", href: "https://tonx.ai/", logo: "/logos/tonx.png", role: "Operations", period: "2023–2025" },
+const jobEntries: JobEntry[] = [
+  { company: "Yei Finance", logo: "/logos/yei-finance.png", role: "Ops Manager", period: "2026" },
+  { company: "TONX", logo: "/logos/tonx.png", role: "People & Ops Lead", period: "2025" },
+  { company: "TONX", logo: "/logos/tonx.png", role: "Operations", period: "2023–2025" },
   { company: "發動科技 FDC", role: "COO", period: "2022–2023" },
-  { company: "WOO Network", href: "https://woo.org/", logo: "/logos/woo-network.png", role: "Marketing Associate", period: "2021–2022" },
-  { company: "WalkinCat", href: "http://instagram.com/walkincat2020", role: "Co-Founder", period: "2020–" },
+  { company: "WOO Network", logo: "/logos/woo-network.png", role: "Marketing Associate", period: "2021–2022" },
+  { company: "WalkinCat", role: "Co-Founder", period: "2020–" },
   { company: "YuStar", role: "Full-Stack Engineer", period: "2018–2020" },
 ];
+
+export const jobs: Job[] = jobEntries.map((job) => ({ ...job, href: companyUrl(job.company) }));
 
 export const offWork: OffWork[] = [
   { title: "跑步", detail: "一週一次長距離、一次 tempo 或間歇，再加 1–2 天 zone 2" },
@@ -38,9 +42,9 @@ export type HeroPart =
   | { kind: "key"; text: string; href?: string }
   | { kind: "chip"; label: string; href: string; mark: ChipMark };
 
-const jobChip = (company: string): HeroPart => {
+const jobChip = (company: CompanyName): HeroPart => {
   const job = jobs.find((j) => j.company === company);
-  if (!job?.href) throw new Error(`hero chip ${company} has no link in jobs`);
+  if (!job?.href) throw new Error(`hero chip ${company} has no url in companies`);
   if (!job.logo) throw new Error(`hero chip ${company} has no logo in jobs`);
   return { kind: "chip", label: company, href: job.href, mark: { kind: "logo", src: job.logo } };
 };
