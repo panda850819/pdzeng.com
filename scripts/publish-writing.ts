@@ -44,7 +44,7 @@ let staged = false;
 let committed = false;
 
 try {
-  run(["bun", "scripts/sync-writing.ts", "--require-x"]);
+  run(["bun", "scripts/sync-writing.ts"]);
   const snapshot = readFileSync(SNAPSHOT_PATH, "utf8");
   // Runs before `git add`, so a failure restores originalSnapshot in the catch below.
   assertWellFormedSnapshot(snapshot);
