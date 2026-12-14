@@ -1,10 +1,6 @@
 import { writing, projects, work } from "#content";
-import type { Writing, Project, Work } from "#content";
 import substackOriginalsBySlug from "./substack-originals.json";
 
-export type { Writing, Project, Work };
-
-export const allWriting = writing;
 export const allProjects = projects;
 
 // Local copies of essays that live on Substack; their old URLs forward to the original

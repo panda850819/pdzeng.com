@@ -275,4 +275,4 @@ export const cv = {
   },
 } as const satisfies Record<CvLang, unknown>;
 
-export const { summary, experience, achievements, education, skills } = cv.en;
+export const { experience } = cv.en;
