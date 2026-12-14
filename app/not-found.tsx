@@ -5,7 +5,7 @@ export const metadata: Metadata = { alternates: { canonical: null } };
 
 export default function NotFound() {
   return (
-    <div className="page nf" lang="zh-Hant">
+    <div className="page" lang="zh-Hant">
       <p className="nf-code">404</p>
       <h1 className="page-title font-display text-2xl font-bold">
         這一頁不在這裡

@@ -1562,13 +1562,6 @@ p {
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
-.nf {
-  display: flex;
-  min-height: 60dvh;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
 .nf-code {
   font: 400 var(--text-sm)/1 var(--font-mono);
   letter-spacing: 0.08em;
