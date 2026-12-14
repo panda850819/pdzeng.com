@@ -20,7 +20,7 @@ export const jobs: Job[] = [
   { company: "TONX", href: "https://tonx.ai/", logo: "/logos/tonx.png", role: "Operations", period: "2023–2025" },
   { company: "發動科技 FDC", role: "COO", period: "2022–2023" },
   { company: "WOO Network", href: "https://woo.org/", logo: "/logos/woo-network.png", role: "Marketing Associate", period: "2021–2022" },
-  { company: "WalkinCat", href: "http://instagram.com/walkincat2020", role: "Co-Founder", period: "2020–2023" },
+  { company: "WalkinCat", href: "http://instagram.com/walkincat2020", role: "Co-Founder", period: "2020–" },
   { company: "YuStar", role: "Full-Stack Engineer", period: "2018–2020" },
 ];
 

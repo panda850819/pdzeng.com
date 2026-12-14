@@ -29,7 +29,7 @@ export const experience = [
   {
     company: "WalkinCat",
     role: "Co-Founder",
-    period: "2020/07 – 2023/07",
+    period: "2020/07 – Present",
     location: "Taipei · Remote",
   },
   {
