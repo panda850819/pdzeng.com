@@ -17,7 +17,7 @@
 
 - 字級：7 階（xs 12、sm 14、base 16、lg 20、xl 20→28 流體、2xl 24→36 流體、3xl 40），每階帶預設行高。行高 1／1.3／1.4／1.6／1.75（中文內文沿用 1.75），字重 400／500／700／900。例外：lockup 的四個字級（是 logo 尺寸）、文字內的 em 比例（chip 0.8em、↗、code）。
 - 間距：4px 一步，只用 1 2 3 4 6 8 12 16 24（4–96px），加兩個流體：`--spacing-block`（32→64，區塊內標題到內容）、`--spacing-section`（80→144，區塊之間）。CSS 用 `--spacing(n)`。例外：文字內的 em 間隙（chip、↗、code、單位）、滿版用的 `calc(50% - 50vw)`、頁面左右的 `clamp(--spacing(4), 4vw, --spacing(16))`。
-- 顏色：原色 `--olive --cream --ink-g --neon --olive-deep`，語意 token `canvas ink bamboo muted faint line surface surface-strong`（＋ neon olive cream）。t1／t2 與亮暗都用同一組名稱；首頁的 `--ink-soft/--ink-faint/--rule`、`surface-1/2/3`、`hairline`、`glass`、`bamboo-dim`、`ember` 併入或刪除。OG 圖與 favicon 讀不到 CSS，改從 `lib/brand-colors.ts` 取，值是 CSS token 實際渲染出的 sRGB（舊的 #282c20／#b6f36a 已和網站不一致）。
+- 顏色：原色 `--olive --cream --ink-g --neon --olive-deep`，語意 token `canvas ink bamboo muted faint line surface surface-strong`（＋ neon olive cream）。t1／t2 與亮暗都用同一組名稱；首頁的 `--ink-soft/--ink-faint/--rule`、`surface-1/2/3`、`hairline`、`glass`、`bamboo-dim`、`ember` 併入或刪除。OG 圖、favicon 讀不到 CSS，從共用常數 `lib/brand-colors.ts` 取色，值維持原本的 #282c20／#b6f36a（Panda 決定不跟著網站 token 改）。
 - 字型：display＝Mona Sans（標題與介面）、body＝PingFang／Noto Sans TC、serif＝Instrument Serif（只有 lockup）、mono＝系統 mono（`--font-mono`）。拿掉沒用到的 Instrument Serif italic。
 - 圖示：`components/icon.tsx` 一個元件（24 格、1em、stroke 2、圓端點、currentColor），外連 ↗ 由 `ExtLink` 帶出、同元件內有 sr-only「開新分頁」；CTA 也改用 `ExtLink`。
 - 動效：`--ease-standard`、`--ease-out`（＋ linear）與 `--duration-fast/base/slow/long`（120/200/320/700ms），Tailwind transition 預設也接上；`prefers-reduced-motion` 只剩檔尾一個區塊。gsap 與 lenis 保留（見 PR 本文）。
