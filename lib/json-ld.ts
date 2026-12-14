@@ -23,6 +23,22 @@ export const personJsonLd: JsonLd = {
   sameAs: [...socials.map((s) => s.href), SUBSTACK_URL, GITHUB_URL],
 };
 
+type CaseInput = { slug: string; title: string; summary: string; company: string; role: string; period: string };
+
+export function aboutPersonJsonLd(cases: CaseInput[]): JsonLd {
+  return {
+    ...personJsonLd,
+    subjectOf: cases.map((c) => ({
+      "@type": "CreativeWork",
+      name: c.title,
+      abstract: c.summary,
+      url: `${SITE_URL}/about/#${c.slug}`,
+      about: { "@type": "Organization", name: c.company },
+      description: `${c.role}, ${c.period}`,
+    })),
+  };
+}
+
 type PostInput = { title: string; description: string; permalink: string; publishedAt: string; locale: string };
 
 export function blogPostingJsonLd(post: PostInput): JsonLd {

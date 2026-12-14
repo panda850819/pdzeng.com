@@ -23,6 +23,10 @@ describe("sitemap URLs match their page canonical", () => {
     expect(locs.length).toBeGreaterThan(0);
   });
 
+  test("sitemap lists nothing under /work", () => {
+    expect(locs.filter((loc) => new URL(loc).pathname.startsWith("/work"))).toEqual([]);
+  });
+
   test.each(locs)("%s", (loc) => {
     expect(loc.startsWith(`${SITE}/`)).toBe(true);
     expect(loc.endsWith("/")).toBe(true);

@@ -53,6 +53,16 @@ describe("Person JSON-LD on home and /about/", () => {
     );
   });
 
+  test("/about/ ties the two case sections to the Person", () => {
+    const [person] = ofType(read("about/index.html"), "Person");
+    expect(person.subjectOf.map((c) => c.url)).toEqual([
+      `${SITE}/about/#tonx-ops-from-zero`,
+      `${SITE}/about/#yei-ops-with-ai`,
+    ]);
+    expect(person.subjectOf.map((c) => c.about.name)).toEqual(["TONX", "Yei Finance"]);
+    expect(ofType(read("index.html"), "Person")[0].subjectOf).toBeUndefined();
+  });
+
   test("the person id is the same constant the helper exports", () => {
     expect(PERSON_ID).toBe(`${SITE}/#person`);
     expect(personJsonLd["@id"]).toBe(PERSON_ID);
@@ -170,6 +180,14 @@ describe("llms.txt reflects the current site", () => {
     ];
     for (const url of urls) expect(text).toContain(url);
     expect(text).not.toContain(`${SITE}/work/`);
+  });
+
+  test("points case studies at the /about/ anchors, not a page of their own", () => {
+    const text = llms();
+    expect(text).toContain("https://pdzeng.com/about/#cases");
+    expect(text).toMatch(/^- TONX case .*: https:\/\/pdzeng\.com\/about\/#tonx-ops-from-zero$/m);
+    expect(text).toMatch(/^- Yei Finance case .*: https:\/\/pdzeng\.com\/about\/#yei-ops-with-ai$/m);
+    expect(text).not.toMatch(/case studies[^.]*live here/i);
   });
 
   test("drops the outdated themes", () => {

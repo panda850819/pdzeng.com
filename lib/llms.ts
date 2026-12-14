@@ -5,7 +5,7 @@ type SubstackEssay = { title: string; url: string; publishedAt: string };
 
 const HEAD = `# Panda Zeng — pdzeng.com
 
-> Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Case studies, short posts, Now, projects, and CV live here. Long-form essays are published on Substack (pdzeng.substack.com), which holds the original versions. Writing is mostly in Traditional Chinese.
+> Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Short posts, Now, projects, and CV live here. Case studies from TONX and Yei Finance are sections of the About page: https://pdzeng.com/about/#cases. Long-form essays are published on Substack (pdzeng.substack.com), which holds the original versions. Writing is mostly in Traditional Chinese.
 
 ## Person
 
@@ -29,6 +29,8 @@ const TAIL = `
 
 - Now: https://pdzeng.com/now/
 - About: https://pdzeng.com/about/
+- TONX case (building operations from zero, team grew from 10 to 50): https://pdzeng.com/about/#tonx-ops-from-zero
+- Yei Finance case (Finance Ops and HR Ops with AI): https://pdzeng.com/about/#yei-ops-with-ai
 - CV: https://pdzeng.com/cv/
 - Projects: https://pdzeng.com/projects/
 - Short posts (隨口說, from Telegram and X): https://pdzeng.com/writing/

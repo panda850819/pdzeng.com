@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import matter from "gray-matter";
 import { join } from "node:path";
 import { jobs } from "../lib/home-data.ts";
 import { socials } from "../lib/site-links.ts";
@@ -21,7 +22,7 @@ const sectionOf = (id) => {
   const start = m.lastIndexOf("<section", m.indexOf(`id="${id}"`));
   return m.slice(start, m.indexOf("</section>", start));
 };
-const textOf = (fragment) => fragment.replace(/<!-- -->/g, "").replace(/<[^>]*>/g, "").replaceAll("&amp;", "&");
+const textOf = (fragment) => fragment.replace(/<!-- -->/g, "").replace(/<[^>]*>/g, "").replaceAll("&amp;", "&").replaceAll("&#x26;", "&");
 
 describe("/about/ layout", () => {
   test("the positioning line sits right under the H1", () => {
@@ -46,6 +47,38 @@ describe("/about/ layout", () => {
     expect(facts).toContain(`Substack 長文${sources.substack.length}篇`);
     expect(facts).toContain("進入 Web32018年");
     expect(facts).toContain("TONX 團隊10 → 50人");
+  });
+
+  test("the cases section sits between the intro and the key facts", () => {
+    const m = main();
+    expect(m.indexOf('id="about-career"')).toBeLessThan(m.indexOf('id="cases"'));
+    expect(m.indexOf('id="cases"')).toBeLessThan(m.indexOf('id="about-facts"'));
+    expect(textOf(sectionOf("cases"))).toStartWith("案例");
+  });
+
+  const WORK = join(import.meta.dir, "..", "content", "work");
+  const cases = readdirSync(WORK)
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => matter(readFileSync(join(WORK, name), "utf8")))
+    .sort((a, b) => a.data.order - b.data.order);
+
+  test("both cases are anchored, in order", () => {
+    expect(cases.map((c) => c.data.slug)).toEqual(["tonx-ops-from-zero", "yei-ops-with-ai"]);
+    const anchors = [...sectionOf("cases").matchAll(/<article [^>]*id="([^"]+)"/g)].map((m) => m[1]);
+    expect(anchors).toEqual(cases.map((c) => c.data.slug));
+  });
+
+  test.each(cases.map((c) => [c.data.slug, c]))("%s renders its full case file", (slug, c) => {
+    const section = sectionOf("cases");
+    const start = section.indexOf(`id="${slug}"`);
+    const article = section.slice(start, section.indexOf("</article>", start));
+    const text = textOf(article);
+    for (const field of ["title", "summary", "company", "role", "period"]) expect(text).toContain(c.data[field]);
+    const lines = c.content.split("\n").map((line) => line.replace(/^#+\s*/, "").trim()).filter(Boolean);
+    expect(lines.length).toBeGreaterThan(5);
+    for (const line of lines) expect(text).toContain(line);
+    for (const link of c.data.links) expect(article).toContain(`href="${link.url}"`);
+    expect(article).not.toMatch(/<h[12][\s>]/);
   });
 
   test("contact is its own section with every social link", () => {

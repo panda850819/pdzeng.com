@@ -22,3 +22,8 @@ export const movedBySlug = (slug: string) => movedToSubstack.find((w) => w.slug 
 const publishedWork = [...work].filter((w) => !w.draft).sort((a, b) => a.order - b.order);
 
 export const workBySlug = (slug: string) => publishedWork.find((w) => w.slug === slug);
+
+const shiftHeadings = (html: string, by: number) =>
+  html.replace(/<(\/?)h([1-6])\b/g, (_, close: string, level: string) => `<${close}h${Math.min(Number(level) + by, 6)}`);
+
+export const aboutCases = publishedWork.map((w) => ({ ...w, content: shiftHeadings(w.content, 2) }));

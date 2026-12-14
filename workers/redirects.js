@@ -18,7 +18,9 @@ const BLOG_HOST_FILES = {
 
 const LEGACY_SECTIONS = ["/blog", "/notes"];
 
-const PAUSED_SECTIONS = { "/work": `${SITE}/about/` };
+const WORK_SECTION = "/work";
+const ABOUT_CASES = `${SITE}/about/#cases`;
+export const WORK_CASE_SLUGS = ["tonx-ops-from-zero", "yei-ops-with-ai"];
 const MOVED_ARTICLE = /^\/(?:blog|writing)\/([^/]+)$/;
 
 function normalizePath(pathname) {
@@ -43,17 +45,17 @@ function exactTarget(path) {
 const inLegacySection = (path) =>
   LEGACY_SECTIONS.some((section) => path === section || path.startsWith(`${section}/`));
 
+export function workCaseTarget(pathname) {
+  const path = normalizePath(pathname);
+  if (path === WORK_SECTION) return ABOUT_CASES;
+  if (!path.startsWith(`${WORK_SECTION}/`)) return null;
+  const slug = path.slice(WORK_SECTION.length + 1);
+  return WORK_CASE_SLUGS.includes(slug) ? `${SITE}/about/#${slug}` : ABOUT_CASES;
+}
+
 export function apexTarget(pathname) {
   const path = normalizePath(pathname);
   return exactTarget(path) ?? (inLegacySection(path) ? ARTICLE_LIST : null);
-}
-
-export function pausedTarget(pathname) {
-  const path = normalizePath(pathname);
-  for (const [section, target] of Object.entries(PAUSED_SECTIONS)) {
-    if (path === section || path.startsWith(`${section}/`)) return target;
-  }
-  return null;
 }
 
 export function blogHostTarget(pathname) {
