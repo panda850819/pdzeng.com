@@ -327,6 +327,9 @@ describe("寫作 tabs, status line and dates", () => {
     expect(main).not.toContain('class="status');
     expect(textOf(line)).toBe("2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。");
     expect(line).toMatch(/href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>約個 Call 聊聊/);
+    const en = mainOf(read("en/index.html"));
+    const enLine = en.slice(en.indexOf('<p class="avail"'), en.indexOf("</p>", en.indexOf('<p class="avail"')));
+    expect(textOf(enLine)).toMatch(/adoption\. Any/);
   });
 
   test("Yei Finance reads as a finished role on home and /about/", () => {

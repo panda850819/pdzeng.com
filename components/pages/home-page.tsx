@@ -82,6 +82,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <p className="avail" aria-label={t.status}>
           <span className="pulse" aria-hidden="true" />
           <span className="avail-main">{AVAILABILITY[locale].text}</span>
+          {locale === "en" && " "}
           {AVAILABILITY[locale].lead}
           <ExtLink className="avail-link" href={meetingHref} locale={locale}>
             {AVAILABILITY[locale].call}
