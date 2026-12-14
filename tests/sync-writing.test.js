@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { mergeArchive, parseXbirdTweets, syncX } from "../scripts/sync-writing";
+import { mergeArchive, parseXbirdTweets, syncX, xFallbackWarning } from "../scripts/sync-writing";
 
 const tweet = (overrides = {}) => ({
   id: "1900000000000000001",
@@ -163,12 +163,113 @@ describe("syncX", () => {
     expect(() => syncX(previous, { requireX: true, run })).toThrow("xbird failed: RUNTIME_ERROR: boom");
   });
 
-  test("preserves the previous snapshot on failure without --require-x", () => {
-    const failing = runner({ exitCode: 5, stdout: "" });
-    const notOk = runner({ stdout: JSON.stringify({ ok: false, meta: {} }) });
+  test("--require-x keeps an empty result so mergeArchive refuses to replace the archive", () => {
+    const run = runner({ stdout: envelope({ tweets: [tweet({ conversationId: "other" })], nextCursor: null }) });
+    const warn = mock();
 
-    expect(syncX(previous, { requireX: false, run: failing })).toBe(previous);
-    expect(syncX(previous, { requireX: false, run: notOk })).toBe(previous);
+    const fresh = syncX(previous, { requireX: true, run, warn });
+
+    expect(fresh).toEqual([]);
+    expect(warn).not.toHaveBeenCalled();
+    expect(() => mergeArchive("X", fresh, previous)).toThrow("X returned no entries; refusing to replace the archive");
+  });
+
+  test("--require-x throws when spawning xbird throws", () => {
+    const run = mock(() => {
+      throw new Error("Executable not found in $PATH: \"xbird\"");
+    });
+
+    expect(() => syncX(previous, { requireX: true, run })).toThrow("Executable not found");
+  });
+});
+
+describe("syncX without --require-x", () => {
+  const fallbackCases = [
+    ["xbird exits non-zero with stderr only", () => runner({ exitCode: 1, stdout: "", stderr: "HTTP 429 Too Many Requests\nretry later" }), "xbird exited 1: HTTP 429 Too Many Requests"],
+    [
+      "xbird exits non-zero with an ok:false envelope",
+      () =>
+        runner({
+          exitCode: 3,
+          stdout: JSON.stringify({ ok: false, error: { code: "AUTHENTICATION_REQUIRED", message: "401 Unauthorized" } }),
+          stderr: "[info] Looking up @pdzeng...",
+        }),
+      "xbird exited 3: AUTHENTICATION_REQUIRED: 401 Unauthorized",
+    ],
+    ["xbird exits non-zero with no output", () => runner({ exitCode: 5, stdout: "" }), "xbird exited 5: no output"],
+    ["xbird exits zero with ok:false", () => runner({ stdout: JSON.stringify({ ok: false, error: { code: "RATE_LIMITED", message: "429" } }) }), "xbird failed: RATE_LIMITED: 429"],
+    ["xbird prints malformed JSON", () => runner({ stdout: "{not json" }), "JSON Parse error"],
+    ["xbird returns no tweets array", () => runner({ stdout: envelope({ nextCursor: null }) }), "xbird returned no tweets array"],
+    [
+      "spawning xbird throws",
+      () =>
+        mock(() => {
+          throw new Error("Executable not found in $PATH: \"xbird\"");
+        }),
+      "Executable not found in $PATH",
+    ],
+    [
+      "every xbird tweet is filtered out",
+      () => runner({ stdout: envelope({ tweets: [tweet({ text: "RT @x: hi" })], nextCursor: null }) }),
+      "xbird returned no posts after filtering",
+    ],
+  ];
+
+  for (const [name, makeRunner, reason] of fallbackCases) {
+    test(`keeps the previous snapshot and warns once when ${name}`, () => {
+      const warn = mock();
+
+      expect(syncX(previous, { requireX: false, run: makeRunner(), warn })).toBe(previous);
+      expect(warn).toHaveBeenCalledTimes(1);
+      const [message] = warn.mock.calls[0];
+      expect(message).toStartWith("WARN: X sync failed (");
+      expect(message).toContain(reason);
+      expect(message).toEndWith("); keeping 1 previously synced X posts (newest 2026-01-01T00:00:00.000Z)");
+    });
+  }
+
+  test("warning carries only the first stderr line, capped, and nothing from the environment", () => {
+    const secret = "auth_token=deadbeefcafebabe; ct0=0123456789abcdef";
+    const warn = mock();
+    const run = runner({ exitCode: 1, stdout: "", stderr: `${"x".repeat(300)}\n${secret}` });
+
+    syncX(previous, { requireX: false, run, warn });
+
+    const [message] = warn.mock.calls[0];
+    expect(message).not.toContain("auth_token");
+    expect(message).not.toContain("ct0");
+    expect(message).toContain(`xbird exited 1: ${"x".repeat(200)})`);
+    expect(message).not.toContain("x".repeat(201));
+  });
+
+  test("warning names the newest previous post regardless of order, or none when empty", () => {
+    const older = { ...previous[0], id: "0", publishedAt: "2025-06-01T00:00:00.000Z" };
+    const newer = { ...previous[0], id: "2", publishedAt: "2026-03-01T00:00:00.000Z" };
+
+    expect(xFallbackWarning("429", [older, newer, previous[0]])).toBe(
+      "WARN: X sync failed (429); keeping 3 previously synced X posts (newest 2026-03-01T00:00:00.000Z)",
+    );
+    expect(xFallbackWarning("429", [])).toBe("WARN: X sync failed (429); keeping 0 previously synced X posts (newest none)");
+  });
+
+  test("returns fresh posts without warning when xbird succeeds", () => {
+    const warn = mock();
+    const run = runner({ stdout: envelope({ tweets: [tweet()], nextCursor: null }) });
+
+    const fresh = syncX(previous, { requireX: false, run, warn });
+
+    expect(fresh).not.toBe(previous);
+    expect(fresh.map((item) => item.id)).toEqual(["1900000000000000001"]);
+    expect(warn).not.toHaveBeenCalled();
+    expect(mergeArchive("X", fresh, previous).map((item) => item.id)).toEqual(["1900000000000000001", "1"]);
+  });
+
+  test("an empty success with no previous archive is fresh, not a failure", () => {
+    const warn = mock();
+    const run = runner({ stdout: envelope({ tweets: [], nextCursor: null }) });
+
+    expect(syncX([], { requireX: false, run, warn })).toEqual([]);
+    expect(warn).not.toHaveBeenCalled();
   });
 });
 

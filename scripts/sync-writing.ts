@@ -261,20 +261,36 @@ const describeXbirdFailure = (result: XbirdResult) => {
   return result.stderr.trim();
 };
 
+const firstLine = (text: string) => text.trim().split("\n", 1)[0].trim().slice(0, 200);
+
+const newestPublishedAt = (items: XItem[]) =>
+  items.reduce<string | undefined>((newest, item) => (!newest || item.publishedAt > newest ? item.publishedAt : newest), undefined);
+
+export const xFallbackWarning = (reason: string, previous: XItem[]) =>
+  `WARN: X sync failed (${reason}); keeping ${previous.length} previously synced X posts (newest ${newestPublishedAt(previous) ?? "none"})`;
+
 export const syncX = (
   previous: XItem[],
-  { requireX = REQUIRE_X, run = runXbird }: { requireX?: boolean; run?: XbirdRunner } = {},
+  {
+    requireX = REQUIRE_X,
+    run = runXbird,
+    warn = console.warn,
+  }: { requireX?: boolean; run?: XbirdRunner; warn?: (message: string) => void } = {},
 ): XItem[] => {
+  const keepPrevious = (reason: string) => {
+    warn(xFallbackWarning(reason, previous));
+    return previous;
+  };
   try {
     const result = run(["xbird", "user-tweets", X_HANDLE, "-n", "100", "--max-pages", "5", "--json"]);
     if (result.exitCode !== 0) {
       if (requireX) {
         throw new Error(`xbird exited ${result.exitCode}: ${describeXbirdFailure(result)}`);
       }
-      return previous;
+      return keepPrevious(`xbird exited ${result.exitCode}: ${firstLine(describeXbirdFailure(result)) || "no output"}`);
     }
 
-    return parseXbirdTweets(result.stdout)
+    const fresh = parseXbirdTweets(result.stdout)
       .filter(
         (tweet): tweet is XbirdTweet & { createdAt: string } =>
           tweet.author.username.toLowerCase() === X_HANDLE.toLowerCase() &&
@@ -316,9 +332,14 @@ export const syncX = (
         };
       })
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+    if (fresh.length === 0 && previous.length > 0 && !requireX) {
+      return keepPrevious("xbird returned no posts after filtering");
+    }
+    return fresh;
   } catch (error) {
     if (requireX) throw error;
-    return previous;
+    return keepPrevious(firstLine(error instanceof Error ? error.message : String(error)) || "unknown error");
   }
 };
 
