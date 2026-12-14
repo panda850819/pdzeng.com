@@ -1,17 +1,17 @@
 export const summary =
-  "Operations lead with a full-stack background. Active in Web3 since 2018.";
+  "Operations and people leader with 4+ years at Web3 startups: scaled TONX from 10 to 50 people and closed a US$22.5M partnership agreement. A full-stack background lets me write PRDs, lead engineers through delivery, and bring AI agents into everyday team workflows.";
 
 export const experience = [
   {
     company: "Yei Finance",
     role: "Ops Manager",
     period: "2026/01/26 – 2026/08/31",
-    location: "",
+    location: "Remote",
   },
   {
     company: "TONX",
     role: "People & Ops Lead",
-    period: "2025/07 – 2025/12",
+    period: "2025/06 – 2025/12",
     location: "Hybrid",
   },
   {
@@ -23,13 +23,13 @@ export const experience = [
   {
     company: "發動科技 FDC",
     role: "COO",
-    period: "2022 – 2023",
+    period: "2022/06 – 2023/07",
     location: "Taiwan",
   },
   {
     company: "WalkinCat",
     role: "Co-Founder",
-    period: "2020/07 – Paused",
+    period: "2020/07 – 2023/07",
     location: "Taipei · Remote",
   },
   {
@@ -41,7 +41,7 @@ export const experience = [
   {
     company: "WOO Network",
     role: "Marketing Associate",
-    period: "2021/09 – 2022/02",
+    period: "2021/09 – 2022/01",
     location: "Remote",
   },
   {
@@ -54,12 +54,6 @@ export const experience = [
     company: "DEXON",
     role: "Campus Ambassador",
     period: "2019/02 – 2019/06",
-    location: "Taiwan",
-  },
-  {
-    company: "EduVator Ltd",
-    role: "Backend Intern",
-    period: "2017/07 – 2017/09",
     location: "Taiwan",
   },
 ];
@@ -75,11 +69,6 @@ export const achievements = [
 ];
 
 export const education = [
-  {
-    school: "National Kaohsiung University of Science and Technology",
-    degree: "Master's studies — Information Management (withdrawn)",
-    period: "2018/09 – 2020/06",
-  },
   {
     school: "National Kaohsiung University of Science and Technology",
     degree: "Bachelor's — Information Management",
