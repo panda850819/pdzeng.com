@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T08:25:16.000Z",
+  "updatedAt": "2026-12-14T10:30:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,33 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5400",
+      "title": "NousResearch/hermes-agent-self-evolution 🔗 https://github.com/NousResearch/hermes-agent-self-evo…",
+      "description": "NousResearch/hermes-agent-self-evolution 🔗 https://github.com/NousResearch/hermes-agent-self-evolution #github",
+      "url": "https://t.me/pdzeng_talk/5400",
+      "publishedAt": "2026-12-14T10:30:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/NousResearch/hermes-agent-self-evolution",
+        "siteName": "GitHub",
+        "title": "GitHub - NousResearch/hermes-agent-self-evolution: ⚒",
+        "description": "⚒",
+        "imageUrl": "https://cdn4.telesco.pe/file/gtSWTfhyjt1qXXTnkmtbM1-oOZEbJsSPlpi-IgYlDCDrliQGfMUEOu2NKM7ePrTnK8ZCiFxvsY3gAD7ZcDApQMfhhUGdFOPq-M3nutQ5Cg81BpAvLP0V2_GBVKOH3VJQewz3HVqBkZ0tYTgDzGEn80YHglvYF5aSXrFLn1eckMBtxCJrFJktju0LcWJ--7D-WBv55_3LWPdLluxGHHqG0LW6ARUqjElnvoPSL1uQpMTTASPEmSXHEsb75w-KfE7XYxpa-TWQJP08cL66KEw5tv6WZ-Ja-VkqxzfR9mQIqEoxiaDRonZ0NxKoms9kNBXQW2KKzTzvB9zCCwxS8NKeiw.jpg"
+      }
+    },
+    {
+      "id": "5399",
+      "title": "今天網路上就是看這老哥邊吼邊翻滾做遊戲 https://t.me/pdzeng_talk/5397 再者就是新的模型 Kling4.5 https://wavespeed.ai/zh-TW/k…",
+      "description": "今天網路上就是看這老哥邊吼邊翻滾做遊戲 https://t.me/pdzeng_talk/5397 再者就是新的模型 Kling4.5 https://wavespeed.ai/zh-TW/kling-4-5-api",
+      "url": "https://t.me/pdzeng_talk/5399",
+      "publishedAt": "2026-12-14T10:22:12.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5397",
+        "siteName": "Telegram",
+        "title": "熊貓隨口說",
+        "description": "https://x.com/Litx4i/status/2132330502044709292?a=zEfsvTdPZd3jFO1dOI0&s=20"
+      }
+    },
     {
       "id": "5398",
       "title": "竟然還能在推特上遇到飄流繪師！！！ https://x.com/lovekunder",
