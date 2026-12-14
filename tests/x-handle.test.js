@@ -13,7 +13,7 @@ const ownedSurfaces = [
   "app/layout.tsx",
   "app/",
   "components/",
-  "public/llms.txt",
+  "lib/llms.ts",
   "README.md",
   "scripts/",
 ];

@@ -14,6 +14,7 @@
   --t2-bg: var(--olive);
   --t2-fg: var(--cream);
   --t2-acc: var(--neon);
+  --mark-ring: transparent;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -24,6 +25,7 @@
     --t2-bg: var(--cream);
     --t2-fg: var(--ink-g);
     --t2-acc: var(--ink-g);
+    --mark-ring: var(--cream);
     color-scheme: dark;
   }
 }
@@ -34,6 +36,7 @@
   --t2-bg: var(--cream);
   --t2-fg: var(--ink-g);
   --t2-acc: var(--ink-g);
+  --mark-ring: var(--cream);
   color-scheme: dark;
 }
 
@@ -816,6 +819,9 @@ p {
   color: var(--neon);
   font: 500 0.6em/1 var(--mono);
 }
+.chip img.mark {
+  box-shadow: 0 0 0 1px var(--mark-ring);
+}
 .stats {
   margin: 32px 0 0;
   font-size: 13px;
@@ -1031,6 +1037,7 @@ p {
 }
 .posts em {
   font-style: normal;
+  color: var(--ink-soft);
   margin-left: 8px;
   padding: 1px 6px;
   border-radius: 999px;

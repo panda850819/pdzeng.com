@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Mona_Sans } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Analytics } from "@/components/analytics";
 import { Motion } from "@/components/motion";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
 import "./globals.css";
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <Motion />
+        <Analytics />
       </body>
     </html>
   );

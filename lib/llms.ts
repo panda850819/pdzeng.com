@@ -1,4 +1,9 @@
-# Panda Zeng — pdzeng.com
+import sources from "../content/writing-sources.json";
+import { taipeiDate } from "./writing";
+
+type SubstackEssay = { title: string; url: string; publishedAt: string };
+
+const HEAD = `# Panda Zeng — pdzeng.com
 
 > Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Case studies, short posts, Now, projects, and CV live here. Long-form essays are published on Substack (pdzeng.substack.com), which holds the original versions. Writing is mostly in Traditional Chinese.
 
@@ -17,17 +22,9 @@
 
 Originals live on Substack at https://pdzeng.substack.com/. Older pdzeng.com/writing/ URLs of some essays forward to their Substack originals. Index on this site: https://pdzeng.com/substack/
 
-- 管理隨筆 #1：空降之後，我花兩週跟每個人 1 on 1 (2026-10-30): https://pdzeng.substack.com/p/1-1-on-1
-- 一樣的午後 (2026-10-20): https://pdzeng.substack.com/p/ba5
-- 29.999 (2026-08-18): https://pdzeng.substack.com/p/29999
-- 龐龐 - 我們永遠的可愛寶貝 (2026-05-23): https://pdzeng.substack.com/p/0af
-- 我的 AI 架構真的 Harness 嗎？ (2026-05-03): https://pdzeng.substack.com/p/ai-harness
-- 很忙，但好像什麼都還沒做 (2026-04-06): https://pdzeng.substack.com/p/fd5
-- 月報 #01 - 閒不下來的一月 (2026-02-01): https://pdzeng.substack.com/p/01
-- 2025 年報 - 決策之年 (2026-01-01): https://pdzeng.substack.com/p/2025
-- 錯！你認識的敏捷開發根本不敏捷！ (2023-06-24): https://pdzeng.substack.com/p/6cd
-- 忙碌不代表有生產力 (2023-02-21): https://pdzeng.substack.com/p/478
+`;
 
+const TAIL = `
 ## Key pages
 
 - Now: https://pdzeng.com/now/
@@ -42,3 +39,11 @@ Originals live on Substack at https://pdzeng.substack.com/. Older pdzeng.com/wri
 Cite the site as: Panda Zeng, https://pdzeng.com
 
 Cite an essay by its Substack URL, the original: Panda Zeng, "<title>", 熊貓隨口說, https://pdzeng.substack.com/p/<slug>
+`;
+
+export const substackLines = (essays: SubstackEssay[]) =>
+  [...essays]
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .map((e) => `- ${e.title} (${taipeiDate(e.publishedAt)}): ${e.url}`);
+
+export const llmsTxt = (essays: SubstackEssay[] = sources.substack) => `${HEAD}${substackLines(essays).join("\n")}\n${TAIL}`;

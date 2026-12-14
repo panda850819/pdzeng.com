@@ -29,6 +29,7 @@ Each feature file starts with an H1 and one paragraph of user-visible behavior, 
 
 ## Features
 
+- [Home page](./home-page.md) covers the home page's text contrast in light and dark, the dark-mode ring on hero logo marks, and the GA4 and Cloudflare Web Analytics scripts (production build only). Journey: `home-page.mjs`.
 - [Theme toggle](./theme-toggle.md) covers the 亮暗 button, persistence across reload and navigation, and the system default. Journey: `theme-toggle.mjs`.
 - [Site navigation](./site-navigation.md) covers the desktop header nav and current-page marker, plus the mobile menu sheet's focus trap and Esc. Journey: `site-navigation.mjs`.
 - [Writing feed](./writing-feed.md) covers `/writing/` 隨口說: list and grid views, the persisted view, and load-more. Journey: `writing-feed.mjs`.
