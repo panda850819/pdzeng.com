@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { TRANSLATED } from "@/components/lang-switch";
+import { localize } from "@/lib/i18n";
 import { published } from "@/lib/content";
 
 export const dynamic = "force-static";
@@ -6,11 +8,15 @@ export const dynamic = "force-static";
 const SITE = "https://pdzeng.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/writing/", "/substack/", "/now/", "/projects/", "/about/", "/cv/", "/cv/en/", "/uses/"].map((path) => ({
-    url: `${SITE}${path}`,
-    changeFrequency: "weekly" as const,
-    priority: path === "/" ? 1 : 0.8,
-  }));
+  const pages = TRANSLATED.flatMap((path) => {
+    const languages = { "zh-Hant": `${SITE}${path}`, en: `${SITE}${localize(path, "en")}` };
+    return [path, localize(path, "en")].map((url) => ({
+      url: `${SITE}${url}`,
+      changeFrequency: "weekly" as const,
+      priority: path === "/" ? 1 : 0.8,
+      alternates: { languages },
+    }));
+  });
 
   const posts = published.map((p) => ({
     url: `${SITE}${encodeURI(p.permalink)}`,

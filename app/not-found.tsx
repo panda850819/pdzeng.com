@@ -5,23 +5,24 @@ export const metadata: Metadata = { alternates: { canonical: null } };
 
 export default function NotFound() {
   return (
-    <div className="page flex min-h-[60dvh] flex-col items-start justify-center" lang="en">
-      <p className="text-sm text-bamboo">404</p>
-      <h1 className="display-tracking mt-3 font-display text-4xl font-semibold">
-        This page moved or never existed
+    <div className="page nf" lang="zh-Hant">
+      <p className="nf-code">404</p>
+      <h1 className="page-title font-display text-2xl font-bold">
+        這一頁不在這裡
+        <span className="page-tagline" lang="en">
+          This page has moved or never existed.
+        </span>
       </h1>
-      <p className="mt-4 max-w-md text-muted">
-        The old blog lived at blog.pdzeng.com — some paths changed in the rebuild.
-      </p>
-      <div className="mt-8 flex gap-4">
-        <Link
-          href="/"
-          className="rounded-full bg-bamboo px-5 py-2.5 text-sm font-medium text-canvas transition-transform duration-150 active:scale-95"
-        >
-          Back home
+      <p className="nf-note">可能是網址打錯，或頁面已經搬家。從首頁或文章重新找起。</p>
+      <div className="nf-actions">
+        <Link className="cta" href="/">
+          回首頁
         </Link>
-        <Link href="/writing/" className="glass rounded-full px-5 py-2.5 text-sm text-ink">
-          Browse writing
+        <Link className="cta cta-ghost" href="/substack/">
+          到文章找找
+        </Link>
+        <Link className="nf-en" href="/en/" hrefLang="en" lang="en">
+          English home →
         </Link>
       </div>
     </div>

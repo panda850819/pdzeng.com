@@ -6,6 +6,7 @@ The header's 亮暗 button switches the whole site between dark and light. The c
 
 - `theme-default` follows `prefers-color-scheme` when nothing is stored.
 - `theme-flip` switches the page colors on click.
+- `theme-state`: the button has `aria-pressed` (true while dark), set after the page runs and kept in step with clicks and the system scheme.
 - `theme-persist` keeps the choice after a reload with no flash of the other theme, and on other pages.
 
 ## How to get to it (user POV)
@@ -18,10 +19,10 @@ Preconditions:
 
 - A live run with `$P doctor` all `ok`.
 
-- **Default.** Open `/about/` with `colorScheme: "dark"`. `document.documentElement.dataset.theme` is unset and the body background is the dark `oklch(0.24 …)`.
-- **Flip.** Click `getByRole("button", { name: "切換亮暗主題" })`. `data-theme` becomes `light`, `localStorage.theme` is `"light"`, and once the transition settles the body background is `oklch(0.962 …)`.
+- **Default.** Open `/about/` with `colorScheme: "dark"`. `document.documentElement.dataset.theme` is unset, the body background is the dark `oklch(0.24 …)`, and the button has `aria-pressed="true"`.
+- **Flip.** Click `getByRole("button", { name: "切換亮暗主題" })`. `data-theme` becomes `light`, `localStorage.theme` is `"light"`, `aria-pressed` is `"false"`, and once the transition settles the body background is `oklch(0.962 …)`.
 - **Persist.** Reload. `data-theme` is still `light` and the background is light on first read.
-- **Navigate.** Click `履歷` in `getByRole("navigation", { name: "主選單" })`. The URL ends in `/cv/` and the page is still light.
+- **Navigate.** Click `履歷` in `footer` (it left the header). The URL ends in `/cv/` and the page is still light.
 - **Flip back.** Click the button again. `localStorage.theme` is `"dark"`.
 - **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/theme-toggle.mjs`. It writes `steps.log` with 5 PASS lines, `01-before`, `02-after-toggle` and `03-cv-light` (each `.png` and `.aria.txt`), and an empty `console-errors.txt`.
 

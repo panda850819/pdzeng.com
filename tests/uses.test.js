@@ -85,7 +85,7 @@ describe("static export of /uses/", () => {
     expect(linked.map((i) => i.name)).toEqual(expect.arrayContaining(["Cloudflare", "Tailscale"]));
     for (const i of linked) {
       expect(i.href).toMatch(/^https:\/\//);
-      expect(html).toContain(`href="${i.href}" target="_blank" rel="noopener noreferrer"`);
+      expect(html).toContain(`href="${i.href}" target="_blank" rel="noreferrer"`);
     }
     expect(items.find((i) => i.name === "VPS")?.href).toBeUndefined();
     expect(items.find((i) => i.name === "執行長")?.href).toBeUndefined();

@@ -11,7 +11,8 @@ The site Worker (`workers/site/index.js` + `workers/redirects.js`) answers old U
 - `redir-map` sends every key in `docs/redirect-map.json` to its value with a 301.
 - `redir-work-cases`: `/work` and `/work/` get a 301 to `https://pdzeng.com/about/#cases`. `/work/tonx-ops-from-zero` and `/work/yei-ops-with-ai`, with or without the trailing slash, get a 301 to `https://pdzeng.com/about/#<slug>`. Any other path under `/work/` gets a 301 to `https://pdzeng.com/about/#cases`. `/workshop`-like paths are untouched. The fragment is part of the `Location` header.
 - `redir-slash` answers `/about` with a 308 to `/about/` on the same host. Workers Static Assets returns a 307, and the Worker upgrades it.
-- `redir-404` serves the site 404 page for an unknown path, with status 404.
+- `redir-cv-en`: `/cv/en` and `/cv/en/` get a 301 to `https://pdzeng.com/en/cv/` (the English CV moved under `/en/`).
+- `redir-404` serves the site 404 page for an unknown path, with status 404: Traditional Chinese with an English line, `回首頁` (`.cta`) and `到文章找找` (`.cta.cta-ghost` → `/substack/`), no blog.pdzeng.com wording.
 
 ## How to get to it (user POV)
 
@@ -31,7 +32,7 @@ Preconditions:
 - **Map entry.** Pick a key from `docs/redirect-map.json` and run `$P http '<key>'`. It prints `301 <value>`. Keys with CJK go in single quotes, and curl percent-encodes them.
 - **Work cases.** Run `$P http /work/`, `$P http /work/tonx-ops-from-zero` and `$P http /work/yei-ops-with-ai/`. They print `301 https://pdzeng.com/about/#cases`, `301 https://pdzeng.com/about/#tonx-ops-from-zero` and `301 https://pdzeng.com/about/#yei-ops-with-ai`. For the raw header, `curl -sI <URL>/work/` shows `location: https://pdzeng.com/about/#cases`.
 - **Slash.** Run `$P http /about`. It prints `308 http://127.0.0.1:<port>/about/`. curl resolves the relative `Location: /about/`, and the journey asserts the raw `/about/`.
-- **404.** Run `$P http /nope/`. It prints `404` with an empty target. In the browser, `/nope/` shows h1 `This page moved or never existed` and a `Back home` link.
+- **404.** Run `$P http /nope/`. It prints `404` with an empty target. `$P http /cv/en/` prints `301 https://pdzeng.com/en/cv/`. In the browser, `/nope/` shows h1 `這一頁不在這裡`, a `回首頁` link with class `cta` to `/` and a `到文章找找` link to `/substack/`.
 - **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/legacy-redirects.mjs`. It checks all of the above, including every key in `docs/redirect-map.json` (66 today), every `draft: true` slug under `content/writing/` at `/writing/<slug>` and `/writing/<slug>/`, `/writing/` and a path deeper than `/writing/<slug>`, checks every moved essay with and without the trailing slash, and writes 29 PASS lines plus the `404` capture.
 
 ## Gotchas

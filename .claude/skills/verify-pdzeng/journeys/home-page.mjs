@@ -130,7 +130,7 @@ for (const scheme of ["light", "dark"]) {
     await page.locator(".hero").screenshot({ path: `${process.env.PDZ_EVIDENCE}/home-page-${scheme}/02-hero-${scheme}.png` });
 
     await step("hero chips and 工作 list link each company to its site", async () => {
-      const read = (sel) => page.locator(sel).evaluateAll((els) => els.map((a) => ({ name: a.textContent.replace("↗", "").trim(), href: a.getAttribute("href"), target: a.target })));
+      const read = (sel) => page.locator(sel).evaluateAll((els) => els.map((a) => ({ name: (() => { const c = a.cloneNode(true); c.querySelectorAll(".sr-only, [aria-hidden='true']").forEach((n) => n.remove()); return c.textContent.trim(); })(), href: a.getAttribute("href"), target: a.target })));
       const chips = await read(".hero a.chip");
       const work = await read(".jobs a.co");
       for (const l of [...chips.filter((c) => companyUrl(c.name)), ...work]) expect(l.href === companyUrl(l.name) && l.target === "_blank", JSON.stringify(l));
@@ -264,5 +264,59 @@ for (const [label, viewport] of [["desktop", { width: 1280, height: 900 }], ["mo
     await capture("01-home-reduced");
   } finally {
     await done();
+  }
+}
+
+for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
+  for (const scheme of ["light", "dark"]) {
+    const { page, step, capture, done } = await open(`home-status-${label}-${scheme}`, { viewport, colorScheme: scheme });
+    try {
+      await step(`${label} ${scheme}: the availability band sits under the hero in the t2 colours, links Calendly, and paints the header when scrolled under it`, async () => {
+        await page.goto("/");
+        await page.evaluate(() => document.fonts.ready);
+        const band = page.getByRole("region", { name: "現況" });
+        const text = (await band.textContent()).replace("（開新分頁）", "");
+        const link = band.getByRole("link", { name: /^約個 Call 聊聊\s*（開新分頁）$/ });
+        const href = await link.getAttribute("href");
+        expect(text === "2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。", text);
+        expect(href === "https://calendly.com/pdzeng/meetings", href);
+        const colours = await page.evaluate(() => {
+          const bandBg = getComputedStyle(document.querySelector(".status")).backgroundColor;
+          const pageBg = getComputedStyle(document.body).backgroundColor;
+          const r = document.querySelector(".status").getBoundingClientRect();
+          return { bandBg, pageBg, fullBleed: Math.round(r.left) === 0 && Math.round(r.right) === innerWidth };
+        });
+        expect(colours.bandBg !== colours.pageBg && colours.fullBleed, JSON.stringify(colours));
+        await band.scrollIntoViewIfNeeded();
+        await page.evaluate(() => scrollTo(0, document.querySelector(".status").getBoundingClientRect().top + scrollY - 20));
+        await page.waitForTimeout(300);
+        const hdr = await page.evaluate(() => getComputedStyle(document.querySelector(".hdr")).backgroundColor);
+        expect(hdr === colours.bandBg, `header ${hdr} vs band ${colours.bandBg}`);
+        return { text, href, ...colours, headerOverBand: hdr };
+      });
+      await capture(`01-status-${label}-${scheme}`);
+      if (label === "mobile") {
+        await step(`mobile ${scheme}: 工作 rows are compact and 工作之外 folds into one row of chips`, async () => {
+          const r = await page.evaluate(() => {
+            const jobs = document.querySelector(".jobs").getBoundingClientRect().height;
+            const chips = [...document.querySelectorAll(".offs b")].map((b) => b.getBoundingClientRect());
+            const details = [...document.querySelectorAll(".offs span")].map((s) => s.getBoundingClientRect().width);
+            return { jobsHeight: Math.round(jobs), chipRows: new Set(chips.map((c) => Math.round(c.top))).size, detailWidths: details, scrollWidth: document.documentElement.scrollWidth };
+          });
+          expect(r.jobsHeight <= 420, `jobs list ${r.jobsHeight}px`);
+          expect(r.chipRows === 1 && r.detailWidths.every((w) => w <= 1), JSON.stringify(r));
+          expect(r.scrollWidth <= 390, `horizontal scroll ${r.scrollWidth}`);
+          return r;
+        });
+        await page.locator(".split").screenshot({ path: `${process.env.PDZ_EVIDENCE}/home-status-${label}-${scheme}/02-split-${scheme}.png` });
+      }
+      await step(`${label} ${scheme}: Yei Finance shows 2026.01–08, not a current role`, async () => {
+        const yei = await page.locator(".jobs li").first().textContent();
+        expect(yei.includes("2026.01–08"), yei);
+        return { yei: yei.replace("（開新分頁）", "") };
+      });
+    } finally {
+      await done();
+    }
   }
 }

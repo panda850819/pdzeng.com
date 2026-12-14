@@ -1,16 +1,21 @@
 "use client";
 
+import { Icon } from "@/components/icon";
 import { useEffect, useState } from "react";
 import type { WritingPreview } from "@/lib/writing";
 import { feedPagePath, type FeedItem, type FeedPage } from "@/lib/writing-feed";
 import { formatDate, splitXCopy, telegramNote, writingHeadline } from "@/lib/writing-display";
+import { NewTabNote } from "@/components/ext-link";
+import { ui, type Locale } from "@/lib/i18n";
+
 
 type View = "list" | "grid";
 
-function ItemLink({ item, className, children }: { item: FeedItem; className: string; children: React.ReactNode }) {
+function ItemLink({ item, className, children, locale }: { item: FeedItem; className: string; children: React.ReactNode; locale: Locale }) {
   return (
     <a href={item.url} target="_blank" rel="noreferrer" className={className}>
       {children}
+      <NewTabNote locale={locale} />
     </a>
   );
 }
@@ -27,7 +32,7 @@ function PreviewImage({ preview, className = "aspect-[16/9]" }: { preview?: Writ
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-[1.02]"
+        className="h-full w-full object-cover transition-transform duration-(--duration-slow) [@media(hover:hover)]:group-hover:scale-[1.02]"
       />
     </div>
   );
@@ -48,7 +53,7 @@ function CompactPreview({ preview, showImage = true, primary = false, excludeTex
         {preview.title && preview.title !== excludeText && (
           <p className={`line-clamp-2 ${primary ? "text-base text-ink" : "text-sm text-muted"}`}>{preview.title}</p>
         )}
-        {preview.description && preview.description !== excludeText && <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted">{preview.description}</p>}
+        {preview.description && preview.description !== excludeText && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{preview.description}</p>}
       </div>
       {showImage && preview.imageUrl && <PreviewImage preview={preview} className="aspect-square rounded-sm" />}
     </div>
@@ -59,7 +64,7 @@ export function GridCard({ item }: { item: FeedItem }) {
   if (item.source === "telegram") {
     const headline = writingHeadline(item);
     return (
-      <div className="flex h-full flex-col p-5">
+      <div className="flex h-full flex-col p-6">
         <ItemDate item={item} />
         <h2 lang="zh" className="mt-3 line-clamp-4 whitespace-pre-line text-base leading-relaxed text-ink">{headline}</h2>
         {item.preview && <CompactPreview preview={item.preview} excludeText={headline} />}
@@ -70,7 +75,7 @@ export function GridCard({ item }: { item: FeedItem }) {
   const copy = splitXCopy(item);
   const isQuote = Boolean(item.preview && (item.preview.title || item.preview.description));
   return (
-    <div className="flex h-full flex-col p-5">
+    <div className="flex h-full flex-col p-6">
       <ItemDate item={item} />
       <h2 lang="zh" className="mt-3 line-clamp-4 whitespace-pre-line text-base font-medium leading-relaxed text-ink">{copy.headline}</h2>
       {copy.body && <p lang="zh" className="mt-2 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-muted">{copy.body}</p>}
@@ -83,7 +88,7 @@ export function GridCard({ item }: { item: FeedItem }) {
   );
 }
 
-function ListRow({ item }: { item: FeedItem }) {
+function ListRow({ item, locale }: { item: FeedItem; locale: Locale }) {
   const note = item.source === "telegram" ? telegramNote(item) : "";
   const xCopy = item.source === "x" ? splitXCopy(item) : null;
   const continuation = xCopy?.body || item.description;
@@ -91,12 +96,12 @@ function ListRow({ item }: { item: FeedItem }) {
   const showHeading = item.source !== "telegram" || Boolean(note) || !item.preview;
 
   return (
-    <ItemLink item={item} className="group grid gap-3 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-5">
+    <ItemLink item={item} locale={locale} className="group grid gap-3 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6">
       <ItemDate item={item} className="sm:pt-1" />
       <div className={`min-w-0 ${item.preview?.imageUrl ? "grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem]" : ""}`}>
         <div className="min-w-0">
           {showHeading && (
-            <h2 lang={item.locale === "zh-TW" ? "zh" : "en"} className="break-words text-base font-medium leading-relaxed text-ink transition-colors duration-150 [@media(hover:hover)]:group-hover:text-bamboo">
+            <h2 lang={item.locale === "zh-TW" ? "zh" : "en"} className="break-words text-base font-medium leading-relaxed text-ink transition-colors duration-(--duration-fast) [@media(hover:hover)]:group-hover:text-bamboo">
               {item.source === "telegram" ? note || item.title : xCopy?.headline || item.title}
             </h2>
           )}
@@ -111,7 +116,8 @@ function ListRow({ item }: { item: FeedItem }) {
   );
 }
 
-export function WritingList({ firstPage, pageCount }: { firstPage: FeedItem[]; pageCount: number }) {
+export function WritingList({ firstPage, pageCount, locale = "zh" }: { firstPage: FeedItem[]; pageCount: number; locale?: Locale }) {
+  const t = ui[locale].feed;
   const [view, setView] = useState<View>("list");
   const [visible, setVisible] = useState(firstPage);
   const [loadedPages, setLoadedPages] = useState(1);
@@ -141,37 +147,37 @@ export function WritingList({ firstPage, pageCount }: { firstPage: FeedItem[]; p
   return (
     <div className="mt-8">
       <div className="hidden justify-end sm:flex">
-        <div className="flex gap-1" role="group" aria-label="檢視方式">
+        <div className="flex gap-1" role="group" aria-label={t.view}>
           <button
             onClick={() => switchView("list")}
             aria-pressed={view === "list"}
-            aria-label="列表檢視"
-            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 active:scale-95 ${
-              view === "list" ? "surface-3 text-ink" : "text-faint [@media(hover:hover)]:hover:text-ink"
+            aria-label={t.list}
+            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-(--duration-fast) active:scale-95 ${
+              view === "list" ? "bg-surface-strong text-ink" : "text-faint [@media(hover:hover)]:hover:text-ink"
             }`}
           >
-            <span aria-hidden>≡</span>
+            <Icon name="list" />
           </button>
           <button
             onClick={() => switchView("grid")}
             aria-pressed={view === "grid"}
-            aria-label="格狀檢視"
-            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 active:scale-95 ${
-              view === "grid" ? "surface-3 text-ink" : "text-faint [@media(hover:hover)]:hover:text-ink"
+            aria-label={t.grid}
+            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-(--duration-fast) active:scale-95 ${
+              view === "grid" ? "bg-surface-strong text-ink" : "text-faint [@media(hover:hover)]:hover:text-ink"
             }`}
           >
-            <span aria-hidden>⊞</span>
+            <Icon name="grid" />
           </button>
         </div>
       </div>
 
       {visible.length === 0 ? (
-        <p className="py-16 text-muted">還沒有短貼。</p>
+        <p className="py-16 text-muted">{t.empty}</p>
       ) : view === "grid" ? (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {visible.map((item) => (
             <li key={item.id}>
-              <ItemLink item={item} className="surface-1 group flex h-full flex-col overflow-hidden rounded-lg transition-colors duration-150 [@media(hover:hover)]:hover:bg-hover">
+              <ItemLink item={item} locale={locale} className="bg-surface group flex h-full flex-col overflow-hidden rounded-lg transition-colors duration-(--duration-fast) [@media(hover:hover)]:hover:bg-surface">
                 <GridCard item={item} />
               </ItemLink>
             </li>
@@ -181,7 +187,7 @@ export function WritingList({ firstPage, pageCount }: { firstPage: FeedItem[]; p
         <ul>
           {visible.map((item) => (
             <li key={item.id} className="border-b border-line">
-              <ListRow item={item} />
+              <ListRow item={item} locale={locale} />
             </li>
           ))}
         </ul>
@@ -192,9 +198,9 @@ export function WritingList({ firstPage, pageCount }: { firstPage: FeedItem[]; p
           onClick={loadMore}
           disabled={loading}
           aria-busy={loading}
-          className="surface-2 mt-8 w-full rounded-lg py-3 text-sm text-muted transition-colors duration-150 active:scale-[0.99] [@media(hover:hover)]:hover:text-ink"
+          className="bg-surface mt-8 w-full rounded-lg py-3 text-sm text-muted transition-colors duration-(--duration-fast) active:scale-[0.99] [@media(hover:hover)]:hover:text-ink"
         >
-          載入更早的短貼
+          {t.more}
         </button>
       )}
     </div>

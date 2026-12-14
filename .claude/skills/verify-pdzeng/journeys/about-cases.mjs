@@ -51,7 +51,7 @@ try {
     const links = {};
     for (const c of cases) {
       for (const { label, url } of c.links) {
-        const link = page.locator(`#${c.slug}`).getByRole("link", { name: label, exact: true });
+        const link = page.locator(`#${c.slug}`).getByRole("link", { name: new RegExp(`^${label.replace(/[.]/g, "\\.")}\\s*（開新分頁）$`) });
         links[label] = `${await link.getAttribute("href")} ${await link.getAttribute("target")}`;
         expect(links[label] === `${url} _blank`, `${label}: ${links[label]}`);
       }
@@ -62,11 +62,11 @@ try {
   });
   await step("經歷 links each company to its site; FDC and YuStar stay plain text", async () => {
     const career = page.locator('section[aria-labelledby="about-career"]');
-    const links = await career.locator("a.about-co").evaluateAll((els) => els.map((a) => ({ name: a.textContent.trim(), href: a.getAttribute("href"), target: a.target })));
+    const links = await career.locator("a.about-co").evaluateAll((els) => els.map((a) => ({ name: (() => { const c = a.cloneNode(true); c.querySelectorAll(".sr-only, [aria-hidden='true']").forEach((n) => n.remove()); return c.textContent.trim(); })(), href: a.getAttribute("href"), target: a.target })));
     for (const l of links) expect(l.href === companyUrl(l.name) && l.target === "_blank", JSON.stringify(l));
     const plain = await career.locator("span.about-co").allTextContents();
     expect(JSON.stringify(plain) === JSON.stringify(jobs.filter((j) => !companyUrl(j.company)).map((j) => j.company)), `plain ${plain}`);
-    const intro = await page.getByRole("link", { name: "WalkinCat", exact: true }).first().getAttribute("href");
+    const intro = await page.getByRole("link", { name: /^WalkinCat\s*（開新分頁）$/ }).first().getAttribute("href");
     expect(intro === companyUrl("WalkinCat"), `intro WalkinCat ${intro}`);
     return { linked: [...new Set(links.map((l) => `${l.name} → ${l.href}`))], plain, introWalkinCat: intro };
   });

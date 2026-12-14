@@ -28,8 +28,8 @@ async function checkCv(path, name, board) {
 const companyLinksStep = (path) =>
   step(`${path}: company names link to their site once, in a new tab`, async () => {
     const section = page.locator('section[aria-labelledby="cv-experience"]');
-    const names = [...new Set((await section.locator("h3").allTextContents()).map((t) => t.split(" · ").at(-1).trim()))];
-    const links = await section.locator("a").evaluateAll((els) => els.map((a) => ({ name: a.textContent.trim(), href: a.getAttribute("href"), target: a.target, rel: a.rel })));
+    const names = [...new Set((await section.locator("h3").allTextContents()).map((t) => t.replace(/\s*(（開新分頁）|\(opens in new tab\))$/, "").split(" · ").at(-1).trim()))];
+    const links = await section.locator("a").evaluateAll((els) => els.map((a) => ({ name: (() => { const c = a.cloneNode(true); c.querySelectorAll(".sr-only, [aria-hidden='true']").forEach((n) => n.remove()); return c.textContent.trim(); })(), href: a.getAttribute("href"), target: a.target, rel: a.rel })));
     for (const name of names) {
       const url = companyUrl(name);
       const mine = links.filter((l) => l.name === name);
@@ -42,7 +42,7 @@ const companyLinksStep = (path) =>
 
 const tonxStep = () =>
   step("TONX roles render as one company entry", async () => {
-    const tonx = page.locator('section[aria-labelledby="cv-experience"] > ol > li').filter({ has: page.locator("h3", { hasText: /^TONX$/ }) });
+    const tonx = page.locator('section[aria-labelledby="cv-experience"] > ol > li').filter({ has: page.locator("h3", { hasText: /^TONX\s*(（開新分頁）|\(opens in new tab\))?$/ }) });
     expect((await tonx.count()) === 1, "TONX should be one entry");
     const span = (await tonx.locator(":scope > div p.tabular-nums").textContent()).trim();
     const sub = await tonx.locator("h4").allTextContents();
@@ -53,7 +53,7 @@ const tonxStep = () =>
 
 const KTON = {
   "/cv/": ["並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週", "負責 KTON 的 US$22.5M 跨國合作協議法務與談判："],
-  "/cv/en/": ["owned legal and negotiation for a US$22.5M partnership agreement", "Owned legal and negotiation for KTON's US$22.5M multinational partnership agreement, handling"],
+  "/en/cv/": ["owned legal and negotiation for a US$22.5M partnership agreement", "Owned legal and negotiation for KTON's US$22.5M multinational partnership agreement, handling"],
 };
 const RETIRED_KTON = ["主導" + " KTON", "完成" + " US$22.5M", "Closed" + " a US$22.5M", "closed" + " a US$22.5M"];
 
@@ -76,27 +76,32 @@ try {
   await capture("cv-zh-top");
   await companyLinksStep("/cv/");
   await tonxStep();
-  await page.locator('section[aria-labelledby="cv-experience"] h3', { hasText: /^TONX$/ }).scrollIntoViewIfNeeded();
+  await page.locator('section[aria-labelledby="cv-experience"] h3', { hasText: /^TONX\s*(（開新分頁）|\(opens in new tab\))?$/ }).scrollIntoViewIfNeeded();
   await capture("cv-zh-tonx");
   await ktonStep("/cv/");
-  await step("switch EN goes to /cv/en/", async () => {
-    await page.locator("[data-cv-lang-switch] a", { hasText: "EN" }).click();
-    await page.waitForURL(/\/cv\/en\/$/);
+  await step("header EN switch goes to /en/cv/, served as <html lang=\"en\">", async () => {
+    await page.getByRole("link", { name: /^EN\s*（切換到英文版）$/ }).click();
+    await page.waitForURL(/\/en\/cv\/$/);
     return { url: new globalThis.URL(page.url()).pathname };
   });
-  await step("open /cv/en/ (English)", () => checkCv("/cv/en/", "Panda Zeng", "Board Supervisor"));
+  await step("open /en/cv/ (English)", async () => {
+    const r = await checkCv("/en/cv/", "Panda Zeng", "Board Supervisor");
+    const htmlLang = await page.evaluate(() => document.documentElement.lang);
+    expect(htmlLang === "en", `html lang ${htmlLang}`);
+    return { ...r, htmlLang };
+  });
   await capture("cv-en-top");
-  await companyLinksStep("/cv/en/");
+  await companyLinksStep("/en/cv/");
   await tonxStep();
-  await page.locator('section[aria-labelledby="cv-experience"] h3', { hasText: /^TONX$/ }).scrollIntoViewIfNeeded();
+  await page.locator('section[aria-labelledby="cv-experience"] h3', { hasText: /^TONX\s*(（開新分頁）|\(opens in new tab\))?$/ }).scrollIntoViewIfNeeded();
   await capture("cv-en-tonx");
-  await ktonStep("/cv/en/");
-  await step("switch 中文 goes back to /cv/", async () => {
-    await page.locator("[data-cv-lang-switch] a", { hasText: "中文" }).click();
-    await page.waitForURL(/\/cv\/$/);
-    const current = await page.locator('[data-cv-lang-switch] [aria-current="page"]').textContent();
-    expect(current === "中文", current);
-    return { url: new globalThis.URL(page.url()).pathname, current };
+  await ktonStep("/en/cv/");
+  await step("header 中 switch goes back to /cv/, where 關於 is the current nav item", async () => {
+    await page.getByRole("link", { name: /^中\s*\(switch to Chinese\)$/ }).click();
+    await page.waitForURL((u) => u.pathname === "/cv/");
+    const current = await page.getByRole("navigation", { name: "主選單" }).locator('[aria-current="page"]').textContent();
+    expect(current === "關於", current);
+    return { url: new globalThis.URL(page.url()).pathname, current, htmlLang: await page.evaluate(() => document.documentElement.lang) };
   });
 } finally {
   await done();
@@ -105,7 +110,7 @@ try {
 for (const scheme of ["light", "dark"]) {
   const run = await open(`cv-page-${scheme}`, { colorScheme: scheme });
   try {
-    for (const [path, tag] of [["/cv/", "zh"], ["/cv/en/", "en"]]) {
+    for (const [path, tag] of [["/cv/", "zh"], ["/en/cv/", "en"]]) {
       await run.step(`${path} in system ${scheme}: experience with linked company names, Yei Finance hovered`, async () => {
         await run.page.goto(path);
         const section = run.page.locator('section[aria-labelledby="cv-experience"]');

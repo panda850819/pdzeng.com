@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Mona_Sans } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Route } from "@/components/route";
+import { Signature } from "@/components/signature";
 import { Analytics } from "@/components/analytics";
 import { Motion } from "@/components/motion";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
@@ -10,7 +12,7 @@ import "./globals.css";
 
 const instrument = Instrument_Serif({
   weight: "400",
-  style: ["normal", "italic"],
+  style: "normal",
   subsets: ["latin"],
   variable: "--font-instrument",
   display: "swap",
@@ -62,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content" className="site-main">
           {children}
         </main>
-        <Footer />
+        <Footer route={<Route mirrored />} signature={<Signature id="sig-foot" />} />
         <Motion />
         <Analytics />
       </body>

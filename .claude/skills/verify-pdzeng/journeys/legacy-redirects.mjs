@@ -24,6 +24,8 @@ const redirects = async (path, status, location) => {
 try {
   await step("retired /experience", () => redirects("/experience", 301, "https://pdzeng.com/cv/"));
   await step("retired /bookmarks", () => redirects("/bookmarks", 301, "https://pdzeng.com/"));
+  await step("old English CV /cv/en/ moved to /en/cv/", () => redirects("/cv/en/", 301, "https://pdzeng.com/en/cv/"));
+  await step("old English CV /cv/en (no slash)", () => redirects("/cv/en", 301, "https://pdzeng.com/en/cv/"));
   for (const path of ["/blog", "/blog/anything-not-in-map", "/notes/x"]) {
     await step(`legacy section ${path}`, () => redirects(path, 301, "https://pdzeng.com/substack/"));
   }
@@ -81,8 +83,12 @@ try {
   await step("unknown path renders the site 404", async () => {
     const res = await page.goto("/nope/");
     expect(res.status() === 404, `status ${res.status()}`);
-    await page.getByRole("heading", { level: 1, name: "This page moved or never existed" }).waitFor();
-    await page.getByRole("link", { name: "Back home" }).waitFor();
+    await page.getByRole("heading", { level: 1, name: /^這一頁不在這裡/ }).waitFor();
+    const home = page.getByRole("link", { name: "回首頁", exact: true });
+    const essays = page.getByRole("link", { name: "到文章找找", exact: true });
+    expect((await home.getAttribute("class")) === "cta" && (await home.getAttribute("href")) === "/", "回首頁 is not the .cta to /");
+    expect((await essays.getAttribute("href")) === "/substack/", "到文章找找 does not go to /substack/");
+    expect(!(await page.locator("main").textContent()).includes("blog.pdzeng.com"), "old blog wording still on the 404");
     const expected = errors.filter((e) => e.includes("status of 404"));
     errors.splice(0, errors.length, ...errors.filter((e) => !e.includes("status of 404")));
     return { status: res.status(), documented404ConsoleLines: expected.length };

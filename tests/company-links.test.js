@@ -21,9 +21,11 @@ const anchorsAround = (html, name) => [...html.matchAll(new RegExp(`<a ([^>]*)>$
 
 const pages = [
   { page: "cv/index.html", names: cv.zh.experience.map((r) => r.company) },
-  { page: "cv/en/index.html", names: cv.en.experience.map((r) => r.company) },
+  { page: "en/cv/index.html", names: cv.en.experience.map((r) => r.company) },
   { page: "index.html", names: jobs.map((j) => j.company) },
+  { page: "en/index.html", names: jobs.map((j) => j.company) },
   { page: "about/index.html", names: jobs.map((j) => j.company) },
+  { page: "en/about/index.html", names: jobs.map((j) => j.company) },
 ];
 
 describe("company links", () => {
@@ -57,7 +59,7 @@ describe("company links", () => {
   }
 
   test("a company with several roles links its heading once on the CV", () => {
-    for (const page of ["cv/index.html", "cv/en/index.html"]) {
+    for (const page of ["cv/index.html", "en/cv/index.html"]) {
       expect(anchorsAround(mainOf(page), "TONX")).toHaveLength(1);
     }
   });

@@ -75,3 +75,67 @@ export const usesSections: UsesSection[] = [
     ],
   },
 ];
+
+const usesEn: Record<string, { title: string; intro: string; uses: string[]; names?: Record<number, string> }> = {
+  infra: {
+    title: "Infrastructure",
+    intro: "The layer that keeps services and this site online.",
+    uses: [
+      "Runs always-on services and bots.",
+      "DNS, hosting this static site on Workers, and blocking malicious traffic.",
+      "Links my machines into one private network without opening ports.",
+      "Turns repetitive manual work into automated flows.",
+      "Runs CI checks and deploys after merge.",
+    ],
+  },
+  dev: {
+    title: "Development",
+    intro: "What I open every day to write code.",
+    uses: [
+      "Main development machine; local agents run here too.",
+      "My main tool for writing code and reviewing PRs.",
+      "Manages several terminals and coding agents at once.",
+      "Code, pull requests and code review.",
+      "Package management, scripts and tests.",
+      "The framework behind this site, exported as static pages.",
+      "Styling, with custom colour and font variables.",
+    ],
+  },
+  team: {
+    title: "AI team",
+    intro: "A Grok Bot team: a set of bots, each owning one area.",
+    uses: [
+      "The whole team runs on it, each bot with its own chat and role.",
+      "An open-source AI agent with memory and skills, running on my own machine.",
+      "Sets priorities and hands work to the right bot.",
+      "Development, ops, design prototypes, PRs and deploys.",
+      "Crypto and DeFi research; writes the morning brief and a digest of Chinese-language chatter.",
+      "Keeps track of personal finances and flags risks to watch.",
+      "Turns lifting, running and pickleball into a weekly plan, paired with meals.",
+      "Looks up Taiwanese law and case law: contracts, consumer protection and labour law.",
+      "Handles e-commerce customer replies and shipping status.",
+      "Schedules and runs social posts.",
+      "Runs brand content on blockchain and crypto.",
+      "Runs my personal brand's content on X and Substack.",
+      "Watches chosen product categories and alerts me to discounts.",
+      "Creates new bots and keeps the existing bots' setup and roles in order.",
+    ],
+    names: { 2: "Chief Executive", 3: "Chief Engineer", 4: "Chief Researcher", 5: "Finance Advisor", 6: "Coach", 7: "Legal", 8: "Support & Logistics", 9: "Social Scheduler", 10: "Brand", 11: "Brand", 12: "Deal Hunter" },
+  },
+  daily: {
+    title: "Everyday tools",
+    intro: "Everyday tools for writing and keeping in touch.",
+    uses: ["Long-form essays and the newsletter.", "Short thoughts and following the industry.", "Day-to-day contact, and the source of the 隨口說 short posts."],
+  },
+};
+
+export const usesSectionsEn: UsesSection[] = usesSections.map((section) => {
+  const en = usesEn[section.id];
+  if (!en || en.uses.length !== section.items.length) throw new Error(`uses: English copy for ${section.id} is out of step`);
+  return {
+    ...section,
+    title: en.title,
+    intro: en.intro,
+    items: section.items.map((item, i) => ({ ...item, name: en.names?.[i] ?? item.name, use: en.uses[i] })),
+  };
+});

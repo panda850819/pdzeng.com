@@ -94,7 +94,7 @@ const sigWidth = (page) => page.evaluate(() => Number(document.querySelector("#s
 
     await step("client navigation to /cv/ re-arms the reveal for the new page, still one Lenis", async () => {
       await page.evaluate(() => window.__lenis.scrollTo(0, { immediate: true }));
-      await page.getByRole("navigation", { name: "主選單" }).getByRole("link", { name: "履歷" }).click();
+      await page.locator("footer").getByRole("link", { name: "履歷", exact: true }).click();
       await page.waitForURL("**/cv/");
       await page.waitForFunction(() => document.querySelector(".sig-reveal")?.getAttribute("width") === "0", null, { timeout: 5000 });
       return { width: await sigWidth(page), lenis: await page.evaluate(() => document.documentElement.classList.contains("lenis")) };
@@ -152,7 +152,7 @@ const sigWidth = (page) => page.evaluate(() => Number(document.querySelector("#s
     });
 
     await step("client navigation to /cv/ with the chunk still blocked adds no page error", async () => {
-      await page.getByRole("navigation", { name: "主選單" }).getByRole("link", { name: "履歷" }).click();
+      await page.locator("footer").getByRole("link", { name: "履歷", exact: true }).click();
       await page.waitForURL("**/cv/");
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(500);
