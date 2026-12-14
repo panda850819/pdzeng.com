@@ -3,7 +3,7 @@ import worker from "../workers/site/index.js";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import substackOriginals from "../lib/substack-originals.json";
-import { WORK_CASE_SLUGS } from "../workers/redirects.js";
+import { WORK_CASE_SLUGS, unbuiltWritingTarget } from "../workers/redirects.js";
 
 const envWith = (res) => ({ ASSETS: { fetch: async () => res } });
 const untouchedAssets = () => ({
@@ -86,6 +86,50 @@ describe("site worker", () => {
       .map((name) => name.replace(/\.md$/, ""))
       .sort();
     expect([...WORK_CASE_SLUGS].sort()).toEqual(slugs);
+  });
+
+  const notFound = () => envWith(new Response("not found", { status: 404 }));
+  const unbuiltWriting = [
+    ["marathon", "https://pdzeng.com/substack/"],
+    ["speed-is-a-decision", "https://pdzeng.com/substack/"],
+    ["初探區塊鏈", "https://pdzeng.com/substack/"],
+    ["ai-scaffolding-thinking", "https://pdzeng.com/substack/"],
+    ["never-a-post", "https://pdzeng.com/substack/"],
+    ["2026-01-monthly", "https://pdzeng.substack.com/p/01"],
+  ];
+  test.each(
+    unbuiltWriting.flatMap(([slug, location]) =>
+      [`/writing/${slug}`, `/writing/${slug}/`, `/writing/${encodeURIComponent(slug)}`, `/writing/${encodeURIComponent(slug)}/`].map((path) => [path, location]),
+    ),
+  )("301s unbuilt article %s to %s once the asset layer answers 404", async (path, location) => {
+    expectRedirect(await worker.fetch(get(path), notFound()), location);
+  });
+
+  test.each([
+    ["harness-2026-04", "https://pdzeng.substack.com/p/ai-harness"],
+    ["2025-year-in-review", "https://pdzeng.substack.com/p/2025"],
+    ["busy-but-nothing-done-2026-feb-mar", "https://pdzeng.substack.com/p/fd5"],
+    ["2026-01-monthly", "https://pdzeng.substack.com/p/01"],
+    ["why-an-ops-manager-needs-53-ai-skills", "https://pdzeng.com/substack/"],
+  ])("an unbuilt /writing/%s takes the redirect map's /blog or /notes target", (slug, location) => {
+    expect(unbuiltWritingTarget(`/writing/${slug}`)).toBe(location);
+    expect(unbuiltWritingTarget(`/writing/${slug}/`)).toBe(location);
+  });
+
+  test.each(["/writing/some-current-note/", "/writing/some-current-note"])("keeps a built article %s on the asset layer", async (path) => {
+    const original = new Response("body", { status: 200 });
+    expect(await worker.fetch(get(path), envWith(original))).toBe(original);
+  });
+
+  test("still upgrades a built article's trailing-slash 307 to a 308", async () => {
+    const res = await worker.fetch(get("/writing/some-current-note"), envWith(new Response(null, { status: 307, headers: { location: "/writing/some-current-note/" } })));
+    expect(res.status).toBe(308);
+    expect(res.headers.get("location")).toBe("/writing/some-current-note/");
+  });
+
+  test.each(["/nope/", "/nope", "/writing", "/writing/", "/writing/a/b", "/writingx/marathon", "/substack/marathon"])("passes a 404 for %s through", async (path) => {
+    const original = new Response("not found", { status: 404 });
+    expect(await worker.fetch(get(path), envWith(original))).toBe(original);
   });
 
   test("leaves /workshop-like paths alone", async () => {

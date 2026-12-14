@@ -22,6 +22,7 @@ const WORK_SECTION = "/work";
 const ABOUT_CASES = `${SITE}/about/#cases`;
 export const WORK_CASE_SLUGS = ["tonx-ops-from-zero", "yei-ops-with-ai"];
 const MOVED_ARTICLE = /^\/(?:blog|writing)\/([^/]+)$/;
+const WRITING_ARTICLE = /^\/writing\/([^/]+)$/;
 
 function normalizePath(pathname) {
   let path;
@@ -56,6 +57,16 @@ export function workCaseTarget(pathname) {
 export function apexTarget(pathname) {
   const path = normalizePath(pathname);
   return exactTarget(path) ?? (inLegacySection(path) ? ARTICLE_LIST : null);
+}
+
+export function unbuiltWritingTarget(pathname) {
+  const article = WRITING_ARTICLE.exec(normalizePath(pathname));
+  if (!article) return null;
+  for (const section of LEGACY_SECTIONS) {
+    const key = `${section}/${article[1]}`;
+    if (Object.hasOwn(legacyArticles, key)) return legacyArticles[key];
+  }
+  return ARTICLE_LIST;
 }
 
 export function blogHostTarget(pathname) {
