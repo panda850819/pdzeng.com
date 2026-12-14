@@ -122,3 +122,109 @@ const sigWidth = (page) => page.evaluate(() => Number(document.querySelector("#s
     await done();
   }
 }
+
+{
+  const { page, context, step, done, errors } = await open("motion-runtime-blocked");
+  const pageErrors = [];
+  page.on("pageerror", (e) => pageErrors.push(String(e)));
+  const blocked = new Set();
+  await context.route(/\/_next\/static\/chunks\/.+\.js$/, async (route) => {
+    const res = await route.fetch();
+    const body = await res.text();
+    if (!RUNTIME.test(body)) return route.fulfill({ response: res, body });
+    blocked.add(new URL(route.request().url()).pathname);
+    return route.abort("failed");
+  });
+  try {
+    await step("runtime chunk fails to load on /about/: no page error, native scroll, signature drawn in full", async () => {
+      await page.goto("/about/");
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(500);
+      await page.mouse.move(640, 450);
+      await page.mouse.wheel(0, 700);
+      await page.waitForFunction(() => window.scrollY > 0, null, { timeout: 3000 });
+      const r = await page.evaluate(() => ({ lenis: !!window.__lenis, scrollY: Math.round(window.scrollY) }));
+      expect(blocked.size > 0, "no runtime chunk was requested, so nothing was blocked");
+      expect(pageErrors.length === 0, `page errors: ${JSON.stringify(pageErrors)}`);
+      expect(!r.lenis, "Lenis started although its chunk was blocked");
+      expect((await sigWidth(page)) === 760, `signature width ${await sigWidth(page)}`);
+      return { blocked: [...blocked], pageErrors: pageErrors.length, ...r, sigWidth: await sigWidth(page) };
+    });
+
+    await step("client navigation to /cv/ with the chunk still blocked adds no page error", async () => {
+      await page.getByRole("navigation", { name: "主選單" }).getByRole("link", { name: "履歷" }).click();
+      await page.waitForURL("**/cv/");
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(500);
+      expect(pageErrors.length === 0, `page errors: ${JSON.stringify(pageErrors)}`);
+      const unexpected = errors.filter((e) => !/^Failed to load resource: net::ERR_FAILED$/.test(e));
+      expect(unexpected.length === 0, `console errors beyond the blocked fetches: ${JSON.stringify(unexpected)}`);
+      return { pageErrors: pageErrors.length, blockedFetchConsoleLines: errors.length, sigWidth: await sigWidth(page) };
+    });
+  } finally {
+    await done();
+  }
+}
+
+{
+  const { page, context, step, capture, done } = await open("motion-menu-race", { viewport: { width: 390, height: 844 } });
+  const cdp = await context.newCDPSession(page);
+  const wheelThenRead = async (dy, wait) => {
+    await page.mouse.move(50, 700);
+    await page.mouse.wheel(0, dy);
+    await page.waitForTimeout(wait);
+    return page.evaluate(() => Math.round(window.scrollY));
+  };
+  try {
+    await step("Slow 4G + 4x CPU: open the mobile menu right after hydration, before the runtime chunk arrives", async () => {
+      await cdp.send("Network.enable");
+      await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 562.5, downloadThroughput: ((1.4 * 1024 * 1024) / 8) * 0.9, uploadThroughput: ((675 * 1024) / 8) * 0.9 });
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+      await page.goto("/about/", { waitUntil: "commit" });
+      await page.waitForFunction(() => document.documentElement.classList.contains("js-hdr"), null, { timeout: 30000, polling: 16 });
+      const lenisBeforeClick = await page.evaluate(() => !!window.__lenis);
+      await page.getByRole("button", { name: "開啟選單" }).click();
+      await page.getByRole("dialog", { name: "選單" }).waitFor({ state: "visible" });
+      expect(!lenisBeforeClick, "Lenis was already running before the menu opened; the race was not reproduced");
+      return { lenisBeforeClick };
+    });
+
+    await step("runtime arrives while the menu is open: Lenis starts stopped and the wheel does not scroll the page", async () => {
+      await page.waitForFunction(() => !!window.__lenis, null, { timeout: 30000 });
+      await page.waitForTimeout(500);
+      const isStopped = await page.evaluate(() => window.__lenis.isStopped);
+      const scrollY = await wheelThenRead(600, 1500);
+      await capture("01-menu-open-after-runtime");
+      expect(isStopped, "Lenis is running while the menu is open");
+      expect(scrollY === 0, `background scrolled to ${scrollY} behind the open menu`);
+      return { isStopped, scrollY };
+    });
+
+    await step("closing the menu restarts Lenis: one wheel notch glides again", async () => {
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+      await page.getByRole("button", { name: "關閉選單" }).click();
+      await page.getByRole("dialog", { name: "選單" }).waitFor({ state: "hidden" });
+      const isStopped = await page.evaluate(() => window.__lenis.isStopped);
+      await page.mouse.move(50, 700);
+      await page.mouse.wheel(0, 600);
+      const samples = await page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const out = [];
+            const tick = () => {
+              out.push(Math.round(window.scrollY));
+              if (out.length < 40) requestAnimationFrame(tick);
+              else resolve(out);
+            };
+            requestAnimationFrame(tick);
+          }),
+      );
+      const distinct = new Set(samples).size;
+      expect(!isStopped, "Lenis still stopped after the menu closed");
+      expect(samples.at(-1) > 0 && distinct >= 8, `scroll after close: ${samples.join(",")}`);
+      return { isStopped, distinctPositions: distinct, last: samples.at(-1) };
+    });
+  } finally {
+    await done();
+  }
+}

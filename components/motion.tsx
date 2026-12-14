@@ -10,13 +10,18 @@ type MotionRuntime = typeof import("./motion-runtime");
 
 const loadMotionRuntimeAfterHydration = () => import("./motion-runtime");
 
+const keepNativeScrollWhenChunkFailsToLoad = (error: unknown) => {
+  if (error instanceof Error && error.name === "ChunkLoadError") return;
+  throw error;
+};
+
 function runWhenMotionRuntimeLoads(start: (runtime: MotionRuntime) => () => void) {
   if (!motionOk()) return;
   let live = true;
   let stop: (() => void) | undefined;
   void loadMotionRuntimeAfterHydration().then((runtime) => {
     if (live) stop = start(runtime);
-  });
+  }, keepNativeScrollWhenChunkFailsToLoad);
   return () => {
     live = false;
     stop?.();

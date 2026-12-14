@@ -1,6 +1,13 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { followScrollLock } from "@/lib/scroll-lock";
+
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -8,10 +15,12 @@ export function startSmoothScrollOnGsapTicker() {
   const lenis = new Lenis({ lerp: 0.1 });
   window.__lenis = lenis;
   lenis.on("scroll", ScrollTrigger.update);
+  const unfollowScrollLock = followScrollLock((locked) => (locked ? lenis.stop() : lenis.start()));
   const raf = (t: number) => lenis.raf(t * 1000);
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);
   return () => {
+    unfollowScrollLock();
     gsap.ticker.remove(raf);
     lenis.destroy();
     window.__lenis = undefined;

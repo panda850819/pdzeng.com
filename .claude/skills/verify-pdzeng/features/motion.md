@@ -9,6 +9,8 @@ Every page scrolls with Lenis smooth scrolling, and the footer signature writes 
 - `signature-reveal`: each `.sig` starts with its clip rect `.sig-reveal` at `width="0"` and animates to `760` (then the swash) when its top passes 85% of the viewport. It re-arms on every client navigation.
 - `terminal-intro`: on the first visit to `/` (no `localStorage["pdzeng:terminal-intro"]`), `[data-terminal-intro]` types `whoami`, draws the signature, then removes itself and stores the flag.
 - `reduced-motion`: no runtime chunk request, no `html.lenis`, signature clip stays at `760`.
+- `runtime-load-failure`: when the runtime chunk fails to load, `components/motion.tsx` swallows only the `ChunkLoadError` (any other error still surfaces). The page keeps native scroll, the signature stays at `760`, and no `pageerror` fires on load or on client navigation.
+- `scroll-lock`: `lib/scroll-lock.ts` holds whether page scroll is locked. The mobile menu sets it (`html` `overflow: hidden`); Lenis follows it from the moment it is created, so a menu opened before the runtime arrives still gets a stopped Lenis, and closing the menu restarts it.
 
 ## How to get to it (user POV)
 
@@ -25,8 +27,10 @@ Preconditions:
 - **Deferred chunk.** Watch chunk responses whose body matches `GreenSock|ScrollTrigger|lenis-smooth`; none of their paths appear in the page HTML's `<script src>` list.
 - **Smooth scroll.** On `/about/` wait for `html.lenis` and `window.__lenis`, `mouse.wheel(0, 600)`, sample `scrollY` once per animation frame: 40 frames give 40 distinct positions.
 - **Signature.** Before scrolling, `.sig-reveal` has `width="0"`; after `__lenis.scrollTo(bottom)` it reaches `760` in about 1.1s. Navigate to `/cv/` from the header: it is back at `0`.
+- **Runtime chunk fails.** Route every `/_next/static/chunks/*.js` response whose body matches the runtime pattern to `abort("failed")`. On `/about/`: zero `pageerror`, `window.__lenis` unset, a wheel notch scrolls natively, signature at `760`; navigate to `/cv/`: still zero.
+- **Menu before runtime.** 390×844, CDP Slow 4G (562.5ms latency, 1.4Mbps × 0.9) plus 4x CPU. Go to `/about/`, open the menu as soon as `html.js-hdr` appears (`window.__lenis` still unset), wait for `__lenis`: `isStopped` is `true` and a wheel notch leaves `scrollY` at `0`. Close the menu: `isStopped` is `false` and a wheel notch glides over 40 distinct positions.
 - **Reduced motion.** `emulateMedia({ reducedMotion: "reduce" })`, load `/about/`: no `window.__lenis`, no runtime chunk, signature at `760`.
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/motion.mjs`. It writes `motion/steps.log` (2 PASS), `motion-scroll/steps.log` (5 PASS), `motion-reduced/steps.log` (1 PASS), captures `01-intro-typing`, `02-intro-signature`, `03-home-after-intro`, `01-footer-signature-drawn`, and empty `console-errors.txt` files.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/motion.mjs`. It writes `motion/steps.log` (2 PASS), `motion-scroll/steps.log` (5 PASS), `motion-reduced/steps.log` (1 PASS), `motion-runtime-blocked/steps.log` (2 PASS), `motion-menu-race/steps.log` (3 PASS), captures `01-intro-typing`, `02-intro-signature`, `03-home-after-intro`, `01-footer-signature-drawn`, `01-menu-open-after-runtime`, and empty `console-errors.txt` files except `motion-runtime-blocked`, whose only lines are Chrome's `Failed to load resource: net::ERR_FAILED` for the fetches the journey aborts (the journey asserts nothing else is there).
 
 ## Gotchas
 

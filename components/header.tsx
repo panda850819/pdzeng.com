@@ -5,13 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ContactCta } from "@/components/contact-cta";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { setScrollLocked } from "@/lib/scroll-lock";
 import { navPages, socials } from "@/lib/site-links";
-
-declare global {
-  interface Window {
-    __lenis?: { stop(): void; start(): void };
-  }
-}
 
 const isCurrent = (pathname: string, href: string) => pathname.startsWith(href);
 
@@ -66,9 +61,7 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.style.overflow = open ? "hidden" : "";
-    window.__lenis?.[open ? "stop" : "start"]();
+    setScrollLocked(open);
     if (open) sheetRef.current?.querySelector<HTMLAnchorElement>(".pages a")?.focus();
     if (!open) return;
     // modal sheet: Esc closes, Tab and Shift+Tab wrap around inside it
