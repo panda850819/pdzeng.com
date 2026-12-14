@@ -1,5 +1,7 @@
 import type { UnifiedWritingItem } from "@/lib/writing";
 
+export const formatDate = (value: string) => value.slice(0, 10);
+
 export const telegramNote = (item: UnifiedWritingItem) =>
   (item.description || item.title)
     .replace(/https?:\/\/\S+/g, " ")

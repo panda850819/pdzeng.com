@@ -42,7 +42,7 @@ The "Open source activity" list on /projects is auto-synced: `.github/workflows/
 
 CV data is maintained in `lib/cv-data.ts`. The older [personal-cv](https://github.com/panda850819/personal-cv) repo is historical and should not be synced into this site without re-verifying its facts.
 
-`scripts/migrate.ts` was the one-shot import from the old Astro blog; it stays for reference and regenerates `docs/redirect-map.json` (old URL → new URL, consumed by the domain-cutover worker).
+`docs/redirect-map.json` maps old Astro blog URLs to new ones and is consumed by the domain-cutover worker.
 
 ## Deploy
 
