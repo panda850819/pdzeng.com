@@ -1,6 +1,6 @@
 ---
 name: verify-pdzeng
-description: Launch and drive pdzeng.com (Panda's personal site, a Next static export served by a Cloudflare Worker) as a real local instance with headless Chrome, and capture proof — screenshots, ARIA snapshots, step logs, HTTP status/redirect lines. Use when a change to pages, components, styles, content, the site Worker or its redirects needs to be shown working in the browser, or when filling a verifications/<pr>.md record with run evidence.
+description: Launch and drive pdzeng.com (Panda's personal site, a Next static export served by a Cloudflare Worker) as a real local instance with headless Chrome, and capture proof — screenshots, ARIA snapshots, step logs, HTTP status/redirect lines. Use when a change to pages, components, styles, content, the site Worker or its redirects needs to be shown working in the browser, or when filling a PR body's Live-run 證據 section with run evidence.
 ---
 
 # verify-pdzeng
@@ -70,7 +70,7 @@ Proof standards:
 - Capture the action and the resulting state (a before and an after capture), not just the final screen.
 - Check the side effect too: the stored `localStorage` key, the state after a reload, the `Location` target, not only the pixels.
 - An empty `console-errors.txt` is part of the proof. Investigate any errors in it.
-- Copy the key `steps.log` lines and the evidence path into `verifications/<pr>.md` (format in `verifications/README.md`).
+- Copy the key `steps.log` lines and the evidence path into the PR body's `## Live-run 證據` section. Do not add a `verifications/` file.
 
 ## Cleanup
 
