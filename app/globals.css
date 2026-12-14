@@ -754,23 +754,20 @@ p {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(20px, 1.25vw + 12px, 30px);
-  line-height: 1.7;
-  color: var(--ink-soft);
+  font-size: clamp(24px, 1.6vw + 14px, 36px);
+  line-height: 1.4;
+  color: var(--fg);
   text-wrap: balance;
   word-break: keep-all;
 }
-/* supporting paragraph under the h1: body size and a readable measure, quieter than the statement lines */
-.hero .brief {
-  max-width: 34em;
-  margin: 14px auto 22px;
-  font-size: clamp(15px, 0.3vw + 13.5px, 17px);
-  line-height: 1.85;
+/* the lines under the h1: one step below it, soft ink, room for the chips */
+.hero p.stmt {
+  font-size: clamp(20px, 1vw + 13px, 28px);
+  line-height: 1.9;
   color: var(--ink-soft);
-  text-wrap: pretty;
 }
-.hero .brief .nb {
-  white-space: nowrap;
+.hero h1 + p.stmt {
+  margin-top: 0.7em;
 }
 .hero .key {
   color: var(--fg);
@@ -790,10 +787,10 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 1.3em;
-  padding: 0 0.55em 0 0.3em;
-  margin: 0 0.15em;
-  vertical-align: 0.2em;
+  height: 1.75em;
+  padding: 0 0.75em 0 0.32em;
+  margin: 0 0.2em;
+  vertical-align: middle;
   border-radius: 999px;
   background: linear-gradient(color-mix(in oklch, var(--bg), white 45%), var(--bg));
   box-shadow:
@@ -801,7 +798,7 @@ p {
     0 2px 5px color-mix(in oklch, black 9%, transparent),
     0 9px 18px -5px color-mix(in oklch, black 15%, transparent),
     inset 0 1px 0 color-mix(in oklch, white 35%, transparent);
-  font-size: 0.64em;
+  font-size: 0.8em;
   line-height: 1;
   color: var(--fg);
   white-space: nowrap;
@@ -824,12 +821,12 @@ p {
 .chip .mark {
   display: grid;
   place-items: center;
-  width: 1.75em;
-  height: 1.75em;
+  width: 1.3em;
+  height: 1.3em;
   border-radius: 50%;
   background: var(--ink-g);
   color: var(--neon);
-  font: 500 0.6em/1 var(--mono);
+  font: 500 0.7em/1 var(--mono);
 }
 .chip img.mark {
   box-shadow: 0 0 0 1px var(--mark-ring);
@@ -933,22 +930,6 @@ p {
 }
 .home .more:hover {
   text-decoration-color: var(--fg);
-}
-/* 工作之外 sits in a dark card in both themes: olive on cream, and on the olive page a step lighter (t1-fg is cream there) */
-.off {
-  --bg: color-mix(in oklch, var(--olive), var(--t1-fg) 6%);
-  --fg: var(--cream);
-  --ink-soft: color-mix(in oklch, var(--cream) 76%, var(--bg));
-  --ink-faint: color-mix(in oklch, var(--cream) 62%, var(--bg));
-  --rule: color-mix(in oklch, var(--cream) 14%, transparent);
-  padding: 28px 32px;
-  border-radius: 16px;
-  background: var(--bg);
-  color: var(--fg);
-  box-shadow: 0 0 0 0.5px color-mix(in oklch, var(--cream) 14%, transparent);
-}
-.off .sh h2 {
-  color: var(--neon);
 }
 .offs li {
   display: grid;
@@ -1073,9 +1054,6 @@ p {
   .split,
   .wr {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .off {
-    padding: 22px 18px;
   }
   .jobs li {
     grid-template-columns: minmax(0, 1fr) auto;

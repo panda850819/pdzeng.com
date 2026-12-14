@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { companyUrl } from "../lib/companies.ts";
-import { OG_TAGLINE } from "../lib/site-meta.ts";
 import sources from "../content/writing-sources.json";
 
 const OUT = join(import.meta.dir, "..", "out");
@@ -20,10 +19,8 @@ const DROPPED_LINE = "營運的" + "本質就是讓公司活下來";
 // Same trick for the retired footer title
 const DROPPED_CTA = "缺個會" + "打雜的嗎？來聊聊";
 
-const HERO_BRIEF =
-  "在新創從零建營運與人資：在 TONX 把團隊從 10 人帶到 50 人，負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週；在 Yei Finance 帶 2 位成員用 AI 跑月結和招募，月結從預計 2 週縮到 3–5 天。";
-
-const HERO_BRIEF_UNBROKEN = ["TONX", "10 人", "50 人", "US$22.5M", "2 個月", "3 週", "Yei Finance", "2 位", "AI", "2 週", "3–5 天"];
+const jsonLdOf = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 // The exported HTML of <main>, so header and footer links don't leak into home assertions
 const mainOf = (html) => html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
@@ -53,13 +50,10 @@ describe("static export of the home page", () => {
     expect(main).not.toContain("<svg");
   });
 
-  test("the hero paragraph after the h1 states the TONX and Yei results verbatim in server HTML, names and figures unbroken", () => {
+  test("the hero has no supporting paragraph under the h1", () => {
     const hero = main.slice(main.indexOf('<section class="hero"'), main.indexOf("</section>"));
-    const brief = hero.match(/<p class="brief">([\s\S]*?)<\/p>/)?.[1] ?? "";
-    expect(textOf(brief)).toBe(HERO_BRIEF);
-    expect([...brief.matchAll(/<span class="nb">([^<]*)<\/span>/g)].map((m) => m[1])).toEqual(HERO_BRIEF_UNBROKEN);
-    expect(hero.indexOf('class="brief"')).toBeGreaterThan(hero.indexOf("</h1>"));
-    expect(hero.indexOf('class="brief"')).toBeLessThan(hero.indexOf("待過"));
+    expect(hero).not.toContain('class="brief"');
+    expect(textOf(hero)).not.toContain("US$22.5M");
   });
 
   test("the stats line counts Telegram plus X as short posts and Substack as essays", () => {
@@ -132,7 +126,8 @@ describe("static export of the home page", () => {
   });
 
   test("JSON-LD and description are updated", () => {
-    expect(html).toContain('"alternateName":["熊貓隨口說","Panda Tseng"]');
+    const [site] = jsonLdOf(html).filter((node) => node["@type"] === "WebSite");
+    expect(site.author).toEqual({ "@type": "Person", "@id": "https://pdzeng.com/#person", name: "Panda Zeng", url: "https://pdzeng.com/" });
     expect(html).toContain("我是 Panda Zeng，用 AI 幫公司成長的 Operator。");
     expect(html).not.toContain("operator, runner, writing about operations and AI");
   });
@@ -310,56 +305,10 @@ describe("about and OG image", () => {
     expect(png.readUInt32BE(16)).toBe(1200);
     expect(png.readUInt32BE(20)).toBe(630);
   });
-});
 
-// Code points mapped by a TrueType font's Unicode cmap (formats 4 and 12 are all pyftsubset emits)
-function cmapCodePoints(buf) {
-  const tables = buf.readUInt16BE(4);
-  let cmap = -1;
-  for (let i = 0; i < tables; i++) {
-    const rec = 12 + i * 16;
-    if (buf.toString("latin1", rec, rec + 4) === "cmap") cmap = buf.readUInt32BE(rec + 8);
-  }
-  const points = new Set();
-  const subtables = buf.readUInt16BE(cmap + 2);
-  for (let i = 0; i < subtables; i++) {
-    const sub = cmap + buf.readUInt32BE(cmap + 4 + i * 8 + 4);
-    const format = buf.readUInt16BE(sub);
-    if (format === 4) {
-      const segX2 = buf.readUInt16BE(sub + 6);
-      const ends = sub + 14;
-      const starts = ends + segX2 + 2;
-      for (let s = 0; s < segX2; s += 2) {
-        const end = buf.readUInt16BE(ends + s);
-        for (let c = buf.readUInt16BE(starts + s); c <= end && c !== 0xffff; c++) points.add(c);
-      }
-    } else if (format === 12) {
-      const groups = buf.readUInt32BE(sub + 12);
-      for (let g = 0; g < groups; g++) {
-        const at = sub + 16 + g * 12;
-        for (let c = buf.readUInt32BE(at); c <= buf.readUInt32BE(at + 4); c++) points.add(c);
-      }
-    }
-  }
-  return points;
-}
-
-describe("OG image font", () => {
-  const FONTS = join(import.meta.dir, "..", "assets", "fonts");
-
-  test("the bundled subset covers every character the OG image draws, so next/og never fetches a font", () => {
-    const points = cmapCodePoints(readFileSync(join(FONTS, "NotoSansTC-og-subset.ttf")));
-    const missing = [...new Set(["Panda Zeng", "pdzeng.com", OG_TAGLINE].join(""))].filter((ch) => !points.has(ch.codePointAt(0)));
-    expect(missing).toEqual([]);
-  });
-
-  test("the font ships with its OFL licence", () => {
-    expect(readFileSync(join(FONTS, "OFL.txt"), "utf8")).toContain("SIL Open Font License, Version 1.1");
-  });
-
-  test("the OG route reads the bundled font instead of relying on next/og's network fallback", () => {
+  test("the OG image draws only the signature, no text", () => {
     const src = readFileSync(join(import.meta.dir, "..", "app", "opengraph-image.tsx"), "utf8");
-    expect(src).toContain("assets/fonts/NotoSansTC-og-subset.ttf");
-    expect(src).toMatch(/fonts: \[\{ name: "Noto Sans TC"/);
+    expect(src).not.toMatch(/<span|<div[^>]*>\s*[^<{\s]/);
+    expect(src).not.toContain("fonts:");
   });
 });

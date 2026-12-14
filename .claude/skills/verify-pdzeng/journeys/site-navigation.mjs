@@ -25,6 +25,12 @@ const LINKS = [["隨口說", "/writing/"], ["文章", "/substack/"], ["專案", 
       await page.waitForURL((u) => u.pathname === "/");
       return { url: new globalThis.URL(page.url()).pathname };
     });
+    await step("新聞 in the header and footer points to news.pdzeng.com", async () => {
+      const header = await nav.getByRole("link", { name: "新聞" }).getAttribute("href");
+      const footer = await page.locator("footer").getByRole("link", { name: "新聞" }).getAttribute("href");
+      expect(header === "https://news.pdzeng.com/" && footer === header, `header ${header} footer ${footer}`);
+      return { header, footer };
+    });
     await step("direct load /cv/ marks 履歷", async () => {
       await page.goto("/cv/");
       expect((await nav.getByRole("link", { name: "履歷" }).getAttribute("aria-current")) === "page", "no aria-current after direct load");
