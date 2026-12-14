@@ -34,4 +34,5 @@ Each feature file starts with an H1 and one paragraph of user-visible behavior, 
 - [Site navigation](./site-navigation.md) covers the desktop header nav and current-page marker, plus the mobile menu sheet's focus trap and Esc. Journey: `site-navigation.mjs`.
 - [Writing feed](./writing-feed.md) covers `/writing/` 隨口說: list and grid views, the persisted view, and load-more. Journey: `writing-feed.mjs`.
 - [Uses page](./uses-page.md) covers `/uses/` 工具: sectioned tool tiles, vendor links, and icons. Journey: `uses-page.mjs`.
+- [CV page](./cv-page.md) covers `/cv/`: the header and summary, each role with its highlights, and the Achievements, Education and Skills sections. Journey: `cv-page.mjs`.
 - [Legacy redirects](./legacy-redirects.md) covers the Worker's 301s for retired pages, the old blog and moved essays, the 302 for paused `/work`, the 308 trailing slash, and the 404 page. Journey: `legacy-redirects.mjs`.
