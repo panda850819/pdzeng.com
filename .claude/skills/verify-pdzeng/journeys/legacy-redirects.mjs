@@ -69,15 +69,15 @@ try {
     return { index: index.status, deep: deep.status };
   });
   for (const [path, location] of [
-    ["/work", "https://pdzeng.com/about/#cases"],
-    ["/work/", "https://pdzeng.com/about/#cases"],
-    ["/work/tonx-ops-from-zero", "https://pdzeng.com/about/#tonx-ops-from-zero"],
-    ["/work/tonx-ops-from-zero/", "https://pdzeng.com/about/#tonx-ops-from-zero"],
-    ["/work/yei-ops-with-ai", "https://pdzeng.com/about/#yei-ops-with-ai"],
-    ["/work/yei-ops-with-ai/", "https://pdzeng.com/about/#yei-ops-with-ai"],
-    ["/work/unknown-case/", "https://pdzeng.com/about/#cases"],
+    ["/work", "https://pdzeng.com/work-with-me/"],
+    ["/work/", "https://pdzeng.com/work-with-me/"],
+    ["/work/tonx-ops-from-zero", "https://pdzeng.com/work-with-me/"],
+    ["/work/tonx-ops-from-zero/", "https://pdzeng.com/work-with-me/"],
+    ["/work/yei-ops-with-ai", "https://pdzeng.com/work-with-me/"],
+    ["/work/yei-ops-with-ai/", "https://pdzeng.com/work-with-me/"],
+    ["/work/unknown-case/", "https://pdzeng.com/work-with-me/"],
   ]) {
-    await step(`work case ${path}`, () => redirects(path, 301, location));
+    await step(`retired /work ${path}`, () => redirects(path, 301, location));
   }
   await step("trailing slash /about -> 308 /about/", () => redirects("/about", 308, "/about/"));
   await step("unknown path renders the site 404", async () => {

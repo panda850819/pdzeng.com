@@ -31,8 +31,9 @@ Each feature file starts with an H1 and one paragraph of user-visible behavior, 
 
 - [Home page](./home-page.md) covers the home page's 現況 band, mobile compaction and job dates, its text contrast in light and dark, the dark-mode ring on hero logo marks, and the GA4 and Cloudflare Web Analytics scripts (production build only). Journey: `home-page.mjs`.
 - [Theme toggle](./theme-toggle.md) covers the 亮暗 button, persistence across reload and navigation, and the system default. Journey: `theme-toggle.mjs`.
-- [Site navigation](./site-navigation.md) covers the desktop header nav (寫作, 專案, 關於, 新聞↗) and current-page marker, the 寫作 tabs, the footer list and CTA, the `/en/` language switch, plus the mobile menu sheet's focus trap and Esc. Journey: `site-navigation.mjs`.
+- [Site navigation](./site-navigation.md) covers the desktop header nav (寫作, 專案, 關於, 合作方式, 新聞↗) and current-page marker, the 寫作 tabs, the footer list and CTA, the `/en/` language switch, plus the mobile menu sheet's focus trap and Esc. Journey: `site-navigation.mjs`.
 - [Writing feed](./writing-feed.md) covers `/writing/` 隨口說: list and grid views, the persisted view, and load-more. Journey: `writing-feed.mjs`.
+- [Work with me](./work-with-me.md) covers `/work-with-me/` 合作方式 and `/en/work-with-me/`: six FAQ questions in one exclusive accordion, one or two paragraphs per answer, and the closing Calendly link. Journey: `work-with-me.mjs`.
 - [Uses page](./uses-page.md) covers `/uses/` 工具: sectioned tool tiles, vendor links, and icons. Journey: `uses-page.mjs`.
 - [About cases](./about-cases.md) covers the 案例 section on `/about/`: the TONX and Yei case anchors, their full text and outbound links, in light and dark. Journey: `about-cases.mjs`.
 - [CV page](./cv-page.md) covers `/cv/` (Chinese, default) and `/en/cv/`: the header and the site language switch, each role with its highlights (TONX grouped as one company), and the Achievements, Education and Skills sections. Journey: `cv-page.mjs`.

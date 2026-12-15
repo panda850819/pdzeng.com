@@ -1,6 +1,6 @@
 # About cases
 
-`/about/` has a 案例 section (`#cases`) after the intro and 經歷, before 關鍵數據. It renders the TONX and Yei Finance case files from `content/work/*.md` in full: title, summary, company・role・period, every body subsection, and the outbound links. Each case has a stable anchor that the old `/work/<slug>` URLs redirect to. The section uses spacing and type size only, with no borders or cards.
+`/about/` has a 案例 section (`#cases`) after the intro and 經歷, before 關鍵數據. It renders the TONX and Yei Finance case files from `content/work/*.md` in full: title, summary, company・role・period, every body subsection, and the outbound links. Each case has a stable anchor (`#tonx-ops-from-zero`, `#yei-ops-with-ai`) that the home 案例 cards link to. The section uses spacing and type size only, with no borders or cards.
 
 ## Sub-features
 
@@ -13,7 +13,7 @@
 ## How to get to it (user POV)
 
 - Scroll `/about/` past 經歷.
-- Follow an old `/work/…` link. The Worker 301s it to the matching anchor (see `legacy-redirects.md`).
+- Click a 案例 card on the home page; it lands on the matching anchor.
 
 ## Driving it with pdz
 

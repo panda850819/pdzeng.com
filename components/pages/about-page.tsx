@@ -15,7 +15,7 @@ function ProseZh() {
   return (
     <div className="article about-prose" lang="zh-Hant">
       <p className="about-lead">
-        我是 Panda，Panda Zeng，也寫作 Panda Tseng。我做公司營運，大到營運方針，小到公司裡大大小小的文書。對我來說，營運就是讓公司的人朝著正確的方向，透過觀察大小事件，一步步累積、一步步解決。
+        我是 Panda。我做公司營運，大到營運方針，小到公司裡大大小小的文書。對我來說，營運就是讓公司的人朝著正確的方向，透過觀察大小事件，一步步累積、一步步解決。
       </p>
       <h2 className="about-h3">從工程走進 Web3</h2>
       <p>

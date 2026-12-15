@@ -145,6 +145,7 @@ describe("llms.txt reflects the current site", () => {
       ...sources.substack.map((a) => a.url),
       ...Object.values(substackOriginals),
       `${SITE}/now/`,
+      `${SITE}/work-with-me/`,
       `${SITE}/projects/`,
       `${SITE}/substack/`,
       `${SITE}/rss.xml`,

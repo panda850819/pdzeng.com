@@ -14,7 +14,9 @@ links:
 
 ## Background
 
-My core goal at Yei Finance was to help the team build its workflows. With AI, a lot of work gets done quickly, but shaping a process that truly fits the company becomes the part that matters more.
+My core goal at Yei Finance was to help the team build its workflows.
+
+With AI, a lot of work gets done quickly, but shaping a process that truly fits the company becomes the part that matters more.
 
 ## How I coached
 

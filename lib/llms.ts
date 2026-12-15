@@ -29,13 +29,14 @@ const TAIL = `
 
 - Now: https://pdzeng.com/now/
 - About: https://pdzeng.com/about/
+- How I work (hiring or advisory: how it starts, the first month, which teams, cost): https://pdzeng.com/work-with-me/
 - TONX case (building operations from zero, team grew from 10 to 50): https://pdzeng.com/about/#tonx-ops-from-zero
 - Yei Finance case (Finance Ops and HR Ops with AI): https://pdzeng.com/about/#yei-ops-with-ai
 - CV: https://pdzeng.com/cv/
 - Projects: https://pdzeng.com/projects/
 - Short posts (隨口說, from Telegram and X): https://pdzeng.com/writing/
 - RSS: https://pdzeng.com/rss.xml
-- English versions of the main pages: https://pdzeng.com/en/ (also /en/about/, /en/cv/, /en/projects/, /en/substack/, /en/writing/, /en/now/, /en/uses/)
+- English versions of the main pages: https://pdzeng.com/en/ (also /en/about/, /en/cv/, /en/projects/, /en/substack/, /en/writing/, /en/now/, /en/uses/, /en/work-with-me/)
 
 ## Citation
 

@@ -20,8 +20,7 @@ const BLOG_HOST_FILES = {
 const LEGACY_SECTIONS = ["/blog", "/notes"];
 
 const WORK_SECTION = "/work";
-const ABOUT_CASES = `${SITE}/about/#cases`;
-export const WORK_CASE_SLUGS = ["tonx-ops-from-zero", "yei-ops-with-ai"];
+const WORK_WITH_ME = `${SITE}/work-with-me/`;
 const MOVED_ARTICLE = /^\/(?:blog|writing)\/([^/]+)$/;
 const WRITING_ARTICLE = /^\/writing\/([^/]+)$/;
 
@@ -47,12 +46,9 @@ function exactTarget(path) {
 const inLegacySection = (path) =>
   LEGACY_SECTIONS.some((section) => path === section || path.startsWith(`${section}/`));
 
-export function workCaseTarget(pathname) {
+export function workTarget(pathname) {
   const path = normalizePath(pathname);
-  if (path === WORK_SECTION) return ABOUT_CASES;
-  if (!path.startsWith(`${WORK_SECTION}/`)) return null;
-  const slug = path.slice(WORK_SECTION.length + 1);
-  return WORK_CASE_SLUGS.includes(slug) ? `${SITE}/about/#${slug}` : ABOUT_CASES;
+  return path === WORK_SECTION || path.startsWith(`${WORK_SECTION}/`) ? WORK_WITH_ME : null;
 }
 
 export function apexTarget(pathname) {

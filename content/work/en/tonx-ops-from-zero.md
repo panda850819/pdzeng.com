@@ -20,8 +20,12 @@ When I joined, the company had no operations function, so operations had to star
 
 ## Scope
 
-I owned operations, people, finance and payroll, and everything outside engineering. Early on I helped with market research and supported the product, operations and marketing teams. By the end the People & Ops team had three members, including me. Kton.io, one of the products the team supported, managed more than US$400M in assets.
+I owned operations, people, finance and payroll, and everything outside engineering. Early on I helped with market research and supported the product, operations and marketing teams.
+
+By the end the People & Ops team had three members, including me. Kton.io, one of the products the team supported, managed more than US$400M in assets.
 
 ## Results
 
-After the company raised a new round and entered its growth phase, hiring became the main job: the team grew from 10 to 50 people. The part I felt most was hiring the first core engineers and product managers, including a senior PM and a senior tech lead. I also helped run more than five events and hackathons.
+After the company raised a new round and entered its growth phase, hiring became the main job: the team grew from 10 to 50 people.
+
+The part I felt most was hiring the first core engineers and product managers, including a senior PM and a senior tech lead. I also helped run more than five events and hackathons.

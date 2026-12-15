@@ -65,21 +65,38 @@ describe("static export of the home page", () => {
     expect(stats).toContain("Web3 2018 至今");
   });
 
-  test("the writing section lists the newest 3 Substack essays first, then the newest 3 short posts", () => {
+  test("the writing section lists the newest 3 Substack essays first, then the newest 3 short posts that read as a headline", () => {
     const writing = main.slice(main.indexOf('aria-labelledby="h-writing"'));
     const newest = (items, n) => [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, n).map((item) => item.url);
     const linksIn = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
     const essays = writing.slice(writing.indexOf('class="essays"'), writing.indexOf('class="posts"'));
     const posts = writing.slice(writing.indexOf('class="posts"'));
     expect(linksIn(essays)).toEqual(["/substack/", ...newest(sources.substack, 3)]);
-    expect(linksIn(posts)).toEqual(["/writing/", ...newest([...sources.telegram, ...sources.x], 3)]);
+    const postLinks = linksIn(posts);
+    const byDate = newest([...sources.telegram, ...sources.x], Infinity);
+    expect(postLinks[0]).toBe("/writing/");
+    expect(postLinks).toHaveLength(4);
+    const positions = postLinks.slice(1).map((url) => byDate.indexOf(url));
+    expect(positions.every((at, i) => at >= 0 && (i === 0 || at > positions[i - 1]))).toBe(true);
+    const headlines = [...posts.matchAll(/<span class="p"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => textOf(m[1]).trim());
+    expect(headlines).toHaveLength(3);
+    for (const headline of headlines) {
+      expect(headline.length).toBeGreaterThanOrEqual(8);
+      expect(headline).not.toMatch(/^https?:\/\//);
+    }
     expect(textOf(essays)).toContain("全部 →");
     expect(textOf(posts)).toContain("全部 →");
   });
 
-  test("sections are numbered 01 工作, 02 工作之外, 03 寫作", () => {
+  test("sections are numbered 01 案例, 02 工作, 03 工作之外, 04 寫作", () => {
     const heads = [...main.matchAll(/<span class="n">(\d+)<\/span><h2[^>]*>([^<]+)<\/h2>/g)].map((m) => `${m[1]} ${m[2]}`);
-    expect(heads).toEqual(["01 工作", "02 工作之外", "03 寫作"]);
+    expect(heads).toEqual(["01 案例", "02 工作", "03 工作之外", "04 寫作"]);
+  });
+
+  test("案例 cards lead with one result and link to the full case on /about/", () => {
+    const cases = main.slice(main.indexOf('aria-labelledby="h-cases"'), main.indexOf("</section>", main.indexOf('aria-labelledby="h-cases"')));
+    const cards = [...cases.matchAll(/<a href="([^"]+)"><span class="case-result">([^<]+)<\/span>/g)].map((m) => `${m[2]} ${m[1]}`);
+    expect(cards).toEqual(["團隊 10 → 50 人 /about/#tonx-ops-from-zero", "月結 2 週 → 3–5 天 /about/#yei-ops-with-ai"]);
   });
 
   test("home head carries the zh positioning title, description, OG and Twitter tags", () => {
@@ -157,7 +174,7 @@ describe("heading outline on every exported page", () => {
 });
 
 describe("every page shares the new header and footer", () => {
-  const pages = ["index.html", "now/index.html", "about/index.html", "writing/index.html", "substack/index.html", "cv/index.html", "uses/index.html", "projects/index.html"];
+  const pages = ["index.html", "work-with-me/index.html", "now/index.html", "about/index.html", "writing/index.html", "substack/index.html", "cv/index.html", "uses/index.html", "projects/index.html"];
   const headerOf = (html) => html.slice(html.indexOf('<header class="site-header"'), html.indexOf("</header>"));
   const footerOf = (html) => html.slice(html.indexOf('<footer class="foot"'), html.indexOf("</footer>"));
   const navLinks = (fragment) => [...fragment.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => `${m[2]} ${m[1]}`);
@@ -168,7 +185,7 @@ describe("every page shares the new header and footer", () => {
       const header = headerOf(html);
       const topnav = header.slice(header.indexOf('aria-label="主選單"'), header.indexOf("</nav>"));
       expect(html).toContain('class="lockup"');
-      expect(navLinks(topnav)).toEqual(["寫作 /substack/", "專案 /projects/", "關於 /about/", "新聞 https://news.pdzeng.com/"]);
+      expect(navLinks(topnav)).toEqual(["寫作 /substack/", "專案 /projects/", "關於 /about/", "合作方式 /work-with-me/", "新聞 https://news.pdzeng.com/"]);
       expect(topnav).toMatch(/href="https:\/\/news\.pdzeng\.com\/" target="_blank" rel="noreferrer">新聞<svg class="icon ext" viewBox="0 0 24 24" aria-hidden="true">.*?<\/svg><span class="sr-only">（開新分頁）<\/span>/);
       expect(header).not.toContain('href="/uses/"');
       expect(header).not.toContain('href="/cv/"');
@@ -195,6 +212,7 @@ describe("every page shares the new header and footer", () => {
         "寫作 /substack/",
         "專案 /projects/",
         "關於 /about/",
+        "合作方式 /work-with-me/",
         "新聞 https://news.pdzeng.com/",
         "工具 /uses/",
         "履歷 /cv/",
@@ -325,7 +343,8 @@ describe("寫作 tabs, status line and dates", () => {
     const line = hero.slice(hero.indexOf('<p class="avail"'), hero.indexOf("</p>", hero.indexOf('<p class="avail"')));
     expect(line).not.toBe("");
     expect(main).not.toContain('class="status');
-    expect(textOf(line)).toBe("2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。");
+    expect(textOf(line)).toBe("目前開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。合作方式 →更新於 2026-12-15");
+    expect(line).toContain('href="/work-with-me/"');
     expect(line).toMatch(/href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>約個 Call 聊聊/);
     const en = mainOf(read("en/index.html"));
     const enLine = en.slice(en.indexOf('<p class="avail"'), en.indexOf("</p>", en.indexOf('<p class="avail"')));
@@ -390,9 +409,9 @@ describe("English pages", () => {
   test("the English home keeps the same structure in English", () => {
     const main = mainOf(read("en/index.html"));
     expect(textOf(main)).toContain("Panda Zeng, an operator who uses AI to help companies grow.");
-    expect(textOf(main)).toContain("Open since September 2026");
+    expect(textOf(main)).toContain("Open now to full-time");
     const heads = [...main.matchAll(/<span class="n">(\d+)<\/span><h2[^>]*>([^<]+)<\/h2>/g)].map((m) => `${m[1]} ${m[2]}`);
-    expect(heads).toEqual(["01 Work", "02 Outside work", "03 Writing"]);
+    expect(heads).toEqual(["01 Case studies", "02 Work", "03 Outside work", "04 Writing"]);
   });
 });
 
