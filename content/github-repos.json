@@ -1,10 +1,18 @@
 [
   {
+    "name": "design",
+    "description": "Agent skill: end-to-end interface design flow, from brief to browser-verified build",
+    "url": "https://github.com/panda850819/design",
+    "stars": 0,
+    "language": "Python",
+    "pushedAt": "2026-12-15"
+  },
+  {
     "name": "xbird",
     "description": "Unofficial, script-friendly X CLI powered by Bun",
     "url": "https://github.com/panda850819/xbird",
-    "stars": 4,
+    "stars": 6,
     "language": "TypeScript",
-    "pushedAt": "2026-12-13"
+    "pushedAt": "2026-12-14"
   }
 ]
