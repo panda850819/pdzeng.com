@@ -147,7 +147,14 @@
       "title": "https://openai.com/index/meet-skydive/",
       "description": "https://openai.com/index/meet-skydive/",
       "url": "https://t.me/pdzeng_talk/5403",
-      "publishedAt": "2026-12-15T03:14:21.000Z"
+      "publishedAt": "2026-12-15T03:14:21.000Z",
+      "preview": {
+        "targetUrl": "https://openai.com/index/meet-skydive",
+        "siteName": "OpenAI",
+        "title": "Meet Skydive",
+        "description": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+        "imageUrl": "https://cdn4.telesco.pe/file/TMCqRB9SNhPi56RtJUL12cPoZgb_8mrDbBIqjS1UMTQCp8CzxtcpaiTJLOf-mOo6PpVrH-6q_jmuEaeyRrK2Pr0ZM-621bV_ktM0CEEZD2Wq-mBEv8fGer_n9uHKnENogtDB3iMUyP3q_mZ-IuI4rxbMUdqbiO6rcfyfV_U2C4KBSQLeIpsBbB3JT6ACBMthQPaTSPhSu_Jxt0ZVJBpOpH6xWyz6ypEGTi96O6EbwchNaeNXOfgEhFEwq6oWNmSzbH5VVlbrOOPXj4x73D83cC3o3_A96gms2Pf0duHtmp8UTSd_74Y8lhYTJkaE7NaoOyUaHUEX1rWkIsYMIZGt_w.jpg"
+      }
     },
     {
       "id": "5402",
