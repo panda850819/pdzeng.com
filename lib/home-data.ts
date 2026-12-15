@@ -3,6 +3,7 @@ import { allProjects } from "@/lib/content";
 import { experience } from "@/lib/cv-data";
 import type { Locale } from "@/lib/i18n";
 import { isMurmurTalk, type UnifiedWritingItem } from "@/lib/writing";
+import { writingHeadline } from "@/lib/writing-display";
 
 type JobEntry = {
   company: CompanyName;
@@ -61,15 +62,21 @@ export const offWorkByLocale: Record<Locale, OffWork[]> = {
   ],
 };
 
-export const AVAILABILITY: Record<Locale, { text: string; lead: string; call: string; tail: string }> = {
+export const AVAILABILITY_UPDATED = "2026-12-15";
+
+export const AVAILABILITY: Record<Locale, { text: string; lead: string; call: string; tail: string; how: string; updated: string }> = {
   zh: {
-    text: "2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。",
+    text: "目前開放：營運與 AI 導入的全職或顧問合作。",
+    how: "合作方式 →",
+    updated: "更新於 ",
     lead: "其他合作或想法也歡迎",
     call: "約個 Call 聊聊",
     tail: "。",
   },
   en: {
-    text: "Open since September 2026 to full-time or advisory work in operations and AI adoption.",
+    text: "Open now to full-time or advisory work in operations and AI adoption.",
+    how: "How I work →",
+    updated: "Updated ",
     lead: "Any other kind of collaboration or idea is welcome too: ",
     call: "book a call",
     tail: ".",
@@ -133,7 +140,18 @@ export const writingStats = (sources: SourceCounts) => ({
   essays: sources.substack.length,
 });
 
+const MIN_HEADLINE = 8;
+const readsAsHeadline = (item: UnifiedWritingItem) => {
+  const headline = writingHeadline(item).trim();
+  return headline.length >= MIN_HEADLINE && !/^https?:\/\//.test(headline);
+};
+
 export const latestWriting = (items: UnifiedWritingItem[]) => ({
   essays: items.filter((item) => item.source === "substack").slice(0, 3),
-  posts: items.filter(isMurmurTalk).slice(0, 3),
+  posts: items.filter(isMurmurTalk).filter(readsAsHeadline).slice(0, 3),
 });
+
+export const caseResultBySlug: Record<string, Record<Locale, string>> = {
+  "tonx-ops-from-zero": { zh: "團隊 10 → 50 人", en: "Team 10 → 50" },
+  "yei-ops-with-ai": { zh: "月結 2 週 → 3–5 天", en: "Month-end close 2 weeks → 3–5 days" },
+};

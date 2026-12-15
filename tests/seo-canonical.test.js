@@ -24,8 +24,8 @@ describe("sitemap URLs match their page canonical", () => {
     expect(locs.length).toBeGreaterThan(0);
   });
 
-  test("sitemap lists nothing under /work", () => {
-    expect(locs.filter((loc) => new URL(loc).pathname.startsWith("/work"))).toEqual([]);
+  test("sitemap lists nothing under the retired /work section", () => {
+    expect(locs.filter((loc) => /^\/work(\/|$)/.test(new URL(loc).pathname))).toEqual([]);
   });
 
   test.each(locs)("%s", (loc) => {

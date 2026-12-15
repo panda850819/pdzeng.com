@@ -278,7 +278,7 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["mo
         const text = (await line.textContent()).replace("（開新分頁）", "");
         const link = line.getByRole("link", { name: /^約個 Call 聊聊\s*（開新分頁）$/ });
         const href = await link.getAttribute("href");
-        expect(text === "2026 年 9 月起開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。", text);
+        expect(text === "目前開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。合作方式 →更新於 2026-12-15", text);
         expect(href === "https://calendly.com/pdzeng/meetings", href);
         const r = await page.evaluate(() => ({
           band: !!document.querySelector(".status"),
@@ -313,5 +313,43 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["mo
     } finally {
       await done();
     }
+  }
+}
+
+{
+  const { page, step, capture, done } = await open("home-cases", { viewport: { width: 1280, height: 900 } });
+  try {
+    await step("案例 is section 01, two cards each leading with one result", async () => {
+      await page.goto("/");
+      const heads = await page.locator(".sh").evaluateAll((els) => els.map((e) => `${e.querySelector(".n").textContent} ${e.querySelector("h2").textContent}`));
+      const cards = await page.locator(".case-cards a").evaluateAll((els) => els.map((a) => ({ result: a.querySelector(".case-result").textContent, href: a.getAttribute("href") })));
+      expect(JSON.stringify(heads) === JSON.stringify(["01 案例", "02 工作", "03 工作之外", "04 寫作"]), JSON.stringify(heads));
+      expect(cards.length === 2 && cards[0].result === "團隊 10 → 50 人" && cards[1].result === "月結 2 週 → 3–5 天", JSON.stringify(cards));
+      return { heads, cards };
+    });
+    await page.locator(".cases").scrollIntoViewIfNeeded();
+    await capture("01-cases");
+    await step("click the Yei card: lands on /about/ with the Yei case in view", async () => {
+      await page.locator(".case-cards a", { hasText: "月結" }).click();
+      await page.waitForURL(/\/about\/#yei-ops-with-ai$/);
+      await page.waitForTimeout(800);
+      const top = await page.locator("#yei-ops-with-ai").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      expect(top >= 0 && top < 900, `case top ${top}`);
+      return { url: new globalThis.URL(page.url()).pathname + new globalThis.URL(page.url()).hash, top };
+    });
+    await capture("02-about-yei");
+    await step("home 隨口說 shows three posts, none a bare link or a single word", async () => {
+      await page.goto("/");
+      const heads = await page.locator(".posts .p").allTextContents();
+      expect(heads.length === 3 && heads.every((h) => h.trim().length >= 8 && !/^https?:\/\//.test(h.trim())), JSON.stringify(heads));
+      return { heads };
+    });
+    await step("合作方式 → in the hero opens /work-with-me/", async () => {
+      await page.locator(".hero .avail").getByRole("link", { name: "合作方式 →" }).click();
+      await page.waitForURL(/\/work-with-me\/$/);
+      return { url: new globalThis.URL(page.url()).pathname };
+    });
+  } finally {
+    await done();
   }
 }

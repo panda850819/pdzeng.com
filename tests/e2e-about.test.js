@@ -30,7 +30,7 @@ describe("/about/ layout", () => {
   });
 
   test("the first paragraph is the enlarged lead", () => {
-    expect(main()).toContain('<p class="about-lead">我是 Panda，Panda Zeng');
+    expect(main()).toContain('<p class="about-lead">我是 Panda。我做公司營運');
     expect(main().match(/class="about-lead"/g)).toHaveLength(1);
   });
 

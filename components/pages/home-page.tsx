@@ -3,8 +3,11 @@ import { ExtLink } from "@/components/ext-link";
 import { TerminalIntro } from "@/components/terminal-intro";
 import { HTML_LANG, localize, copy, ui, type Locale } from "@/lib/i18n";
 import { jsonLdScriptProps, personJsonLd } from "@/lib/json-ld";
+import { aboutCases, aboutCasesEn } from "@/lib/content";
 import {
   AVAILABILITY,
+  AVAILABILITY_UPDATED,
+  caseResultBySlug,
   heroLinesByLocale,
   jobs,
   latestWriting,
@@ -65,6 +68,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale].home;
   const { essays, posts } = ui[locale];
   const offWork = offWorkByLocale[locale];
+  const cases = locale === "en" ? aboutCasesEn : aboutCases;
   return (
     <div className="home page t1" lang={HTML_LANG[locale]}>
       <script {...jsonLdScriptProps(personJsonLd)} />
@@ -88,6 +92,15 @@ export function HomePage({ locale }: { locale: Locale }) {
             {AVAILABILITY[locale].call}
           </ExtLink>
           {AVAILABILITY[locale].tail}
+          <span className="avail-meta">
+            <Link className="avail-how" href={localize("/work-with-me/", locale)}>
+              {AVAILABILITY[locale].how}
+            </Link>
+            <time dateTime={AVAILABILITY_UPDATED}>
+              {AVAILABILITY[locale].updated}
+              {AVAILABILITY_UPDATED}
+            </time>
+          </span>
         </p>
         <p className="stats">
           <b>{stats.shortPosts}</b>
@@ -102,9 +115,26 @@ export function HomePage({ locale }: { locale: Locale }) {
         </p>
       </section>
 
+      <section className="sec cases" aria-labelledby="h-cases">
+        <SectionHead n="01" title={t.cases} aside={`${cases.length}${t.casesAside}`} id="h-cases" />
+        <ul className="case-cards">
+          {cases.map((item) => (
+            <li key={item.slug}>
+              <Link href={`${localize("/about/", locale)}#${item.slug}`}>
+                <span className="case-result">{caseResultBySlug[item.slug]?.[locale]}</span>
+                <span className="case-title">{item.title}</span>
+                <span className="case-meta">
+                  {item.company} · {item.role} · {item.period}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className="split">
         <section className="sec work" aria-labelledby="h-work">
-          <SectionHead n="01" title={t.work} aside={`${jobs.length}${t.workAside}`} id="h-work" />
+          <SectionHead n="02" title={t.work} aside={`${jobs.length}${t.workAside}`} id="h-work" />
           <ul className="rows jobs">
             {jobs.map((job) => (
               <li key={`${job.company}-${job.role}`}>
@@ -126,7 +156,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="sec off" aria-labelledby="h-off">
-          <SectionHead n="02" title={t.off} aside={`${offWork.length}${t.offAside}`} id="h-off" />
+          <SectionHead n="03" title={t.off} aside={`${offWork.length}${t.offAside}`} id="h-off" />
           <ul className="rows offs">
             {offWork.map((item) => (
               <li key={item.title}>
@@ -139,7 +169,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </div>
 
       <section className="sec writing" aria-labelledby="h-writing">
-        <SectionHead n="03" title={t.writing} aside={newest ? `${t.latest} ${taipeiDate(newest)}` : ""} id="h-writing" />
+        <SectionHead n="04" title={t.writing} aside={newest ? `${t.latest} ${taipeiDate(newest)}` : ""} id="h-writing" />
         <div className="wr">
           <div className="essays">
             <div className="ch">

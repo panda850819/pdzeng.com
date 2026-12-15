@@ -136,6 +136,11 @@ describe("site worker", () => {
     const original = new Response("body", { status: 200 });
     expect(await worker.fetch(get("/workshop/"), envWith(original))).toBe(original);
   });
+
+  test("leaves the /work-with-me/ page alone", async () => {
+    const original = new Response("body", { status: 200 });
+    expect(await worker.fetch(get("/work-with-me/"), envWith(original))).toBe(original);
+  });
 });
 
 describe("site worker: English pages", () => {

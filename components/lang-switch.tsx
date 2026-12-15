@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { counterpartOf, HTML_LANG, localeOf, localize, ui, zhPathOf } from "@/lib/i18n";
 
-export const TRANSLATED = ["/", "/about/", "/projects/", "/substack/", "/writing/", "/uses/", "/now/", "/cv/"] as const;
+export const TRANSLATED = ["/", "/about/", "/projects/", "/substack/", "/writing/", "/uses/", "/now/", "/cv/", "/work-with-me/"] as const;
 
 const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 
