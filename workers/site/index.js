@@ -1,5 +1,5 @@
 // Workers Static Assets html_handling redirects extensionless paths to their trailing-slash form with a 307
-import { apexTarget, unbuiltWritingTarget, workCaseTarget } from "../redirects.js";
+import { apexTarget, unbuiltWritingTarget, workTarget } from "../redirects.js";
 
 const isEnglishPage = (pathname, res) =>
   (pathname === "/en/" || pathname.startsWith("/en/")) && res.status === 200 && (res.headers.get("content-type") ?? "").includes("text/html");
@@ -16,7 +16,7 @@ const withEnglishLang = (res) =>
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    const target = apexTarget(pathname) ?? workCaseTarget(pathname);
+    const target = apexTarget(pathname) ?? workTarget(pathname);
     if (target) return Response.redirect(target, 301);
     const res = await env.ASSETS.fetch(request);
     if (res.status === 404) {

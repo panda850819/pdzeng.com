@@ -1,9 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import worker from "../workers/site/index.js";
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
 import substackOriginals from "../lib/substack-originals.json";
-import { WORK_CASE_SLUGS, unbuiltWritingTarget } from "../workers/redirects.js";
+import { unbuiltWritingTarget } from "../workers/redirects.js";
 
 const envWith = (res) => ({ ASSETS: { fetch: async () => res } });
 const untouchedAssets = () => ({
@@ -68,24 +66,16 @@ describe("site worker", () => {
   });
 
   test.each([
-    ["/work", "https://pdzeng.com/about/#cases"],
-    ["/work/", "https://pdzeng.com/about/#cases"],
-    ["/work/tonx-ops-from-zero", "https://pdzeng.com/about/#tonx-ops-from-zero"],
-    ["/work/tonx-ops-from-zero/", "https://pdzeng.com/about/#tonx-ops-from-zero"],
-    ["/work/yei-ops-with-ai", "https://pdzeng.com/about/#yei-ops-with-ai"],
-    ["/work/yei-ops-with-ai/", "https://pdzeng.com/about/#yei-ops-with-ai"],
-    ["/work/some-other-case/", "https://pdzeng.com/about/#cases"],
-    ["/work/tonx-ops-from-zero/extra", "https://pdzeng.com/about/#cases"],
-  ])("301s retired case path %s to %s", async (path, location) => {
-    expectRedirect(await worker.fetch(get(path), untouchedAssets()), location);
-  });
-
-  test("the case slugs it redirects are the case files /about/ renders", () => {
-    const slugs = readdirSync(join(import.meta.dir, "..", "content", "work"))
-      .filter((name) => name.endsWith(".md"))
-      .map((name) => name.replace(/\.md$/, ""))
-      .sort();
-    expect([...WORK_CASE_SLUGS].sort()).toEqual(slugs);
+    "/work",
+    "/work/",
+    "/work/tonx-ops-from-zero",
+    "/work/tonx-ops-from-zero/",
+    "/work/yei-ops-with-ai",
+    "/work/yei-ops-with-ai/",
+    "/work/some-other-case/",
+    "/work/tonx-ops-from-zero/extra",
+  ])("301s retired /work path %s to /work-with-me/", async (path) => {
+    expectRedirect(await worker.fetch(get(path), untouchedAssets()), "https://pdzeng.com/work-with-me/");
   });
 
   const notFound = () => envWith(new Response("not found", { status: 404 }));

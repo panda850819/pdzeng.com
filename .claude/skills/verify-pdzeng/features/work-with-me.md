@@ -23,4 +23,4 @@ Preconditions:
 
 ## Gotchas
 
-- `/work-with-me/` 不在 Worker 的舊 `/work` 轉址範圍（`workCaseTarget` 只抓 `/work` 與 `/work/…`）；`tests/site-worker.test.js` 有一條守著。
+- 舊的 `/work`、`/work/…`（含兩篇舊案例頁）都由 Worker 301 到 `/work-with-me/`（`workTarget`）；`/work-with-me/` 本身不在轉址範圍，`tests/site-worker.test.js` 有一條守著。
