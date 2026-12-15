@@ -47,7 +47,7 @@ const inLegacySection = (path) =>
   LEGACY_SECTIONS.some((section) => path === section || path.startsWith(`${section}/`));
 
 export function workTarget(pathname) {
-  const path = normalizePath(pathname);
+  const path = normalizePath(pathname).toLowerCase();
   return path === WORK_SECTION || path.startsWith(`${WORK_SECTION}/`) ? WORK_WITH_ME : null;
 }
 

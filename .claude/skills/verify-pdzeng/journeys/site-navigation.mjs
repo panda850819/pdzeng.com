@@ -1,7 +1,7 @@
 import { open, expect } from "../scripts/lib.mjs";
 
-const LINKS = [["寫作", "/substack/"], ["專案", "/projects/"], ["關於", "/about/"], ["合作方式", "/work-with-me/"]];
-const FOOTER = ["首頁", "寫作", "專案", "關於", "合作方式", "新聞", "工具", "履歷"];
+const LINKS = [["寫作", "/substack/"], ["關於", "/about/"], ["合作方式", "/work-with-me/"], ["Side Projects", "/projects/"]];
+const FOOTER = ["首頁", "寫作", "關於", "合作方式", "Side Projects", "新聞", "工具", "履歷"];
 
 {
   const { page, step, capture, done } = await open("site-navigation/desktop");
@@ -15,11 +15,11 @@ const FOOTER = ["首頁", "寫作", "專案", "關於", "合作方式", "新聞"
       }),
     );
   try {
-    await step("open home: header lists 寫作, 專案, 關於, 合作方式, 新聞 and nothing else", async () => {
+    await step("open home: header lists 寫作, 關於, 合作方式, Side Projects, 新聞 and nothing else", async () => {
       await page.goto("/");
       await nav.waitFor();
       const names = await nav.getByRole("link").evaluateAll((els) => els.map((a) => a.getAttribute("aria-label") ?? a.firstChild.textContent));
-      expect(JSON.stringify(names) === JSON.stringify(["寫作", "專案", "關於", "合作方式", "新聞"]), JSON.stringify(names));
+      expect(JSON.stringify(names) === JSON.stringify(["寫作", "關於", "合作方式", "Side Projects", "新聞"]), JSON.stringify(names));
       return { names };
     });
     for (const [name, path] of LINKS) {
@@ -90,7 +90,7 @@ const FOOTER = ["首頁", "寫作", "專案", "關於", "合作方式", "新聞"
         const htmlLang = await page.evaluate(() => document.documentElement.lang);
         const nav = await page.getByRole("navigation", { name: "Main" }).getByRole("link").evaluateAll((els) => els.map((a) => a.firstChild.textContent));
         expect(htmlLang === "en", `html lang ${htmlLang}`);
-        expect(JSON.stringify(nav) === JSON.stringify(["Writing", "Projects", "About", "How I work", "News"]), JSON.stringify(nav));
+        expect(JSON.stringify(nav) === JSON.stringify(["Writing", "About", "How I work", "Side projects", "News"]), JSON.stringify(nav));
         const hreflang = await page.locator('link[rel="alternate"][hreflang="zh-Hant"]').getAttribute("href");
         expect(hreflang === `https://pdzeng.com${zh}`, `hreflang ${hreflang}`);
         if (en === "/en/") await capture("en-home");
@@ -143,9 +143,9 @@ const FOOTER = ["首頁", "寫作", "專案", "關於", "合作方式", "新聞"
       return { focused };
     });
     await capture("mobile-closed");
-    await step("reopen and choose 專案", async () => {
+    await step("reopen and choose Side Projects", async () => {
       await btn.click();
-      await sheet.getByRole("link", { name: "專案" }).click();
+      await sheet.getByRole("link", { name: "Side Projects" }).click();
       await page.waitForURL("**/projects/");
       await sheet.waitFor({ state: "hidden" });
       return { url: new globalThis.URL(page.url()).pathname };

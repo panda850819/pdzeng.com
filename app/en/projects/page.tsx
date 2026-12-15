@@ -3,8 +3,8 @@ import { ProjectsPage } from "@/components/pages/projects-page";
 import { pageMeta } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Projects",
-  description: "Projects Panda Zeng has built, plus open-source activity on GitHub.",
+  title: "Side projects",
+  description: "Side projects Panda Zeng has built outside work, plus open-source activity on GitHub.",
   ...pageMeta("/projects/", "en"),
 };
 

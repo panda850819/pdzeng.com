@@ -76,6 +76,8 @@ try {
     ["/work/yei-ops-with-ai", "https://pdzeng.com/work-with-me/"],
     ["/work/yei-ops-with-ai/", "https://pdzeng.com/work-with-me/"],
     ["/work/unknown-case/", "https://pdzeng.com/work-with-me/"],
+    ["/WORK", "https://pdzeng.com/work-with-me/"],
+    ["/Work/Tonx-Ops-From-Zero/", "https://pdzeng.com/work-with-me/"],
   ]) {
     await step(`retired /work ${path}`, () => redirects(path, 301, location));
   }
