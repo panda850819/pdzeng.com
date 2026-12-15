@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:43:07.000Z",
+  "updatedAt": "2026-12-15T00:30:20.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5402",
+      "title": "https://x.com/coolish/status/2132485375662928327/video/1?a=-cxiP9BLLFHDyZOFjqU&s=46 Crazy",
+      "description": "https://x.com/coolish/status/2132485375662928327/video/1?a=-cxiP9BLLFHDyZOFjqU&s=46 Crazy",
+      "url": "https://t.me/pdzeng_talk/5402",
+      "publishedAt": "2026-12-15T00:30:20.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/coolish/status/2132485375662928327/video/1?a=-cxiP9BLLFHDyZOFjqU&s=46",
+        "siteName": "X (formerly Twitter)",
+        "title": "paulwei (@coolish) on X",
+        "description": "这意味着什么？",
+        "imageUrl": "https://cdn4.telesco.pe/file/jAPfTAN932lxpHC-gFiS7921QFMhE09cZ6T-2ptLG4xJgh9hMqBZ-LUYSmEw-FBG4RlxEYOJlAtQ5vP43JaR3HqaXbXZVRysZk4Otwdt9K1iIOw1pKV9HQqM6gdulJuw6hXZqN8ofD8CrmyoUtqVnChHLwo_ClWEk_aAQb8uYVT0Ky9U6bupRQnDYdovqPQenIiS9OQAl9C3S1saBGHOgDr-CtIyiZpgG7x15XeVX4m-zDEk1Dpz9L68IwpViwaSdbGGyDlHSjzRTHBRTCHYNfgCn3C5NPwnshBRQsiK8HJ6ww2vkPtonG9cmC1ULwUpqCBJ80g1WcCnbmnOsOQHgw.jpg"
+      }
+    },
     {
       "id": "5401",
       "title": "https://x.com/akuai33/status/2132032184437637246?s=20",
