@@ -185,7 +185,7 @@ describe("every page shares the new header and footer", () => {
       const header = headerOf(html);
       const topnav = header.slice(header.indexOf('aria-label="主選單"'), header.indexOf("</nav>"));
       expect(html).toContain('class="lockup"');
-      expect(navLinks(topnav)).toEqual(["寫作 /substack/", "專案 /projects/", "關於 /about/", "合作方式 /work-with-me/", "新聞 https://news.pdzeng.com/"]);
+      expect(navLinks(topnav)).toEqual(["寫作 /substack/", "關於 /about/", "合作方式 /work-with-me/", "Side Projects /projects/", "新聞 https://news.pdzeng.com/"]);
       expect(topnav).toMatch(/href="https:\/\/news\.pdzeng\.com\/" target="_blank" rel="noreferrer">新聞<svg class="icon ext" viewBox="0 0 24 24" aria-hidden="true">.*?<\/svg><span class="sr-only">（開新分頁）<\/span>/);
       expect(header).not.toContain('href="/uses/"');
       expect(header).not.toContain('href="/cv/"');
@@ -210,9 +210,9 @@ describe("every page shares the new header and footer", () => {
       expect(navLinks(fpages)).toEqual([
         "首頁 /",
         "寫作 /substack/",
-        "專案 /projects/",
         "關於 /about/",
         "合作方式 /work-with-me/",
+        "Side Projects /projects/",
         "新聞 https://news.pdzeng.com/",
         "工具 /uses/",
         "履歷 /cv/",

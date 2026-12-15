@@ -36,7 +36,7 @@ export const usesSections: UsesSection[] = [
     items: [
       { name: "Mac Mini", use: "主要的開發機，本機的 agent 也跑在這台。", href: "https://www.apple.com/mac-mini/" },
       { name: "Claude Code", use: "寫程式和審查 PR 的主力。", href: "https://www.anthropic.com/claude-code" },
-      { name: "herdr", use: "同時管理多個終端機與 coding agent。", href: "https://herdr.dev/" },
+      { name: "Rex", use: "同時管理多個終端機與 coding agent。", href: "https://www.superlogical.com/rex" },
       { name: "GitHub", use: "放程式碼、開 PR、做 code review。", href: "https://github.com/" },
       { name: "Bun", use: "套件管理、跑腳本和測試都交給它。", href: "https://bun.sh/" },
       { name: "Next.js", use: "這個網站的框架，輸出成靜態頁面。", href: "https://nextjs.org/" },

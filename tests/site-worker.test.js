@@ -74,6 +74,9 @@ describe("site worker", () => {
     "/work/yei-ops-with-ai/",
     "/work/some-other-case/",
     "/work/tonx-ops-from-zero/extra",
+    "/WORK",
+    "/Work/",
+    "/WORK/Tonx-Ops-From-Zero",
   ])("301s retired /work path %s to /work-with-me/", async (path) => {
     expectRedirect(await worker.fetch(get(path), untouchedAssets()), "https://pdzeng.com/work-with-me/");
   });
