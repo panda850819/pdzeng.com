@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T16:09:26.000Z",
+  "updatedAt": "2026-12-16T02:04:08.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,13 @@
   ],
   "telegram": [
     {
+      "id": "5409",
+      "title": "https://www.youtube.com/playlist?list=PLb8_heJ8gT_Q 看到有人還在做這些科普，還是值得稱讚的",
+      "description": "https://www.youtube.com/playlist?list=PLb8_heJ8gT_Q 看到有人還在做這些科普，還是值得稱讚的",
+      "url": "https://t.me/pdzeng_talk/5409",
+      "publishedAt": "2026-12-16T02:04:08.000Z"
+    },
+    {
       "id": "5408",
       "title": "只能說不要期待，真的會有人被騙 https://www.threads.com/share/BAa3F6x5Mp 當詐騙真的比較好賺…",
       "description": "只能說不要期待，真的會有人被騙 https://www.threads.com/share/BAa3F6x5Mp 當詐騙真的比較好賺…",
@@ -174,7 +181,7 @@
         "siteName": "GitHub",
         "title": "GitHub - walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for…",
         "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model. - walidboulanouar/freefall",
-        "imageUrl": "https://cdn4.telesco.pe/file/KcMKrwm1kcg2qh6ktufx0ob3xqNuTq4w4dxlE347vxCwPE8M_e2Sno-hUfEtNMQ2qDrSbiaGFSsNunj_aLvFUo4-NWiJKjmcTk9ICsARVMP1iA0fmo19lpt-1WC01x1xG5TomNAYFoDbDpW2zOGmNyHUZl14cjZFVXwb_dEhFfiI_2AB5XAWKOJXRG6AZuDe4uOAidM1SRvgRgdO_Rbejkc5PPwCmHl45Iq9A9YSDMSxDpBVsaISg7GMebX1RLXR8H__V0N1ZswvfUvU9gojdlu4zj9QKvXQRUEwlAdaY_Ox5s4DRkmB3E17Z-0pvcsp4ATP1MH8atdYBKQG1mn2gg.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/QPqX3YdxbMi9sbAzRoU_PZ5hLGbjIjEoGnLM6dXUIxu04jMy2JxO0U2BaLbuJpGi0Tp7-6eCmTM7ZBCGlER_00WEllUfegE4XOKxQXFcgrbdKDmgxJEHLPQ2ZZSRQsybcCtrNXK7aTmGKAjU1K1NheZx4T-4wSnlE5amXq8z2VjFmzo-pBGdHs9pMRLnhPXKMp4ZthtFx_LXyGx_khNQ5XH73a04y3SwZfQAqXjPukLXZRtfi5kTWDmZHvFZD4oy9hilRKau5LuPnqwDviSx13bOZGbhD5xCagEhiPsVCC56rRRNJkpedLJrWST6-RQ2go8taSSmz2yi2w7m1BpL8g.jpg"
       }
     },
     {
