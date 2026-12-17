@@ -78,6 +78,17 @@ describe("mergeFulltext", () => {
     expect(() => mergeFulltext({}, { old: "<p>old</p>" }, ids)).toThrow("refusing to replace");
   });
 
+  test("whitespace-only fresh full text keeps the stored copy", () => {
+    expect(mergeFulltext({ new: "<p>v2</p>", old: " \n\t\u00a0" }, { old: "<p>old</p>" }, ids)).toEqual({
+      new: "<p>v2</p>",
+      old: "<p>old</p>",
+    });
+  });
+
+  test("refuses to replace stored full text when every fresh entry is whitespace-only", () => {
+    expect(() => mergeFulltext({ new: "  ", old: "\n" }, { old: "<p>old</p>" }, ids)).toThrow("refusing to replace");
+  });
+
   test("keeps only posts that are in the Substack archive", () => {
     expect(mergeFulltext({ new: "<p>n</p>", stray: "<p>s</p>" }, {}, ids)).toEqual({ new: "<p>n</p>" });
   });

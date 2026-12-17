@@ -125,14 +125,16 @@ export const mergeArchive = <T extends SourceItem>(source: string, fresh: T[], p
   return [...merged.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 };
 
+const hasFulltext = (html: string | undefined): html is string => Boolean(html?.trim());
+
 export const mergeFulltext = (fresh: Fulltext, previous: Fulltext, archiveIds: string[]): Fulltext => {
-  if (Object.keys(fresh).length === 0 && Object.keys(previous).length > 0) {
+  if (!Object.values(fresh).some(hasFulltext) && Object.keys(previous).length > 0) {
     throw new Error("Substack returned no full text; refusing to replace the full-text archive");
   }
   const merged: Fulltext = {};
   for (const id of archiveIds) {
-    const html = fresh[id] || previous[id];
-    if (html) merged[id] = html;
+    const html = hasFulltext(fresh[id]) ? fresh[id] : previous[id];
+    if (hasFulltext(html)) merged[id] = html;
   }
   return merged;
 };
@@ -176,7 +178,7 @@ export const parseSubstackFeed = (xml: string): SubstackEntry[] =>
 const syncSubstack = async () => {
   const entries = parseSubstackFeed(await fetchText(SUBSTACK_FEED));
   const items: SourceItem[] = entries.map(({ html, ...item }) => item);
-  const fulltext: Fulltext = Object.fromEntries(entries.filter((entry) => entry.html).map((entry) => [entry.id, entry.html]));
+  const fulltext: Fulltext = Object.fromEntries(entries.filter((entry) => hasFulltext(entry.html)).map((entry) => [entry.id, entry.html]));
   return { items, fulltext };
 };
 
