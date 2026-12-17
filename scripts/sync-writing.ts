@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { sourceCardFromText } from "../lib/link-preview";
 
 const OUT = join(import.meta.dir, "..", "content", "writing-sources.json");
 const FULLTEXT_OUT = join(import.meta.dir, "..", "content", "writing-fulltext.json");
@@ -182,9 +183,8 @@ const syncSubstack = async () => {
   return { items, fulltext };
 };
 
-const syncTelegram = async (): Promise<SourceItem[]> => {
-  const html = await fetchText(`https://t.me/s/${TELEGRAM_CHANNEL}`);
-  return html
+export const parseTelegramChannel = (html: string): SourceItem[] =>
+  html
     .split('<div class="tgme_widget_message_wrap')
     .slice(1)
     .flatMap((chunk) => {
@@ -213,7 +213,7 @@ const syncTelegram = async (): Promise<SourceItem[]> => {
             description: previewDescription,
             ...(imageUrl ? { imageUrl } : {}),
           }
-        : undefined;
+        : sourceCardFromText(text);
       return [
         {
           id,
@@ -226,7 +226,8 @@ const syncTelegram = async (): Promise<SourceItem[]> => {
       ];
     })
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-};
+
+const syncTelegram = async () => parseTelegramChannel(await fetchText(`https://t.me/s/${TELEGRAM_CHANNEL}`));
 
 const readPrevious = (): Snapshot | undefined => {
   if (!existsSync(OUT)) return undefined;

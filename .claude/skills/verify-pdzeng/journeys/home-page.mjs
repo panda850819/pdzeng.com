@@ -353,3 +353,57 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["mo
     await done();
   }
 }
+
+for (const { path, viewport } of [
+  { path: "/", viewport: { width: 1280, height: 900 } },
+  { path: "/", viewport: { width: 390, height: 844 } },
+  { path: "/en/", viewport: { width: 1280, height: 900 } },
+]) {
+  const name = `home-posts-source-${path === "/" ? "zh" : "en"}-${viewport.width}`;
+  const { page, context, step, capture, done } = await open(name, { viewport });
+  await context.route(/^https:\/\/t\.me\//, (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<title>stub</title>" }));
+  try {
+    await step(`${path} at ${viewport.width}px: each 隨口說 post links Telegram, and a post with a link preview adds its own source link beside it`, async () => {
+      await page.goto(path);
+      const rows = await page.locator(".posts li").evaluateAll((lis) =>
+        lis.map((li) => ({
+          links: [...li.querySelectorAll("a")].map((a) => ({ href: a.getAttribute("href"), cls: a.className, name: a.textContent, height: Math.round(a.getBoundingClientRect().height) })),
+          nested: li.querySelectorAll("a a").length,
+        })),
+      );
+      expect(rows.length === 3 && rows.every((r) => r.nested === 0), JSON.stringify(rows));
+      for (const r of rows) {
+        expect(/^https:\/\/t\.me\/pdzeng_talk\/\d+$/.test(r.links[0].href), JSON.stringify(r));
+        expect(r.links.length <= 2, JSON.stringify(r));
+        if (r.links[1]) expect(r.links[1].cls === "src" && r.links[1].href !== r.links[0].href && r.links[1].height >= 44, JSON.stringify(r.links[1]));
+      }
+      expect(rows.some((r) => r.links.length === 2), "no post with a source link today");
+      return rows.map((r) => r.links.map((l) => `${l.href.slice(0, 60)} [${l.name}] ${l.height}px`));
+    });
+    await page.locator(".posts").scrollIntoViewIfNeeded();
+    await capture("01-posts");
+    await step("Tab goes post → its source link → next post; both show a 2px outline; clicking the post opens Telegram", async () => {
+      const row = page.locator(".posts li").filter({ has: page.locator("a.src") }).first();
+      const post = row.locator("a").first();
+      await post.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      const focused = () => page.evaluate(() => ({ href: document.activeElement.getAttribute("href"), outline: `${getComputedStyle(document.activeElement).outlineStyle} ${getComputedStyle(document.activeElement).outlineWidth}` }));
+      const first = await focused();
+      await page.keyboard.press("Tab");
+      const second = await focused();
+      await capture("02-focus-source");
+      expect(first.href === (await post.getAttribute("href")) && first.outline === "solid 2px", JSON.stringify(first));
+      expect(second.href === (await row.locator("a.src").getAttribute("href")) && second.outline === "solid 2px", JSON.stringify(second));
+      const popup = page.waitForEvent("popup");
+      await post.click();
+      const tab = await popup;
+      const opened = tab.url();
+      await tab.close();
+      expect(opened === first.href, `post → ${opened}`);
+      return { first, second, opened };
+    });
+  } finally {
+    await done();
+  }
+}

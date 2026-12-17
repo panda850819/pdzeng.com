@@ -1,7 +1,9 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GridCard } from "@/components/writing-list";
 import { writingHeadline } from "@/lib/writing-display";
+import { sourceCardFor, sourceCardFromText } from "@/lib/link-preview";
+import { unifiedWriting } from "@/lib/writing";
 
 const telegramItem = (overrides = {}) => ({
   id: "telegram:test",
@@ -39,7 +41,10 @@ test("renders one Telegram grid heading without a preview", () => {
   expect(html.match(/一則 Telegram 筆記/g)).toHaveLength(1);
 });
 
-test("renders one Telegram grid heading when preview text is the fallback", () => {
+const anchors = (html) => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)].map((m) => m[1]);
+const nestedAnchor = (html) => /<a\b(?:(?!<\/a>)[\s\S])*<a\b/.test(html);
+
+test("a URL-only post with a link preview gets the card as its only visible text and a labelled post link", () => {
   const item = telegramItem({
     preview: {
       targetUrl: "https://example.com/",
@@ -49,8 +54,77 @@ test("renders one Telegram grid heading when preview text is the fallback", () =
     },
   });
   const html = renderToStaticMarkup(<GridCard item={item} />);
-  expect(html.match(/<h2/g)).toHaveLength(1);
+  expect(html.match(/<h2/g)).toBeNull();
   expect(html.match(/A readable preview title/g)).toHaveLength(1);
+  expect(html).toContain("在 Telegram 看原貼文");
+  expect(anchors(html)).toEqual(["https://t.me/example/1", "https://example.com/"]);
+  expect(nestedAnchor(html)).toBe(false);
+});
+
+test("a post whose link has no Telegram preview shows a source card that links to the page, beside the post link", () => {
+  const text = "你好 拓荒科技 https://news.pchome.com.tw/society/m00361/20261217/index-79749954658138361002.html";
+  const item = telegramItem({ title: text, url: "https://t.me/pdzeng_talk/5417", preview: sourceCardFromText(text) });
+  const html = renderToStaticMarkup(<GridCard item={item} />);
+  expect(anchors(html)).toEqual([
+    "https://t.me/pdzeng_talk/5417",
+    "https://news.pchome.com.tw/society/m00361/20261217/index-79749954658138361002.html",
+  ]);
+  expect(nestedAnchor(html)).toBe(false);
+  expect(html.match(/<h2[\s\S]*?<\/h2>/)[0]).toContain("你好 拓荒科技");
+  expect(html.match(/news\.pchome\.com\.tw<\/span>/g)).toHaveLength(1);
+  expect(html.match(/rel="noreferrer"/g)).toHaveLength(2);
+  expect(html.match(/target="_blank"/g)).toHaveLength(2);
+});
+
+test("an image-only Telegram preview stays one link to the post", () => {
+  const item = telegramItem({
+    title: "一張圖",
+    preview: { targetUrl: "https://t.me/example/1", siteName: "Telegram", title: "一張圖", description: "", imageUrl: "https://cdn5.telesco.pe/file/a.jpg" },
+  });
+  const html = renderToStaticMarkup(<GridCard item={item} />);
+  expect(anchors(html)).toEqual(["https://t.me/example/1"]);
+});
+
+test("English pages label the post link in English", () => {
+  const item = telegramItem({ preview: sourceCardFromText("https://example.com/a") });
+  const html = renderToStaticMarkup(<GridCard item={item} locale="en" />);
+  expect(html).toContain("Open the original Telegram post");
+  expect(html).toContain("(opens in new tab)");
+});
+
+describe("sourceCardFromText", () => {
+  test("uses the first whole link, named by its host without www", () => {
+    expect(sourceCardFromText("看 https://www.example.com/a?b=1，還有 https://other.org/")).toEqual({
+      targetUrl: "https://www.example.com/a?b=1",
+      siteName: "example.com",
+      title: "example.com",
+      description: "",
+    });
+  });
+
+  test("skips a link cut short by the summary ellipsis", () => {
+    expect(sourceCardFromText("https://cut.example/abc… 然後 https://whole.example/x")?.targetUrl).toBe("https://whole.example/x");
+    expect(sourceCardFromText("只有 https://cut.example/abc…")).toBeUndefined();
+  });
+
+  test("returns nothing for text without a link", () => {
+    expect(sourceCardFromText("沒有連結")).toBeUndefined();
+  });
+});
+
+describe("sourceCardFor", () => {
+  test("is the preview only when it leads somewhere other than the post", () => {
+    const preview = { targetUrl: "https://t.me/example/1", siteName: "Telegram", title: "", description: "" };
+    expect(sourceCardFor({ url: "https://t.me/example/1", preview })).toBeUndefined();
+    expect(sourceCardFor({ url: "https://t.me/example/2", preview })).toBe(preview);
+  });
+});
+
+test("every archived Telegram post with a link in its text and no Telegram preview gets a source card", () => {
+  const withLink = unifiedWriting().filter((item) => item.source === "telegram" && sourceCardFromText(item.title));
+  const bare = withLink.filter((item) => !item.preview);
+  expect(withLink.length).toBeGreaterThan(0);
+  expect(bare).toEqual([]);
 });
 
 test("shows a post published after 16:00 UTC on the next Taipei day", async () => {

@@ -27,7 +27,10 @@ Bun is the package manager and script runner everywhere — local and CI. Do not
 `x.com/pdzeng` profile. Substack essays are listed on `/substack/` (文章) instead. Legacy
 Markdown posts have no on-site page and do not appear in either index.
 Grid and list views render previews from Telegram link metadata or message
-media, and keep authored notes separate from linked content.
+media, and keep authored notes separate from linked content. A post whose text
+has a link that Telegram did not preview gets a source card named by the link's
+host (`lib/link-preview.ts`; no outside fetch). The post text links to Telegram
+and a card that leads elsewhere is its own link to that page.
 
 Refresh the versioned source snapshot with `bun run sync:writing`. Substack
 essays' full HTML (`content:encoded`) goes to `content/writing-fulltext.json`,

@@ -53,7 +53,7 @@ export const ui = {
     writingTabs: "寫作分頁",
     essays: "文章",
     posts: "隨口說",
-    feed: { view: "檢視方式", list: "列表檢視", grid: "格狀檢視", empty: "還沒有短貼。", more: "載入更早的短貼" },
+    feed: { view: "檢視方式", list: "列表檢視", grid: "格狀檢視", empty: "還沒有短貼。", more: "載入更早的短貼", openPost: "在 Telegram 看原貼文" },
   },
   en: {
     mainNav: "Main",
@@ -72,7 +72,7 @@ export const ui = {
     writingTabs: "Writing sections",
     essays: "Essays",
     posts: "Notes",
-    feed: { view: "View", list: "List view", grid: "Grid view", empty: "No posts yet.", more: "Load older posts" },
+    feed: { view: "View", list: "List view", grid: "Grid view", empty: "No posts yet.", more: "Load older posts", openPost: "Open the original Telegram post" },
   },
 } as const;
 

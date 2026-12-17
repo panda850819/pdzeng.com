@@ -143,7 +143,8 @@ export const writingStats = (sources: SourceCounts) => ({
 const MIN_HEADLINE = 8;
 const readsAsHeadline = (item: UnifiedWritingItem) => {
   const headline = writingHeadline(item).trim();
-  return headline.length >= MIN_HEADLINE && !/^https?:\/\//.test(headline);
+  const bareLink = /^https?:\/\//.test(headline) || /^[\w-]+(\.[\w-]+)+$/.test(headline);
+  return headline.length >= MIN_HEADLINE && !bareLink;
 };
 
 export const latestWriting = (items: UnifiedWritingItem[]) => ({
