@@ -8,6 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = join(import.meta.dir, "..", "content", "writing-sources.json");
+const FULLTEXT_OUT = join(import.meta.dir, "..", "content", "writing-fulltext.json");
 const SUBSTACK_FEED = "https://pdzeng.substack.com/feed";
 const TELEGRAM_CHANNEL = "pdzeng_talk";
 const X_HANDLE = "pdzeng";
@@ -36,6 +37,10 @@ type XItem = SourceItem & {
   likes: number;
 };
 
+export type Fulltext = Record<string, string>;
+
+type SubstackEntry = SourceItem & { html: string };
+
 type Snapshot = {
   updatedAt: string;
   substack: SourceItem[];
@@ -62,6 +67,23 @@ const decodeHtml = (input: string) =>
 const extractTag = (input: string, tag: string) => {
   const match = input.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
   return match ? decodeHtml(match[1]) : "";
+};
+
+const XML_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+
+const decodeXmlText = (input: string) =>
+  input.replace(/&(#x[\da-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (_, name: string) => {
+    if (name[0] !== "#") return XML_ENTITIES[name];
+    return String.fromCodePoint(name[1] === "x" ? Number.parseInt(name.slice(2), 16) : Number(name.slice(1)));
+  });
+
+export const extractRawTag = (input: string, tag: string) => {
+  const match = input.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+  if (!match) return "";
+  return match[1]
+    .split(/(<!\[CDATA\[[\s\S]*?\]\]>)/)
+    .map((part) => (part.startsWith("<![CDATA[") ? part.slice(9, -3) : decodeXmlText(part)))
+    .join("");
 };
 
 const extractAttribute = (input: string, tag: string, attribute: string) => {
@@ -119,25 +141,38 @@ export const mergeArchive = <T extends SourceItem>(source: string, fresh: T[], p
   return [...merged.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 };
 
+export const mergeFulltext = (fresh: Fulltext, previous: Fulltext, archiveIds: string[]): Fulltext => {
+  if (Object.keys(fresh).length === 0 && Object.keys(previous).length > 0) {
+    throw new Error("Substack returned no full text; refusing to replace the full-text archive");
+  }
+  const merged: Fulltext = {};
+  for (const id of archiveIds) {
+    const html = fresh[id] || previous[id];
+    if (html) merged[id] = html;
+  }
+  return merged;
+};
+
 const fetchText = async (url: string) => {
   const response = await fetch(url, { headers: { "User-Agent": "pdzeng.com writing sync" } });
   if (!response.ok) throw new Error(`${url} returned ${response.status}`);
   return response.text();
 };
 
-const syncSubstack = async (): Promise<SourceItem[]> => {
-  const xml = await fetchText(SUBSTACK_FEED);
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
+export const parseSubstackFeed = (xml: string): SubstackEntry[] =>
+  [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)]
     .map(([, item]) => {
       const title = extractTag(item, "title");
       const rawUrl = extractTag(item, "link");
       const url = rawUrl ? validateSourceUrl(rawUrl, "pdzeng.substack.com") : "";
       const publishedAt = new Date(extractTag(item, "pubDate")).toISOString();
-      const body = extractTag(item, "description") || extractTag(item, "content:encoded");
+      const html = extractRawTag(item, "content:encoded");
+      const body = extractTag(item, "description") || decodeHtml(html);
       const description = summarize(body);
       const imageUrl = normalizePreviewImage(extractAttribute(item, "enclosure", "url"));
       return {
         id: extractTag(item, "guid") || url,
+        html,
         title,
         description,
         url,
@@ -153,6 +188,12 @@ const syncSubstack = async (): Promise<SourceItem[]> => {
     })
     .filter((item) => item.title && item.url && item.publishedAt)
     .slice(0, 50);
+
+const syncSubstack = async () => {
+  const entries = parseSubstackFeed(await fetchText(SUBSTACK_FEED));
+  const items: SourceItem[] = entries.map(({ html, ...item }) => item);
+  const fulltext: Fulltext = Object.fromEntries(entries.filter((entry) => entry.html).map((entry) => [entry.id, entry.html]));
+  return { items, fulltext };
 };
 
 const syncTelegram = async (): Promise<SourceItem[]> => {
@@ -205,6 +246,9 @@ const readPrevious = (): Snapshot | undefined => {
   if (!existsSync(OUT)) return undefined;
   return JSON.parse(readFileSync(OUT, "utf8")) as Snapshot;
 };
+
+const readPreviousFulltext = (): Fulltext =>
+  existsSync(FULLTEXT_OUT) ? (JSON.parse(readFileSync(FULLTEXT_OUT, "utf8")) as Fulltext) : {};
 
 type XbirdMedia = {
   type: string;
@@ -348,7 +392,12 @@ if (import.meta.main) {
   const [freshSubstack, freshTelegram] = await Promise.all([syncSubstack(), syncTelegram()]);
   const previousX = previous?.x ?? [];
   const freshX = syncX(previousX);
-  const substack = mergeArchive("Substack", freshSubstack, previous?.substack ?? []);
+  const substack = mergeArchive("Substack", freshSubstack.items, previous?.substack ?? []);
+  const fulltext = mergeFulltext(
+    freshSubstack.fulltext,
+    readPreviousFulltext(),
+    substack.map((item) => item.id),
+  );
   const telegram = mergeArchive("Telegram", freshTelegram, previous?.telegram ?? []);
   const x = mergeArchive("X", freshX, previousX);
   const dates = [...substack, ...telegram, ...x].map((item) => item.publishedAt).sort();
@@ -359,9 +408,10 @@ if (import.meta.main) {
     x,
   };
 
+  writeFileSync(FULLTEXT_OUT, `${JSON.stringify(fulltext, null, 2)}\n`);
   writeFileSync(OUT, `${JSON.stringify(snapshot, null, 2)}\n`);
   const xStatus = freshX === previousX ? "preserved" : "refreshed";
   console.log(
-    `synced ${substack.length} Substack posts, ${telegram.length} Telegram posts, ${x.length} X posts (${xStatus})`,
+    `synced ${substack.length} Substack posts (${Object.keys(fulltext).length} with full text), ${telegram.length} Telegram posts, ${x.length} X posts (${xStatus})`,
   );
 }

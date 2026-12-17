@@ -9,8 +9,7 @@ import { ensureDependencies, typecheck } from "./publish-deps";
 import { pushMainWithRetry } from "./publish-git";
 
 const REPO = join(import.meta.dir, "..");
-const SNAPSHOT = "content/writing-sources.json";
-const SNAPSHOT_PATH = join(REPO, SNAPSHOT);
+const SNAPSHOTS = ["content/writing-sources.json", "content/writing-fulltext.json"];
 const DRY_RUN = Bun.argv.includes("--dry-run");
 
 const run = (command: string[], output: "inherit" | "pipe" = "inherit") => {
@@ -39,16 +38,19 @@ if (!DRY_RUN) {
 
 ensureDependencies(REPO, run);
 
-const originalSnapshot = readFileSync(SNAPSHOT_PATH, "utf8");
+const readSnapshots = () => SNAPSHOTS.map((file) => readFileSync(join(REPO, file), "utf8"));
+const restoreSnapshots = (contents: string[]) =>
+  SNAPSHOTS.forEach((file, index) => writeFileSync(join(REPO, file), contents[index]));
+
+const originalSnapshots = readSnapshots();
 let staged = false;
 let committed = false;
 
 try {
   run(["bun", "scripts/sync-writing.ts"]);
-  const snapshot = readFileSync(SNAPSHOT_PATH, "utf8");
-  // Runs before `git add`, so a failure restores originalSnapshot in the catch below.
-  assertWellFormedSnapshot(snapshot);
-  const changed = snapshot !== originalSnapshot;
+  const snapshots = readSnapshots();
+  snapshots.forEach(assertWellFormedSnapshot);
+  const changed = snapshots.some((snapshot, index) => snapshot !== originalSnapshots[index]);
 
   if (changed || DRY_RUN) typecheck(run);
 
@@ -57,7 +59,7 @@ try {
   } else if (DRY_RUN) {
     console.log("dry run passed; snapshot will be restored");
   } else {
-    run(["git", "add", SNAPSHOT]);
+    run(["git", "add", ...SNAPSHOTS]);
     staged = true;
     run(["git", "-c", "commit.gpgsign=false", "commit", "-m", "chore: sync writing archive"]);
     committed = true;
@@ -65,8 +67,8 @@ try {
     console.log("writing archive published");
   }
 } catch (error) {
-  if (!DRY_RUN && !staged && !committed) writeFileSync(SNAPSHOT_PATH, originalSnapshot);
+  if (!DRY_RUN && !staged && !committed) restoreSnapshots(originalSnapshots);
   throw error;
 } finally {
-  if (DRY_RUN) writeFileSync(SNAPSHOT_PATH, originalSnapshot);
+  if (DRY_RUN) restoreSnapshots(originalSnapshots);
 }

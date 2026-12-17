@@ -28,7 +28,10 @@ or message media, and X media or quoted-post context.
 Telegram keeps authored notes separate from linked content; X keeps media,
 quotes, and metrics secondary to the post text.
 
-Refresh the versioned source snapshot with `bun run sync:writing`. X refreshes
+Refresh the versioned source snapshot with `bun run sync:writing`. Substack
+essays' full HTML (`content:encoded`) goes to `content/writing-fulltext.json`,
+keyed by post id; only `app/rss.xml/route.ts` reads it, so page data stays
+summary-only. Essays the feed no longer returns keep their stored full text. X refreshes
 through Panda's local read-only `xbird` session. GitHub Actions does not run this
 sync because it has no X login state.
 
@@ -39,7 +42,7 @@ line, reports X as `(preserved)`, and still refreshes Substack and Telegram and
 exits 0. A Substack or Telegram failure still fails the run. Pass `--require-x`
 (`bun scripts/sync-writing.ts --require-x`) to make any X failure fatal instead.
 
-Production scheduling is managed outside this repository: the host runs `bun run publish:writing` every 30 minutes from the canonical `main` checkout and pushes only `content/writing-sources.json` when it changed (steps in `scripts/publish-writing.ts`). GitHub Actions builds and deploys after the push; the host does not build the site because that can exhaust its shared memory.
+Production scheduling is managed outside this repository: the host runs `bun run publish:writing` every 30 minutes from the canonical `main` checkout and pushes only `content/writing-sources.json` and `content/writing-fulltext.json` when either changed (steps in `scripts/publish-writing.ts`). GitHub Actions builds and deploys after the push; the host does not build the site because that can exhaust its shared memory.
 
 Legacy posts live in `content/writing/*.md` (schema in `velite.config.ts`). Every one is either `draft: true` or listed in `lib/substack-originals.json`, so the site builds no `/writing/<slug>/` page: the site Worker 301s Substack originals and sends other old slugs to the redirect map or `/substack/` (`tests/e2e-writing.test.js` fails if a legacy post becomes publishable, since it would need an article route again). Never rename a slug (breaks the 301 map).
 

@@ -28,6 +28,8 @@ export const assertWellFormedSnapshot = (raw: string) => {
 };
 
 if (import.meta.main) {
-  assertWellFormedSnapshot(readFileSync(join(import.meta.dir, "..", "content/writing-sources.json"), "utf8"));
-  console.log("writing snapshot is well-formed");
+  for (const file of ["content/writing-sources.json", "content/writing-fulltext.json"]) {
+    assertWellFormedSnapshot(readFileSync(join(import.meta.dir, "..", file), "utf8"));
+  }
+  console.log("writing snapshots are well-formed");
 }
