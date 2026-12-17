@@ -24,7 +24,7 @@ import sources from "@/content/writing-sources.json";
 const stats = writingStats(sources);
 const latest = latestWriting(unifiedWriting());
 const newest = [...latest.essays, ...latest.posts].map((item) => item.publishedAt).sort().at(-1);
-const SOURCE_LABEL = { substack: "Substack", telegram: "Telegram", x: "X" } as const;
+const SOURCE_LABEL = { substack: "Substack", telegram: "Telegram" } as const;
 
 function Part({ part, locale }: { part: HeroPart; locale: Locale }) {
   switch (part.kind) {

@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
 
 const repoRoot = `${import.meta.dir}/..`;
 const currentHandle = "pdzeng";
@@ -32,14 +31,7 @@ const excludeSynced = syncedThirdPartyContent.map((path) => `:(exclude)${path}`)
 const filesMentioning = (fixedString) =>
   git(["grep", "-I", "-i", "-l", "-F", "-e", fixedString, "--", ".", ...excludeSynced]);
 
-describe("X handle", () => {
-  test(`sync-writing X_HANDLE is "${currentHandle}"`, () => {
-    const source = readFileSync(`${repoRoot}/scripts/sync-writing.ts`, "utf8");
-    const declared = source.match(/^const X_HANDLE = "([^"]*)";$/m);
-
-    expect(declared?.[1]).toBe(currentHandle);
-  });
-
+describe("X profile handle", () => {
   test("every owned surface is tracked and inside the scan", () => {
     for (const path of ownedSurfaces) {
       expect(syncedThirdPartyContent.some((synced) => path.startsWith(synced))).toBe(false);

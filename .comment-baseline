@@ -34,10 +34,7 @@ scripts/publish-deps.ts	fe8d8d1a50213711e60c6f836755a5a6aa702140
 scripts/publish-git.ts	239a51680dee1beb88157a2d3c95c411d70734a7
 scripts/publish-writing.ts	fd6cbcb53c167f841f66bd343020bfd2efbceb6e
 scripts/sync-github.ts	b00313b26d7598c3329aaaf8c9febc356a170978
-scripts/sync-writing.ts	773eec46f9c23f999dd4c1828f4940ff4530da53
-scripts/sync-writing.ts	99b9441c9696170126443199d0442e1938adfce0
 scripts/sync-writing.ts	cd4465601c3b132545ae0e460314e78a4974be88
-scripts/sync-writing.ts	fdd04a16276cc2fea84994e3281bb899b73e5772
 tests/e2e-home.test.js	2b02f0eac233441e69aef70eafb2bcf8eb18433a
 tests/e2e-home.test.js	605c0dd72d42a14026bc53b4bf545bb034d02312
 tests/e2e-home.test.js	bef5667a4e4d79763c8673da07b1fa264461b67c

@@ -34,7 +34,7 @@ const TAIL = `
 - Yei Finance case (Finance Ops and HR Ops with AI): https://pdzeng.com/about/#yei-ops-with-ai
 - CV: https://pdzeng.com/cv/
 - Projects: https://pdzeng.com/projects/
-- Short posts (隨口說, from Telegram and X): https://pdzeng.com/writing/
+- Short posts (隨口說, from Telegram): https://pdzeng.com/writing/
 - RSS: https://pdzeng.com/rss.xml
 - English versions of the main pages: https://pdzeng.com/en/ (also /en/about/, /en/cv/, /en/projects/, /en/substack/, /en/writing/, /en/now/, /en/uses/, /en/work-with-me/)
 

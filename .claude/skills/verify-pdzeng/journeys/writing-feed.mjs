@@ -12,7 +12,11 @@ try {
     await listBtn.waitFor();
     expect((await listBtn.getAttribute("aria-pressed")) === "true", "list not pressed");
     expect((await items.count()) === 24, `items ${await items.count()}`);
-    return { items: await items.count() };
+    const hrefs = await items.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(hrefs.every((href) => /^https:\/\/t\.me\/pdzeng_talk\//.test(href)), `hrefs ${JSON.stringify(hrefs)}`);
+    const profile = await page.locator('main .art-lede a[href="https://x.com/pdzeng"]').count();
+    expect(profile === 1, `x profile links ${profile}`);
+    return { items: await items.count(), xProfileLink: profile };
   });
   await capture("list");
   await step("switch to grid", async () => {
@@ -38,7 +42,7 @@ try {
     const added = hrefs.slice(firstHrefs.length);
     expect(feed.status() === 200, `feed status ${feed.status()}`);
     expect((await items.count()) === 48, `items ${await items.count()}`);
-    expect(added.length === 24 && added.every((href) => /^https:\/\/(t\.me|x\.com)\//.test(href)), `added ${JSON.stringify(added)}`);
+    expect(added.length === 24 && added.every((href) => /^https:\/\/t\.me\/pdzeng_talk\//.test(href)), `added ${JSON.stringify(added)}`);
     expect(new Set(hrefs).size === hrefs.length, "duplicate hrefs after load");
     return { feed: `${feed.status()} ${new URL(feed.url()).pathname}`, items: await items.count(), firstAdded: added[0], lastAdded: added.at(-1) };
   });

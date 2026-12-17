@@ -17,9 +17,9 @@ describe("summarize", () => {
 
 describe("assertWellFormedSnapshot", () => {
   test("rejects lone surrogate escapes that JSON.parse accepts", () => {
-    const raw = '{"x":[{"title":"goodbye \\ud83d…"}]}';
+    const raw = '{"telegram":[{"title":"goodbye \\ud83d…"}]}';
     expect(() => JSON.parse(raw)).not.toThrow();
-    expect(() => assertWellFormedSnapshot(raw)).toThrow("$.x[0].title");
+    expect(() => assertWellFormedSnapshot(raw)).toThrow("$.telegram[0].title");
   });
 
   test("accepts the committed snapshots", () => {

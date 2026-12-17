@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Notes",
-  description: "Panda Zeng's short posts on Telegram and X, each linking back to the original.",
+  description: "Panda Zeng's short posts on Telegram, each linking back to the original.",
   ...pageMeta("/writing/", "en"),
 };
 
