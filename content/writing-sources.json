@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:25:38.000Z",
+  "updatedAt": "2026-12-17T01:52:14.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5413",
+      "title": "這個意思就是我沒辦法玩爐石了，要暴雪去更新這些架構，我想應該得到 2028 之後了 Q_Q",
+      "description": "這個意思就是我沒辦法玩爐石了，要暴雪去更新這些架構，我想應該得到 2028 之後了 Q_Q",
+      "url": "https://t.me/pdzeng_talk/5413",
+      "publishedAt": "2026-12-17T01:52:14.000Z"
+    },
+    {
+      "id": "5412",
+      "title": "Tg 這個 News 其實蠻不錯的，Muse 也有做",
+      "description": "Tg 這個 News 其實蠻不錯的，Muse 也有做",
+      "url": "https://t.me/pdzeng_talk/5412",
+      "publishedAt": "2026-12-17T01:49:00.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5412",
+        "siteName": "Telegram",
+        "title": "Tg 這個 News 其實蠻不錯的，Muse 也有做",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/C5y9GbSC3nqRrL6WKVF-FylD2UaL7Jp52t6JlaHfLlm9W87oTPpkVWDksINzYVkUA41-9Fsjej1N6YU0ytoRh2raqG8d5TUhZvMldFh6reexQzEXg0M2DcHskj9b14Eu0e8xgz6SG_dJLum6YjkiO_5SOKjTotrfRaNVksmcjiZJNaKvawU2oLa-oTvKEWzF-9IKUGiOhaQO_APb-dusGbjcstz3XQslVNFb2S4ZC6UvKn2WvXXmT_TgIoakJfNDJqD7dsT1DfwPy4qzl-zObW-dw-OrfIqq5FlgMa8WD_6xcF2aWbtLlxmR-6pNX-miCYy3uvtUoDTW4mhtLZzNOA.jpg"
+      }
+    },
     {
       "id": "5411",
       "title": "到冬天之後，睡眠品質就很容易提升到一定的階段，最近的狀態就是不吃鎂也可以睡得還不錯",
