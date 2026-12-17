@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:36:22.000Z",
+  "updatedAt": "2026-12-17T16:07:18.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5420",
+      "title": "https://www.threads.com/@pan93412/post/DhDc9--k_ok 睡前讀物（但我沒讀完）",
+      "description": "https://www.threads.com/@pan93412/post/DhDc9--k_ok 睡前讀物（但我沒讀完）",
+      "url": "https://t.me/pdzeng_talk/5420",
+      "publishedAt": "2026-12-17T16:07:18.000Z",
+      "preview": {
+        "targetUrl": "https://threads.com/@pan93412/post/DhDc9--k_ok",
+        "siteName": "Threads",
+        "title": "Yi-Jyun Pan (@pan93412) on Threads",
+        "description": "",
+        "imageUrl": "https://cdn4.telesco.pe/file/TEP5EWjkMBxTBiVQ_c41fIIYGWBRWd3cX_u76l4SQOlUV10jbMjZXXsG-2s23LEKPd2Va70LCoCGUQpcMbWlZKUzm8K0yGeHlTH70vSih0BQ9e4E5bP0jr9o4hYuqvT5KLpU0qB0mOoMimcoaK6HbujuirzZJ3PUVEjzcqamKRDHURPDcSspQsNVWt8sISsds_e8RAl3DDg4nE8xNp8D7umfOuO3tKXIDbV9XDrF6aknc5jK6PLIXirUJ8SQwIcJ6nQZJjgi1QCxeiwWEYvYWJT4lEhK6IdgnysSQFnetMjXK_sEoilPJxt7pEkQCvqeoz9Pfu8E5tO8SmD364YsIA.jpg"
+      }
+    },
     {
       "id": "5419",
       "title": "https://t.me/newsliquidX",
