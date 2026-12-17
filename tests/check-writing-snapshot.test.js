@@ -22,7 +22,8 @@ describe("assertWellFormedSnapshot", () => {
     expect(() => assertWellFormedSnapshot(raw)).toThrow("$.x[0].title");
   });
 
-  test("accepts the committed snapshot", () => {
+  test("accepts the committed snapshots", () => {
     expect(() => assertWellFormedSnapshot(readFileSync("content/writing-sources.json", "utf8"))).not.toThrow();
+    expect(() => assertWellFormedSnapshot(readFileSync("content/writing-fulltext.json", "utf8"))).not.toThrow();
   });
 });

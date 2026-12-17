@@ -5,7 +5,7 @@ const repoRoot = `${import.meta.dir}/..`;
 const currentHandle = "pdzeng";
 const retiredHandle = ["panda", "zeng1"].join("");
 
-const syncedThirdPartyContent = ["content/writing-sources.json", "content/writing/"];
+const syncedThirdPartyContent = ["content/writing-sources.json", "content/writing-fulltext.json", "content/writing/"];
 
 const ownedSurfaces = [
   "scripts/sync-writing.ts",

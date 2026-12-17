@@ -32,7 +32,6 @@ scripts/publish-deps.ts	c99a981865325c4df202b5cb961984812a88d587
 scripts/publish-deps.ts	ee0b56b52f84e09c3b231b2fbadcff2d813c83f0
 scripts/publish-deps.ts	fe8d8d1a50213711e60c6f836755a5a6aa702140
 scripts/publish-git.ts	239a51680dee1beb88157a2d3c95c411d70734a7
-scripts/publish-writing.ts	7d4079fb7d208001f8574908dee9952db96d777d
 scripts/publish-writing.ts	fd6cbcb53c167f841f66bd343020bfd2efbceb6e
 scripts/sync-github.ts	b00313b26d7598c3329aaaf8c9febc356a170978
 scripts/sync-writing.ts	773eec46f9c23f999dd4c1828f4940ff4530da53

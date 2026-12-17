@@ -67,6 +67,14 @@ describe("feeds follow Substack", () => {
     expect(xml).not.toContain("pdzeng.com/writing/");
   });
 
+  test("rss.xml carries a non-empty content:encoded for every Substack essay", () => {
+    const xml = read("rss.xml");
+    const bodies = [...xml.matchAll(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/g)].map((m) => m[1]);
+    expect(xml).toContain('xmlns:content="http://purl.org/rss/1.0/modules/content/"');
+    expect(bodies.length).toBe(sources.substack.length);
+    expect(bodies.every((body) => body.length > 0)).toBe(true);
+  });
+
   test("sitemap.xml drops the forwarded pages", () => {
     const xml = read("sitemap.xml");
     expect(xml).toContain("<loc>https://pdzeng.com/writing/</loc>");

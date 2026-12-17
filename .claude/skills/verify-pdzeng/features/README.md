@@ -5,7 +5,7 @@ This directory is the maintained source for verifying pdzeng.com's user-facing b
 ## Baseline preconditions
 
 - `$P launch` printed `ready …` for a build of the code under test, and `$P doctor` is all `ok`.
-- Content is the checked-in snapshot (`content/writing-sources.json`, `content/projects/`, `lib/cv-data.ts`, `lib/uses-data.ts`). No seeding is needed.
+- Content is the checked-in snapshot (`content/writing-sources.json`, `content/writing-fulltext.json`, `content/projects/`, `lib/cv-data.ts`, `lib/uses-data.ts`). No seeding is needed.
 - Every journey opens a fresh Chrome profile: no stored theme, no writing view, and the intro marked seen.
 - Never drive production (`https://pdzeng.com`) or an instance this run did not start.
 
@@ -33,6 +33,7 @@ Each feature file starts with an H1 and one paragraph of user-visible behavior, 
 - [Theme toggle](./theme-toggle.md) covers the 亮暗 button, persistence across reload and navigation, and the system default. Journey: `theme-toggle.mjs`.
 - [Site navigation](./site-navigation.md) covers the desktop header nav (寫作, 關於, 合作方式, Side Projects, 新聞↗) and current-page marker, the 寫作 tabs, the footer list and CTA, the `/en/` language switch, plus the mobile menu sheet's focus trap and Esc. Journey: `site-navigation.mjs`.
 - [Writing feed](./writing-feed.md) covers `/writing/` 隨口說: list and grid views, the persisted view, and load-more. Journey: `writing-feed.mjs`.
+- [RSS feed](./rss-feed.md) covers `/rss.xml`: well-formed XML, the summary in `description`, and each Substack essay's full text in `content:encoded`. Journey: `rss-feed.mjs`.
 - [Work with me](./work-with-me.md) covers `/work-with-me/` 合作方式 and `/en/work-with-me/`: six FAQ questions in one exclusive accordion, one or two paragraphs per answer, and the closing Calendly link. Journey: `work-with-me.mjs`.
 - [Uses page](./uses-page.md) covers `/uses/` 工具: sectioned tool tiles, vendor links, and icons. Journey: `uses-page.mjs`.
 - [About cases](./about-cases.md) covers the 案例 section on `/about/`: the TONX and Yei case anchors, their full text and outbound links, in light and dark. Journey: `about-cases.mjs`.
