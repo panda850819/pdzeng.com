@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:31:01.000Z",
+  "updatedAt": "2026-12-17T15:36:22.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5419",
+      "title": "https://t.me/newsliquidX",
+      "description": "https://t.me/newsliquidX",
+      "url": "https://t.me/pdzeng_talk/5419",
+      "publishedAt": "2026-12-17T15:36:22.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/newsliquidX",
+        "siteName": "Telegram",
+        "title": "Newsliquid Official",
+        "description": "Welcome to Newsliquid Official channel, Don't trust any private messages Docs: https://docs.newsliquid.com/ Official website：https://newsliquid.com Official Twitter：https://x.com/newsliquidX For any questions, please contact: @cryptoxiao1127",
+        "imageUrl": "https://cdn5.telesco.pe/file/ZSisGWr3nYy3G4UlD2HRp_h8J3rnsXm-Fk0Yg8BocoYDBQYkd7jIuR_Iux_jjR7lL9_e8NzD9pWvG1XoFSD7VVDQSi-ZqSKVqLpFTcQ_jfkmnTskiS7VxeZ4faZ1VeoYtyKmXzUeBTf9448Ub5sNbzoYK9G22uQw9yrx2ewd1uZC3n6Q3xbBOrV-OQzPwHp26VGoXnawh8yN7bp0i6ZE-4l9FDZBq-R-Tc4mVUukMj-SqbAhKhoaPJyALyZOSJFTsi-NfnTQNdxTGu7XsmDf32jPsu9j8gG6oxWZWUosfkyX46OGpouesrTCQEy4xwCJVvL2Q5L_n3roIjKfFyD4SQ.jpg"
+      }
+    },
     {
       "id": "5418",
       "title": "再见，安娜的档案。 谢谢你曾经滋养过我们这一代人。 全球最大的影子图书馆之一，Anna's Archive（安娜的档案），发布了告别信。 7200 万本电子书、2.4 亿篇论文、1100 TB…",
