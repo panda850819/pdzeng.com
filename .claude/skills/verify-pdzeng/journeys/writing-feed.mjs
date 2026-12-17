@@ -79,6 +79,7 @@ for (const { locale, path, view, viewport, openPost, newTab } of [
   { locale: "zh", path: "/writing/", view: "list", viewport: { width: 1280, height: 900 }, openPost: "在 Telegram 看原貼文", newTab: "（開新分頁）" },
   { locale: "zh", path: "/writing/", view: "grid", viewport: { width: 1280, height: 900 }, openPost: "在 Telegram 看原貼文", newTab: "（開新分頁）" },
   { locale: "zh", path: "/writing/", view: "list", viewport: { width: 390, height: 844 }, openPost: "在 Telegram 看原貼文", newTab: "（開新分頁）" },
+  { locale: "en", path: "/en/writing/", view: "list", viewport: { width: 1280, height: 900 }, openPost: "Open the original Telegram post", newTab: " (opens in new tab)" },
   { locale: "en", path: "/en/writing/", view: "grid", viewport: { width: 1280, height: 900 }, openPost: "Open the original Telegram post", newTab: " (opens in new tab)" },
 ]) {
   const name = `writing-feed-source-card-${locale}-${view}-${viewport.width}`;
@@ -141,6 +142,26 @@ for (const { locale, path, view, viewport, openPost, newTab } of [
       const labelled = await page.getByRole("link", { name: openPost }).count();
       return { nativeLinks, imageLinks, postLinksNamedOpenPost: labelled };
     });
+    if (viewport.width >= 1280 && imageOnly) {
+      await step(`hover, then click the image of an image-only post (${imageOnly.url}): the image never covers the post link, so Telegram opens`, async () => {
+        const img = rowOf(page, imageOnly).locator("img").first();
+        await img.scrollIntoViewIfNeeded();
+        await page.waitForFunction((src) => [...document.images].some((i) => i.src === src && i.complete), imageOnly.preview.imageUrl).catch(() => {});
+        const box = await img.boundingBox();
+        const x = box.x + box.width / 2;
+        const y = box.y + box.height / 2;
+        await page.mouse.move(x, y);
+        await page.waitForTimeout(400);
+        const hit = await page.evaluate(([px, py]) => {
+          const el = document.elementFromPoint(px, py);
+          const img = [...document.images].find((i) => { const r = i.getBoundingClientRect(); return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; });
+          return { tag: el.tagName, link: el.closest("a")?.getAttribute("href") ?? null, scale: img ? getComputedStyle(img).scale : null };
+        }, [x, y]);
+        const opened = await popupAfter(page, () => page.mouse.click(x, y));
+        expect(hit.link === imageOnly.url && opened === imageOnly.url, `hit ${JSON.stringify(hit)} opened ${opened}`);
+        return { hit, opened };
+      });
+    }
   } finally {
     await done();
   }

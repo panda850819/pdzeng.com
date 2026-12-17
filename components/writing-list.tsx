@@ -26,7 +26,7 @@ function PreviewImage({ preview, className = "aspect-[16/9]", zoom = true }: { p
   if (!preview?.imageUrl) return null;
   if (failed) return null;
   return (
-    <div className={`${className} overflow-hidden`}>
+    <div className={`${className} pointer-events-none overflow-hidden`}>
       <img
         src={preview.imageUrl}
         alt=""
