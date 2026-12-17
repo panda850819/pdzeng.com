@@ -13,7 +13,10 @@ bun run build      # velite + next build → out/
 bun run preview    # build + wrangler dev (serves out/ locally)
 bun run deploy     # build + wrangler deploy (manual deploy)
 bun run typecheck
+bun test
 ```
+
+On a fresh checkout, run `bun run build` before `bun run typecheck` and `bun test`. Typecheck imports Velite's generated `#content` output, and the e2e tests read the static export in `out/`, so both fail until a build has run.
 
 Bun is the package manager and script runner everywhere — local and CI. Do not mix in npm/pnpm lockfiles.
 
