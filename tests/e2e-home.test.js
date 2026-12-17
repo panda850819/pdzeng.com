@@ -266,8 +266,7 @@ describe("/writing/ is 隨口說", () => {
     for (const word of ["MurmurTalk", "Essays"]) expect(html).not.toContain(word);
   });
 
-  test("load-more pages under /writing/items/ hold every Telegram post, newest first, and no X posts", () => {
-    // Page 0 is inlined in /writing/; the static JSON pages start at 1.
+  test("load-more pages /writing/items/1.json onward hold every Telegram post after the 24 inlined in /writing/, newest first, and no X posts", () => {
     const pageCount = readdirSync(join(OUT, "writing", "items")).filter((name) => name.endsWith(".json")).length;
     const pages = Array.from({ length: pageCount }, (_, i) => JSON.parse(read(`writing/items/${i + 1}.json`)).items);
     const items = pages.flat();

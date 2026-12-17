@@ -1,8 +1,3 @@
-/**
- * Refresh public writing sources into content/writing-sources.json.
- *
- * Substack and Telegram need no credentials, so the sync runs anywhere.
- */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
