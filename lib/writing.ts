@@ -1,6 +1,6 @@
 import sources from "../content/writing-sources.json";
 
-type WritingSource = "substack" | "telegram" | "x";
+type WritingSource = "substack" | "telegram";
 type WritingCategory = "writing" | "murmurtalk";
 
 export type WritingPreview = {
@@ -22,11 +22,6 @@ export type UnifiedWritingItem = {
   category: WritingCategory;
   external: boolean;
   preview?: WritingPreview;
-  metrics?: {
-    replies: number;
-    reposts: number;
-    likes: number;
-  };
 };
 
 const taipeiDay = new Intl.DateTimeFormat("en-CA", {
@@ -72,24 +67,6 @@ const telegramItems: UnifiedWritingItem[] = sources.telegram.map((item) => ({
     preview: item.preview,
   }));
 
-const xItems: UnifiedWritingItem[] = sources.x.map((item) => ({
-    id: `x:${item.id}`,
-    title: item.description || item.title,
-    description: "",
-    url: item.url,
-    publishedAt: item.publishedAt,
-    locale: "zh-TW",
-    source: "x" as const,
-    category: "murmurtalk" as const,
-    external: true,
-    preview: item.preview,
-    metrics: {
-      replies: item.replies,
-      reposts: item.reposts,
-      likes: item.likes,
-    },
-  }));
-
 const deduplicateByUrl = (items: UnifiedWritingItem[]) => {
   const seenUrls = new Set<string>();
   return items.filter((item) => {
@@ -103,7 +80,6 @@ const deduplicateByUrl = (items: UnifiedWritingItem[]) => {
 const sourceItems = [
   ...deduplicateByUrl(substackItems),
   ...deduplicateByUrl(telegramItems),
-  ...deduplicateByUrl(xItems),
 ];
 
 export const unifiedWriting = (): UnifiedWritingItem[] =>
@@ -111,7 +87,7 @@ export const unifiedWriting = (): UnifiedWritingItem[] =>
     (a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id),
   );
 
-export type MurmurTalkItem = UnifiedWritingItem & { source: "telegram" | "x"; category: "murmurtalk" };
+export type MurmurTalkItem = UnifiedWritingItem & { source: "telegram"; category: "murmurtalk" };
 
 export const isMurmurTalk = (item: UnifiedWritingItem): item is MurmurTalkItem =>
   item.category === "murmurtalk" && item.source !== "substack";

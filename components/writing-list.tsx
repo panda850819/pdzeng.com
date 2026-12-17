@@ -4,7 +4,7 @@ import { Icon } from "@/components/icon";
 import { useEffect, useState } from "react";
 import type { WritingPreview } from "@/lib/writing";
 import { feedPagePath, type FeedItem, type FeedPage } from "@/lib/writing-feed";
-import { formatDate, splitXCopy, telegramNote, writingHeadline } from "@/lib/writing-display";
+import { formatDate, telegramNote, writingHeadline } from "@/lib/writing-display";
 import { NewTabNote } from "@/components/ext-link";
 import { ui, type Locale } from "@/lib/i18n";
 
@@ -61,39 +61,19 @@ function CompactPreview({ preview, showImage = true, primary = false, excludeTex
 }
 
 export function GridCard({ item }: { item: FeedItem }) {
-  if (item.source === "telegram") {
-    const headline = writingHeadline(item);
-    return (
-      <div className="flex h-full flex-col p-6">
-        <ItemDate item={item} />
-        <h2 lang="zh" className="mt-3 line-clamp-4 whitespace-pre-line text-base leading-relaxed text-ink">{headline}</h2>
-        {item.preview && <CompactPreview preview={item.preview} excludeText={headline} />}
-      </div>
-    );
-  }
-
-  const copy = splitXCopy(item);
-  const isQuote = Boolean(item.preview && (item.preview.title || item.preview.description));
+  const headline = writingHeadline(item);
   return (
     <div className="flex h-full flex-col p-6">
       <ItemDate item={item} />
-      <h2 lang="zh" className="mt-3 line-clamp-4 whitespace-pre-line text-base font-medium leading-relaxed text-ink">{copy.headline}</h2>
-      {copy.body && <p lang="zh" className="mt-2 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-muted">{copy.body}</p>}
-      {isQuote && item.preview ? (
-        <CompactPreview preview={item.preview} />
-      ) : item.preview?.imageUrl ? (
-        <PreviewImage preview={item.preview} className="mt-4 aspect-[2/1] rounded-md" />
-      ) : null}
+      <h2 lang="zh" className="mt-3 line-clamp-4 whitespace-pre-line text-base leading-relaxed text-ink">{headline}</h2>
+      {item.preview && <CompactPreview preview={item.preview} excludeText={headline} />}
     </div>
   );
 }
 
 function ListRow({ item, locale }: { item: FeedItem; locale: Locale }) {
-  const note = item.source === "telegram" ? telegramNote(item) : "";
-  const xCopy = item.source === "x" ? splitXCopy(item) : null;
-  const continuation = xCopy?.body || item.description;
-  const showCompactPreview = Boolean(item.preview && (item.source === "telegram" || item.preview.title || item.preview.description));
-  const showHeading = item.source !== "telegram" || Boolean(note) || !item.preview;
+  const note = telegramNote(item);
+  const showHeading = Boolean(note) || !item.preview;
 
   return (
     <ItemLink item={item} locale={locale} className="group grid gap-3 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6">
@@ -102,13 +82,10 @@ function ListRow({ item, locale }: { item: FeedItem; locale: Locale }) {
         <div className="min-w-0">
           {showHeading && (
             <h2 lang={item.locale === "zh-TW" ? "zh" : "en"} className="break-words text-base font-medium leading-relaxed text-ink transition-colors duration-(--duration-fast) [@media(hover:hover)]:group-hover:text-bamboo">
-              {item.source === "telegram" ? note || item.title : xCopy?.headline || item.title}
+              {note || item.title}
             </h2>
           )}
-          {item.source !== "telegram" && continuation && (
-            <p lang="zh" className="mt-1 line-clamp-3 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-muted">{continuation}</p>
-          )}
-          {showCompactPreview && item.preview && <CompactPreview preview={item.preview} showImage={false} primary={!note && item.source === "telegram"} />}
+          {item.preview && <CompactPreview preview={item.preview} showImage={false} primary={!note} />}
         </div>
         {item.preview?.imageUrl && <PreviewImage preview={item.preview} className="aspect-[4/3] w-28 rounded-md sm:w-full" />}
       </div>

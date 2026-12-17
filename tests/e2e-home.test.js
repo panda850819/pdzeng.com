@@ -58,9 +58,9 @@ describe("static export of the home page", () => {
     expect(textOf(hero)).not.toContain("US$22.5M");
   });
 
-  test("the stats line counts Telegram plus X as short posts and Substack as essays", () => {
+  test("the stats line counts Telegram as short posts and Substack as essays", () => {
     const stats = textOf(main.slice(main.indexOf('class="stats"'), main.indexOf("</p>", main.indexOf('class="stats"'))));
-    expect(stats).toContain(`${sources.telegram.length + sources.x.length} 則短貼`);
+    expect(stats).toContain(`${sources.telegram.length} 則短貼`);
     expect(stats).toContain(`${sources.substack.length} 篇長文`);
     expect(stats).toContain("Web3 2018 至今");
   });
@@ -73,7 +73,7 @@ describe("static export of the home page", () => {
     const posts = writing.slice(writing.indexOf('class="posts"'));
     expect(linksIn(essays)).toEqual(["/substack/", ...newest(sources.substack, 3)]);
     const postLinks = linksIn(posts);
-    const byDate = newest([...sources.telegram, ...sources.x], Infinity);
+    const byDate = newest(sources.telegram, Infinity);
     expect(postLinks[0]).toBe("/writing/");
     expect(postLinks).toHaveLength(4);
     const positions = postLinks.slice(1).map((url) => byDate.indexOf(url));
@@ -255,14 +255,26 @@ describe("/writing/ is 隨口說", () => {
     expect(html).toMatch(/<meta property="og:title" content="隨口說 · Panda Zeng"\/>/);
   });
 
-  test("lists only Telegram and X posts, with no filter bar", () => {
+  test("lists only Telegram posts and still links the X profile, with no filter bar", () => {
     const sources = new Set([...html.matchAll(/\\"source\\":\\"(\w+)\\"/g)].map((m) => m[1]));
-    expect([...sources].toSorted()).toEqual(["telegram", "x"]);
+    expect([...sources]).toEqual(["telegram"]);
+    expect(main).not.toMatch(/<a [^>]*href="https:\/\/(x|twitter)\.com\/[^"]*\/status\//);
     expect(main).not.toMatch(/<a [^>]*href="https:\/\/[^"]*substack\.com/);
     expect(main).not.toContain('aria-label="Filter writing"');
     expect(main).toContain("https://t.me/pdzeng_talk");
     expect(main).toContain("https://x.com/pdzeng");
     for (const word of ["MurmurTalk", "Essays"]) expect(html).not.toContain(word);
+  });
+
+  test("load-more pages under /writing/items/ hold every Telegram post, newest first, and no X posts", () => {
+    // Page 0 is inlined in /writing/; the static JSON pages start at 1.
+    const pageCount = readdirSync(join(OUT, "writing", "items")).filter((name) => name.endsWith(".json")).length;
+    const pages = Array.from({ length: pageCount }, (_, i) => JSON.parse(read(`writing/items/${i + 1}.json`)).items);
+    const items = pages.flat();
+    expect(pages.slice(0, -1).every((page) => page.length === 24)).toBe(true);
+    expect(items.every((item) => item.source === "telegram" && item.url.startsWith("https://t.me/pdzeng_talk/"))).toBe(true);
+    const telegram = [...sources.telegram].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || `telegram:${a.id}`.localeCompare(`telegram:${b.id}`));
+    expect(items.map((item) => item.url)).toEqual(telegram.slice(24).map((item) => item.url));
   });
 
   test("the 隨口說 tab is current and the header's 寫作 opens 文章", () => {

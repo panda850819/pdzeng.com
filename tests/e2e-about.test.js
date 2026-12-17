@@ -49,7 +49,7 @@ describe("/about/ layout", () => {
 
   test("key facts are computed from the writing snapshot and the TONX case", () => {
     const facts = textOf(sectionOf("about-facts"));
-    const shortPosts = sources.telegram.length + sources.x.length;
+    const shortPosts = sources.telegram.length;
     expect(facts).toContain(`隨口說短貼${shortPosts}則`);
     expect(facts).toContain(`Substack 長文${sources.substack.length}篇`);
     expect(facts).toContain("進入 Web32018年");

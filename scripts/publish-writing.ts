@@ -1,5 +1,5 @@
 /**
- * Refresh the writing archive from Panda's logged-in Mac, verify the site, and
+ * Refresh the writing archive from public Substack and Telegram pages, verify the site, and
  * publish a content-only commit to main. Intended to run from launchd.
  */
 import { readFileSync, writeFileSync } from "node:fs";

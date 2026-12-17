@@ -133,10 +133,10 @@ export const heroLinesByLocale: Record<Locale, HeroPart[][]> = {
 
 export const WEB3_SINCE = 2018;
 
-type SourceCounts = { telegram: readonly unknown[]; x: readonly unknown[]; substack: readonly unknown[] };
+type SourceCounts = { telegram: readonly unknown[]; substack: readonly unknown[] };
 
 export const writingStats = (sources: SourceCounts) => ({
-  shortPosts: sources.telegram.length + sources.x.length,
+  shortPosts: sources.telegram.length,
   essays: sources.substack.length,
 });
 

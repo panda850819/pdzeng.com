@@ -5,7 +5,7 @@
 ## Sub-features
 
 - `home-hero-lines`: h1 下面沒有成果段落（沒有 `.brief`，成果數字在 CV 頁）。「待過…」「平常寫…」兩行（`.hero p.stmt`）字級比 h1 小、比內文大（1280 寬 h1 34px／兩行 26px；390 寬 24px／20px）；小標籤（`.chip`）字級是所在行的 0.8 倍，垂直置中對齊旁邊文字（`vertical-align: middle`）；不造成水平捲動；首訪 terminal intro 結束後與 reduced-motion 下都直接可見。
-- `home-contrast`: 首頁所有文字節點在亮暗兩種模式都至少 4.5:1；隨口說的來源膠囊（Telegram／X）用 `--color-muted`。
+- `home-contrast`: 首頁所有文字節點在亮暗兩種模式都至少 4.5:1；隨口說的來源膠囊（Telegram）用 `--color-muted`。
 - `home-mark-ring`: 暗色模式下 TONX、Yei Finance、WOO Network 小標籤的 logo 圓（`.chip img.mark`）有一圈 1px 米色描邊（`--mark-ring`），亮色模式描邊是透明。
 - `home-company-links`: hero 小標籤與「工作」列表的公司連結都來自 `lib/companies.ts` 的 `companyUrl()`（TONX → tonx.ai、Yei Finance → www.yei.finance、WOO Network → woox.io、WalkinCat → walkincat.org），新分頁開；發動科技 FDC、YuStar 是純文字。
 - `home-status`: 現況是 hero 裡的一行（`.hero .avail`，霓虹圓點＋文字），沒有滿版色帶；文字是 `lib/home-data.ts` 的 `AVAILABILITY`（「目前開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。」），「約個 Call 聊聊」連 Calendly、新分頁開；下一行是「合作方式 →」（連 `/work-with-me/`）與 `AVAILABILITY_UPDATED` 的「更新於 YYYY-MM-DD」。hero 靠左對齊，h1 用 `--text-display`。

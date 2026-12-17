@@ -19,28 +19,19 @@ Bun is the package manager and script runner everywhere — local and CI. Do not
 
 ## Writing content
 
-`/writing/` is 隨口說: short posts only. Notes come from `@pdzeng_talk`, and
-top-level public X posts authored by `@pdzeng` are archived without replies
-or retweets. Substack essays are listed on `/substack/` (文章) instead. Legacy
+`/writing/` is 隨口說: short posts only, all from the Telegram channel
+`@pdzeng_talk`. X posts are not synced or shown; the site only links the
+`x.com/pdzeng` profile. Substack essays are listed on `/substack/` (文章) instead. Legacy
 Markdown posts have no on-site page and do not appear in either index.
-Grid and list views render source-native previews from Telegram link metadata
-or message media, and X media or quoted-post context.
-Telegram keeps authored notes separate from linked content; X keeps media,
-quotes, and metrics secondary to the post text.
+Grid and list views render previews from Telegram link metadata or message
+media, and keep authored notes separate from linked content.
 
 Refresh the versioned source snapshot with `bun run sync:writing`. Substack
 essays' full HTML (`content:encoded`) goes to `content/writing-fulltext.json`,
 keyed by post id; only `app/rss.xml/route.ts` reads it, so page data stays
-summary-only. Essays the feed no longer returns keep their stored full text. X refreshes
-through Panda's local read-only `xbird` session. GitHub Actions does not run this
-sync because it has no X login state.
-
-When X fails (xbird exits non-zero, returns `ok:false` or malformed JSON, or
-yields no posts after filtering), the sync keeps the previously synced X posts,
-prints one `WARN: X sync failed (<reason>); keeping <N> previously synced X posts (newest <ISO|none>)`
-line, reports X as `(preserved)`, and still refreshes Substack and Telegram and
-exits 0. A Substack or Telegram failure still fails the run. Pass `--require-x`
-(`bun scripts/sync-writing.ts --require-x`) to make any X failure fatal instead.
+summary-only. Essays the feed no longer returns keep their stored full text. Both
+sources are public pages, so the sync needs no login. A Substack or Telegram
+failure, or a fetch that returns no entries for a non-empty archive, fails the run.
 
 Production scheduling is managed outside this repository: the host runs `bun run publish:writing` every 30 minutes from the canonical `main` checkout and pushes only `content/writing-sources.json` and `content/writing-fulltext.json` when either changed (steps in `scripts/publish-writing.ts`). GitHub Actions builds and deploys after the push; the host does not build the site because that can exhaust its shared memory.
 

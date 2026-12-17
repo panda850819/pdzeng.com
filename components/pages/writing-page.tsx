@@ -5,7 +5,7 @@ import { HTML_LANG, copy, ui, type Locale } from "@/lib/i18n";
 import { feedPages } from "@/lib/writing-feed-pages";
 import sources from "@/content/writing-sources.json";
 
-const count = sources.telegram.length + sources.x.length;
+const count = sources.telegram.length;
 
 export function WritingPage({ locale }: { locale: Locale }) {
   const pages = feedPages();
