@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:52:14.000Z",
+  "updatedAt": "2026-12-17T08:16:36.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,19 @@
   ],
   "telegram": [
     {
+      "id": "5414",
+      "title": "https://monk.party/muse/ 大家還是太會賺錢了",
+      "description": "https://monk.party/muse/ 大家還是太會賺錢了",
+      "url": "https://t.me/pdzeng_talk/5414",
+      "publishedAt": "2026-12-17T08:16:36.000Z",
+      "preview": {
+        "targetUrl": "https://monk.party/muse",
+        "siteName": "Monk · monk 宇宙",
+        "title": "Muse 邀请助力 · 单次 +10 亿 Token · Monk",
+        "description": "订单页填 6 位邀请码即可自动助力，1–2 分钟到账 10 亿 Token，不需要账号密码，失败自动退次。"
+      }
+    },
+    {
       "id": "5413",
       "title": "這個意思就是我沒辦法玩爐石了，要暴雪去更新這些架構，我想應該得到 2028 之後了 Q_Q",
       "description": "這個意思就是我沒辦法玩爐石了，要暴雪去更新這些架構，我想應該得到 2028 之後了 Q_Q",
@@ -223,7 +236,7 @@
         "siteName": "GitHub",
         "title": "GitHub - walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for…",
         "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model. - walidboulanouar/freefall",
-        "imageUrl": "https://cdn4.telesco.pe/file/d5fH-tVbIaIsf3RhTzGR3Nfll_JfgGD74FEPrP8j_t66Cwut5rRzjBtwYNjgSVr6Pd5ra4HvQA5IyDqB73mhFZts0fJ-RTiDxwnVzrsoPXUIOpdxGi-opYN-pSyK30Cf4eTeVQ3537cfnb5iAte9VsQ9oMp4b-5AzDnlIBoE1vfNRqiOGCE9Oocy37HkOQZHI1QCSlos0kivqkEqdkCqFeLGMviSpG6uaCTn8KSQVf20O0m6h_MOVflkCf6xQ3YEFqZ2k5_Sce_rPThrs_01yfzOIMJRhBvVRxOkDgA-Qc8ZWNHRiAnicIjS5pt5NEYhkQdlBAFIuAqQxBqjmMbSOg.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/A8YUy0c5A0IbRtGuGaXJdSjUEwDbk5JptmOOziCoK9GHjUDEf878PyXVaZOefW94S85aG3FIY_H5yOB27Ybb72Usbynuq8B5nANPfDcXxfY_BwAb9w0AQ61lIeltiLD3VtxFBEnUnIawLCvz2I4AXwceRSacKqTAFKIlVpItq4maLV_QdGibFLx3agQOGRH3Hb-fVirjwax7kbUfSDAmEHZywvCBeUrXUvUpp4Y7pwfzqwew4jRylVFUWmLL3SElvCA0lGH7QVBbSL9_72lWmF5BzSL1zeeNdvx6Y-sF6_1pnmZ05pKMVDKRtqfP7IAk0UpWzcEcf9i-FgNdCTvzvA.jpg"
       }
     },
     {
