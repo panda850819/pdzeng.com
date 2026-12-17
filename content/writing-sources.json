@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T10:39:39.000Z",
+  "updatedAt": "2026-12-17T12:31:01.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5418",
+      "title": "再见，安娜的档案。 谢谢你曾经滋养过我们这一代人。 全球最大的影子图书馆之一，Anna's Archive（安娜的档案），发布了告别信。 7200 万本电子书、2.4 亿篇论文、1100 TB…",
+      "description": "再见，安娜的档案。 谢谢你曾经滋养过我们这一代人。 全球最大的影子图书馆之一，Anna's Archive（安娜的档案），发布了告别信。 7200 万本电子书、2.4 亿篇论文、1100 TB 的数据。 如今，熟悉的搜索框消失了，只剩下一封白底黑字的告别信。运营团队疑似遭遇执法行动，已经失去了服务器和数据的访问权限。 不知道大家还记不记得 Z-Library…",
+      "url": "https://t.me/pdzeng_talk/5418",
+      "publishedAt": "2026-12-17T12:31:01.000Z",
+      "preview": {
+        "targetUrl": "https://monk.party/book",
+        "siteName": "Monk · monk 宇宙",
+        "title": "Monk 找书 · 3 分钟找书活索引",
+        "description": "28 个持续探活的合法公版、古籍、开源与学术找书索引，附《再见，安娜的档案》互联网档案纪念专栏。",
+        "imageUrl": "https://cdn4.telesco.pe/file/fY88YHuo4dvRSStdP1QLHlQmLfDXh_A7jzFG-ZtP_k8oJ47qRkJUcm91L9Hxb-c63XWA4dUL4uV5PuuLjJYYGZc4ECTCEgN94_6pkvfjMwIcJdOeJPqmIOavK3OvRue8OrY-hFE3nh26kVS5ZC7BRTI2yVxQDD_1RPWtNP2H7vjRmG1jdmdww88jGjIx_b9Z3QGZwP2f4u_rEzuFq6JAaHNi3DmaLiTc_-vN4TR-n-U2HTmd0DEVYK6fduN2KPuJAHEVFrvANI9UpgYszJ9vJlYkrooANorabR2hPrVKfvsjN2TwS_IvxnIEEBzQAzshhq2e-S-e-V_Suq6D3vTxFQ.jpg"
+      }
+    },
     {
       "id": "5417",
       "title": "你好 拓荒科技 https://news.pchome.com.tw/society/m00361/20261217/index-79749954658138361002.html",
