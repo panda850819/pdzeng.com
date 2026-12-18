@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:07:18.000Z",
+  "updatedAt": "2026-12-18T01:21:10.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,13 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5421",
+      "title": "慢慢把一些生活應用移出 Grok Bot，留下工作用的 Agent，不然太貴惹",
+      "description": "慢慢把一些生活應用移出 Grok Bot，留下工作用的 Agent，不然太貴惹",
+      "url": "https://t.me/pdzeng_talk/5421",
+      "publishedAt": "2026-12-18T01:21:10.000Z"
+    },
     {
       "id": "5420",
       "title": "https://www.threads.com/@pan93412/post/DhDc9--k_ok 睡前讀物（但我沒讀完）",
