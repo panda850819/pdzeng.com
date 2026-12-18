@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mergeArchive, mergeFulltext, parseSubstackFeed } from "../scripts/sync-writing";
+import { mergeArchive, mergeFulltext, parseSubstackFeed, parseTelegramChannel } from "../scripts/sync-writing";
 
 describe("mergeArchive", () => {
   const post = (overrides = {}) => ({
@@ -91,5 +91,31 @@ describe("mergeFulltext", () => {
 
   test("keeps only posts that are in the Substack archive", () => {
     expect(mergeFulltext({ new: "<p>n</p>", stray: "<p>s</p>" }, {}, ids)).toEqual({ new: "<p>n</p>" });
+  });
+});
+
+const telegramMessage = (id, text, extra = "") => `<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="pdzeng_talk/${id}">
+  <div class="tgme_widget_message_text js-message_text" dir="auto">${text}</div>
+  ${extra}
+  <time datetime="2026-12-17T10:39:39+00:00" class="time">10:39</time>
+</div></div>`;
+
+describe("parseTelegramChannel", () => {
+  test("a link without a Telegram preview becomes a source card named by its host", () => {
+    const url = "https://news.pchome.com.tw/society/m00361/20261217/index-79749954658138361002.html";
+    const [post] = parseTelegramChannel(telegramMessage(5417, `你好 拓荒科技 <a href="${url}">${url}</a>`));
+    expect(post.url).toBe("https://t.me/pdzeng_talk/5417");
+    expect(post.preview).toEqual({ targetUrl: url, siteName: "news.pchome.com.tw", title: "news.pchome.com.tw", description: "" });
+  });
+
+  test("a Telegram link preview is kept as Telegram gave it", () => {
+    const preview = `<a class="tgme_widget_message_link_preview" href="https://example.com/a"><div class="link_preview_site_name">Example</div><div class="link_preview_title">Title</div><div class="link_preview_description">Desc</div></a>`;
+    const [post] = parseTelegramChannel(telegramMessage(1, "看 https://example.com/a", preview));
+    expect(post.preview).toEqual({ targetUrl: "https://example.com/a", siteName: "Example", title: "Title", description: "Desc" });
+  });
+
+  test("a post without a link has no preview", () => {
+    const [post] = parseTelegramChannel(telegramMessage(2, "只有文字"));
+    expect(post.preview).toBeUndefined();
   });
 });

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { companyUrl } from "../lib/companies.ts";
+import { sourceCardFromText } from "../lib/link-preview.ts";
 import sources from "../content/writing-sources.json";
 
 const OUT = join(import.meta.dir, "..", "out");
@@ -72,10 +73,15 @@ describe("static export of the home page", () => {
     const essays = writing.slice(writing.indexOf('class="essays"'), writing.indexOf('class="posts"'));
     const posts = writing.slice(writing.indexOf('class="posts"'));
     expect(linksIn(essays)).toEqual(["/substack/", ...newest(sources.substack, 3)]);
-    const postLinks = linksIn(posts);
+    const postLinks = linksIn(posts.replace(/<a [^>]*class="src"[^>]*>/g, ""));
     const byDate = newest(sources.telegram, Infinity);
     expect(postLinks[0]).toBe("/writing/");
     expect(postLinks).toHaveLength(4);
+    for (const item of posts.split("<li>").slice(1)) {
+      const sourceLinks = [...item.matchAll(/<a [^>]*href="([^"]+)"[^>]*class="src"/g)].map((m) => m[1]);
+      expect(sourceLinks.length).toBeLessThanOrEqual(1);
+      if (sourceLinks.length) expect(sourceLinks[0]).not.toMatch(/^https:\/\/t\.me\/pdzeng_talk\//);
+    }
     const positions = postLinks.slice(1).map((url) => byDate.indexOf(url));
     expect(positions.every((at, i) => at >= 0 && (i === 0 || at > positions[i - 1]))).toBe(true);
     const headlines = [...posts.matchAll(/<span class="p"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => textOf(m[1]).trim());
@@ -245,6 +251,52 @@ describe("every page shares the new header and footer", () => {
   });
 });
 
+const NESTED_ANCHOR = /<a\b(?:(?!<\/a>)[\s\S])*<a\b/;
+const postRows = (main) => [...main.matchAll(/<div class="post-card[\s\S]*?(?=<\/li>)/g)].map((m) => m[0]);
+const hrefsOf = (html) => [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
+
+describe("short posts link the post and its source card separately", () => {
+  for (const rel of ["writing/index.html", "en/writing/index.html", "index.html", "en/index.html"]) {
+    test(`${rel} has no link inside another link`, () => {
+      expect(read(rel)).not.toMatch(NESTED_ANCHOR);
+    });
+  }
+
+  for (const rel of ["writing/index.html", "en/writing/index.html"]) {
+    test(`${rel}: each post links Telegram first, then at most one source card that leads elsewhere`, () => {
+      const rows = postRows(mainOf(read(rel)));
+      expect(rows.length).toBe(24);
+      const withCard = rows.filter((row) => row.includes("source-card"));
+      expect(withCard.length).toBeGreaterThan(0);
+      for (const row of rows) {
+        const [post, ...rest] = hrefsOf(row);
+        expect(post).toMatch(/^https:\/\/t\.me\/pdzeng_talk\/\d+$/);
+        expect(rest.length).toBeLessThanOrEqual(1);
+        if (rest.length) expect(rest[0]).not.toBe(post);
+      }
+    });
+  }
+
+  test("posts whose link Telegram did not preview carry a source card for that link, inlined or paged", () => {
+    const hostOf = (text) => sourceCardFromText(text).siteName;
+    const fallback = sources.telegram.filter((post) => !post.preview && sourceCardFromText(post.description));
+    expect(fallback.length).toBeGreaterThan(0);
+    const rows = postRows(mainOf(read("writing/index.html")));
+    const paged = readdirSync(join(OUT, "writing", "items"))
+      .filter((name) => name.endsWith(".json"))
+      .flatMap((name) => JSON.parse(read(`writing/items/${name}`)).items);
+    for (const post of fallback) {
+      const row = rows.find((r) => r.includes(`href="${post.url}"`));
+      if (row) {
+        expect(row).toContain(`>${hostOf(post.description)}</span>`);
+        continue;
+      }
+      const item = paged.find((p) => p.url === post.url);
+      expect(item.preview.siteName).toBe(hostOf(post.description));
+    }
+  });
+});
+
 describe("/writing/ is 隨口說", () => {
   const html = read("writing/index.html");
   const main = mainOf(html);
@@ -258,7 +310,7 @@ describe("/writing/ is 隨口說", () => {
   test("lists only Telegram posts and still links the X profile, with no filter bar", () => {
     const sources = new Set([...html.matchAll(/\\"source\\":\\"(\w+)\\"/g)].map((m) => m[1]));
     expect([...sources]).toEqual(["telegram"]);
-    expect(main).not.toMatch(/<a [^>]*href="https:\/\/(x|twitter)\.com\/[^"]*\/status\//);
+    expect(main).not.toMatch(/<a [^>]*href="https:\/\/(x|twitter)\.com\/[^"]*\/status\/[^"]*"[^>]*class="post-link"/);
     expect(main).not.toMatch(/<a [^>]*href="https:\/\/[^"]*substack\.com/);
     expect(main).not.toContain('aria-label="Filter writing"');
     expect(main).toContain("https://t.me/pdzeng_talk");

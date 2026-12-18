@@ -1125,6 +1125,25 @@ p {
   border-radius: 999px;
   background: color-mix(in oklch, var(--fg) 7%, transparent);
 }
+.wr .posts a.src {
+  display: inline-flex;
+  align-items: center;
+  gap: --spacing(1);
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: --spacing(1);
+  font: 400 var(--text-xs)/var(--leading-snug) var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+.posts a.src:hover {
+  color: var(--fg);
+}
+.posts a:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
 .posts .p {
   display: -webkit-box;
   margin-top: --spacing(2);
@@ -1318,6 +1337,44 @@ p {
 }
 
 /* ───────────── /substack/: title that rises in, numbered essay rows that fade up one after another ───────────── */
+/* 隨口說 post: the post link stretches over the whole row or card and opens Telegram;
+   a source card inside it is its own link, raised above the stretch, and opens the linked page */
+.post-card {
+  position: relative;
+}
+.post-link {
+  color: inherit;
+  text-decoration: none;
+}
+.post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.post-link:focus-visible {
+  outline: none;
+}
+.post-card:has(.post-link:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .post-card:hover:not(:has(.source-card:hover)) .post-title {
+    color: var(--color-bamboo);
+  }
+}
+.source-card {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  text-decoration: none;
+}
+.source-card:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 /* 寫作 tabs: 文章 / 隨口說, the same switch on both pages */
 .wtabs {
   display: inline-flex;

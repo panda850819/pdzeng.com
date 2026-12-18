@@ -1,4 +1,5 @@
 import sources from "../content/writing-sources.json";
+import { sourceCardFromText } from "@/lib/link-preview";
 
 type WritingSource = "substack" | "telegram";
 type WritingCategory = "writing" | "murmurtalk";
@@ -64,7 +65,7 @@ const telegramItems: UnifiedWritingItem[] = sources.telegram.map((item) => ({
     source: "telegram" as const,
     category: "murmurtalk" as const,
     external: true,
-    preview: item.preview,
+    preview: item.preview ?? sourceCardFromText(item.description || item.title),
   }));
 
 const deduplicateByUrl = (items: UnifiedWritingItem[]) => {

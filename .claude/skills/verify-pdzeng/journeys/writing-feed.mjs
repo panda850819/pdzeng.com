@@ -1,4 +1,12 @@
+import { readFileSync } from "node:fs";
+import { sourceCardFromText } from "../../../../lib/link-preview.ts";
 import { open, expect } from "../scripts/lib.mjs";
+
+const sources = JSON.parse(readFileSync(new globalThis.URL("../../../../content/writing-sources.json", import.meta.url), "utf8"));
+const firstPage = [...sources.telegram].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 24);
+const fallback = firstPage.find((post) => !post.preview && sourceCardFromText(post.description));
+const native = firstPage.find((post) => post.preview && post.preview.targetUrl !== post.url && post !== fallback);
+const imageOnly = firstPage.find((post) => post.preview && post.preview.targetUrl === post.url);
 
 const { page, step, capture, done } = await open("writing-feed");
 const listBtn = page.getByRole("button", { name: "列表檢視" });
@@ -12,8 +20,8 @@ try {
     await listBtn.waitFor();
     expect((await listBtn.getAttribute("aria-pressed")) === "true", "list not pressed");
     expect((await items.count()) === 24, `items ${await items.count()}`);
-    const hrefs = await items.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(hrefs.every((href) => /^https:\/\/t\.me\/pdzeng_talk\//.test(href)), `hrefs ${JSON.stringify(hrefs)}`);
+    const hrefs = await items.locator("a.post-link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(hrefs.length === 24 && hrefs.every((href) => /^https:\/\/t\.me\/pdzeng_talk\//.test(href)), `hrefs ${JSON.stringify(hrefs)}`);
     const profile = await page.locator('main .art-lede a[href="https://x.com/pdzeng"]').count();
     expect(profile === 1, `x profile links ${profile}`);
     return { items: await items.count(), xProfileLink: profile };
@@ -33,12 +41,12 @@ try {
   });
   await capture("grid-after-reload");
   await step("load 24 more from the static feed page", async () => {
-    const firstHrefs = await items.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    const firstHrefs = await items.locator("a.post-link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     const response = page.waitForResponse((res) => new URL(res.url()).pathname === "/writing/items/1.json");
     await page.getByRole("button", { name: "載入更早的短貼" }).click();
     const feed = await response;
     await page.waitForFunction(() => document.querySelectorAll("main ul:last-of-type > li").length >= 48);
-    const hrefs = await items.locator("a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    const hrefs = await items.locator("a.post-link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     const added = hrefs.slice(firstHrefs.length);
     expect(feed.status() === 200, `feed status ${feed.status()}`);
     expect((await items.count()) === 48, `items ${await items.count()}`);
@@ -54,4 +62,107 @@ try {
   });
 } finally {
   await done();
+}
+
+const STUB = /^https:\/\/(t\.me|news\.pchome\.com\.tw)\//;
+const rowOf = (page, post) => page.locator("main ul").last().locator(":scope > li").filter({ has: page.locator(`a.post-link[href="${post.url}"]`) });
+const popupAfter = async (page, click) => {
+  const popup = page.waitForEvent("popup");
+  await click();
+  const tab = await popup;
+  const url = tab.url();
+  await tab.close();
+  return url;
+};
+
+for (const { locale, path, view, viewport, openPost, newTab } of [
+  { locale: "zh", path: "/writing/", view: "list", viewport: { width: 1280, height: 900 }, openPost: "在 Telegram 看原貼文", newTab: "（開新分頁）" },
+  { locale: "zh", path: "/writing/", view: "grid", viewport: { width: 1280, height: 900 }, openPost: "在 Telegram 看原貼文", newTab: "（開新分頁）" },
+  { locale: "zh", path: "/writing/", view: "list", viewport: { width: 390, height: 844 }, openPost: "在 Telegram 看原貼文", newTab: "（開新分頁）" },
+  { locale: "en", path: "/en/writing/", view: "list", viewport: { width: 1280, height: 900 }, openPost: "Open the original Telegram post", newTab: " (opens in new tab)" },
+  { locale: "en", path: "/en/writing/", view: "grid", viewport: { width: 1280, height: 900 }, openPost: "Open the original Telegram post", newTab: " (opens in new tab)" },
+]) {
+  const name = `writing-feed-source-card-${locale}-${view}-${viewport.width}`;
+  const { page, context, step, capture, done } = await open(name, { viewport });
+  await context.route(STUB, (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<title>stub</title>" }));
+  try {
+    await step(`${path} ${view} at ${viewport.width}px (view preloaded in localStorage as setup): no link sits inside another link`, async () => {
+      await page.addInitScript((v) => localStorage.setItem("writing-view", v), view);
+      await page.goto(path);
+      await page.locator(`a.post-link[href="${fallback.url}"]`).waitFor();
+      if (view === "grid") await page.waitForFunction(() => document.querySelector("main ul:last-of-type")?.classList.contains("grid"));
+      const nested = await page.locator("a a").count();
+      expect(nested === 0, `nested anchors ${nested}`);
+      return { nested, fallback: fallback.url, native: native.url, imageOnly: imageOnly?.url ?? null };
+    });
+    const row = rowOf(page, fallback);
+    const card = row.locator("a.source-card");
+    const post = row.locator("a.post-link");
+    const target = sourceCardFromText(fallback.description);
+    await row.scrollIntoViewIfNeeded();
+    await capture(`01-${view}`);
+    await step(`${fallback.url} (no Telegram preview) shows a ${target.siteName} source card; the two links have their own names`, async () => {
+      const cardHref = await card.getAttribute("href");
+      const postHref = await post.getAttribute("href");
+      const cardName = await card.evaluate((a) => a.textContent);
+      const postName = await post.evaluate((a) => a.textContent);
+      expect(cardHref === target.targetUrl && postHref === fallback.url, `card ${cardHref} post ${postHref}`);
+      expect(cardName === `${target.siteName}${newTab}` && postName.endsWith(newTab) && !postName.includes("http"), `names ${cardName} | ${postName}`);
+      expect((await card.getAttribute("rel")) === "noreferrer" && (await card.getAttribute("target")) === "_blank", "card rel/target");
+      const box = await card.boundingBox();
+      expect(box.height >= 44, `card height ${box.height}`);
+      return { postHref, postName, cardHref, cardName, cardHeight: Math.round(box.height) };
+    });
+    await step("click the source card: opens the linked page; click the post text and the date: open Telegram", async () => {
+      const fromCard = await popupAfter(page, () => card.click());
+      const fromText = await popupAfter(page, () => post.click());
+      const fromDate = await popupAfter(page, () => row.locator("time").click({ force: true }));
+      expect(fromCard === target.targetUrl, `card → ${fromCard}`);
+      expect(fromText === fallback.url && fromDate === fallback.url, `text → ${fromText}, date → ${fromDate}`);
+      return { fromCard, fromText, fromDate };
+    });
+    await step("Tab reaches the post link, then the source card; each shows a 2px focus outline", async () => {
+      await post.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      const first = await page.evaluate(() => ({ href: document.activeElement.getAttribute("href"), outline: getComputedStyle(document.activeElement.closest(".post-card")).outlineStyle + " " + getComputedStyle(document.activeElement.closest(".post-card")).outlineWidth }));
+      await capture(`02-${view}-focus-post`);
+      await page.keyboard.press("Tab");
+      const second = await page.evaluate(() => ({ href: document.activeElement.getAttribute("href"), outline: getComputedStyle(document.activeElement).outlineStyle + " " + getComputedStyle(document.activeElement).outlineWidth }));
+      await capture(`03-${view}-focus-card`);
+      expect(first.href === fallback.url && first.outline === "solid 2px", JSON.stringify(first));
+      expect(second.href === target.targetUrl && second.outline === "solid 2px", JSON.stringify(second));
+      return { first, second };
+    });
+    await step(`a native Telegram preview (${native.url}) is two links too; an image-only preview stays one link`, async () => {
+      const nativeLinks = await rowOf(page, native).locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      expect(JSON.stringify(nativeLinks) === JSON.stringify([native.url, native.preview.targetUrl]), JSON.stringify(nativeLinks));
+      const imageLinks = imageOnly ? await rowOf(page, imageOnly).locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href"))) : null;
+      if (imageOnly) expect(JSON.stringify(imageLinks) === JSON.stringify([imageOnly.url]), JSON.stringify(imageLinks));
+      const labelled = await page.getByRole("link", { name: openPost }).count();
+      return { nativeLinks, imageLinks, postLinksNamedOpenPost: labelled };
+    });
+    if (viewport.width >= 1280 && imageOnly) {
+      await step(`hover, then click the image of an image-only post (${imageOnly.url}): the image never covers the post link, so Telegram opens`, async () => {
+        const img = rowOf(page, imageOnly).locator("img").first();
+        await img.scrollIntoViewIfNeeded();
+        await page.waitForFunction((src) => [...document.images].some((i) => i.src === src && i.complete), imageOnly.preview.imageUrl).catch(() => {});
+        const box = await img.boundingBox();
+        const x = box.x + box.width / 2;
+        const y = box.y + box.height / 2;
+        await page.mouse.move(x, y);
+        await page.waitForTimeout(400);
+        const hit = await page.evaluate(([px, py]) => {
+          const el = document.elementFromPoint(px, py);
+          const img = [...document.images].find((i) => { const r = i.getBoundingClientRect(); return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; });
+          return { tag: el.tagName, link: el.closest("a")?.getAttribute("href") ?? null, scale: img ? getComputedStyle(img).scale : null };
+        }, [x, y]);
+        const opened = await popupAfter(page, () => page.mouse.click(x, y));
+        expect(hit.link === imageOnly.url && opened === imageOnly.url, `hit ${JSON.stringify(hit)} opened ${opened}`);
+        return { hit, opened };
+      });
+    }
+  } finally {
+    await done();
+  }
 }

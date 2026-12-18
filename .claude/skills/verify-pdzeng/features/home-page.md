@@ -11,6 +11,7 @@
 - `home-status`: 現況是 hero 裡的一行（`.hero .avail`，霓虹圓點＋文字），沒有滿版色帶；文字是 `lib/home-data.ts` 的 `AVAILABILITY`（「目前開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。」），「約個 Call 聊聊」連 Calendly、新分頁開；下一行是「合作方式 →」（連 `/work-with-me/`）與 `AVAILABILITY_UPDATED` 的「更新於 YYYY-MM-DD」。hero 靠左對齊，h1 用 `--text-display`。
 - `home-cases`: 「01 案例」兩張卡片，資料來自 `content/work/`（`aboutCases`），每張先放 `caseResultBySlug` 的一個數字（團隊 10 → 50 人、月結 2 週 → 3–5 天），連到 `/about/#<slug>`。
 - `home-posts-filter`: 首頁隨口說只放標題（`writingHeadline`）至少 8 字、且不是裸網址的最新 3 則；`/writing/` 照常列全部。
+- `home-posts-source`: 隨口說每則是一個連到 Telegram 原貼文的連結；預覽連到別處的貼文，下面另有一個來源連結（`.posts a.src`，顯示 `siteName` 加 ↗、新分頁開、至少 44px 高），兩個連結並排不巢狀；`在 Telegram 沒預覽但內文有網址` 的貼文用網址的主機名當來源（`lib/link-preview.ts`）。只是主機名的標題（例如 `icsda.org.tw`）跟裸網址一樣不上首頁。Tab 先到貼文、再到來源連結，兩者都有 2px 外框。
 - `home-mobile-compact`: 390 寬時工作列 padding 8px、行高 1.4（7 列合計 ≤ 420px），工作之外收成一列膠囊（只顯示標題，說明留給螢幕報讀器）。
 - `home-job-dates`: 工作列與 /about/ 經歷的年份從 `lib/cv-data.ts` 算（`shortPeriod`），Yei Finance 顯示 `2026.01–08`，不會像現職。
 - `analytics`: `components/analytics.tsx` 用 `next/script` 載入 `googletagmanager.com/gtag/js?id=<GA_MEASUREMENT_ID>`、`gtag("config", …)` 與 `static.cloudflareinsights.com/beacon.min.js`（`data-cf-beacon` 帶 `CF_BEACON_TOKEN`），常數在 `lib/site-meta.ts`；只在 `NODE_ENV=production` 渲染。
@@ -33,6 +34,7 @@ Preconditions:
 - **Hero lines.** 1280×900 與 390×844 各亮暗一次：`.hero .brief` 不存在、hero 文字沒有 US$22.5M；兩個 `.hero p.stmt` 可見、字級介於內文與 h1 之間；4 個 `.chip` 字級對所在行是 0.8、中線跟暫時插在它前或後、落在同一行的一個中文字差 ≤ 4px（手機上有的小標籤自己折到下一行，所以不跟 `.lead` 比；量的是字框中線，比基線差大，QA 實測基線差 0.7px）；`scrollWidth ≤ innerWidth`、hero 底到 `.split` 間距不為負。另跑首訪（`skipIntro: false`）等 `[data-terminal-intro]` 出現再 detach 後檢查同一組，以及 `emulateMedia({ reducedMotion: "reduce" })` 首訪：沒有 intro 節點、兩行直接可見。
 - **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/home-page.mjs`. It writes 6 PASS lines per scheme into `home-page-light/` and `home-page-dark/`, with `01-home-*` and `02-hero-*` captures, then 1 PASS each into `home-hero-lines-{desktop,mobile}-{light,dark}/` (`01-home-*`, `02-hero-*`), `home-hero-lines-intro/` (`01-home-after-intro`) and `home-hero-lines-reduced/` (`01-home-reduced`). Last, `home-status-{desktop,mobile}-{light,dark}/` (1440 and 390 wide): the 現況 line inside the hero (text, Calendly link, no band, hero left-aligned, no horizontal scroll) and the Yei `2026.01–08` date, plus on mobile the compact 工作 rows and the 工作之外 chip row (`01-status-*`, `02-split-*`).
 
+- **Post source links.** `home-posts-source-{zh-1280,zh-390,en-1280}/`（各 2 PASS）：3 則貼文的第一個連結都是 `t.me/pdzeng_talk/<id>`、每則最多再一個 `a.src` 且 href 不同、高度 ≥ 44、`a a` 為 0、至少一則有來源連結；Tab 從貼文到來源連結、兩者 `solid 2px`；點貼文開 Telegram（`t.me` 以 route stub 回應）。Captures `01-posts`, `02-focus-source`.
 - **Cases, posts and 合作方式.** `home-cases/`（4 PASS）：section 標題是 `01 案例, 02 工作, 03 工作之外, 04 寫作`；點 Yei 卡片落在 `/about/#yei-ops-with-ai` 且案例在視窗內；隨口說 3 則標題都 ≥ 8 字且不是網址；點 hero 的 `合作方式 →` 到 `/work-with-me/`。Captures `01-cases`, `02-about-yei`.
 
 ## Gotchas

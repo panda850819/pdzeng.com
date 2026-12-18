@@ -5,34 +5,35 @@ import { useEffect, useState } from "react";
 import type { WritingPreview } from "@/lib/writing";
 import { feedPagePath, type FeedItem, type FeedPage } from "@/lib/writing-feed";
 import { formatDate, telegramNote, writingHeadline } from "@/lib/writing-display";
+import { sourceCardFor } from "@/lib/link-preview";
 import { NewTabNote } from "@/components/ext-link";
 import { ui, type Locale } from "@/lib/i18n";
 
 
 type View = "list" | "grid";
 
-function ItemLink({ item, className, children, locale }: { item: FeedItem; className: string; children: React.ReactNode; locale: Locale }) {
+function PostLink({ item, locale, children }: { item: FeedItem; locale: Locale; children?: React.ReactNode }) {
   return (
-    <a href={item.url} target="_blank" rel="noreferrer" className={className}>
-      {children}
+    <a href={item.url} target="_blank" rel="noreferrer" className="post-link">
+      {children ?? <span className="sr-only">{ui[locale].feed.openPost}</span>}
       <NewTabNote locale={locale} />
     </a>
   );
 }
 
-function PreviewImage({ preview, className = "aspect-[16/9]" }: { preview?: WritingPreview; className?: string }) {
+function PreviewImage({ preview, className = "aspect-[16/9]", zoom = true }: { preview?: WritingPreview; className?: string; zoom?: boolean }) {
   const [failed, setFailed] = useState(false);
   if (!preview?.imageUrl) return null;
   if (failed) return null;
   return (
-    <div className={`${className} overflow-hidden`}>
+    <div className={`${className} pointer-events-none overflow-hidden`}>
       <img
         src={preview.imageUrl}
         alt=""
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-(--duration-slow) [@media(hover:hover)]:group-hover:scale-[1.02]"
+        className={`h-full w-full object-cover ${zoom ? "transition-transform duration-(--duration-slow) [@media(hover:hover)]:group-hover:scale-[1.02]" : ""}`}
       />
     </div>
   );
@@ -60,36 +61,80 @@ function CompactPreview({ preview, showImage = true, primary = false, excludeTex
   );
 }
 
-export function GridCard({ item }: { item: FeedItem }) {
-  const headline = writingHeadline(item);
+function SourceCard({ preview, locale, primary = false, excludeText = "" }: { preview: WritingPreview; locale: Locale; primary?: boolean; excludeText?: string }) {
+  const title = preview.title !== preview.siteName && preview.title !== excludeText ? preview.title : "";
+  const description = preview.description !== excludeText ? preview.description : "";
+  return (
+    <a
+      href={preview.targetUrl}
+      target="_blank"
+      rel="noreferrer"
+      className={`source-card mt-3 grid gap-3 rounded-md border border-line p-3 transition-colors duration-(--duration-fast) [@media(hover:hover)]:hover:bg-surface-strong ${preview.imageUrl ? "grid-cols-[minmax(0,1fr)_5.5rem]" : ""}`}
+    >
+      <span className="flex min-w-0 flex-col justify-center">
+        <span className="flex min-w-0 items-center gap-1 text-xs text-muted">
+          <span className="truncate">{preview.siteName}</span>
+          <Icon name="arrow-up-right" className="h-3 w-3 shrink-0" />
+        </span>
+        {title && <span className={`mt-1 line-clamp-2 ${primary ? "text-base text-ink" : "text-sm text-ink"}`}>{title}</span>}
+        {description && <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{description}</span>}
+      </span>
+      {preview.imageUrl && <PreviewImage preview={preview} className="aspect-square rounded-sm" zoom={false} />}
+      <NewTabNote locale={locale} />
+    </a>
+  );
+}
+
+export function GridCard({ item, locale = "zh" }: { item: FeedItem; locale?: Locale }) {
+  const note = telegramNote(item);
+  const card = sourceCardFor(item);
+  const headline = card ? note : writingHeadline(item);
   return (
     <div className="flex h-full flex-col p-6">
       <ItemDate item={item} />
-      <h2 lang="zh" className="mt-3 line-clamp-4 whitespace-pre-line text-base leading-relaxed text-ink">{headline}</h2>
-      {item.preview && <CompactPreview preview={item.preview} excludeText={headline} />}
+      {headline ? (
+        <h2 lang="zh" className="post-title mt-3 line-clamp-4 whitespace-pre-line text-base leading-relaxed text-ink">
+          <PostLink item={item} locale={locale}>{headline}</PostLink>
+        </h2>
+      ) : (
+        <PostLink item={item} locale={locale} />
+      )}
+      {card ? (
+        <SourceCard preview={card} locale={locale} primary={!note} excludeText={headline} />
+      ) : (
+        item.preview && <CompactPreview preview={item.preview} excludeText={headline} />
+      )}
     </div>
   );
 }
 
 function ListRow({ item, locale }: { item: FeedItem; locale: Locale }) {
   const note = telegramNote(item);
+  const card = sourceCardFor(item);
   const showHeading = Boolean(note) || !item.preview;
+  const sideImage = !card && item.preview?.imageUrl;
 
   return (
-    <ItemLink item={item} locale={locale} className="group grid gap-3 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6">
+    <div className="post-card group grid gap-3 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6">
       <ItemDate item={item} className="sm:pt-1" />
-      <div className={`min-w-0 ${item.preview?.imageUrl ? "grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem]" : ""}`}>
+      <div className={`min-w-0 ${sideImage ? "grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem]" : ""}`}>
         <div className="min-w-0">
-          {showHeading && (
-            <h2 lang={item.locale === "zh-TW" ? "zh" : "en"} className="break-words text-base font-medium leading-relaxed text-ink transition-colors duration-(--duration-fast) [@media(hover:hover)]:group-hover:text-bamboo">
-              {note || item.title}
+          {showHeading ? (
+            <h2 lang={item.locale === "zh-TW" ? "zh" : "en"} className="post-title break-words text-base font-medium leading-relaxed text-ink transition-colors duration-(--duration-fast)">
+              <PostLink item={item} locale={locale}>{note || item.title}</PostLink>
             </h2>
+          ) : (
+            <PostLink item={item} locale={locale} />
           )}
-          {item.preview && <CompactPreview preview={item.preview} showImage={false} primary={!note} />}
+          {card ? (
+            <SourceCard preview={card} locale={locale} primary={!note} />
+          ) : (
+            item.preview && <CompactPreview preview={item.preview} showImage={false} primary={!note} />
+          )}
         </div>
-        {item.preview?.imageUrl && <PreviewImage preview={item.preview} className="aspect-[4/3] w-28 rounded-md sm:w-full" />}
+        {sideImage && <PreviewImage preview={item.preview} className="aspect-[4/3] w-28 rounded-md sm:w-full" />}
       </div>
-    </ItemLink>
+    </div>
   );
 }
 
@@ -154,9 +199,9 @@ export function WritingList({ firstPage, pageCount, locale = "zh" }: { firstPage
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {visible.map((item) => (
             <li key={item.id}>
-              <ItemLink item={item} locale={locale} className="bg-surface group flex h-full flex-col overflow-hidden rounded-lg transition-colors duration-(--duration-fast) [@media(hover:hover)]:hover:bg-surface">
-                <GridCard item={item} />
-              </ItemLink>
+              <div className="post-card bg-surface group flex h-full flex-col overflow-hidden rounded-lg">
+                <GridCard item={item} locale={locale} />
+              </div>
             </li>
           ))}
         </ul>

@@ -19,6 +19,7 @@ import {
 import { meetingHref } from "@/lib/site-links";
 import { taipeiDate, unifiedWriting } from "@/lib/writing";
 import { writingHeadline } from "@/lib/writing-display";
+import { sourceCardFor } from "@/lib/link-preview";
 import sources from "@/content/writing-sources.json";
 
 const stats = writingStats(sources);
@@ -203,7 +204,9 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Link href={localize("/writing/", locale)}>{t.all}</Link>
             </div>
             <ol>
-              {latest.posts.map((item) => (
+              {latest.posts.map((item) => {
+                const card = sourceCardFor(item);
+                return (
                 <li key={item.id}>
                   <ExtLink href={item.url} locale={locale}>
                     <span className="m">
@@ -214,8 +217,14 @@ export function HomePage({ locale }: { locale: Locale }) {
                       {writingHeadline(item)}
                     </span>
                   </ExtLink>
+                  {card && (
+                    <ExtLink className="src" href={card.targetUrl} locale={locale} arrow>
+                      {card.siteName}
+                    </ExtLink>
+                  )}
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </div>
         </div>
