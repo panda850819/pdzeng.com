@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T09:50:53.000Z",
+  "updatedAt": "2026-12-18T13:00:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5425",
+      "title": "xtool-org/xtool 🔗 https://github.com/xtool-org/xtool #github",
+      "description": "xtool-org/xtool 🔗 https://github.com/xtool-org/xtool #github",
+      "url": "https://t.me/pdzeng_talk/5425",
+      "publishedAt": "2026-12-18T13:00:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/xtool-org/xtool",
+        "siteName": "GitHub",
+        "title": "GitHub - xtool-org/xtool: Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS.",
+        "description": "Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS. - xtool-org/xtool",
+        "imageUrl": "https://cdn4.telesco.pe/file/TeB6HlFTlwDqptezhCdQn0K1c0VukEMqOfHGPtrPW8zXX5oXTdIq3NO7R3Y3iyqIddaBug99eX2HkqAAlCRQRxHHVNDilbszcdHarJbLkAPb_vYIwz11LJpIK0mUNK069bFqKeoqUaypcGq0W7s9sHEILTQBNwIeik_r-p46wlX6ROzUwO5zMZxbNsrCDCbN9oLI7OlrqshzWEz9vN1j-bLtbSIDtMKmT-X_QF_Fwp29OU5_ZNIHPhej0c5BMBhuJZyQ7bTSQqVhkuMf8uJoiElUQrwot78yz9pM6MUOR6_o150yM6dQjXgRfwPiS-qKyeesvXbUsonqRt8EtOI9TA.jpg"
+      }
+    },
     {
       "id": "5424",
       "title": "doorlessai/explainer-video 🔗 https://github.com/doorlessai/explainer-video #github",
