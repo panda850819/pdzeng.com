@@ -96,15 +96,31 @@ function measureMenu() {
     outsideX: all.filter((r) => r.left < 0 || r.right > innerWidth + 0.5).length,
     firstTop: round(all[0].top),
     sheetOverflowX: sheet.scrollWidth - sheet.clientWidth,
-    sheetOverflowY: sheet.scrollHeight - sheet.clientHeight,
-    sheetScrolls: getComputedStyle(sheet).overflowY === "auto",
-    ctaBottomAtEnd: (() => {
-      sheet.scrollTop = sheet.scrollHeight;
-      const b = round(sheet.querySelector(".cta").getBoundingClientRect().bottom);
-      sheet.scrollTop = 0;
-      return b;
-    })(),
   };
+}
+
+function ctaState() {
+  const sheet = document.querySelector("#mnav");
+  const cta = sheet.querySelector(".cta");
+  const r = cta.getBoundingClientRect();
+  const x = (r.left + r.right) / 2;
+  const y = (r.top + r.bottom) / 2;
+  return {
+    lenisStopped: window.__lenis?.isStopped ?? null,
+    scrollTop: Math.round(sheet.scrollTop),
+    scrollMax: sheet.scrollHeight - sheet.clientHeight,
+    ctaTop: Math.round(r.top),
+    ctaBottom: Math.round(r.bottom),
+    hittable: y >= 0 && y < innerHeight && document.elementFromPoint(x, y)?.closest(".cta") === cta,
+  };
+}
+
+async function touchSwipeUp(page, width, height) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+  await cdp.send("Input.synthesizeScrollGesture", { x: Math.round(width / 2), y: Math.round(height * 0.75), yDistance: -Math.round(height * 0.5), gestureSourceType: "touch", repeatCount: 3, repeatDelayMs: 100 });
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  await cdp.detach();
 }
 
 let failed = 0;
@@ -150,19 +166,41 @@ for (const theme of ["dark", "light"]) {
       ]) {
         await page.setViewportSize({ width, height });
         await page.goto(path);
+        await page.waitForFunction(() => !!window.__lenis, null, { timeout: 5000 });
         await page.locator("#mnav").evaluate((el) => el.classList.contains("open")).then(async (isOpen) => {
           if (!isOpen) await page.getByRole("button", { name: locale === "zh" ? "開啟選單" : /menu/i }).click();
         });
         await page.locator("#mnav .social a").last().waitFor({ state: "visible" });
-        await tryStep(step, `${theme} ${locale} ${width}×${height}: menu sheet socials have ≥44px targets and start on the kicker's left edge, nothing overlaps or leaves the sides, a taller list scrolls to the CTA`, async () => {
+        await tryStep(step, `${theme} ${locale} ${width}×${height}: menu sheet socials have ≥44px targets and start on the kicker's left edge, nothing overlaps or leaves the sides`, async () => {
           const m = await page.evaluate(measureMenu);
           expect(Math.min(...m.socialHit) >= 44, `social hit ${m.socialHit}`);
           expect(m.socialLeftOffKicker <= 1, `social labels start ${m.socialLeftOffKicker}px off the kicker's left edge`);
           expect(m.overlaps === 0, `${m.overlaps} overlaps`);
           expect(m.outsideX === 0 && m.sheetOverflowX === 0, `${m.outsideX} items past the sides, overflow x ${m.sheetOverflowX}`);
           expect(m.firstTop >= 0, `top of the sheet cut off at ${m.firstTop}`);
-          expect(m.sheetOverflowY === 0 || (m.sheetScrolls && m.ctaBottomAtEnd <= height), `overflow y ${m.sheetOverflowY} unreachable (scrolls ${m.sheetScrolls}, CTA bottom at end ${m.ctaBottomAtEnd})`);
           return m;
+        });
+        await tryStep(step, `${theme} ${locale} ${width}×${height}: with Lenis stopped by the open menu, scrolling the sheet with the mouse wheel, then (setup: sheet back to the top) a touch swipe, makes 預約聊聊 hittable`, async () => {
+          const start = await page.evaluate(ctaState);
+          expect(start.lenisStopped === true, `Lenis is not running and stopped: ${start.lenisStopped}`);
+          if (start.scrollMax <= 0) {
+            expect(start.hittable, `CTA not hittable without scrolling: ${JSON.stringify(start)}`);
+            return { start };
+          }
+          expect(!start.hittable, `CTA already hittable before scrolling: ${JSON.stringify(start)}`);
+          await page.mouse.move(width / 2, height / 2);
+          for (let i = 0; i < 6; i++) {
+            await page.mouse.wheel(0, 200);
+            await page.waitForTimeout(80);
+          }
+          await page.waitForTimeout(300);
+          const wheel = await page.evaluate(ctaState);
+          await page.locator("#mnav").evaluate((el) => (el.scrollTop = 0));
+          await touchSwipeUp(page, width, height);
+          await page.waitForTimeout(500);
+          const touch = await page.evaluate(ctaState);
+          expect(wheel.hittable && wheel.scrollTop > 0 && touch.hittable && touch.scrollTop > 0, `CTA not reached: ${JSON.stringify({ wheel, touch })}`);
+          return { start, wheel, touch };
         });
         if (theme === "dark" && width === 390) await page.screenshot({ path: join(dir, `menu-${locale}-390.png`) });
         await page.keyboard.press("Escape");
