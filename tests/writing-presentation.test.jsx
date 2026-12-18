@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GridCard } from "@/components/writing-list";
 import { writingHeadline } from "@/lib/writing-display";
-import { sourceCardFor, sourceCardFromText } from "@/lib/link-preview";
+import { postImageFor, sourceCardFor, sourceCardFromText } from "@/lib/link-preview";
 import { unifiedWriting } from "@/lib/writing";
 
 const telegramItem = (overrides = {}) => ({
@@ -113,11 +113,41 @@ describe("sourceCardFromText", () => {
 });
 
 describe("sourceCardFor", () => {
-  test("is the preview only when it leads somewhere other than the post", () => {
-    const preview = { targetUrl: "https://t.me/example/1", siteName: "Telegram", title: "", description: "" };
-    expect(sourceCardFor({ url: "https://t.me/example/1", preview })).toBeUndefined();
-    expect(sourceCardFor({ url: "https://t.me/example/2", preview })).toBe(preview);
+  const imageOnly = { targetUrl: "https://t.me/example/1", siteName: "Telegram", title: "", description: "", imageUrl: "https://cdn.example/a.jpg" };
+
+  test("is the preview when it leads somewhere other than the post", () => {
+    expect(sourceCardFor({ url: "https://t.me/example/2", title: "看 https://other.example/", description: "", preview: imageOnly })).toBe(imageOnly);
   });
+
+  test("an image-only post with no link in its text has no card", () => {
+    expect(sourceCardFor({ url: "https://t.me/example/1", title: "只有圖", description: "", preview: imageOnly })).toBeUndefined();
+  });
+
+  test("an image-only post with a link in its text gets a card for that link, and its image stays with the post", () => {
+    const item = { url: "https://t.me/example/1", title: "https://git-wrapped.com/", description: "", preview: imageOnly };
+    expect(sourceCardFor(item)).toEqual({ targetUrl: "https://git-wrapped.com/", siteName: "git-wrapped.com", title: "git-wrapped.com", description: "" });
+    expect(postImageFor(item)).toBe(imageOnly);
+  });
+
+  test("a preview that leads elsewhere is not the post's own image", () => {
+    expect(postImageFor({ url: "https://t.me/example/2", title: "", description: "", preview: imageOnly })).toBeUndefined();
+  });
+});
+
+test("the grid card of an image-only post with a link shows the image under the post link and a separate card for the link", () => {
+  const html = renderToStaticMarkup(
+    <GridCard
+      item={telegramItem({
+        title: "https://ai.sat.cool/assessment/x/result/#s2 給有想嚕的朋友去做",
+        preview: { targetUrl: "https://t.me/example/1", siteName: "Telegram", title: "", description: "", imageUrl: "https://cdn.example/a.jpg" },
+      })}
+    />,
+  );
+  const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  expect(hrefs).toEqual(["https://t.me/example/1", "https://ai.sat.cool/assessment/x/result/#s2"]);
+  expect(html).toContain('src="https://cdn.example/a.jpg"');
+  expect(html.indexOf('src="https://cdn.example/a.jpg"')).toBeLessThan(html.indexOf("source-card"));
+  expect(html.slice(html.indexOf("source-card"))).not.toContain("<img");
 });
 
 test("every archived Telegram post with a link in its text and no Telegram preview gets a source card", () => {

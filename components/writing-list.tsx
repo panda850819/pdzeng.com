@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { WritingPreview } from "@/lib/writing";
 import { feedPagePath, type FeedItem, type FeedPage } from "@/lib/writing-feed";
 import { formatDate, telegramNote, writingHeadline } from "@/lib/writing-display";
-import { sourceCardFor } from "@/lib/link-preview";
+import { postImageFor, sourceCardFor } from "@/lib/link-preview";
 import { NewTabNote } from "@/components/ext-link";
 import { ui, type Locale } from "@/lib/i18n";
 
@@ -88,6 +88,7 @@ function SourceCard({ preview, locale, primary = false, excludeText = "" }: { pr
 export function GridCard({ item, locale = "zh" }: { item: FeedItem; locale?: Locale }) {
   const note = telegramNote(item);
   const card = sourceCardFor(item);
+  const postImage = card && postImageFor(item);
   const headline = card ? note : writingHeadline(item);
   return (
     <div className="flex h-full flex-col p-6">
@@ -99,6 +100,7 @@ export function GridCard({ item, locale = "zh" }: { item: FeedItem; locale?: Loc
       ) : (
         <PostLink item={item} locale={locale} />
       )}
+      {postImage && <PreviewImage preview={postImage} className="mt-3 aspect-[16/9] rounded-sm" />}
       {card ? (
         <SourceCard preview={card} locale={locale} primary={!note} excludeText={headline} />
       ) : (
@@ -112,7 +114,8 @@ function ListRow({ item, locale }: { item: FeedItem; locale: Locale }) {
   const note = telegramNote(item);
   const card = sourceCardFor(item);
   const showHeading = Boolean(note) || !item.preview;
-  const sideImage = !card && item.preview?.imageUrl;
+  const postImage = postImageFor(item);
+  const sideImage = postImage?.imageUrl;
 
   return (
     <div className="post-card group grid gap-3 py-6 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6">
@@ -132,7 +135,7 @@ function ListRow({ item, locale }: { item: FeedItem; locale: Locale }) {
             item.preview && <CompactPreview preview={item.preview} showImage={false} primary={!note} />
           )}
         </div>
-        {sideImage && <PreviewImage preview={item.preview} className="aspect-[4/3] w-28 rounded-md sm:w-full" />}
+        {sideImage && <PreviewImage preview={postImage} className="aspect-[4/3] w-28 rounded-md sm:w-full" />}
       </div>
     </div>
   );

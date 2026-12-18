@@ -63,6 +63,11 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
                   </div>
                   <p className="proj-desc">{describe(p)}</p>
                 </ExtLink>
+                {p.instagram && (
+                  <ExtLink href={p.instagram} locale={locale} className="proj-social" arrow>
+                    Instagram
+                  </ExtLink>
+                )}
               </li>
             );
           })}

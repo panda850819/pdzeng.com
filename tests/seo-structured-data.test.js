@@ -44,8 +44,11 @@ describe("Person JSON-LD on home and /about/", () => {
         "https://pdzeng.substack.com/",
         "https://github.com/panda850819",
         "https://t.me/pdzeng",
+        "https://www.instagram.com/panda8.19/",
+        "https://www.threads.com/@panda8.19",
       ]),
     );
+    expect(person.sameAs.filter((url) => url.includes("walkincat2020"))).toEqual([]);
   });
 
   test("/about/ ties the two case sections to the Person", () => {
@@ -100,6 +103,12 @@ describe("analytics in the production build", () => {
 
 describe("llms.txt reflects the current site", () => {
   const llms = () => read("llms.txt");
+
+  test("Profiles lists Instagram and Threads, and not the WalkinCat brand account", () => {
+    const profiles = llms().match(/^- Profiles: (.+)$/m)[1].split(" · ");
+    expect(profiles).toEqual(expect.arrayContaining(["https://www.instagram.com/panda8.19/", "https://www.threads.com/@panda8.19"]));
+    expect(profiles.filter((url) => url.includes("walkincat2020"))).toEqual([]);
+  });
 
   test("is served from the build", () => {
     expect(llms()).toBe(llmsTxt());

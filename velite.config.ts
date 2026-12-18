@@ -27,6 +27,7 @@ const projects = defineCollection({
     description: s.string(),
     descriptionEn: s.string().optional(),
     url: s.string().url(),
+    instagram: s.string().url().optional(),
     featured: s.boolean().default(false),
     order: s.number().default(99),
     cover: s.string().optional(),

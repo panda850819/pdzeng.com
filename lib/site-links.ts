@@ -34,6 +34,8 @@ export const socials = [
   { href: "https://x.com/pdzeng", label: "X" },
   { href: "https://www.linkedin.com/in/pdzeng/", label: "LinkedIn" },
   { href: "https://t.me/pdzeng", label: "Telegram" },
+  { href: "https://www.instagram.com/panda8.19/", label: "Instagram" },
+  { href: "https://www.threads.com/@panda8.19", label: "Threads" },
 ] as const;
 
 export const meetingHref = "https://calendly.com/pdzeng/meetings";
