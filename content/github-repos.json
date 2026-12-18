@@ -1,5 +1,13 @@
 [
   {
+    "name": "cs329z-zh",
+    "description": "Stanford CS 329Z（AI 代理人）繁體中文陪讀：投影片與中文導讀並排。改編自 bohr109/cs329z-learning-notes",
+    "url": "https://github.com/panda850819/cs329z-zh",
+    "stars": 0,
+    "language": "JavaScript",
+    "pushedAt": "2026-12-18"
+  },
+  {
     "name": "design",
     "description": "Agent skill: end-to-end interface design flow, from brief to browser-verified build",
     "url": "https://github.com/panda850819/design",
