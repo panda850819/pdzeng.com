@@ -498,7 +498,8 @@ p {
 .menu-btn .icon {
   font-size: var(--text-xl);
 }
-/* mobile menu: full-screen dark sheet; :target keeps it usable without JS */
+/* mobile menu: full-screen dark sheet; :target keeps it usable without JS. On a short screen the list is taller
+   than the sheet, so it scrolls and stays pinned to the top instead of centring past the top edge. */
 .mnav {
   display: none;
   position: fixed;
@@ -507,7 +508,9 @@ p {
   background: var(--ink-g);
   color: var(--cream);
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: --spacing(24) --spacing(6) --spacing(12);
 }
 .mnav.open,
@@ -649,7 +652,8 @@ p {
   overflow: hidden;
   padding: var(--spacing-section) 6vw;
   display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(0, min(46vw, 620px)) minmax(150px, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 620px)) minmax(0, 1fr);
+  column-gap: --spacing(6);
   grid-template-rows: auto auto;
   align-items: center;
   justify-items: center;
@@ -693,7 +697,8 @@ p {
 .fsig .sig {
   color: var(--neon);
 }
-/* signature with the button under it in the middle; pages and socials sit either side at the same height */
+/* signature with the button under it in the middle; pages and socials hang from the same top line either side,
+   so their kickers and first links line up however many items each list has */
 .fcols {
   display: contents;
   text-align: center;
@@ -703,6 +708,13 @@ p {
   z-index: 3;
   list-style: none;
   grid-row: 1 / span 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: --spacing(1);
+  min-width: 0;
+  max-width: 100%;
   text-align: center;
 }
 .fcols ul:first-child {
@@ -717,6 +729,12 @@ p {
   color: color-mix(in oklch, var(--fg) 60%, var(--bg));
 }
 .fcols li a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   font-family: var(--font-display);
   font-weight: 900;
   font-stretch: 85%;
@@ -725,9 +743,11 @@ p {
   line-height: var(--leading-tight);
   text-transform: uppercase;
 }
-.fcols li a.cjk {
-  font-family: var(--font-body);
-  font-weight: 900;
+/* the ↗ hangs off the label's right edge, so the label itself stays on the column's centre line */
+.fcols li a .ext {
+  position: absolute;
+  left: 100%;
+  top: calc(50% - 0.5em);
 }
 .fcols li a:hover {
   color: var(--neon);
@@ -781,7 +801,7 @@ p {
     height: 28px;
   }
   .fsig {
-    width: 84vw;
+    width: min(84vw, 100%);
   }
   .fcols {
     position: relative;
@@ -1247,11 +1267,9 @@ p {
     z-index: 1;
     inset: min(0px, calc(50% - 22px)) min(0px, calc(50% - 22px));
   }
-  .mnav .social a,
-  .fcols li a {
+  .mnav .social a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     min-width: 44px;
     min-height: 44px;
   }

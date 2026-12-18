@@ -33,11 +33,11 @@ export function Footer({ route, signature }: { route: ReactNode; signature: Reac
             {footerPages(locale).map((item) => (
               <li key={item.key}>
                 {item.external ? (
-                  <ExtLink className={locale === "zh" ? "cjk" : undefined} href={item.href} locale={locale} arrow>
+                  <ExtLink href={item.href} locale={locale} arrow>
                     {item.label}
                   </ExtLink>
                 ) : (
-                  <Link className={locale === "zh" ? "cjk" : undefined} href={item.href}>
+                  <Link href={item.href}>
                     {item.label}
                   </Link>
                 )}

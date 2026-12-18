@@ -161,6 +161,7 @@ export function Header() {
         ref={sheetRef}
         className={`mnav${open ? " open" : ""}`}
         id="mnav"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         aria-label={t.menu}
