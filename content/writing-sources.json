@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T01:21:10.000Z",
+  "updatedAt": "2026-12-18T02:12:36.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,19 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5422",
+      "title": "搶美波！！！ https://ticketplus.com.tw/order/3b0754abc872212b1cadfd4d8cd4f8bd/b0158f5d62a15e932a27bea8…",
+      "description": "搶美波！！！ https://ticketplus.com.tw/order/3b0754abc872212b1cadfd4d8cd4f8bd/b0158f5d62a15e932a27bea8bd39214b",
+      "url": "https://t.me/pdzeng_talk/5422",
+      "publishedAt": "2026-12-18T02:12:36.000Z",
+      "preview": {
+        "targetUrl": "https://ticketplus.com.tw/order/3b0754abc872212b1cadfd4d8cd4f8bd/b0158f5d62a15e932a27bea8bd39214b",
+        "siteName": "ticketplus.com.tw",
+        "title": "Ticket Plus遠大售票系統",
+        "description": "Ticket Plus遠大售票系統，買票最直覺的售票平台！"
+      }
+    },
     {
       "id": "5421",
       "title": "慢慢把一些生活應用移出 Grok Bot，留下工作用的 Agent，不然太貴惹",
