@@ -11,7 +11,7 @@
 - `home-status`: 現況是 hero 裡的一行（`.hero .avail`，霓虹圓點＋文字），沒有滿版色帶；文字是 `lib/home-data.ts` 的 `AVAILABILITY`（「目前開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。」），「約個 Call 聊聊」連 Calendly、新分頁開；下一行是「合作方式 →」（連 `/work-with-me/`）與 `AVAILABILITY_UPDATED` 的「更新於 YYYY-MM-DD」。hero 靠左對齊，h1 用 `--text-display`。
 - `home-cases`: 「01 案例」兩張卡片，資料來自 `content/work/`（`aboutCases`），每張先放 `caseResultBySlug` 的一個數字（團隊 10 → 50 人、月結 2 週 → 3–5 天），連到 `/about/#<slug>`。
 - `home-posts-filter`: 首頁隨口說只放標題（`writingHeadline`）至少 8 字、且不是裸網址的最新 3 則；`/writing/` 照常列全部。
-- `home-posts-source`: 隨口說每則是一個連到 Telegram 原貼文的連結；預覽連到別處的貼文，下面另有一個來源連結（`.posts a.src`，顯示 `siteName` 加 ↗、新分頁開、至少 44px 高），兩個連結並排不巢狀；`在 Telegram 沒預覽但內文有網址` 的貼文用網址的主機名當來源（`lib/link-preview.ts`）。只是主機名的標題（例如 `icsda.org.tw`）跟裸網址一樣不上首頁。Tab 先到貼文、再到來源連結，兩者都有 2px 外框。
+- `home-posts-source`: 隨口說每則是一個連到 Telegram 原貼文的連結；預覽連到別處的貼文，下面另有一個來源連結（`.posts a.src`，顯示 `siteName` 加 ↗、新分頁開、至少 44px 高），兩個連結並排不巢狀；`在 Telegram 沒預覽但內文有網址` 的貼文，以及 Telegram 只給附圖（預覽連回貼文本身）但內文有網址的貼文，都用網址的主機名當來源（`lib/link-preview.ts` `sourceCardFor`）。只是主機名的標題（例如 `icsda.org.tw`）跟裸網址一樣不上首頁。Tab 先到貼文、再到來源連結，兩者都有 2px 外框。
 - `home-mobile-compact`: 390 寬時工作列 padding 8px、行高 1.4（7 列合計 ≤ 420px），工作之外收成一列膠囊（只顯示標題，說明留給螢幕報讀器）。
 - `home-job-dates`: 工作列與 /about/ 經歷的年份從 `lib/cv-data.ts` 算（`shortPeriod`），Yei Finance 顯示 `2026.01–08`，不會像現職。
 - `analytics`: `components/analytics.tsx` 用 `next/script` 載入 `googletagmanager.com/gtag/js?id=<GA_MEASUREMENT_ID>`、`gtag("config", …)` 與 `static.cloudflareinsights.com/beacon.min.js`（`data-cf-beacon` 帶 `CF_BEACON_TOKEN`），常數在 `lib/site-meta.ts`；只在 `NODE_ENV=production` 渲染。

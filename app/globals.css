@@ -1958,6 +1958,20 @@ a.cv-co:focus-visible {
   line-height: var(--leading-relaxed);
   color: var(--color-muted);
 }
+.proj-social {
+  display: inline-flex;
+  align-items: center;
+  gap: --spacing(1);
+  min-height: 44px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+@media (hover: hover) {
+  .proj-social:hover {
+    color: var(--color-ink);
+  }
+}
 .proj-rows {
   list-style: none;
   margin: 0;

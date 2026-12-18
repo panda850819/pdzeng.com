@@ -182,7 +182,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <ul className="about-contact">
           {socials.map((social) => (
             <li key={social.href}>
-              <ExtLink href={social.href} locale={locale}>
+              <ExtLink href={social.href} locale={locale} me>
                 {social.label}
               </ExtLink>
             </li>

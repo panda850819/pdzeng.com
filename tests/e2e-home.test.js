@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { companyUrl } from "../lib/companies.ts";
-import { sourceCardFromText } from "../lib/link-preview.ts";
+import { sourceCardFor, sourceCardFromText } from "../lib/link-preview.ts";
 import sources from "../content/writing-sources.json";
 
 const OUT = join(import.meta.dir, "..", "out");
@@ -251,6 +251,40 @@ describe("every page shares the new header and footer", () => {
   });
 });
 
+describe("personal profiles are marked rel=me, and the WalkinCat brand account is not one of them", () => {
+  const PERSONAL = ["https://www.instagram.com/panda8.19/", "https://www.threads.com/@panda8.19"];
+  const relOf = (html, href) => [...html.matchAll(new RegExp(`<a href="${href.replace(/[.?]/g, "\\$&")}"[^>]*rel="([^"]+)"`, "g"))].map((m) => m[1]);
+
+  for (const rel of ["index.html", "en/index.html", "about/index.html", "en/about/index.html"]) {
+    test(`${rel} links Instagram and Threads in the header and footer with rel="me noreferrer"`, () => {
+      const html = read(rel);
+      for (const href of PERSONAL) {
+        const rels = relOf(html, href);
+        expect(rels.length).toBeGreaterThanOrEqual(2);
+        expect(new Set(rels)).toEqual(new Set(["me noreferrer"]));
+      }
+      expect(html).not.toContain("instagram.com/walkincat2020");
+    });
+  }
+
+  for (const rel of ["about/index.html", "en/about/index.html"]) {
+    test(`${rel} contact section lists Instagram and Threads`, () => {
+      const html = read(rel);
+      const contact = html.slice(html.indexOf('aria-labelledby="about-contact"'), html.indexOf("</section>", html.indexOf('aria-labelledby="about-contact"')));
+      for (const href of PERSONAL) expect(contact).toContain(`href="${href}" target="_blank" rel="me noreferrer"`);
+    });
+  }
+
+  for (const rel of ["projects/index.html", "en/projects/index.html"]) {
+    test(`${rel} links the WalkinCat brand Instagram beside its card, outside the card link`, () => {
+      const main = mainOf(read(rel));
+      const item = main.slice(main.indexOf('href="https://walkincat.org/"'), main.indexOf("</li>", main.indexOf('href="https://walkincat.org/"')));
+      expect(item).toMatch(/<\/a><a href="https:\/\/www\.instagram\.com\/walkincat2020\/" target="_blank" rel="noreferrer" class="proj-social">Instagram/);
+      expect(main).not.toMatch(NESTED_ANCHOR);
+    });
+  }
+});
+
 const NESTED_ANCHOR = /<a\b(?:(?!<\/a>)[\s\S])*<a\b/;
 const postRows = (main) => [...main.matchAll(/<div class="post-card[\s\S]*?(?=<\/li>)/g)].map((m) => m[0]);
 const hrefsOf = (html) => [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
@@ -276,6 +310,25 @@ describe("short posts link the post and its source card separately", () => {
       }
     });
   }
+
+  test("image-only posts with a link in their text carry a source card for that link, inlined or paged", () => {
+    const imageOnly = sources.telegram.filter((post) => post.preview?.targetUrl === post.url && sourceCardFromText(post.description));
+    expect(imageOnly.map((post) => post.id)).toEqual(expect.arrayContaining(["5345", "5347"]));
+    const rows = postRows(mainOf(read("writing/index.html")));
+    const paged = readdirSync(join(OUT, "writing", "items"))
+      .filter((name) => name.endsWith(".json"))
+      .flatMap((name) => JSON.parse(read(`writing/items/${name}`)).items);
+    for (const post of imageOnly) {
+      const card = sourceCardFromText(post.description);
+      const row = rows.find((r) => r.includes(`href="${post.url}"`));
+      if (row) {
+        expect(hrefsOf(row)).toEqual([post.url, card.targetUrl]);
+        continue;
+      }
+      const item = paged.find((p) => p.url === post.url);
+      expect(sourceCardFor(item)).toEqual(card);
+    }
+  });
 
   test("posts whose link Telegram did not preview carry a source card for that link, inlined or paged", () => {
     const hostOf = (text) => sourceCardFromText(text).siteName;

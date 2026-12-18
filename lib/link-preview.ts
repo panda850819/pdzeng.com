@@ -22,5 +22,13 @@ export const sourceCardFromText = (text: string): WritingPreview | undefined => 
   return { targetUrl: url.href, siteName: host, title: host, description: "" };
 };
 
-export const sourceCardFor = (item: { url: string; preview?: WritingPreview }) =>
-  item.preview && item.preview.targetUrl !== item.url ? item.preview : undefined;
+type PreviewedPost = { url: string; title: string; description: string; preview?: WritingPreview };
+
+export const sourceCardFor = (item: PreviewedPost) => {
+  if (!item.preview) return undefined;
+  if (item.preview.targetUrl !== item.url) return item.preview;
+  return sourceCardFromText(item.description || item.title);
+};
+
+export const postImageFor = (item: PreviewedPost) =>
+  item.preview && item.preview.targetUrl === item.url ? item.preview : undefined;

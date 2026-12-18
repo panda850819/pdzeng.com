@@ -186,7 +186,7 @@ export function Header() {
           </li>
           {socials.map(({ href, label }) => (
             <li key={href}>
-              <ExtLink href={href} locale={locale}>
+              <ExtLink href={href} locale={locale} me>
                 {label}
               </ExtLink>
             </li>
