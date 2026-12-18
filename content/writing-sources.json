@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T02:12:36.000Z",
+  "updatedAt": "2026-12-18T09:50:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5424",
+      "title": "doorlessai/explainer-video 🔗 https://github.com/doorlessai/explainer-video #github",
+      "description": "doorlessai/explainer-video 🔗 https://github.com/doorlessai/explainer-video #github",
+      "url": "https://t.me/pdzeng_talk/5424",
+      "publishedAt": "2026-12-18T09:50:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/doorlessai/explainer-video",
+        "siteName": "GitHub",
+        "title": "GitHub - doorlessai/explainer-video: Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt…",
+        "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill...",
+        "imageUrl": "https://cdn4.telesco.pe/file/Bxiw8vNlESTXdJGdMxPYNw5j0BlBtTCV18jq3Q-vBG-lUPbDSN-r1T1ZoDx71X4mzoeVIO9ntc9fi2bbmW_ZwCYTDkUe_l3HVhPXGi0d2rF4YRYDz5meDOSFYokQQOKRzZEaoG0uJgNdsonfX0sq1Bt-8K7SUhJroYdzdIol4QUwzoAPRYttaUjN5skb-0fx7WgokFfT2aVV5DlxfziT5-YpD1h7fzHzyLbkue7fxtr6Ks_uzrcWB6o9vu73hyhk2reYwfkw40C8eA-jv5CK2VC3L-7noyAWg0t2HImXFETXBa1mecN6PTzaX-tJFdCN7hJxURe8hYl1DpJU_X5ABA.jpg"
+      }
+    },
     {
       "id": "5422",
       "title": "搶美波！！！ https://ticketplus.com.tw/order/3b0754abc872212b1cadfd4d8cd4f8bd/b0158f5d62a15e932a27bea8…",
@@ -351,7 +365,7 @@
         "siteName": "GitHub",
         "title": "GitHub - walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for…",
         "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model. - walidboulanouar/freefall",
-        "imageUrl": "https://cdn4.telesco.pe/file/reH-RTmbo1847zMt52QEbXwGKFFgWAyGQB5SBOh0mHoc85pDUlCpv1gd3sU7v7s4JHe3WVbfNw9al7ouO1trKhbr2RckqclKgkxtSMQWgoQlWdRq-pavzNdO2z31p5G6hOnY_z7I-rVgkFhcV06bmdckRXUUgNc_7RTNGqQ498_R79MrkiRxjVf2VyAc7juVB09o1xXyetwUnZ2TtCfDG13VGK6oKrvKe9SCyg9pFEcsH1SA3k9cqqCRj5jkWOW0gQ96G1F0lMv9W_1Z_22oDdNiOG4G2cUI9ycbv8bMaIoqIbfb6C8W8y1Uj-QejLkM3S8pJ4Y39BA3cI7E6pneuA.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/CN-g8M9pPnZC1JmftBG90mjF2p6pA-GLy-D0xDzV42W_0SiOPcjbQJI003xl3uY6nj76jIU8Z7ayWCWtlLFJlYjHw9mWuk4vdzuBbXFh3pNiPbtOonuAp9IlekeMP17OnnCgDYcdgFJgtnATIIJHMMo5W79omcGl-ZjrG3zGlgyH8zAgDVTbrUJtR-FHDGkj0qT85R5yAaVXFvpKD5bi6yJpySiwijdQwlCH_PbwcQRgM32g-vFhO1sOtYu8_m0PL4RoBEis_yAS3HgjSwY__V8EU_Gcayv0p2XST8tKplCUvGWAj3nsbkOLcqLT20QGZcTBAKpp_JU8QQrRq3XB-A.jpg"
       }
     },
     {
