@@ -189,7 +189,13 @@
       "title": "你好 拓荒科技 https://news.pchome.com.tw/society/m00361/20261217/index-79749954658138361002.html",
       "description": "你好 拓荒科技 https://news.pchome.com.tw/society/m00361/20261217/index-79749954658138361002.html",
       "url": "https://t.me/pdzeng_talk/5417",
-      "publishedAt": "2026-12-17T10:39:39.000Z"
+      "publishedAt": "2026-12-17T10:39:39.000Z",
+      "preview": {
+        "targetUrl": "https://news.pchome.com.tw/society/m00361/20261217/index-79749954658138361002.html",
+        "siteName": "news.pchome.com.tw",
+        "title": "news.pchome.com.tw",
+        "description": ""
+      }
     },
     {
       "id": "5416",
@@ -279,14 +285,26 @@
       "title": "https://www.youtube.com/playlist?list=PLb8_heJ8gT_Q 看到有人還在做這些科普，還是值得稱讚的",
       "description": "https://www.youtube.com/playlist?list=PLb8_heJ8gT_Q 看到有人還在做這些科普，還是值得稱讚的",
       "url": "https://t.me/pdzeng_talk/5409",
-      "publishedAt": "2026-12-16T02:04:08.000Z"
+      "publishedAt": "2026-12-16T02:04:08.000Z",
+      "preview": {
+        "targetUrl": "https://www.youtube.com/playlist?list=PLb8_heJ8gT_Q",
+        "siteName": "youtube.com",
+        "title": "youtube.com",
+        "description": ""
+      }
     },
     {
       "id": "5408",
       "title": "只能說不要期待，真的會有人被騙 https://www.threads.com/share/BAa3F6x5Mp 當詐騙真的比較好賺…",
       "description": "只能說不要期待，真的會有人被騙 https://www.threads.com/share/BAa3F6x5Mp 當詐騙真的比較好賺…",
       "url": "https://t.me/pdzeng_talk/5408",
-      "publishedAt": "2026-12-15T16:09:26.000Z"
+      "publishedAt": "2026-12-15T16:09:26.000Z",
+      "preview": {
+        "targetUrl": "https://www.threads.com/share/BAa3F6x5Mp",
+        "siteName": "threads.com",
+        "title": "threads.com",
+        "description": ""
+      }
     },
     {
       "id": "5407",
