@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T02:10:54.000Z",
+  "updatedAt": "2026-12-19T03:09:35.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5428",
+      "title": "有生之年系列 搶到美波了",
+      "description": "有生之年系列 搶到美波了",
+      "url": "https://t.me/pdzeng_talk/5428",
+      "publishedAt": "2026-12-19T03:09:35.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5428",
+        "siteName": "Telegram",
+        "title": "有生之年系列 搶到美波了",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/QtiuCmlLdrUxY9CdBPU8UmcX7QL-opY7zQA4Cfl6LodFiArzUiW_786WqzQ2pVK8N0ghj9pA0m4Zs6xTH7gaIlpju-RjNMfcVI3NxBboQHtV_ZbJRCJhUhtBEhAAx0C_K1AAQizGDQrmNx1XGYt88wvzzKo_mPBCbmc6e2sTag7ORY1LH70Y0v0SdWA7Bpi1o_ET9g9HP-ESLp0bHK65GfF5dAT7_oVWm1wAFsTlxpaxhsn5gJWpaGVNltORgU7rGPHACi2-0hk2NCJPZvpSNl4ZlLPoeqze2mA78-6EJnXNL-5ECKh5I-nVTy07arIBhfydiSWjA5W_rkka04bGqQ.jpg"
+      }
+    },
     {
       "id": "5427",
       "title": "op7418/logo-generator-skill 🔗 https://github.com/op7418/logo-generator-skill #github",
