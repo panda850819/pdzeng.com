@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:00:53.000Z",
+  "updatedAt": "2026-12-19T02:10:54.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,34 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5427",
+      "title": "op7418/logo-generator-skill 🔗 https://github.com/op7418/logo-generator-skill #github",
+      "description": "op7418/logo-generator-skill 🔗 https://github.com/op7418/logo-generator-skill #github",
+      "url": "https://t.me/pdzeng_talk/5427",
+      "publishedAt": "2026-12-19T02:10:54.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/op7418/logo-generator-skill",
+        "siteName": "GitHub",
+        "title": "GitHub - op7418/logo-generator-skill: logo-generator-skill",
+        "description": "logo-generator-skill. Contribute to op7418/logo-generator-skill development by creating an account on GitHub.",
+        "imageUrl": "https://cdn4.telesco.pe/file/JVPynrlSIQz1jst6V5Luisjry3B9ayipU1N6OjH2uYEv9JrEc-MaCv_JXdHfe8sl8HDhlgmUeN8Em0bdXAQbngN4i8jqs1o5EbeW9T7p6LPoO2qJSbwHaPfMnZoJIBhD8YQjcGeHOLrVFRzlPDIwAbSu25AY9QwG09P9mg7G6Y5SZkDrD1PvGmGrnJ7-pceSOmvpWZ720_gSGA626KgXbvKnE10cqVuWXUOaNjksnJMS4fCEkiMmjSUqJyREvWX6O0nOPtaCCxOUbZoR2gqoKwFRYswl0AHBvudWmg33kMGmNFj0GOFgpD-lGj4AAzvoqA2kl874lqybwDftlrldHQ.jpg"
+      }
+    },
+    {
+      "id": "5426",
+      "title": "yvoronoy/awesome-english 🔗 https://github.com/yvoronoy/awesome-english #github",
+      "description": "yvoronoy/awesome-english 🔗 https://github.com/yvoronoy/awesome-english #github",
+      "url": "https://t.me/pdzeng_talk/5426",
+      "publishedAt": "2026-12-19T02:10:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/yvoronoy/awesome-english",
+        "siteName": "GitHub",
+        "title": "GitHub - yvoronoy/awesome-english: A collection of awesome study resources for learners of English.",
+        "description": "A collection of awesome study resources for learners of English. - yvoronoy/awesome-english",
+        "imageUrl": "https://cdn4.telesco.pe/file/W6_80n4bXpcZZPHWCg-RYOPgkspLkkViT97nsB9cNhPXK4zctZxomnk6XXo6gmo6IVFq3MRBeP7XLbGWmzJQ4YRclnnhqzWcH6ou78TkObjLp_tXJDGdfu4jxGg-awBbp0vqEGEWlHKDyW1CNm7MnxLZArjPaXOfIRJMM0fYFBod8xE2b--gRMfjIFmZSbZ7HrrIvpXe1kC8DWlvDwp9lbKjqbtOI-vYW-bpURp8nTO5pYRJvxxIBXJbSOE8eHFrZPuy8ij3WbFDMJ3JGsTn9D29TyWmLPo4iE8jujLAS039-PtLpbANu_P_LNlHuJDVrH8MUuo9oVkuDzUNuz62FA.jpg"
+      }
+    },
     {
       "id": "5425",
       "title": "xtool-org/xtool 🔗 https://github.com/xtool-org/xtool #github",
