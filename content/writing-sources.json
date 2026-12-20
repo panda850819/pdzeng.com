@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T13:15:27.000Z",
+  "updatedAt": "2026-12-20T13:30:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5431",
+      "title": "emberian/swarmholler 🔗 https://github.com/emberian/swarmholler #github",
+      "description": "emberian/swarmholler 🔗 https://github.com/emberian/swarmholler #github",
+      "url": "https://t.me/pdzeng_talk/5431",
+      "publishedAt": "2026-12-20T13:30:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/emberian/swarmholler",
+        "siteName": "GitHub",
+        "title": "GitHub - emberian/swarmholler: Search Anna’s Archive and other book and paper catalogs offline. Retrieve individual files via BitTorrent…",
+        "description": "Search Anna’s Archive and other book and paper catalogs offline. Retrieve individual files via BitTorrent or find open-access PDFs by DOI. - emberian/swarmholler",
+        "imageUrl": "https://cdn4.telesco.pe/file/j-tCMdQN8_-7PR8oR6MVFfeHWZ7MCAYGnMlZXjWHbyd0jl2gWmDvPQutu-DyGHv4siRbGP-yb-o6ONXZS3F-FTMHmQdFpoytAKN8-XRKIYgG6yc3DDlzfGbn3LV7LriXUMPND27yy6fs0CecoMWLkCmliz_RQSJSiROTa9H5_-hd5wTVprz1zlEpdjXVq3T4C84Oz9TZSY_SU_x3Z4ssQ2Och700FQ1SH82pFbbERWHoxCSFqMjVhyV3knL5FwrQcpZ82FpM4lLG1HVQcnWLTFWv_k5tKSodoIIbzAXuNJds_fM8vJtghjq6ztiehLG19JVbIBn3FzWJ3zkgfham3w.jpg"
+      }
+    },
     {
       "id": "5430",
       "title": "現在有一個便宜的方式取得 Mac",
