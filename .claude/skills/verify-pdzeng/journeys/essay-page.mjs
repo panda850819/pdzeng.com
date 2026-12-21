@@ -41,6 +41,7 @@ const loadAllImages = (page) =>
       await img.decode().catch(() => {});
     }
     window.scrollTo(0, 0);
+    await new Promise((settled) => setTimeout(settled, 300));
     return { total: imgs.length, broken: imgs.filter((img) => !img.naturalWidth).map((img) => img.currentSrc || img.src) };
   });
 
