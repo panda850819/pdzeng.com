@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T08:00:05.000Z",
+  "updatedAt": "2026-12-21T10:26:30.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,34 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5439",
+      "title": "https://stencil.so/tern 老哥 你看我像是很需要一堆 terminal solution 的嗎 Herdr / Rex 接下來又多一個 Tern",
+      "description": "https://stencil.so/tern 老哥 你看我像是很需要一堆 terminal solution 的嗎 Herdr / Rex 接下來又多一個 Tern",
+      "url": "https://t.me/pdzeng_talk/5439",
+      "publishedAt": "2026-12-21T10:26:30.000Z",
+      "preview": {
+        "targetUrl": "https://stencil.so/tern",
+        "siteName": "Stencil",
+        "title": "Tern · Stencil",
+        "description": "Tern is an open-source native terminal from Stencil whose sessions outlive the window: shells, omp and browser panes keep running in a daemon, shared live across the Mac, iOS and a WebGPU browser tab, with git, SQLite, Jupyter, kanban, task-manager and screen…",
+        "imageUrl": "https://cdn4.telesco.pe/file/n8Pkzfk-kzGvk0W_-m2yl-L-KYOEltBfOdV42fLUmZSQllS8wPMLGo6JLMIcZ-1xnKQMgDUxfhwz1iW6r1tUE-FkpRP6rwbxNpj4rQ-ksd_ayjfbd6HWoeaMNXPM4AajzqEDrjApYlrO2C0isXrNBS_cD00t5kdU6Aq_1_2XY5IjA5hdafIx4ujQKmG-Q-AFrqUoKv2TC8MT2Q2seXIbwcW4erEwWmF68PIjjyhxJBQYXlbdjADFggMfUAiOEXMd2uNhsqrEy9JF3hp75lcuaN8beyOSoanOWwm9vv-jj_NKPIg36XI_MRr8AJlk2zTefxtarx4bg9yU_u-Stn8R_g.jpg"
+      }
+    },
+    {
+      "id": "5438",
+      "title": "更新完就可以用 Siri AI",
+      "description": "更新完就可以用 Siri AI",
+      "url": "https://t.me/pdzeng_talk/5438",
+      "publishedAt": "2026-12-21T10:24:29.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5438",
+        "siteName": "Telegram",
+        "title": "更新完就可以用 Siri AI",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/IgfpQkD5Ap7xleM7MYk654MTWK1AYHCKUubDf2c677cIEKLLiue5fU_kAnZpjnUmwaMbCA_cEYxXjqfBGcujBnDzIZCQqPuU_HeC0QpffTQ8tyrfHgLsTUK_wU13kKELR3MFLNFxkqO_vo7e4ecAmAV51xEweUEAPst0-WhV62FJHGa1H_ysOjcmWAt306x1vQ5qhbN8b-U8yPzN9BqTQvNS766RFKglpC9a4bWaGlj8MBDUyszsxkf28LC0yjBA0QEy6QBYb4opKNoldm6W1gLb-xVhOveDsUMWjxpe6-MvDS43AzEyzCxWWFv6W0Y8_NG5UAUDUviuL-tRTY2X7Q.jpg"
+      }
+    },
     {
       "id": "5437",
       "title": "https://x.com/pdzeng/status/2134921799276396873?a=iJIqcXeIOqB4jcjR_Rc&s=20",
