@@ -1,4 +1,5 @@
 import fulltext from "../content/writing-fulltext.json";
+import { ESSAY_PAGE_IDS, withHeadingIds, type TocItem } from "./essay-toc";
 import { essayPath, essaySlug, unifiedWriting, type UnifiedWritingItem } from "./writing";
 
 const SITE = "https://pdzeng.com";
@@ -18,6 +19,7 @@ export type Essay = {
   publishedAt: string;
   imageUrl?: string;
   html: string;
+  toc: TocItem[];
 };
 
 const ENTITY: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" };
@@ -138,7 +140,7 @@ export const buildEssays = (items: UnifiedWritingItem[], bodies: Record<string, 
       description: item.description,
       publishedAt: item.publishedAt,
       ...(item.preview?.imageUrl ? { imageUrl: item.preview.imageUrl } : {}),
-      html: prepareEssayHtml(bodies[item.sourceUrl], (url) => pathByUrl.get(url)),
+      ...withHeadingIds(prepareEssayHtml(bodies[item.sourceUrl], (url) => pathByUrl.get(url)), ESSAY_PAGE_IDS),
     };
   });
   const slugs = essays.map((essay) => essay.slug);

@@ -97,6 +97,21 @@ describe("Substack essays have their own page on this site", () => {
     });
   });
 
+  test("an essay with headings carries its outline twice (fold and rail), each link pointing at a heading on the page", () => {
+    for (const post of essays) {
+      const html = read(`${post.path.slice(1)}index.html`);
+      const tocs = [...html.matchAll(/<nav[^>]*aria-label="目錄"[^>]*>([\s\S]*?)<\/nav>/g)].map((m) => hrefsIn(m[1]));
+      const body = html.slice(html.indexOf('class="article essay-body"'), html.indexOf('class="essay-foot"'));
+      const headingIds = [...body.matchAll(/<h[23] id="([^"]+)"/g)].map((m) => `#${decode(m[1])}`);
+      if (headingIds.length === 0) {
+        expect(tocs).toEqual([]);
+        expect(html).not.toContain("has-toc");
+        continue;
+      }
+      expect(tocs).toEqual([headingIds, headingIds]);
+    }
+  });
+
   test("the essay list and the home page link to the pages on this site, not to Substack", () => {
     for (const rel of ["substack/index.html", "en/substack/index.html"]) {
       const listed = hrefsIn(read(rel)).filter((href) => /^\/writing\/[^/]+\/$/.test(href));

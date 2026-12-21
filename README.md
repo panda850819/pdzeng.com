@@ -26,7 +26,10 @@ Bun is the package manager and script runner everywhere — local and CI. Do not
 `@pdzeng_talk`. X posts are not synced or shown; the site only links the
 `x.com/pdzeng` profile. Substack essays are listed on `/substack/` (文章), and
 each one is read on the site at `/writing/<slug>/`: the essay's full text with
-the site header and footer, a 首發於 Substack link to the original, a subscribe
+the site header and footer, a 目錄 of its `h2`/`h3` headings when it has any
+(a sticky rail beside the text on wide screens, a fold under the title on narrow
+ones; ids come from the heading text in `lib/essay-toc.ts`, so `#<id>` links
+can be shared), a 首發於 Substack link to the original, a subscribe
 box (Substack email, Substack RSS, this site's RSS) and 上一篇／下一篇. An essay
 in `lib/substack-originals.json` keeps its old pdzeng.com slug, one in
 `lib/essay-slugs.json` uses the readable slug named there (its Substack code at

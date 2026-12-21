@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EssayToc } from "@/components/essay-toc";
 import { ExtLink } from "@/components/ext-link";
 import { Icon } from "@/components/icon";
 import { BLOG_FEED, SUBSTACK_FEED, SUBSTACK_SUBSCRIBE, neighboursOf, type Essay } from "@/lib/essays";
@@ -25,7 +26,7 @@ function PagerLink({ essay, rel, label }: { essay: Essay; rel: "prev" | "next"; 
 export function EssayPage({ essay }: { essay: Essay }) {
   const { older, newer } = neighboursOf(essay.slug);
   return (
-    <article className="page page-read essay" lang="zh-Hant">
+    <article className={`page page-read essay${essay.toc.length > 0 ? " has-toc" : ""}`} lang="zh-Hant">
       <script {...jsonLdScriptProps(blogPostingJsonLd(essay))} />
       <header className="essay-head">
         <Link className="essay-back" href="/substack/">
@@ -39,6 +40,7 @@ export function EssayPage({ essay }: { essay: Essay }) {
           <span>熊貓隨口說</span>
         </p>
       </header>
+      <EssayToc items={essay.toc} />
       <div className="article essay-body" dangerouslySetInnerHTML={{ __html: essay.html }} />
       <footer className="essay-foot">
         <p className="essay-origin">
