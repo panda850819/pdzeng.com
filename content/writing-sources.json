@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T13:30:53.000Z",
+  "updatedAt": "2026-12-21T04:50:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,33 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5433",
+      "title": "panda850819/cs329z-zh 🔗 https://github.com/panda850819/cs329z-zh #github",
+      "description": "panda850819/cs329z-zh 🔗 https://github.com/panda850819/cs329z-zh #github",
+      "url": "https://t.me/pdzeng_talk/5433",
+      "publishedAt": "2026-12-21T04:50:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/panda850819/cs329z-zh",
+        "siteName": "GitHub",
+        "title": "GitHub - panda850819/cs329z-zh: Stanford CS 329Z（AI 代理人）繁體中文陪讀：投影片與中文導讀並排。改編自 bohr109/cs329z-learning-notes",
+        "description": "Stanford CS 329Z（AI 代理人）繁體中文陪讀：投影片與中文導讀並排。改編自 bohr109/cs329z-learning-notes - panda850819/cs329z-zh",
+        "imageUrl": "https://cdn4.telesco.pe/file/V8QMqCxjJv2uBMwzfNzh2M8GWD1znaO_brsBIV2MTAd2aeuErj6CeIomaHdhMaze2BtT7x15Ye4aa9L7uQUKlEMs7l8TANwMWKpiTscZ2_FeO0AAPvip6SJugEcgTKAtHuHOx2Cma8HeGAvSyJwwR5brVpUmUrPU47aIxC7MS_dZ4t1gSbAThU9q2h9OPszE7Gy0nB_Va1JP5MGNDjcoF6tUhiz65UCf_ARcnGIN9j5s-BqlxkdYf_D1c4pdMflsC8wsGz_MwR3LycqRo2XhV5-WVJGzR2s0BVQdXEPD1YlUogcYqnJvVjHvzI79n0KTwnKwRB-Nj-uZqQRfYzn4VA.jpg"
+      }
+    },
+    {
+      "id": "5432",
+      "title": "https://panda850819.github.io/cs329z-zh/",
+      "description": "https://panda850819.github.io/cs329z-zh/",
+      "url": "https://t.me/pdzeng_talk/5432",
+      "publishedAt": "2026-12-21T04:49:38.000Z",
+      "preview": {
+        "targetUrl": "https://panda850819.github.io/cs329z-zh/",
+        "siteName": "panda850819.github.io",
+        "title": "panda850819.github.io",
+        "description": ""
+      }
+    },
     {
       "id": "5431",
       "title": "emberian/swarmholler 🔗 https://github.com/emberian/swarmholler #github",
