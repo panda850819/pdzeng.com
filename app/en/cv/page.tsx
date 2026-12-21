@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { CvView } from "@/components/cv-view";
-import { pageMeta } from "@/lib/i18n";
+import { localePage } from "@/lib/locale-page";
 
-export const metadata: Metadata = {
+const page = localePage(CvView, "en", "/cv/", {
   title: "CV",
   description: "Panda Zeng — operations, people & ops, and product building at Web3 startups since 2018.",
-  ...pageMeta("/cv/", "en"),
-};
+});
 
-export default function CvEnPage() {
-  return <CvView lang="en" />;
-}
+export const metadata = page.metadata;
+export default page.Page;

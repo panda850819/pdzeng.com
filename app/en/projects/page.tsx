@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { ProjectsPage } from "@/components/pages/projects-page";
-import { pageMeta } from "@/lib/i18n";
+import { localePage } from "@/lib/locale-page";
 
-export const metadata: Metadata = {
+const page = localePage(ProjectsPage, "en", "/projects/", {
   title: "Side projects",
   description: "Side projects Panda Zeng has built outside work, plus open-source activity on GitHub.",
-  ...pageMeta("/projects/", "en"),
-};
+});
 
-export default function ProjectsEn() {
-  return <ProjectsPage locale="en" />;
-}
+export const metadata = page.metadata;
+export default page.Page;

@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { AboutPage } from "@/components/pages/about-page";
-import { pageMeta } from "@/lib/i18n";
+import { localePage } from "@/lib/locale-page";
 
-export const metadata: Metadata = {
+const page = localePage(AboutPage, "en", "/about/", {
   title: "About",
   description: "Panda Zeng (Panda Tseng): runs company operations, in Web3 since 2018.",
-  ...pageMeta("/about/", "en"),
-};
+});
 
-export default function AboutEn() {
-  return <AboutPage locale="en" />;
-}
+export const metadata = page.metadata;
+export default page.Page;

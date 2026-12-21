@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { WritingPage } from "@/components/pages/writing-page";
-import { pageMeta } from "@/lib/i18n";
+import { localePage } from "@/lib/locale-page";
 
-export const metadata: Metadata = {
+const page = localePage(WritingPage, "en", "/writing/", {
   title: "Notes",
   description: "Panda Zeng's short posts on Telegram, each linking back to the original.",
-  ...pageMeta("/writing/", "en"),
-};
+});
 
-export default function WritingEn() {
-  return <WritingPage locale="en" />;
-}
+export const metadata = page.metadata;
+export default page.Page;

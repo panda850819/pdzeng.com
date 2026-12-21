@@ -41,8 +41,8 @@ function Highlights({ items }: { items?: readonly string[] }) {
   );
 }
 
-export function CvView({ lang }: { lang: CvLang }) {
-  const d = cv[lang];
+export function CvView({ locale }: { locale: CvLang }) {
+  const d = cv[locale];
 
   return (
     <div className="page page-read" lang={d.lang}>
@@ -62,7 +62,7 @@ export function CvView({ lang }: { lang: CvLang }) {
               <li key={g.company} className="border-b border-line pb-8 last:border-b-0">
                 <div data-role className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                   <h3 className="font-display text-lg font-medium">
-                    {g.roles[0].role} <span className="text-muted">· <Company name={g.company} locale={lang} /></span>
+                    {g.roles[0].role} <span className="text-muted">· <Company name={g.company} locale={locale} /></span>
                   </h3>
                   <p className="shrink-0 text-sm text-faint tabular-nums">{g.roles[0].period}</p>
                 </div>
@@ -72,7 +72,7 @@ export function CvView({ lang }: { lang: CvLang }) {
             ) : (
               <li key={g.company} className="border-b border-line pb-8 last:border-b-0">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h3 className="font-display text-lg font-medium"><Company name={g.company} locale={lang} /></h3>
+                  <h3 className="font-display text-lg font-medium"><Company name={g.company} locale={locale} /></h3>
                   <p className="shrink-0 text-sm text-faint tabular-nums">{spanOf(g.roles)}</p>
                 </div>
                 <ol className="mt-4 space-y-6 border-l border-line pl-6">
