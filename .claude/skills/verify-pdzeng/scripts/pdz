@@ -45,6 +45,12 @@ resolve_run() {
 # Next build ids may start with "-"; match them as a fixed string, never as grep options
 serves_build() { grep -qF -- "$1"; }
 
+instance_down() {
+  kill -0 "$PID" 2>/dev/null || { echo "wrangler pid $PID gone"; return 0; }
+  curl -fsS --max-time 5 "$URL/" 2>/dev/null | serves_build "$BUILD_ID" || { echo "GET $URL/ does not serve build $BUILD_ID"; return 0; }
+  return 1
+}
+
 load_state() { # shellcheck disable=SC1090
   source "$RUNS/$1/state"
 }
@@ -129,8 +135,11 @@ cmd_journey() {
   local file="${1:?journey file}"; local id; id="$(resolve_run "${2:-}")"; load_state "$id"
   [[ "$file" = /* ]] || file="$PWD/$file"
   [[ -f "$file" ]] || die "no journey $file"
+  local why
+  if why="$(instance_down)"; then die "FAIL instance down: $why; run \`pdz stop $id\` then \`pdz launch\`"; fi
   ensure_playwright
   PDZ_URL="$URL" PDZ_EVIDENCE="$EVIDENCE" PDZ_RUN_DIR="$RUNS/$id" PDZ_PW="$PW_DIR/node_modules/playwright-core" \
+    PDZ_PID="$PID" PDZ_BUILD_ID="$BUILD_ID" \
     bun "$file"
 }
 
