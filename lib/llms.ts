@@ -1,11 +1,13 @@
 import sources from "../content/writing-sources.json";
-import { taipeiDate } from "./writing";
+import { essayPath, taipeiDate } from "./writing";
 
 type SubstackEssay = { title: string; url: string; publishedAt: string };
 
+const SITE = "https://pdzeng.com";
+
 const HEAD = `# Panda Zeng — pdzeng.com
 
-> Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Short posts, Now, projects, and CV live here. Case studies from TONX and Yei Finance are sections of the About page: https://pdzeng.com/about/#cases. Long-form essays are published on Substack (pdzeng.substack.com), which holds the original versions. Writing is mostly in Traditional Chinese.
+> Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Short posts, Now, projects, and CV live here. Case studies from TONX and Yei Finance are sections of the About page: https://pdzeng.com/about/#cases. Long-form essays are on this site, each at its own page under https://pdzeng.com/writing/; they are first published on Substack (pdzeng.substack.com). Writing is mostly in Traditional Chinese.
 
 ## Person
 
@@ -20,7 +22,7 @@ const HEAD = `# Panda Zeng — pdzeng.com
 
 ## Long-form essays (Substack: 熊貓隨口說)
 
-Originals live on Substack at https://pdzeng.substack.com/. Older pdzeng.com/writing/ URLs of some essays forward to their Substack originals. Index on this site: https://pdzeng.com/substack/
+Each essay has a full-text page on this site (listed first below, the canonical URL) and was first published on Substack at https://pdzeng.substack.com/ (listed second). Index on this site: https://pdzeng.com/substack/
 
 `;
 
@@ -42,12 +44,12 @@ const TAIL = `
 
 Cite the site as: Panda Zeng, https://pdzeng.com
 
-Cite an essay by its Substack URL, the original: Panda Zeng, "<title>", 熊貓隨口說, https://pdzeng.substack.com/p/<slug>
+Cite an essay by its page on this site: Panda Zeng, "<title>", 熊貓隨口說, https://pdzeng.com/writing/<slug>/
 `;
 
 const substackLines = (essays: SubstackEssay[]) =>
   [...essays]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .map((e) => `- ${e.title} (${taipeiDate(e.publishedAt)}): ${e.url}`);
+    .map((e) => `- ${e.title} (${taipeiDate(e.publishedAt)}): ${SITE}${essayPath(e.url)} (Substack: ${e.url})`);
 
 export const llmsTxt = (essays: SubstackEssay[] = sources.substack) => `${HEAD}${substackLines(essays).join("\n")}\n${TAIL}`;

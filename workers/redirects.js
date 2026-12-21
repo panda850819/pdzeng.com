@@ -21,8 +21,20 @@ const LEGACY_SECTIONS = ["/blog", "/notes"];
 
 const WORK_SECTION = "/work";
 const WORK_WITH_ME = `${SITE}/work-with-me/`;
-const MOVED_ARTICLE = /^\/(?:blog|writing)\/([^/]+)$/;
+const LEGACY_ARTICLE = /^\/blog\/([^/]+)$/;
 const WRITING_ARTICLE = /^\/writing\/([^/]+)$/;
+const SUBSTACK_POST = /^https:\/\/pdzeng\.substack\.com\/p\/([^/]+)$/;
+
+const essayPage = (slug) => `${SITE}/writing/${slug}/`;
+
+const essayByLegacySlug = (slug) => (Object.hasOwn(substackOriginals, slug) ? essayPage(slug) : null);
+
+const essayBySubstackSlug = new Map(
+  Object.entries(substackOriginals).flatMap(([slug, url]) => {
+    const post = SUBSTACK_POST.exec(url);
+    return post ? [[post[1], essayPage(slug)]] : [];
+  }),
+);
 
 function normalizePath(pathname) {
   let path;
@@ -36,8 +48,9 @@ function normalizePath(pathname) {
 }
 
 function exactTarget(path) {
-  const moved = MOVED_ARTICLE.exec(path);
-  if (moved && Object.hasOwn(substackOriginals, moved[1])) return substackOriginals[moved[1]];
+  const legacy = LEGACY_ARTICLE.exec(path);
+  const essay = legacy && essayByLegacySlug(legacy[1]);
+  if (essay) return essay;
   if (Object.hasOwn(RETIRED_PAGES, path)) return RETIRED_PAGES[path];
   if (Object.hasOwn(legacyArticles, path)) return legacyArticles[path];
   return null;
@@ -59,6 +72,7 @@ export function apexTarget(pathname) {
 export function unbuiltWritingTarget(pathname) {
   const article = WRITING_ARTICLE.exec(normalizePath(pathname));
   if (!article) return null;
+  if (essayBySubstackSlug.has(article[1])) return essayBySubstackSlug.get(article[1]);
   for (const section of LEGACY_SECTIONS) {
     const key = `${section}/${article[1]}`;
     if (Object.hasOwn(legacyArticles, key)) return legacyArticles[key];

@@ -2188,3 +2188,191 @@ a.cv-co:focus-visible {
   text-underline-offset: 0.25em;
   text-decoration-color: var(--acc);
 }
+
+/* Essay page: a Substack essay read on the site */
+.essay-head {
+  display: grid;
+  gap: --spacing(4);
+  margin-bottom: --spacing(12);
+}
+.essay-back {
+  display: inline-flex;
+  align-items: center;
+  gap: --spacing(2);
+  justify-self: start;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-decoration: none;
+}
+.essay-back:hover {
+  color: var(--color-ink);
+}
+.essay-back .icon {
+  width: 16px;
+  height: 16px;
+}
+.essay-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+.essay-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: --spacing(2);
+  font: 400 var(--text-xs)/var(--leading-relaxed) var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+.essay-body {
+  overflow-wrap: anywhere;
+}
+.essay-body img {
+  display: block;
+  height: auto;
+}
+.essay-body figure {
+  margin: 0;
+}
+.essay-body .image-link {
+  display: block;
+  text-decoration: none;
+}
+.essay-body figcaption {
+  margin-top: --spacing(2);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: center;
+}
+.essay-body mark {
+  padding-inline: 0.15em;
+  border-radius: 3px;
+}
+.essay-body .callout-block {
+  padding: --spacing(4) --spacing(6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.essay-body .callout-block > * + * {
+  margin-top: --spacing(3);
+}
+.essay-body .pullquote {
+  padding-block: --spacing(4);
+  border-block: 1px solid var(--color-line);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: center;
+}
+.essay-body .essay-embed a {
+  display: block;
+  padding: --spacing(4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+.essay-body .essay-embed a:hover {
+  background: var(--color-surface);
+}
+.essay-foot {
+  max-width: 65ch;
+  display: grid;
+  gap: --spacing(8);
+  margin-top: --spacing(16);
+  padding-top: --spacing(8);
+  border-top: 1px solid var(--color-line);
+}
+.essay-origin {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.essay-origin a,
+.essay-subscribe a {
+  display: inline-flex;
+  align-items: center;
+  gap: --spacing(1);
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 4px;
+}
+.essay-origin a:hover,
+.essay-subscribe a:hover {
+  text-decoration-color: var(--color-ink);
+}
+.essay-origin .ext,
+.essay-subscribe .ext {
+  width: 14px;
+  height: 14px;
+}
+.essay-subscribe {
+  padding: --spacing(6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.essay-subscribe h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.essay-subscribe ul {
+  display: grid;
+  gap: --spacing(1);
+  margin-top: --spacing(3);
+  list-style: none;
+}
+.essay-subscribe li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: --spacing(3);
+}
+.essay-subscribe li > span {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.essay-pager {
+  display: grid;
+  gap: --spacing(3);
+}
+@media (min-width: 640px) {
+  .essay-pager {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.essay-pager-link {
+  display: grid;
+  gap: --spacing(1);
+  padding: --spacing(4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--duration-slow) var(--ease-standard);
+}
+.essay-pager-link:hover {
+  background: var(--color-surface);
+}
+.essay-pager-link.is-next {
+  text-align: right;
+}
+@media (min-width: 640px) {
+  .essay-pager-link.is-next {
+    grid-column: 2;
+  }
+}
+.essay-pager-dir {
+  font: 400 var(--text-xs)/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+.essay-pager-title {
+  font-weight: 700;
+  line-height: var(--leading-snug);
+}

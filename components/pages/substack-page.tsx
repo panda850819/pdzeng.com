@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { ExtLink } from "@/components/ext-link";
 import { Icon } from "@/components/icon";
 import { WritingTabs } from "@/components/writing-tabs";
@@ -37,7 +38,7 @@ export function SubstackPage({ locale }: { locale: Locale }) {
       <ol className="art-list">
         {essays.map((post, i) => (
           <li key={post.url} style={{ "--i": Math.min(i, 7) } as CSSProperties}>
-            <ExtLink className="art-row" href={post.url} locale={locale}>
+            <Link className="art-row" href={post.url}>
               <span className="art-no" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -55,7 +56,7 @@ export function SubstackPage({ locale }: { locale: Locale }) {
                 </time>
               </span>
               <Icon name="arrow-right" className="art-arrow" />
-            </ExtLink>
+            </Link>
           </li>
         ))}
       </ol>

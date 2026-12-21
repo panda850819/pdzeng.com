@@ -5,6 +5,7 @@ import { GET } from "../app/rss.xml/route";
 import fulltext from "../content/writing-fulltext.json";
 import sources from "../content/writing-sources.json";
 import { cdata, renderRss } from "../lib/rss";
+import { essayPath } from "../lib/writing";
 
 const ROOT = join(import.meta.dir, "..");
 
@@ -13,7 +14,7 @@ import json, sys, xml.etree.ElementTree as ET
 root = ET.fromstring(sys.stdin.buffer.read())
 ns = "{http://purl.org/rss/1.0/modules/content/}encoded"
 print(json.dumps([
-    {"guid": item.findtext("guid"), "description": item.findtext("description"), "content": item.findtext(ns)}
+    {"link": item.findtext("link"), "guid": item.findtext("guid"), "description": item.findtext("description"), "content": item.findtext(ns)}
     for item in root.iter("item")
 ]))
 `;
@@ -28,12 +29,13 @@ const item = (slug, overrides = {}) => ({
   id: `substack:https://pdzeng.substack.com/p/${slug}`,
   title: `Post ${slug} <&>`,
   description: `Summary ${slug} & more`,
-  url: `https://pdzeng.substack.com/p/${slug}`,
+  url: `/writing/${slug}/`,
+  sourceUrl: `https://pdzeng.substack.com/p/${slug}`,
   publishedAt: "2026-12-14T08:00:00.000Z",
   locale: "zh-TW",
   source: "substack",
   category: "writing",
-  external: true,
+  external: false,
   ...overrides,
 });
 
@@ -53,13 +55,13 @@ describe("renderRss", () => {
     const xml = renderRss([item("a"), item("b")], { "https://pdzeng.substack.com/p/a": html });
     expect(xml).toContain('xmlns:content="http://purl.org/rss/1.0/modules/content/"');
     expect(parseRss(xml)).toEqual([
-      { guid: "https://pdzeng.substack.com/p/a", description: "Summary a & more", content: html },
-      { guid: "https://pdzeng.substack.com/p/b", description: "Summary b & more", content: null },
+      { link: "https://pdzeng.com/writing/a/", guid: "https://pdzeng.com/writing/a/", description: "Summary a & more", content: html },
+      { link: "https://pdzeng.com/writing/b/", guid: "https://pdzeng.com/writing/b/", description: "Summary b & more", content: null },
     ]);
   });
 
   test("never looks up full text for non-Substack items", () => {
-    const xml = renderRss([item("t", { id: "telegram:https://pdzeng.substack.com/p/t", source: "telegram" })], {
+    const xml = renderRss([item("t", { id: "telegram:https://pdzeng.substack.com/p/t", source: "telegram", url: "https://t.me/pdzeng_talk/1" })], {
       "https://pdzeng.substack.com/p/t": "<p>leak</p>",
     });
     expect(xml).not.toContain("content:encoded>");
@@ -67,11 +69,13 @@ describe("renderRss", () => {
 });
 
 describe("/rss.xml route with the committed snapshot", () => {
-  test("every Substack essay carries its stored full text after its summary", async () => {
+  test("every Substack essay links to its page on this site and carries its stored full text after its summary", async () => {
     const parsed = parseRss(await GET().text());
-    expect(parsed.map((entry) => entry.guid).toSorted()).toEqual(sources.substack.map((post) => post.url).toSorted());
+    const pageOf = (post) => `https://pdzeng.com${essayPath(post.url)}`;
+    expect(parsed.map((entry) => entry.guid).toSorted()).toEqual(sources.substack.map(pageOf).toSorted());
     for (const post of sources.substack) {
-      const entry = parsed.find((candidate) => candidate.guid === post.url);
+      const entry = parsed.find((candidate) => candidate.guid === pageOf(post));
+      expect(entry.link).toBe(pageOf(post));
       expect(entry.description).toBe(post.description);
       expect(entry.content).toBe(fulltext[post.id]);
       expect(entry.content.length).toBeGreaterThan(0);
@@ -87,11 +91,16 @@ describe("full-text snapshot stays out of page data", () => {
       return /\.(ts|tsx|js|jsx|mjs)$/.test(name) ? [relative(ROOT, path)] : [];
     });
 
-  test("only the RSS route imports content/writing-fulltext.json", () => {
-    const importers = ["app", "components", "lib"]
-      .flatMap(sourceFiles)
-      .filter((file) => readFileSync(join(ROOT, file), "utf8").includes("writing-fulltext"));
-    expect(importers).toEqual(["app/rss.xml/route.ts"]);
+  const importersOf = (needle) =>
+    ["app", "components", "lib"].flatMap(sourceFiles).filter((file) => readFileSync(join(ROOT, file), "utf8").includes(needle));
+
+  test("only the RSS route and lib/essays.ts import content/writing-fulltext.json", () => {
+    expect(importersOf("writing-fulltext").toSorted()).toEqual(["app/rss.xml/route.ts", "lib/essays.ts"]);
+  });
+
+  test("lib/essays.ts, which carries full text, is used only by the essay route and its server component", () => {
+    expect(importersOf("@/lib/essays").toSorted()).toEqual(["app/writing/[slug]/page.tsx", "components/pages/essay-page.tsx"]);
+    expect(readFileSync(join(ROOT, "components/pages/essay-page.tsx"), "utf8")).not.toContain('"use client"');
   });
 
   test("writing-sources.json holds summaries, not full text", () => {

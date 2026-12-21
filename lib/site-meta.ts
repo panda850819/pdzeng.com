@@ -9,3 +9,5 @@ export const POSITIONING_EN = "An operator who uses AI to help companies grow";
 export const SITE_TITLE_EN = `Panda Zeng | ${POSITIONING_EN}`;
 export const SITE_DESCRIPTION_EN =
   "I'm Panda Zeng, an operator who uses AI to help companies grow. I've built operations and people processes from zero at startups and use AI to take repetitive work off the team. Notes on how I work and live.";
+export const FEED_TITLE = "Panda Zeng — Writing";
+export const FEED_ALTERNATES = { "application/rss+xml": [{ url: "/rss.xml", title: FEED_TITLE }] };

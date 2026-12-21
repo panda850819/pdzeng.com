@@ -6,7 +6,7 @@ import { Route } from "@/components/route";
 import { Signature } from "@/components/signature";
 import { Analytics } from "@/components/analytics";
 import { Motion } from "@/components/motion";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
+import { FEED_ALTERNATES, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-meta";
 import { PERSON_ID } from "@/lib/json-ld";
 import "./globals.css";
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://pdzeng.com"),
   title: { default: SITE_TITLE, template: "%s · Panda Zeng" },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "./" },
+  alternates: { canonical: "./", types: FEED_ALTERNATES },
   openGraph: { url: "./", siteName: "Panda Zeng", locale: "zh_TW", type: "website" },
 };
 

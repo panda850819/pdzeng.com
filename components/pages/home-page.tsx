@@ -181,7 +181,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {latest.essays.map((item, i) => (
                 <li key={item.id}>
                   <span className="i">{String(i + 1).padStart(2, "0")}</span>
-                  <ExtLink href={item.url} locale={locale}>
+                  <Link href={item.url}>
                     <span className="t" lang="zh-Hant">
                       {item.title}
                     </span>
@@ -193,7 +193,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     <time dateTime={taipeiDate(item.publishedAt)}>
                       {taipeiDate(item.publishedAt)} · {SOURCE_LABEL[item.source]}
                     </time>
-                  </ExtLink>
+                  </Link>
                 </li>
               ))}
             </ol>

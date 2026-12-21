@@ -4,6 +4,7 @@ import { join } from "node:path";
 import matter from "gray-matter";
 import substackOriginals from "../lib/substack-originals.json";
 import worker from "../workers/site/index.js";
+import { essayPath } from "../lib/writing";
 
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "out");
@@ -25,27 +26,108 @@ const unreachableAssets = {
   },
 };
 
-const MOVED = {
+const SITE = "https://pdzeng.com";
+const LEGACY_SLUG_ESSAYS = {
   "harness-2026-04": "https://pdzeng.substack.com/p/ai-harness",
   "busy-but-nothing-done-2026-feb-mar": "https://pdzeng.substack.com/p/fd5",
   "2026-01-monthly": "https://pdzeng.substack.com/p/01",
   "2025-year-in-review": "https://pdzeng.substack.com/p/2025",
 };
 
-describe("local copies of Substack essays", () => {
-  for (const [slug, url] of Object.entries(MOVED)) {
-    test(`/writing/${slug}/ has no built page; the site Worker 301s it to ${url}`, async () => {
-      expect(sources.substack.map((post) => post.url)).toContain(url);
-      expect(existsSync(join(ROOT, "content/writing", `${slug}.md`))).toBe(true);
-      expect(existsSync(join(OUT, "writing", slug))).toBe(false);
+const essays = [...sources.substack]
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  .map((post) => ({ ...post, path: essayPath(post.url) }));
 
-      for (const path of [`/writing/${slug}`, `/writing/${slug}/`]) {
-        const res = await worker.fetch(new Request(`https://pdzeng.com${path}`), unreachableAssets);
-        expect(res.status).toBe(301);
-        expect(res.headers.get("location")).toBe(url);
-      }
+const decode = (value) =>
+  value
+    .replace(/&#x([\da-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+const hrefsIn = (html) => [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => decode(m[1]));
+const jsonLdOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const footOf = (html) => html.slice(html.indexOf('class="essay-foot"'), html.indexOf("</article>"));
+
+describe("Substack essays have their own page on this site", () => {
+  test.each(essays.map((post) => [post.path, post]))("%s is built with its full text", (path, post) => {
+    const html = read(`${path.slice(1)}index.html`);
+    expect(html).toContain(`<link rel="canonical" href="${SITE}${path}"/>`);
+    expect(html).toContain('<link rel="alternate" type="application/rss+xml" href="https://pdzeng.com/rss.xml" title="Panda Zeng — Writing"/>');
+    expect(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1])).toBe(post.title);
+
+    const posting = jsonLdOf(html).filter((node) => node["@type"] === "BlogPosting");
+    expect(posting).toHaveLength(1);
+    expect(posting[0]).toMatchObject({
+      url: `${SITE}${path}`,
+      mainEntityOfPage: `${SITE}${path}`,
+      headline: post.title,
+      datePublished: post.publishedAt,
+      sameAs: post.url,
+      isBasedOn: post.url,
+      author: { "@id": `${SITE}/#person` },
     });
-  }
+
+    const foot = footOf(html);
+    expect(foot).toContain("首發於 Substack");
+    expect(hrefsIn(foot)).toEqual(
+      expect.arrayContaining([post.url, "https://pdzeng.substack.com/subscribe", "https://pdzeng.substack.com/feed", "https://pdzeng.com/rss.xml"]),
+    );
+  });
+
+  test("上一篇 links the older essay and 下一篇 the newer one", () => {
+    essays.forEach((post, i) => {
+      const pager = read(`${post.path.slice(1)}index.html`).match(/<nav[^>]*aria-label="上一篇／下一篇"[^>]*>([\s\S]*?)<\/nav>/)[1];
+      const older = essays[i + 1];
+      const newer = essays[i - 1];
+      expect(hrefsIn(pager)).toEqual([older?.path, newer?.path].filter(Boolean));
+      if (older) expect(pager).toContain('rel="prev"');
+      if (newer) expect(pager).toContain('rel="next"');
+    });
+  });
+
+  test("the essay list and the home page link to the pages on this site, not to Substack", () => {
+    for (const rel of ["substack/index.html", "en/substack/index.html"]) {
+      const listed = hrefsIn(read(rel)).filter((href) => /^\/writing\/[^/]+\/$/.test(href));
+      expect(listed).toEqual(essays.map((post) => post.path));
+    }
+    const home = hrefsIn(read("index.html"));
+    for (const post of essays.slice(0, 3)) expect(home).toContain(post.path);
+    expect(home.filter((href) => href.startsWith("https://pdzeng.substack.com/p/"))).toEqual([]);
+  });
+
+  test.each(Object.entries(LEGACY_SLUG_ESSAYS))("the essay with an old pdzeng.com slug keeps it: /writing/%s/", async (slug, url) => {
+    expect(essayPath(url)).toBe(`/writing/${slug}/`);
+    expect(existsSync(join(OUT, "writing", slug, "index.html"))).toBe(true);
+    const page = new Response("essay", { status: 200 });
+    for (const path of [`/writing/${slug}`, `/writing/${slug}/`]) {
+      expect(await worker.fetch(new Request(`${SITE}${path}`), { ASSETS: { fetch: async () => page } })).toBe(page);
+    }
+    const old = await worker.fetch(new Request(`${SITE}/blog/${slug}`), unreachableAssets);
+    expect(old.status).toBe(301);
+    expect(old.headers.get("location")).toBe(`${SITE}/writing/${slug}/`);
+  });
+});
+
+describe("every page advertises the blog feed", () => {
+  const htmlPages = (rel = "") =>
+    readdirSync(join(OUT, rel), { withFileTypes: true }).flatMap((d) => {
+      const path = rel ? `${rel}/${d.name}` : d.name;
+      if (d.isDirectory()) return path === "_next" ? [] : htmlPages(path);
+      return d.name.endsWith(".html") && !/(^|\/)(404|_not-found)(\/|\.)/.test(path) ? [path] : [];
+    });
+
+  test("one RSS alternate link in each page's <head>", () => {
+    const pages = htmlPages();
+    expect(pages.length).toBeGreaterThan(essays.length);
+    const missing = pages.filter(
+      (rel) => read(rel).split('<link rel="alternate" type="application/rss+xml" href="https://pdzeng.com/rss.xml" title="Panda Zeng — Writing"/>').length !== 2,
+    );
+    expect(missing).toEqual([]);
+  });
 });
 
 describe("legacy posts have no on-site article page", () => {
@@ -59,12 +141,14 @@ describe("legacy posts have no on-site article page", () => {
   });
 });
 
-describe("feeds follow Substack", () => {
-  test("rss.xml lists the Substack essays and no local copies", () => {
+describe("feeds point at the pages on this site", () => {
+  test("rss.xml links every Substack essay to its page on this site", () => {
     const xml = read("rss.xml");
     const links = [...xml.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((m) => m[1]);
-    expect(links.toSorted()).toEqual(sources.substack.map((post) => post.url).toSorted());
-    expect(xml).not.toContain("pdzeng.com/writing/");
+    const guids = [...xml.matchAll(/<item>[\s\S]*?<guid>([^<]+)<\/guid>/g)].map((m) => m[1]);
+    expect(links).toEqual(essays.map((post) => `${SITE}${post.path}`));
+    expect(guids).toEqual(links);
+    expect(xml).not.toMatch(/<(link|guid)>https:\/\/pdzeng\.substack\.com/);
   });
 
   test("rss.xml carries a non-empty content:encoded for every Substack essay", () => {
@@ -75,9 +159,9 @@ describe("feeds follow Substack", () => {
     expect(bodies.every((body) => body.length > 0)).toBe(true);
   });
 
-  test("sitemap.xml drops the forwarded pages", () => {
+  test("sitemap.xml lists every essay page", () => {
     const xml = read("sitemap.xml");
     expect(xml).toContain("<loc>https://pdzeng.com/writing/</loc>");
-    for (const slug of Object.keys(MOVED)) expect(xml).not.toContain(`/writing/${slug}/`);
+    for (const post of essays) expect(xml).toContain(`<loc>${SITE}${post.path}</loc>`);
   });
 });

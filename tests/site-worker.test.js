@@ -40,13 +40,32 @@ describe("site worker", () => {
     },
   );
 
-  const movedSlugs = Object.entries(substackOriginals);
-  test.each(movedSlugs.flatMap(([slug, url]) => ["/blog", "/writing"].flatMap((base) => [`${base}/${slug}`, `${base}/${slug}/`]).map((path) => [path, url])))(
-    "301s %s straight to its Substack original",
-    async (path, url) => {
-      expectRedirect(await worker.fetch(get(path), untouchedAssets()), url);
+  const legacySlugs = Object.keys(substackOriginals);
+  test.each(legacySlugs.flatMap((slug) => [`/blog/${slug}`, `/blog/${slug}/`].map((path) => [path, `https://pdzeng.com/writing/${slug}/`])))(
+    "301s old blog URL %s straight to the essay page on this site, not to Substack",
+    async (path, location) => {
+      expectRedirect(await worker.fetch(get(path), untouchedAssets()), location);
     },
   );
+
+  test.each(legacySlugs.flatMap((slug) => [`/writing/${slug}`, `/writing/${slug}/`]))(
+    "serves the essay page %s from the asset layer instead of forwarding it to Substack",
+    async (path) => {
+      const original = new Response("essay", { status: 200 });
+      expect(await worker.fetch(get(path), envWith(original))).toBe(original);
+    },
+  );
+
+  test.each([
+    ["ai-harness", "https://pdzeng.com/writing/harness-2026-04/"],
+    ["01", "https://pdzeng.com/writing/2026-01-monthly/"],
+    ["2025", "https://pdzeng.com/writing/2025-year-in-review/"],
+    ["fd5", "https://pdzeng.com/writing/busy-but-nothing-done-2026-feb-mar/"],
+  ])("a missing /writing/%s, the Substack slug of an essay kept under its old slug, 301s to that essay", async (slug, location) => {
+    for (const path of [`/writing/${slug}`, `/writing/${slug}/`]) {
+      expectRedirect(await worker.fetch(get(path), envWith(new Response("not found", { status: 404 }))), location);
+    }
+  });
 
   test.each([
     ["/blog", "https://pdzeng.com/substack/"],
@@ -88,7 +107,6 @@ describe("site worker", () => {
     ["初探區塊鏈", "https://pdzeng.com/substack/"],
     ["ai-scaffolding-thinking", "https://pdzeng.com/substack/"],
     ["never-a-post", "https://pdzeng.com/substack/"],
-    ["2026-01-monthly", "https://pdzeng.substack.com/p/01"],
   ];
   test.each(
     unbuiltWriting.flatMap(([slug, location]) =>
@@ -99,10 +117,10 @@ describe("site worker", () => {
   });
 
   test.each([
-    ["harness-2026-04", "https://pdzeng.substack.com/p/ai-harness"],
-    ["2025-year-in-review", "https://pdzeng.substack.com/p/2025"],
-    ["busy-but-nothing-done-2026-feb-mar", "https://pdzeng.substack.com/p/fd5"],
-    ["2026-01-monthly", "https://pdzeng.substack.com/p/01"],
+    ["harness-2026-04", "https://pdzeng.com/writing/harness-2026-04/"],
+    ["2025-year-in-review", "https://pdzeng.com/writing/2025-year-in-review/"],
+    ["busy-but-nothing-done-2026-feb-mar", "https://pdzeng.com/writing/busy-but-nothing-done-2026-feb-mar/"],
+    ["2026-01-monthly", "https://pdzeng.com/writing/2026-01-monthly/"],
     ["why-an-ops-manager-needs-53-ai-skills", "https://pdzeng.com/substack/"],
   ])("an unbuilt /writing/%s takes the redirect map's /blog or /notes target", (slug, location) => {
     expect(unbuiltWritingTarget(`/writing/${slug}`)).toBe(location);

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import matter from "gray-matter";
 import { PERSON_ID, personJsonLd } from "../lib/json-ld";
 import { llmsTxt } from "../lib/llms";
+import { essayPath } from "../lib/writing";
 import { CF_BEACON_TOKEN, GA_MEASUREMENT_ID } from "../lib/site-meta";
 import substackOriginals from "../lib/substack-originals.json";
 import sources from "../content/writing-sources.json";
@@ -114,10 +115,11 @@ describe("llms.txt reflects the current site", () => {
     expect(llms()).toBe(llmsTxt());
   });
 
-  test("lists every Substack essay from writing-sources.json, newest first", () => {
-    const listed = [...llms().matchAll(/^- .+ \((\d{4}-\d{2}-\d{2})\): (https:\/\/pdzeng\.substack\.com\/p\/\S+)$/gm)];
+  test("lists every Substack essay from writing-sources.json, newest first, by its page on this site and its Substack original", () => {
+    const listed = [...llms().matchAll(/^- .+ \((\d{4}-\d{2}-\d{2})\): (https:\/\/pdzeng\.com\/writing\/\S+\/) \(Substack: (https:\/\/pdzeng\.substack\.com\/p\/\S+)\)$/gm)];
     const expected = [...sources.substack].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-    expect(listed.map((m) => m[2])).toEqual(expected.map((a) => a.url));
+    expect(listed.map((m) => m[3])).toEqual(expected.map((a) => a.url));
+    expect(listed.map((m) => m[2])).toEqual(expected.map((a) => `${SITE}${essayPath(a.url)}`));
     const dates = listed.map((m) => m[1]);
     expect(dates).toEqual([...dates].sort().reverse());
   });
@@ -125,7 +127,9 @@ describe("llms.txt reflects the current site", () => {
   test("a new Substack entry shows up first in the generated list", () => {
     const fresh = { title: "新文章", url: "https://pdzeng.substack.com/p/new", publishedAt: "2099-01-01T00:00:00.000Z" };
     const text = llmsTxt([...sources.substack, fresh]);
-    expect(text).toContain("Index on this site: https://pdzeng.com/substack/\n\n- 新文章 (2099-01-01): https://pdzeng.substack.com/p/new\n");
+    expect(text).toContain(
+      "Index on this site: https://pdzeng.com/substack/\n\n- 新文章 (2099-01-01): https://pdzeng.com/writing/new/ (Substack: https://pdzeng.substack.com/p/new)\n",
+    );
   });
 
   test("has the required sections", () => {
@@ -145,7 +149,8 @@ describe("llms.txt reflects the current site", () => {
     for (const s of ["Panda Zeng", "Panda Tseng", "WEI-CHIEH TSENG", "he/him", "pdzeng.substack.com", "paused"]) {
       expect(text).toContain(s);
     }
-    expect(text).toMatch(/Long-form essays are published on Substack \(pdzeng\.substack\.com\)/);
+    expect(text).toMatch(/Long-form essays are on this site, each at its own page under https:\/\/pdzeng\.com\/writing\/; they are first published on Substack \(pdzeng\.substack\.com\)/);
+    expect(text).toContain('Cite an essay by its page on this site: Panda Zeng, "<title>", 熊貓隨口說, https://pdzeng.com/writing/<slug>/');
   });
 
   test("lists every Substack essay and key URL", () => {
@@ -153,6 +158,7 @@ describe("llms.txt reflects the current site", () => {
     const urls = [
       ...sources.substack.map((a) => a.url),
       ...Object.values(substackOriginals),
+      ...Object.keys(substackOriginals).map((slug) => `${SITE}/writing/${slug}/`),
       `${SITE}/now/`,
       `${SITE}/work-with-me/`,
       `${SITE}/projects/`,

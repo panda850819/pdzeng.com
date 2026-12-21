@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_ALT } from "@/lib/site-meta";
+import { FEED_ALTERNATES, OG_ALT } from "@/lib/site-meta";
 
 export type Locale = "zh" | "en";
 
@@ -23,6 +23,7 @@ export const pageMeta = (zhPath: string, locale: Locale): Pick<Metadata, "altern
   alternates: {
     canonical: localize(zhPath, locale),
     languages: { "zh-Hant": zhPath, en: localize(zhPath, "en"), "x-default": zhPath },
+    types: FEED_ALTERNATES,
   },
   ...(locale === "en" && {
     openGraph: {

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { companyUrl } from "../lib/companies.ts";
 import { sourceCardFor, sourceCardFromText } from "../lib/link-preview.ts";
 import sources from "../content/writing-sources.json";
+import { essayPath } from "../lib/writing.ts";
 
 const OUT = join(import.meta.dir, "..", "out");
 
@@ -72,7 +73,7 @@ describe("static export of the home page", () => {
     const linksIn = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
     const essays = writing.slice(writing.indexOf('class="essays"'), writing.indexOf('class="posts"'));
     const posts = writing.slice(writing.indexOf('class="posts"'));
-    expect(linksIn(essays)).toEqual(["/substack/", ...newest(sources.substack, 3)]);
+    expect(linksIn(essays)).toEqual(["/substack/", ...newest(sources.substack, 3).map(essayPath)]);
     const postLinks = linksIn(posts.replace(/<a [^>]*class="src"[^>]*>/g, ""));
     const byDate = newest(sources.telegram, Infinity);
     expect(postLinks[0]).toBe("/writing/");
@@ -399,7 +400,7 @@ describe("/substack/ lists 熊貓隨口說", () => {
   test("every Substack essay in writing-sources.json, newest first, numbered from 01", () => {
     expect(items).toHaveLength(sources.substack.length);
     const newest = [...sources.substack].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-    expect(items.map(hrefOf)).toEqual(newest.map((e) => e.url));
+    expect(items.map(hrefOf)).toEqual(newest.map((e) => essayPath(e.url)));
     expect(items[0]).toContain("管理隨筆 #1");
     expect(items.map((li) => li.match(/class="art-no"[^>]*>(\d+)</)[1])).toEqual(items.map((_, i) => String(i + 1).padStart(2, "0")));
     expect(main).toContain("離職兩個月，那個「到時候」好像來了");
@@ -412,16 +413,16 @@ describe("/substack/ lists 熊貓隨口說", () => {
 
   test("each essay shows its Taipei date", () => {
     expect(Object.fromEntries(items.map((li) => [hrefOf(li), dateOf(li)]))).toEqual({
-      "https://pdzeng.substack.com/p/1-1-on-1": "2026.10.30",
-      "https://pdzeng.substack.com/p/ba5": "2026.10.20",
-      "https://pdzeng.substack.com/p/29999": "2026.08.18",
-      "https://pdzeng.substack.com/p/0af": "2026.05.23",
-      "https://pdzeng.substack.com/p/ai-harness": "2026.05.03",
-      "https://pdzeng.substack.com/p/fd5": "2026.04.06",
-      "https://pdzeng.substack.com/p/01": "2026.02.01",
-      "https://pdzeng.substack.com/p/2025": "2026.01.01",
-      "https://pdzeng.substack.com/p/6cd": "2023.06.24",
-      "https://pdzeng.substack.com/p/478": "2023.02.21",
+      "/writing/1-1-on-1/": "2026.10.30",
+      "/writing/ba5/": "2026.10.20",
+      "/writing/29999/": "2026.08.18",
+      "/writing/0af/": "2026.05.23",
+      "/writing/harness-2026-04/": "2026.05.03",
+      "/writing/busy-but-nothing-done-2026-feb-mar/": "2026.04.06",
+      "/writing/2026-01-monthly/": "2026.02.01",
+      "/writing/2025-year-in-review/": "2026.01.01",
+      "/writing/6cd/": "2023.06.24",
+      "/writing/478/": "2023.02.21",
     });
     expect(main).toMatch(/datetime="2026-10-20"[^>]*>2026\.10\.20<\/time>/i);
   });

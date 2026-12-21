@@ -52,3 +52,26 @@ export function jsonLdScriptProps(data: JsonLd) {
     dangerouslySetInnerHTML: { __html: JSON.stringify(data).replace(/</g, "\\u003c") },
   };
 }
+
+type EssayInput = { url: string; substackUrl: string; title: string; description: string; publishedAt: string; imageUrl?: string };
+
+export function blogPostingJsonLd(essay: EssayInput): JsonLd {
+  const author = { "@type": "Person", "@id": PERSON_ID, name: PERSON_NAME, url: `${SITE_URL}/` };
+  return {
+    "@context": CONTEXT,
+    "@type": "BlogPosting",
+    "@id": `${essay.url}#article`,
+    url: essay.url,
+    mainEntityOfPage: essay.url,
+    headline: essay.title,
+    description: essay.description,
+    datePublished: essay.publishedAt,
+    inLanguage: "zh-TW",
+    ...(essay.imageUrl ? { image: essay.imageUrl } : {}),
+    author,
+    publisher: author,
+    isPartOf: { "@type": "Blog", name: "熊貓隨口說", url: `${SITE_URL}/substack/` },
+    sameAs: essay.substackUrl,
+    isBasedOn: essay.substackUrl,
+  };
+}
