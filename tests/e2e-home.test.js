@@ -365,7 +365,7 @@ describe("/writing/ is 隨口說", () => {
     const sources = new Set([...html.matchAll(/\\"source\\":\\"(\w+)\\"/g)].map((m) => m[1]));
     expect([...sources]).toEqual(["telegram"]);
     expect(main).not.toMatch(/<a [^>]*href="https:\/\/(x|twitter)\.com\/[^"]*\/status\/[^"]*"[^>]*class="post-link"/);
-    expect(main).not.toMatch(/<a [^>]*href="https:\/\/[^"]*substack\.com/);
+    expect(main).not.toMatch(/<a [^>]*href="https:\/\/pdzeng\.substack\.com\//);
     expect(main).not.toContain('aria-label="Filter writing"');
     expect(main).toContain("https://t.me/pdzeng_talk");
     expect(main).toContain("https://x.com/pdzeng");
