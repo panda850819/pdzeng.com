@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T10:26:30.000Z",
+  "updatedAt": "2026-12-21T12:48:45.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5441",
+      "title": "我正在做一個嘗試，主動地去關閉所有我不需要接收到的頻道跟訊息，這對我的休息和訓練特別重要 不會讓我在跑步機上的時候有一堆奇怪的訊息彈出來讓我看不到我的配速",
+      "description": "我正在做一個嘗試，主動地去關閉所有我不需要接收到的頻道跟訊息，這對我的休息和訓練特別重要 不會讓我在跑步機上的時候有一堆奇怪的訊息彈出來讓我看不到我的配速",
+      "url": "https://t.me/pdzeng_talk/5441",
+      "publishedAt": "2026-12-21T12:48:45.000Z"
+    },
+    {
+      "id": "5440",
+      "title": "that's fucking crazy https://x.com/BKSLXM/status/2134931145414566101?a=Znd3s9l4mJzh3Tcgjfo&s=20",
+      "description": "that's fucking crazy https://x.com/BKSLXM/status/2134931145414566101?a=Znd3s9l4mJzh3Tcgjfo&s=20",
+      "url": "https://t.me/pdzeng_talk/5440",
+      "publishedAt": "2026-12-21T12:47:01.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/BKSLXM/status/2134931145414566101?a=Znd3s9l4mJzh3Tcgjfo&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "不愧是刘秀敏 (@BKSLXM) on X",
+        "description": "自从接触 AI 之后，xQc 似乎真的变了 从曾经沉迷赌博的主播，到如今主动学习、研究技术，甚至开发起了自己的游戏 看到他向父亲展示自己开发的游戏时，那一幕真的很让人感动。想必他的父亲也会为他感到骄傲 我也越来越真切地感受到，AI 正在改变人类，改变我们的生活 AI 的意义不仅仅在于提高生产力，更在于让人重新找回学习的乐趣与创造的自由 当学习不再只是为了考试，劳动不再只是为了谋生…",
+        "imageUrl": "https://cdn4.telesco.pe/file/JdpuQvMdoeLOq2fDe9gwu7wr5H3RPKrpZ4pd531kAxY5Y2zSUVbxxsBoySn1JdJDc60UWDyBIPiT-Lb7WVjrN_sI-HszYsZ460gMElYhSIy9lO1-TVdGbGSsNesN9gzHULeJmj-_neE2Bd92b314MK3rErJom8y_VL5XNJ_8rUkz-ubcJO_6U65hXBa8Xq0OPv7_SmycFyk185hWEtGNT9vk_EjZ8X6L1Oxh-rpYgAt1I_0MAkldQKslCxWnhVWpiKxW6e8YNaUF-AGCx-z6_DRAQnPQcMrBSU-ufcWUTE_P-cgKt3IEsnvjo54Ynp8-Beee8VTtyttML6i1d8cUkQ.jpg"
+      }
+    },
     {
       "id": "5439",
       "title": "https://stencil.so/tern 老哥 你看我像是很需要一堆 terminal solution 的嗎 Herdr / Rex 接下來又多一個 Tern",
