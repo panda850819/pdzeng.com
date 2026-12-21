@@ -28,8 +28,10 @@ Bun is the package manager and script runner everywhere — local and CI. Do not
 each one is read on the site at `/writing/<slug>/`: the essay's full text with
 the site header and footer, a 首發於 Substack link to the original, a subscribe
 box (Substack email, Substack RSS, this site's RSS) and 上一篇／下一篇. An essay
-in `lib/substack-originals.json` keeps its old pdzeng.com slug; the rest use
-their Substack slug (`essaySlug()` in `lib/writing.ts`). The page's canonical,
+in `lib/substack-originals.json` keeps its old pdzeng.com slug, one in
+`lib/essay-slugs.json` uses the readable slug named there (its Substack code at
+`/writing/<code>` 301s to it), and the rest use their Substack slug
+(`essaySlug()` in `lib/writing.ts`). The page's canonical,
 its BlogPosting JSON-LD, the sitemap, `llms.txt` and `/rss.xml` all point at the
 page here; JSON-LD names the Substack original in `sameAs`. Legacy Markdown posts
 have no on-site page and do not appear in either index.

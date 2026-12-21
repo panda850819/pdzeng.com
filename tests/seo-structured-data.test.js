@@ -6,6 +6,7 @@ import { PERSON_ID, personJsonLd } from "../lib/json-ld";
 import { llmsTxt } from "../lib/llms";
 import { essayPath } from "../lib/writing";
 import { CF_BEACON_TOKEN, GA_MEASUREMENT_ID } from "../lib/site-meta";
+import essaySlugs from "../lib/essay-slugs.json";
 import substackOriginals from "../lib/substack-originals.json";
 import sources from "../content/writing-sources.json";
 
@@ -159,6 +160,7 @@ describe("llms.txt reflects the current site", () => {
       ...sources.substack.map((a) => a.url),
       ...Object.values(substackOriginals),
       ...Object.keys(substackOriginals).map((slug) => `${SITE}/writing/${slug}/`),
+      ...Object.keys(essaySlugs).map((slug) => `${SITE}/writing/${slug}/`),
       `${SITE}/now/`,
       `${SITE}/work-with-me/`,
       `${SITE}/projects/`,

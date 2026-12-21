@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import fulltext from "../content/writing-fulltext.json";
 import sources from "../content/writing-sources.json";
+import essaySlugs from "../lib/essay-slugs.json";
 import substackOriginals from "../lib/substack-originals.json";
 import { buildEssays, essays, neighboursOf, prepareEssayHtml } from "../lib/essays";
 import { essayPath, essaySlug } from "../lib/writing";
@@ -20,10 +21,24 @@ const item = (slug, overrides = {}) => ({
 });
 
 describe("essay slugs", () => {
-  test("an essay with an old pdzeng.com slug keeps it; the rest use the Substack slug", () => {
+  test("an essay with an old pdzeng.com slug keeps it; one in essay-slugs.json uses its readable slug; the rest use the Substack slug", () => {
     for (const [slug, url] of Object.entries(substackOriginals)) expect(essaySlug(url)).toBe(slug);
-    expect(essaySlug("https://pdzeng.substack.com/p/1-1-on-1")).toBe("1-1-on-1");
-    expect(essayPath("https://pdzeng.substack.com/p/ba5")).toBe("/writing/ba5/");
+    for (const [slug, url] of Object.entries(essaySlugs)) expect(essaySlug(url)).toBe(slug);
+    expect(essaySlug("https://pdzeng.substack.com/p/1-1-on-1")).toBe("management-notes-01-one-on-ones");
+    expect(essayPath("https://pdzeng.substack.com/p/ba5")).toBe("/writing/same-afternoon/");
+    expect(essaySlug("https://pdzeng.substack.com/p/some-new-post")).toBe("some-new-post");
+  });
+
+  test("readable slugs are lowercase ASCII, name a Substack post, and take no old slug or Substack slug", () => {
+    const substackSlugs = new Set(sources.substack.map((post) => post.url.split("/p/")[1]));
+    for (const [slug, url] of Object.entries(essaySlugs)) {
+      expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      expect(url).toMatch(/^https:\/\/pdzeng\.substack\.com\/p\/[^/?#]+$/);
+      expect(Object.hasOwn(substackOriginals, slug)).toBe(false);
+      expect(substackSlugs.has(slug)).toBe(false);
+    }
+    expect(new Set(Object.values(essaySlugs)).size).toBe(Object.keys(essaySlugs).length);
+    expect(Object.values(essaySlugs).some((url) => Object.values(substackOriginals).includes(url))).toBe(false);
   });
 
   test("refuses a URL that is not a pdzeng.substack.com post", () => {
@@ -90,21 +105,21 @@ describe("prepareEssayHtml", () => {
       '<div class="digest-post-embed" data-attrs="{&quot;title&quot;:&quot;29.999&quot;,&quot;canonical_url&quot;:&quot;https://pdzeng.substack.com/p/29999&quot;}"></div>',
       '<span class="mention-wrap" data-attrs="{&quot;name&quot;:&quot;WalkinCat&quot;,&quot;url&quot;:&quot;https://open.substack.com/pub/walkincat&quot;}"></span>',
     ].join("");
-    const onSite = (url) => (url === "https://pdzeng.substack.com/p/29999" ? "/writing/29999/" : undefined);
+    const onSite = (url) => (url === "https://pdzeng.substack.com/p/29999" ? "/writing/almost-thirty/" : undefined);
     expect(prepareEssayHtml(html, onSite)).toBe(
       [
         '<p class="essay-embed"><a href="https://x.com/someone/status/123">Some One @someone 的貼文</a></p>',
-        '<p class="essay-embed"><a href="/writing/29999/">29.999</a></p>',
+        '<p class="essay-embed"><a href="/writing/almost-thirty/">29.999</a></p>',
         '<a href="https://open.substack.com/pub/walkincat">WalkinCat</a>',
       ].join(""),
     );
   });
 
   test("points links to other essays at their page on this site, and leaves other Substack links alone", () => {
-    const onSite = (url) => (url === "https://pdzeng.substack.com/p/ba5" ? "/writing/ba5/" : undefined);
+    const onSite = (url) => (url === "https://pdzeng.substack.com/p/ba5" ? "/writing/same-afternoon/" : undefined);
     expect(
       prepareEssayHtml('<a href="https://pdzeng.substack.com/p/ba5?utm_source=x">a</a><a href="https://pdzeng.substack.com/p/478/comments">b</a>', onSite),
-    ).toBe('<a href="/writing/ba5/">a</a><a href="https://pdzeng.substack.com/p/478/comments">b</a>');
+    ).toBe('<a href="/writing/same-afternoon/">a</a><a href="https://pdzeng.substack.com/p/478/comments">b</a>');
   });
 
   test("renumbers headings under the page's h1 so the outline never skips a level", () => {

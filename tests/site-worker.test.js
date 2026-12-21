@@ -61,7 +61,13 @@ describe("site worker", () => {
     ["01", "https://pdzeng.com/writing/2026-01-monthly/"],
     ["2025", "https://pdzeng.com/writing/2025-year-in-review/"],
     ["fd5", "https://pdzeng.com/writing/busy-but-nothing-done-2026-feb-mar/"],
-  ])("a missing /writing/%s, the Substack slug of an essay kept under its old slug, 301s to that essay", async (slug, location) => {
+    ["1-1-on-1", "https://pdzeng.com/writing/management-notes-01-one-on-ones/"],
+    ["ba5", "https://pdzeng.com/writing/same-afternoon/"],
+    ["29999", "https://pdzeng.com/writing/almost-thirty/"],
+    ["0af", "https://pdzeng.com/writing/pangpang-forever/"],
+    ["6cd", "https://pdzeng.com/writing/agile-is-not-agile/"],
+    ["478", "https://pdzeng.com/writing/busy-is-not-productive/"],
+  ])("a missing /writing/%s, the Substack slug of an essay kept under another slug, 301s to that essay", async (slug, location) => {
     for (const path of [`/writing/${slug}`, `/writing/${slug}/`]) {
       expectRedirect(await worker.fetch(get(path), envWith(new Response("not found", { status: 404 }))), location);
     }

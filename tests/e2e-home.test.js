@@ -413,16 +413,16 @@ describe("/substack/ lists 熊貓隨口說", () => {
 
   test("each essay shows its Taipei date", () => {
     expect(Object.fromEntries(items.map((li) => [hrefOf(li), dateOf(li)]))).toEqual({
-      "/writing/1-1-on-1/": "2026.10.30",
-      "/writing/ba5/": "2026.10.20",
-      "/writing/29999/": "2026.08.18",
-      "/writing/0af/": "2026.05.23",
+      "/writing/management-notes-01-one-on-ones/": "2026.10.30",
+      "/writing/same-afternoon/": "2026.10.20",
+      "/writing/almost-thirty/": "2026.08.18",
+      "/writing/pangpang-forever/": "2026.05.23",
       "/writing/harness-2026-04/": "2026.05.03",
       "/writing/busy-but-nothing-done-2026-feb-mar/": "2026.04.06",
       "/writing/2026-01-monthly/": "2026.02.01",
       "/writing/2025-year-in-review/": "2026.01.01",
-      "/writing/6cd/": "2023.06.24",
-      "/writing/478/": "2023.02.21",
+      "/writing/agile-is-not-agile/": "2023.06.24",
+      "/writing/busy-is-not-productive/": "2023.02.21",
     });
     expect(main).toMatch(/datetime="2026-10-20"[^>]*>2026\.10\.20<\/time>/i);
   });

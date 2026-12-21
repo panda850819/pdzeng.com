@@ -1,3 +1,4 @@
+import essaySlugs from "../lib/essay-slugs.json";
 import substackOriginals from "../lib/substack-originals.json";
 import legacyArticles from "../docs/redirect-map.json";
 
@@ -30,7 +31,7 @@ const essayPage = (slug) => `${SITE}/writing/${slug}/`;
 const essayByLegacySlug = (slug) => (Object.hasOwn(substackOriginals, slug) ? essayPage(slug) : null);
 
 const essayBySubstackSlug = new Map(
-  Object.entries(substackOriginals).flatMap(([slug, url]) => {
+  [...Object.entries(substackOriginals), ...Object.entries(essaySlugs)].flatMap(([slug, url]) => {
     const post = SUBSTACK_POST.exec(url);
     return post ? [[post[1], essayPage(slug)]] : [];
   }),

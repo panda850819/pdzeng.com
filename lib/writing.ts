@@ -1,4 +1,5 @@
 import sources from "../content/writing-sources.json";
+import essaySlugs from "./essay-slugs.json";
 import substackOriginals from "./substack-originals.json";
 import { sourceCardFromText } from "@/lib/link-preview";
 
@@ -28,11 +29,13 @@ export type UnifiedWritingItem = {
 };
 
 const SUBSTACK_POST = /^https:\/\/pdzeng\.substack\.com\/p\/([^/?#]+)\/?$/;
-const legacySlugBySubstackUrl = new Map(Object.entries(substackOriginals).map(([slug, url]) => [url, slug]));
+const namedSlugBySubstackUrl = new Map(
+  [...Object.entries(substackOriginals), ...Object.entries(essaySlugs)].map(([slug, url]) => [url, slug]),
+);
 
 export const essaySlug = (substackUrl: string) => {
-  const legacy = legacySlugBySubstackUrl.get(substackUrl);
-  if (legacy) return legacy;
+  const named = namedSlugBySubstackUrl.get(substackUrl);
+  if (named) return named;
   const post = SUBSTACK_POST.exec(substackUrl);
   if (!post) throw new Error(`Not a pdzeng.substack.com post URL: ${substackUrl}`);
   return post[1];

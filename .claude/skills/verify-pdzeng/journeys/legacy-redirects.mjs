@@ -5,6 +5,7 @@ import { open, expect, URL } from "../scripts/lib.mjs";
 const REPO = join(import.meta.dir, "../../../..");
 const map = JSON.parse(readFileSync(join(REPO, "docs/redirect-map.json"), "utf8"));
 const originals = JSON.parse(readFileSync(join(REPO, "lib/substack-originals.json"), "utf8"));
+const readable = JSON.parse(readFileSync(join(REPO, "lib/essay-slugs.json"), "utf8"));
 const drafts = readdirSync(join(REPO, "content/writing"))
   .filter((name) => /^draft:\s*true\s*$/m.test(readFileSync(join(REPO, "content/writing", name), "utf8")))
   .map((name) => readFileSync(join(REPO, "content/writing", name), "utf8").match(/^slug:\s*"?([^"\n]+)"?\s*$/m)[1]);
@@ -41,6 +42,15 @@ try {
     });
     const substackSlug = original.split("/p/")[1];
     await step(`Substack slug /writing/${substackSlug}/ -> essay page`, () => redirects(`/writing/${substackSlug}/`, 301, essayPage(slug)));
+  }
+  for (const [slug, original] of Object.entries(readable)) {
+    const code = original.split("/p/")[1];
+    await step(`readable slug: /writing/${slug}/ is served; /writing/${code} and /writing/${code}/ -> it`, async () => {
+      const got = await head(`/writing/${slug}/`);
+      expect(got.status === 200 && got.location === "", `/writing/${slug}/: ${got.status} ${got.location}`);
+      for (const path of [`/writing/${code}`, `/writing/${code}/`]) await redirects(path, 301, essayPage(slug));
+      return { page: `/writing/${slug}/`, status: got.status, from: [`/writing/${code}`, `/writing/${code}/`], location: essayPage(slug) };
+    });
   }
   await step(`every redirect-map key (${Object.keys(map).length})`, async () => {
     const bad = [];

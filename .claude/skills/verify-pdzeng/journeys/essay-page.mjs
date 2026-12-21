@@ -6,10 +6,11 @@ const REPO = join(import.meta.dir, "../../../..");
 const sources = JSON.parse(readFileSync(join(REPO, "content/writing-sources.json"), "utf8"));
 const fulltext = JSON.parse(readFileSync(join(REPO, "content/writing-fulltext.json"), "utf8"));
 const originals = JSON.parse(readFileSync(join(REPO, "lib/substack-originals.json"), "utf8"));
-const legacySlug = new Map(Object.entries(originals).map(([slug, url]) => [url, slug]));
+const readable = JSON.parse(readFileSync(join(REPO, "lib/essay-slugs.json"), "utf8"));
+const namedSlug = new Map([...Object.entries(originals), ...Object.entries(readable)].map(([slug, url]) => [url, slug]));
 const essays = [...sources.substack]
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-  .map((post) => ({ ...post, path: `/writing/${legacySlug.get(post.url) ?? post.url.split("/p/")[1]}/` }));
+  .map((post) => ({ ...post, path: `/writing/${namedSlug.get(post.url) ?? post.url.split("/p/")[1]}/` }));
 const SUBSCRIBE = ["https://pdzeng.substack.com/subscribe", "https://pdzeng.substack.com/feed", "https://pdzeng.com/rss.xml"];
 const WIDTHS = [
   { width: 390, height: 844 },

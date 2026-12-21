@@ -33,6 +33,14 @@ const LEGACY_SLUG_ESSAYS = {
   "2026-01-monthly": "https://pdzeng.substack.com/p/01",
   "2025-year-in-review": "https://pdzeng.substack.com/p/2025",
 };
+const READABLE_SLUG_ESSAYS = {
+  "management-notes-01-one-on-ones": "https://pdzeng.substack.com/p/1-1-on-1",
+  "same-afternoon": "https://pdzeng.substack.com/p/ba5",
+  "almost-thirty": "https://pdzeng.substack.com/p/29999",
+  "pangpang-forever": "https://pdzeng.substack.com/p/0af",
+  "agile-is-not-agile": "https://pdzeng.substack.com/p/6cd",
+  "busy-is-not-productive": "https://pdzeng.substack.com/p/478",
+};
 
 const essays = [...sources.substack]
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
@@ -110,6 +118,19 @@ describe("Substack essays have their own page on this site", () => {
     expect(old.status).toBe(301);
     expect(old.headers.get("location")).toBe(`${SITE}/writing/${slug}/`);
   });
+
+  test.each(Object.entries(READABLE_SLUG_ESSAYS))("the essay with a Substack code slug is read at /writing/%s/", async (slug, url) => {
+    const code = url.split("/p/")[1];
+    expect(essayPath(url)).toBe(`/writing/${slug}/`);
+    expect(existsSync(join(OUT, "writing", slug, "index.html"))).toBe(true);
+    expect(existsSync(join(OUT, "writing", code))).toBe(false);
+    const notBuilt = { ASSETS: { fetch: async () => new Response("not found", { status: 404 }) } };
+    for (const path of [`/writing/${code}`, `/writing/${code}/`]) {
+      const res = await worker.fetch(new Request(`${SITE}${path}`), notBuilt);
+      expect(res.status).toBe(301);
+      expect(res.headers.get("location")).toBe(`${SITE}/writing/${slug}/`);
+    }
+  });
 });
 
 describe("every page advertises the blog feed", () => {
@@ -149,6 +170,7 @@ describe("feeds point at the pages on this site", () => {
     expect(links).toEqual(essays.map((post) => `${SITE}${post.path}`));
     expect(guids).toEqual(links);
     expect(xml).not.toMatch(/<(link|guid)>https:\/\/pdzeng\.substack\.com/);
+    for (const url of Object.values(READABLE_SLUG_ESSAYS)) expect(xml).not.toContain(`${SITE}/writing/${url.split("/p/")[1]}/`);
   });
 
   test("rss.xml carries a non-empty content:encoded for every Substack essay", () => {
@@ -163,5 +185,6 @@ describe("feeds point at the pages on this site", () => {
     const xml = read("sitemap.xml");
     expect(xml).toContain("<loc>https://pdzeng.com/writing/</loc>");
     for (const post of essays) expect(xml).toContain(`<loc>${SITE}${post.path}</loc>`);
+    for (const url of Object.values(READABLE_SLUG_ESSAYS)) expect(xml).not.toContain(`${SITE}/writing/${url.split("/p/")[1]}/`);
   });
 });

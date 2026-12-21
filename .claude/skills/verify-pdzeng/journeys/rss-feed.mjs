@@ -6,8 +6,9 @@ const REPO = join(import.meta.dir, "../../../..");
 const sources = JSON.parse(readFileSync(join(REPO, "content/writing-sources.json"), "utf8"));
 const fulltext = JSON.parse(readFileSync(join(REPO, "content/writing-fulltext.json"), "utf8"));
 const originals = JSON.parse(readFileSync(join(REPO, "lib/substack-originals.json"), "utf8"));
-const legacySlug = new Map(Object.entries(originals).map(([slug, url]) => [url, slug]));
-const pageOf = (post) => `https://pdzeng.com/writing/${legacySlug.get(post.url) ?? post.url.split("/p/")[1]}/`;
+const readable = JSON.parse(readFileSync(join(REPO, "lib/essay-slugs.json"), "utf8"));
+const namedSlug = new Map([...Object.entries(originals), ...Object.entries(readable)].map(([slug, url]) => [url, slug]));
+const pageOf = (post) => `https://pdzeng.com/writing/${namedSlug.get(post.url) ?? post.url.split("/p/")[1]}/`;
 const { page, step, done } = await open("rss-feed");
 
 const parseInBrowser = (text) =>

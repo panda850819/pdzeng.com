@@ -4,7 +4,7 @@ Each Substack essay (熊貓隨口說) has its own page on the site at `/writing/
 
 ## Sub-features
 
-- `essay-slug`: an essay listed in `lib/substack-originals.json` keeps its old pdzeng.com slug (`harness-2026-04`, `busy-but-nothing-done-2026-feb-mar`, `2026-01-monthly`, `2025-year-in-review`); every other essay uses its Substack slug (`/p/<slug>`). `lib/writing.ts` `essaySlug()` is the one place that decides.
+- `essay-slug`: an essay listed in `lib/substack-originals.json` keeps its old pdzeng.com slug (`harness-2026-04`, `busy-but-nothing-done-2026-feb-mar`, `2026-01-monthly`, `2025-year-in-review`); an essay listed in `lib/essay-slugs.json` uses the readable slug given there instead of its Substack code (`management-notes-01-one-on-ones` ← `1-1-on-1`, `same-afternoon` ← `ba5`, `almost-thirty` ← `29999`, `pangpang-forever` ← `0af`, `agile-is-not-agile` ← `6cd`, `busy-is-not-productive` ← `478`); any other essay uses its Substack slug (`/p/<slug>`). `lib/writing.ts` `essaySlug()` is the one place that decides.
 - `essay-body`: the Substack HTML, with Substack-only parts removed (the subscribe widget and its form, `Subscribe now` buttons, the image expand/restack toolbar), tweet, post and mention embeds turned into plain links, links to another essay pointed at its page here, images lazy-loaded, and headings renumbered under the page's `h1` (`lib/essays.ts` `prepareEssayHtml()`).
 - `essay-origin`: `首發於 Substack →` and the link `在 Substack 讀原文` to the essay's Substack URL.
 - `essay-subscribe`: the region `訂閱新文章` with three links in order: `Email 訂閱` → `https://pdzeng.substack.com/subscribe`, `Substack RSS` → `https://pdzeng.substack.com/feed`, `部落格 RSS` → `https://pdzeng.com/rss.xml`.
