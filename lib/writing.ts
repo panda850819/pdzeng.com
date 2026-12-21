@@ -1,4 +1,6 @@
 import sources from "../content/writing-sources.json";
+import essaySlugs from "./essay-slugs.json";
+import substackOriginals from "./substack-originals.json";
 import { sourceCardFromText } from "@/lib/link-preview";
 
 type WritingSource = "substack" | "telegram";
@@ -22,8 +24,24 @@ export type UnifiedWritingItem = {
   source: WritingSource;
   category: WritingCategory;
   external: boolean;
+  sourceUrl: string;
   preview?: WritingPreview;
 };
+
+const SUBSTACK_POST = /^https:\/\/pdzeng\.substack\.com\/p\/([^/?#]+)\/?$/;
+const namedSlugBySubstackUrl = new Map(
+  [...Object.entries(substackOriginals), ...Object.entries(essaySlugs)].map(([slug, url]) => [url, slug]),
+);
+
+export const essaySlug = (substackUrl: string) => {
+  const named = namedSlugBySubstackUrl.get(substackUrl);
+  if (named) return named;
+  const post = SUBSTACK_POST.exec(substackUrl);
+  if (!post) throw new Error(`Not a pdzeng.substack.com post URL: ${substackUrl}`);
+  return post[1];
+};
+
+export const essayPath = (substackUrl: string) => `/writing/${essaySlug(substackUrl)}/`;
 
 const taipeiDay = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Taipei",
@@ -46,12 +64,13 @@ const substackItems: UnifiedWritingItem[] = sources.substack.map((item) => ({
     id: `substack:${item.id}`,
     title: item.title,
     description: item.description,
-    url: item.url,
+    url: essayPath(item.url),
     publishedAt: item.publishedAt,
     locale: "zh-TW",
     source: "substack" as const,
     category: "writing" as const,
-    external: true,
+    external: false,
+    sourceUrl: item.url,
     preview: item.preview,
   }));
 
@@ -65,6 +84,7 @@ const telegramItems: UnifiedWritingItem[] = sources.telegram.map((item) => ({
     source: "telegram" as const,
     category: "murmurtalk" as const,
     external: true,
+    sourceUrl: item.url,
     preview: item.preview ?? sourceCardFromText(item.description || item.title),
   }));
 

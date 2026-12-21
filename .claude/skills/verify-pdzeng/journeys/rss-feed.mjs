@@ -5,6 +5,10 @@ import { open, expect, URL } from "../scripts/lib.mjs";
 const REPO = join(import.meta.dir, "../../../..");
 const sources = JSON.parse(readFileSync(join(REPO, "content/writing-sources.json"), "utf8"));
 const fulltext = JSON.parse(readFileSync(join(REPO, "content/writing-fulltext.json"), "utf8"));
+const originals = JSON.parse(readFileSync(join(REPO, "lib/substack-originals.json"), "utf8"));
+const readable = JSON.parse(readFileSync(join(REPO, "lib/essay-slugs.json"), "utf8"));
+const namedSlug = new Map([...Object.entries(originals), ...Object.entries(readable)].map(([slug, url]) => [url, slug]));
+const pageOf = (post) => `https://pdzeng.com/writing/${namedSlug.get(post.url) ?? post.url.split("/p/")[1]}/`;
 const { page, step, done } = await open("rss-feed");
 
 const parseInBrowser = (text) =>
@@ -15,6 +19,7 @@ const parseInBrowser = (text) =>
     return {
       error: doc.querySelector("parsererror")?.textContent ?? "",
       items: [...doc.getElementsByTagName("item")].map((item) => ({
+        link: first(item, "link"),
         guid: first(item, "guid"),
         description: first(item, "description"),
         content: item.getElementsByTagNameNS(ns, "encoded")[0]?.textContent ?? null,
@@ -40,16 +45,17 @@ try {
     return { parseError: "none", items: items.length };
   });
 
-  await step("every Substack essay: summary in description, stored Substack full text in content:encoded", async () => {
+  await step("every Substack essay: link and guid are its page on this site, summary in description, stored Substack full text in content:encoded", async () => {
     expect(items.length === sources.substack.length, `items ${items.length} vs ${sources.substack.length}`);
     const lengths = sources.substack.map((post) => {
-      const item = items.find((candidate) => candidate.guid === post.url);
-      expect(item, `missing ${post.url}`);
+      const item = items.find((candidate) => candidate.link === pageOf(post));
+      expect(item, `missing ${pageOf(post)}`);
+      expect(item.guid === pageOf(post), `guid ${item.guid} for ${pageOf(post)}`);
       expect(item.content && item.content === fulltext[post.id], `content mismatch ${post.url}`);
       expect(item.description === post.description, `description mismatch ${post.url}`);
       return item.content.length;
     });
-    return { withContent: lengths.length, minChars: Math.min(...lengths), maxChars: Math.max(...lengths) };
+    return { withContent: lengths.length, minChars: Math.min(...lengths), maxChars: Math.max(...lengths), firstLink: items[0].link };
   });
 } finally {
   await done();

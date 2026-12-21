@@ -1,3 +1,4 @@
+import { FEED_TITLE } from "@/lib/site-meta";
 import type { UnifiedWritingItem } from "@/lib/writing";
 
 const SITE = "https://pdzeng.com";
@@ -10,17 +11,16 @@ const escapeXml = (s: string) =>
 export const cdata = (s: string) =>
   `<![CDATA[${s.replace(INVALID_XML_CHARS, "").replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;
 
-const substackFulltextKey = (item: UnifiedWritingItem) =>
-  item.source === "substack" ? item.id.slice("substack:".length) : undefined;
+const absolute = (url: string) => (url.startsWith("/") ? `${SITE}${url}` : url);
 
 const renderItem = (item: UnifiedWritingItem, fulltext: Record<string, string>) => {
-  const key = substackFulltextKey(item);
-  const html = key ? fulltext[key] : undefined;
+  const html = item.source === "substack" ? fulltext[item.sourceUrl] : undefined;
+  const link = absolute(item.url);
   return [
     "    <item>",
     `      <title>${escapeXml(item.title)}</title>`,
-    `      <link>${escapeXml(item.url)}</link>`,
-    `      <guid>${escapeXml(item.url)}</guid>`,
+    `      <link>${escapeXml(link)}</link>`,
+    `      <guid>${escapeXml(link)}</guid>`,
     `      <pubDate>${new Date(item.publishedAt).toUTCString()}</pubDate>`,
     `      <description>${escapeXml(item.description)}</description>`,
     ...(html ? [`      <content:encoded>${cdata(html)}</content:encoded>`] : []),
@@ -31,7 +31,7 @@ const renderItem = (item: UnifiedWritingItem, fulltext: Record<string, string>) 
 export const renderRss = (items: UnifiedWritingItem[], fulltext: Record<string, string>) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Panda Zeng — Writing</title>
+    <title>${FEED_TITLE}</title>
     <link>${SITE}</link>
     <description>Blog posts and notes on DeFi operations, AI tooling, and systems.</description>
     <language>zh-TW</language>

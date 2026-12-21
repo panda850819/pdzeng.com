@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { TRANSLATED } from "@/components/lang-switch";
 import { localize } from "@/lib/i18n";
 import { published } from "@/lib/content";
+import { unifiedWriting } from "@/lib/writing";
 
 export const dynamic = "force-static";
 
@@ -25,5 +26,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...pages, ...posts];
+  const essays = unifiedWriting()
+    .filter((item) => item.source === "substack")
+    .map((item) => ({
+      url: `${SITE}${item.url}`,
+      lastModified: item.publishedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
+
+  return [...pages, ...essays, ...posts];
 }

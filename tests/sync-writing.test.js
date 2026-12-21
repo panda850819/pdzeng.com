@@ -90,7 +90,12 @@ describe("mergeFulltext", () => {
   });
 
   test("keeps only posts that are in the Substack archive", () => {
-    expect(mergeFulltext({ new: "<p>n</p>", stray: "<p>s</p>" }, {}, ids)).toEqual({ new: "<p>n</p>" });
+    expect(mergeFulltext({ new: "<p>n</p>", old: "<p>o</p>", stray: "<p>s</p>" }, {}, ids)).toEqual({ new: "<p>n</p>", old: "<p>o</p>" });
+  });
+
+  test("fails the sync when an archived essay has no full text, fresh or stored, since it would have no on-site page", () => {
+    expect(() => mergeFulltext({ new: "<p>n</p>" }, {}, ids)).toThrow("without full text");
+    expect(() => mergeFulltext({ new: "<p>n</p>", old: " " }, { old: "\n" }, ids)).toThrow("old");
   });
 });
 

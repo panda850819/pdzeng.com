@@ -133,9 +133,14 @@ export const mergeFulltext = (fresh: Fulltext, previous: Fulltext, archiveIds: s
     throw new Error("Substack returned no full text; refusing to replace the full-text archive");
   }
   const merged: Fulltext = {};
+  const missing: string[] = [];
   for (const id of archiveIds) {
     const html = hasFulltext(fresh[id]) ? fresh[id] : previous[id];
     if (hasFulltext(html)) merged[id] = html;
+    else missing.push(id);
+  }
+  if (missing.length > 0) {
+    throw new Error(`Substack essays without full text, so they would have no on-site page: ${missing.join(", ")}`);
   }
   return merged;
 };
