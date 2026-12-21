@@ -72,7 +72,9 @@ CV data is maintained in `lib/cv-data.ts`. Company sites (CV, home, /about/) liv
 
 - **CI (normal path)**: merge PR to `main` → `.github/workflows/deploy.yml` builds with Bun and deploys via wrangler.
   Requires the Actions secret `CLOUDFLARE_API_TOKEN` (one-time: repo Settings → Secrets → Actions; create it in Cloudflare → My Profile → API Tokens → "Edit Cloudflare Workers" template). `account_id` is in `wrangler.jsonc`.
-- **Manual**: `bun run deploy` (needs `wrangler login` once per machine).
+  The same job then deploys the `blog-redirect` Worker (`workers/blog-redirect/wrangler.jsonc`), which owns the zone routes `blog.pdzeng.com/*`, `pdzeng.com/blog/*`, `pdzeng.com/notes/*`, `/experience` and `/bookmarks` and shares `workers/redirects.js` with the site Worker. It runs only after the site deploy succeeds; if it fails, the site stays on the new version and the redirects stay on the previous one. The token needs Workers Routes edit on the `pdzeng.com` zone for this step.
+- **Manual**: `bun run deploy` (needs `wrangler login` once per machine). The redirect Worker deploys separately: `bunx wrangler deploy -c workers/blog-redirect/wrangler.jsonc`.
+- **Rollback**: Cloudflare dashboard → Workers → `pdzeng-com` or `blog-redirect` → Deployments, or `bunx wrangler rollback --name <worker>`; or revert the PR on `main` and let the deploy job run again.
 - PRs run `.github/workflows/ci.yml` (typecheck + build) as a merge gate.
 
 Production: https://pdzeng.com (apex). `www.pdzeng.com` 301-redirects to the apex.
