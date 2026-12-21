@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:50:53.000Z",
+  "updatedAt": "2026-12-21T07:29:05.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,34 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5435",
+      "title": "https://yaxuanhe.substack.com/p/a-good-rectangle 很喜歡這種看完訪談然後咀嚼出自己觀點的人",
+      "description": "https://yaxuanhe.substack.com/p/a-good-rectangle 很喜歡這種看完訪談然後咀嚼出自己觀點的人",
+      "url": "https://t.me/pdzeng_talk/5435",
+      "publishedAt": "2026-12-21T07:29:05.000Z",
+      "preview": {
+        "targetUrl": "https://yaxuanhe.substack.com/p/a-good-rectangle",
+        "siteName": "Substack",
+        "title": "A Good Rectangle",
+        "description": "在瀏覽器裡發生的事",
+        "imageUrl": "https://cdn4.telesco.pe/file/N8kN5_cc-S0ymIXGX-U29hmz77F5EpOtqzSHOxGCCZ6eWTaGfHtq5fojU552fJLttj5bbq5p1ue5tPRvqEuiFiNMFR1Oi3QRmgxgpQKsZurdnxKvuNY89gmvBee_PerBideo2gN8DEvfb5dyU98MTugcDxxYjap2fHA0JF9DBjVOvekI_WG9UhrvN4jxVL3a2vIKVRTY8pEI81N9jZVi8rvCvcQC6z6PIMAE5mMAGAvua7DAP2Jg7CwiCvLs2DsDFhkAY4IlM35uO9VC5lSRmVkUgx8armOAAxO4QppRXMnkMKrTZIvQ3O5Ro7Wfj8M_ypqBnUwC6tJzmxR_S1m9Lw.jpg"
+      }
+    },
+    {
+      "id": "5434",
+      "title": "https://x.com/DialecticPod/status/2113278934402134180?a=PnXrBnoxZPF-g7Nsea4&s=20",
+      "description": "https://x.com/DialecticPod/status/2113278934402134180?a=PnXrBnoxZPF-g7Nsea4&s=20",
+      "url": "https://t.me/pdzeng_talk/5434",
+      "publishedAt": "2026-12-21T07:07:58.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/DialecticPod/status/2113278934402134180?a=PnXrBnoxZPF-g7Nsea4&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "Dialectic with Jackson Dahl (@DialecticPod) on X",
+        "description": "61: Josh Miller - A Good Rectangle",
+        "imageUrl": "https://cdn4.telesco.pe/file/D4HWpoVIE4ROFRg4Bvt3Jl0AvF_ndIjWyo-_eHiE6yNMK16frggspy0WgfZCJC7YSfHYPonGwvwYp75LiiWW9e4f2rP1uvoIsJhyKG7PEX7qH3XNQ2FtQtKeMjvtHOVmm8fegjKgl7FIopakB_XxEeZn7gPSqLvgzkgS-9hztVg1IlaOWL36OI5qJ5_MimVUb1CGiJr8Bh1drHe5IkYEKbhT_YAW1DzSLj-xbmn7__xfAGypQLbz59ioGECikxjRxAm9zFtM6Ls0Z_pima4Gy9tLaTd-3CqSMxdrXlkgIJbfJw80g2k4EyTXuz4NvwqrGU6GWURN19j0x5frZip6tg.jpg"
+      }
+    },
     {
       "id": "5433",
       "title": "panda850819/cs329z-zh 🔗 https://github.com/panda850819/cs329z-zh #github",
