@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:48:45.000Z",
+  "updatedAt": "2026-12-21T15:50:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5442",
+      "title": "EricTechPro/super-board 🔗 https://github.com/EricTechPro/super-board #github",
+      "description": "EricTechPro/super-board 🔗 https://github.com/EricTechPro/super-board #github",
+      "url": "https://t.me/pdzeng_talk/5442",
+      "publishedAt": "2026-12-21T15:50:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/EricTechPro/super-board",
+        "siteName": "GitHub",
+        "title": "GitHub - EricTechPro/super-board: Autonomous GitHub Project build → QA → review loop for Claude Code. One-line install.",
+        "description": "Autonomous GitHub Project build → QA → review loop for Claude Code. One-line install. - EricTechPro/super-board",
+        "imageUrl": "https://cdn4.telesco.pe/file/mrzUxQuwCYotRBJa8ZLatEmGI1CTYmGjw3-JSjmaoaJ8ck-d0aEac_WSxY1MmH4pwNjpLbA58HzEk6ctTUTByuNNC-Dg_783eOzkW31pEov63wMOIE0Od--JkpRJm0oVb27tqG2X8fH2Dl39kL19NdMG3LHA98-5RP1hvw6H9QVQLZF7cH-kebauJ4QqsCOGexvHN984JBvmeQsK6rTcXunY91D5AIM7eec_m5dG21KV4aj2NbkIvzpyTwAO_Wg6WqBBarBtUDUVevR8X0PNCpIJOA9Sqv58QnmjiAiSm-6sPm5ieGVdZxe2V9yUI-eut9qg8kEAnOiOZJekUSUnHA.jpg"
+      }
+    },
     {
       "id": "5441",
       "title": "我正在做一個嘗試，主動地去關閉所有我不需要接收到的頻道跟訊息，這對我的休息和訓練特別重要 不會讓我在跑步機上的時候有一堆奇怪的訊息彈出來讓我看不到我的配速",
