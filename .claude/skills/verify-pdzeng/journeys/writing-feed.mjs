@@ -80,6 +80,7 @@ const stubOutside = (context) =>
     ),
     context.route(TELEGRAM_CDN, (route) => route.fulfill({ status: 200, contentType: "image/png", body: STUB_PNG })),
   ]);
+const firstVisiblePostLink = (page) => page.locator("a.post-link").filter({ visible: true }).first();
 const rowOf = (page, post) => page.locator("main ul").last().locator(":scope > li").filter({ has: page.locator(`a.post-link[href="${post.url}"]`) });
 const loadUntilShown = async (page, post, more) => {
   let loads = 0;
@@ -114,7 +115,7 @@ for (const { locale, path, view, viewport, openPost, newTab, more } of [
     await step(`${path} ${view} at ${viewport.width}px (view preloaded in localStorage as setup): no link sits inside another link`, async () => {
       await page.addInitScript((v) => localStorage.setItem("writing-view", v), view);
       await page.goto(path);
-      await page.locator("a.post-link").first().waitFor();
+      await firstVisiblePostLink(page).waitFor();
       if (view === "grid") await page.waitForFunction(() => document.querySelector("main ul:last-of-type")?.classList.contains("grid"));
       const loads = await loadUntilShown(page, fallback, more);
       const nested = await page.locator("a a").count();
@@ -207,7 +208,7 @@ for (const { locale, path, view, viewport, more } of [
     await step(`${path} ${view} at ${viewport.width}px (view preloaded in localStorage as setup): load older pages until ${imageWithLink.map((p) => p.url).join(" and ")} show; no link sits inside another link`, async () => {
       await page.addInitScript((v) => localStorage.setItem("writing-view", v), view);
       await page.goto(path);
-      await page.locator("a.post-link").first().waitFor();
+      await firstVisiblePostLink(page).waitFor();
       if (view === "grid") await page.waitForFunction(() => document.querySelector("main ul:last-of-type")?.classList.contains("grid"));
       const loads = await loadUntilShown(page, imageWithLink.at(-1), more);
       const nested = await page.locator("a a").count();
