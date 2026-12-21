@@ -141,7 +141,7 @@ function ListRow({ item, locale }: { item: FeedItem; locale: Locale }) {
   );
 }
 
-export function WritingList({ firstPage, pageCount, locale = "zh" }: { firstPage: FeedItem[]; pageCount: number; locale?: Locale }) {
+export function WritingList({ firstPage, pageCount, locale = "zh" }: { firstPage: readonly FeedItem[]; pageCount: number; locale?: Locale }) {
   const t = ui[locale].feed;
   const [view, setView] = useState<View>("list");
   const [visible, setVisible] = useState(firstPage);

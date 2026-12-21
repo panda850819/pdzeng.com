@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { NowPage } from "@/components/pages/now-page";
-import { pageMeta } from "@/lib/i18n";
+import { localePage } from "@/lib/locale-page";
 
-export const metadata: Metadata = {
+const page = localePage(NowPage, "en", "/now/", {
   title: "Now",
   description: "What Panda Zeng is doing lately: looking for the next role, cutting fat and running, English, an AI team and investing.",
-  ...pageMeta("/now/", "en"),
-};
+});
 
-export default function NowEn() {
-  return <NowPage locale="en" />;
-}
+export const metadata = page.metadata;
+export default page.Page;

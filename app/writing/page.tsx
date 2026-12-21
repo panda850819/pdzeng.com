@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { WritingPage } from "@/components/pages/writing-page";
-import { pageMeta } from "@/lib/i18n";
+import { localePage } from "@/lib/locale-page";
 
-export const metadata: Metadata = {
+const page = localePage(WritingPage, "zh", "/writing/", {
   title: "隨口說",
   description: "Panda Zeng 在 Telegram 上的短貼，連回原文。",
-  ...pageMeta("/writing/", "zh"),
-};
+});
 
-export default function Writing() {
-  return <WritingPage locale="zh" />;
-}
+export const metadata = page.metadata;
+export default page.Page;
