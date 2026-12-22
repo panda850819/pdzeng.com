@@ -72,7 +72,7 @@ describe("compare()", () => {
 
 describe("money formatting", () => {
   test.each([
-    [formatTwd(3320), "NT$3,320"],
+    [formatTwd(3200), "NT$3,200"],
     [formatTwd(6507.2), "NT$6,507"],
     [formatTwd(4.98), "NT$5"],
     [formatTwd(0.0498), "NT$0.05"],
@@ -86,18 +86,21 @@ describe("money formatting", () => {
 });
 
 const rate = (id) => raw.models.find((m) => m.id === id);
-const planPrice = (id) => raw.plans.find((p) => p.id === id).price;
+const fx = raw.fx.usdTwd;
+const planTwd = (id) => {
+  const { amount, currency } = raw.plans.find((p) => p.id === id).price;
+  return currency === "TWD" ? amount : amount * fx;
+};
 const sessionUsd = (id) => {
   const m = rate(id);
   return (200_000 * m.inputPerMTok + 1_800_000 * m.cacheReadPerMTok + 40_000 * m.outputPerMTok) / 1_000_000;
 };
 const chatUsd = (id) => (5_000 * rate(id).inputPerMTok + 2_000 * rate(id).outputPerMTok) / 1_000_000;
-const fx = raw.fx.usdTwd;
 const answerOf = (slug) => questions.find((q) => q.slug === slug).answer(prices);
 
 describe("long-tail answers are computed from prices.json", () => {
   test("claude-max-vs-api names the Opus break-even derived from the raw rates", () => {
-    const n = Math.floor(planPrice("claude-max").amount / sessionUsd("claude-opus-5-6"));
+    const n = Math.floor(planTwd("claude-max") / (sessionUsd("claude-opus-5-6") * fx));
     expect(answerOf("claude-max-vs-api")).toContain(`超過 ${n} 次`);
   });
 
@@ -106,13 +109,17 @@ describe("long-tail answers are computed from prices.json", () => {
   });
 
   test("chatgpt-plus-vs-api names the Plus break-even in chats", () => {
-    const n = Math.floor(planPrice("chatgpt-plus").amount / fx / chatUsd("gpt-6.2-sol"));
+    const n = Math.floor(planTwd("chatgpt-plus") / (chatUsd("gpt-6.2-sol") * fx));
     expect(answerOf("chatgpt-plus-vs-api")).toContain(`超過 ${n.toLocaleString("en-US")} 次對話`);
   });
 
-  test("chatgpt-pro-vs-claude-max gives the Ultra vs Pro 200 price gap", () => {
-    const gap = planPrice("chatgpt-pro-200").amount - planPrice("claude-ultra").amount * fx;
-    expect(answerOf("chatgpt-pro-vs-claude-max")).toContain(`Claude Ultra 便宜 ${formatTwd(gap)}`);
+  test("chatgpt-pro-vs-claude-max names the cheaper plan of each tier and the gap", () => {
+    const cheaper = (a, b) => (planTwd(a) < planTwd(b) ? a : b);
+    const name = (id) => raw.plans.find((p) => p.id === id).name;
+    const answer = answerOf("chatgpt-pro-vs-claude-max");
+    for (const [a, b] of [["claude-max", "chatgpt-pro-100"], ["claude-ultra", "chatgpt-pro-200"]]) {
+      expect(answer).toContain(`${name(cheaper(a, b))} 便宜 ${formatTwd(Math.abs(planTwd(a) - planTwd(b)))}`);
+    }
   });
 
   test("ai-agent-api-cost gives the priciest model's month of 30 sessions", () => {

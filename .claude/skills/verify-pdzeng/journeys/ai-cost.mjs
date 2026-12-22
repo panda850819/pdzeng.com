@@ -11,12 +11,14 @@ const CALC = "/tools/ai-cost/";
 const updatedAt = [raw.fx, ...raw.plans, ...raw.models].map((r) => r.checkedAt).sort().at(-1);
 const fx = raw.fx.usdTwd;
 const rates = (id) => raw.models.find((m) => m.id === id);
-const twd = (usd) => `NT$${Math.round(usd * fx).toLocaleString("en-US")}`;
+const ntd = (amount) => `NT$${Math.round(amount).toLocaleString("en-US")}`;
+const twd = (usd) => ntd(usd * fx);
+const planTwd = ({ amount, currency }) => (currency === "TWD" ? amount : amount * fx);
 const chatUsd = (m) => (5_000 * m.inputPerMTok + 2_000 * m.outputPerMTok) / 1_000_000;
 const sessionUsd = (m) => (200_000 * m.inputPerMTok + 1_800_000 * m.cacheReadPerMTok + 40_000 * m.outputPerMTok) / 1_000_000;
 const opus = rates("claude-opus-5-6");
-const maxUsd = raw.plans.find((p) => p.id === "claude-max").price.amount;
-const maxBreakEven = Math.floor(maxUsd / sessionUsd(opus));
+const maxTwd = planTwd(raw.plans.find((p) => p.id === "claude-max").price);
+const maxBreakEven = Math.floor(maxTwd / (sessionUsd(opus) * fx));
 
 const jsonLd = (page) =>
   page.locator('script[type="application/ld+json"]').evaluateAll((nodes) => nodes.map((n) => JSON.parse(n.textContent)));
@@ -83,7 +85,7 @@ try {
     const breakEven = (await maxRow.locator('[data-cell="break-even"]').textContent()).trim();
     expect(breakEven === `每月超過 ${maxBreakEven} 次工作階段`, `break-even ${breakEven}`);
     const verdict = (await maxRow.locator('[data-cell="verdict"]').textContent()).trim();
-    expect(verdict === `訂閱省 ${twd(60 * sessionUsd(opus) - maxUsd)}`, `verdict ${verdict}`);
+    expect(verdict === `訂閱省 ${ntd(60 * sessionUsd(opus) * fx - maxTwd)}`, `verdict ${verdict}`);
     const plans = await page.locator("tr[data-plan]").evaluateAll((rows) => rows.map((r) => r.dataset.plan));
     expect(plans.every((id) => id.startsWith("claude-")), `plans ${plans}`);
     return { status: text, maxBreakEven: breakEven, maxVerdict: verdict, plans };
@@ -93,7 +95,7 @@ try {
     const text = (await status.textContent()).trim();
     expect(text.includes(twd(40 * sessionUsd(opus))), `status ${text}`);
     const verdict = (await maxRow.locator('[data-cell="verdict"]').textContent()).trim();
-    expect(verdict === `API 省 ${twd(maxUsd - 40 * sessionUsd(opus))}`, `verdict ${verdict}`);
+    expect(verdict === `API 省 ${ntd(maxTwd - 40 * sessionUsd(opus) * fx)}`, `verdict ${verdict}`);
     return { status: text, maxVerdict: verdict };
   });
   await page.getByRole("spinbutton", { name: "每月用量" }).fill("60");

@@ -66,7 +66,7 @@ export function AiCostPage() {
           <li>只比價格。訂閱方案的用量上限沒有公開成 token 數，用得兇可能先碰到上限。</li>
           <li>方案附送的 API 額度另外列出，沒有從月費扣掉。</li>
           <li>
-            ChatGPT 是台灣頁面顯示的新台幣價，Claude 是美元未稅價。美元照臺灣銀行 {fx.checkedAt} 的即期賣出匯率 {fx.usdTwd}{" "}
+            訂閱方案都用官方價格頁在台灣顯示的新台幣價。API 價格和 Claude 方案附的 API 額度是美元，照臺灣銀行 {fx.checkedAt} 的即期賣出匯率 {fx.usdTwd}{" "}
             換算（<Source href={fx.source} label="臺灣銀行牌告匯率" />）。
           </li>
           <li>

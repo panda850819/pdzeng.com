@@ -1,5 +1,5 @@
 import { compare, paidRow, type Comparison, type PlanRow } from "./compare";
-import { formatCount, formatTwd, formatUsd } from "./format";
+import { formatCount, formatMoney, formatTwd, formatUsd } from "./format";
 import { findModel, findPlan, pricesUpdatedAt, type ApiModel, type Prices } from "./prices";
 import type { Usage } from "./usage";
 
@@ -75,7 +75,7 @@ export const questions: Question[] = [
       const sonnet = n.model("claude-sonnet-5-6");
       const max = paidRow(opus, "claude-max");
       return [
-        `以 Claude Code 這類 agent 工作階段來算，用 ${opus.model.name} 每月超過 ${formatCount(max.subscriptionWinsAbove)} 次，${max.plan.name}（每月 ${formatUsd(max.monthly.usd)}，約 ${formatTwd(max.monthly.twd)}）就比 API 便宜。`,
+        `以 Claude Code 這類 agent 工作階段來算，用 ${opus.model.name} 每月超過 ${formatCount(max.subscriptionWinsAbove)} 次，${max.plan.name}（每月 ${formatMoney(max.plan.price)}）就比 API 便宜。`,
         `用 ${sonnet.model.name} 的話，要超過 ${formatCount(paidRow(sonnet, "claude-max").subscriptionWinsAbove)} 次。`,
         `一次工作階段的 API 成本約 ${formatTwd(opus.perUnit.twd)}（${opus.model.name}）或 ${formatTwd(sonnet.perUnit.twd)}（${sonnet.model.name}）。`,
       ].join("");
@@ -94,8 +94,8 @@ export const questions: Question[] = [
       const [pro, max, ultra] = [n.plan("claude-pro"), n.plan("claude-max"), n.plan("claude-ultra")];
       return [
         `照 API 價格算，每月 ${formatCount(n.usage.count)} 次工作階段，${opus.model.name} 約 ${formatTwd(opus.monthly.twd)}（${formatUsd(opus.monthly.usd)}），${sonnet.model.name} 約 ${formatTwd(sonnet.monthly.twd)}（${formatUsd(sonnet.monthly.usd)}）。`,
-        `訂閱的話，${pro.plan.name} 每月 ${formatUsd(pro.monthly.usd)} 起就含 Claude Code。`,
-        `用量大多半要 ${max.plan.name}（${formatUsd(max.monthly.usd)}）或 ${ultra.plan.name}（${formatUsd(ultra.monthly.usd)}），但方案有用量上限，可能先用完。`,
+        `訂閱的話，${pro.plan.name} 每月 ${formatMoney(pro.plan.price)} 起就含 Claude Code。`,
+        `用量大多半要 ${max.plan.name}（${formatMoney(max.plan.price)}）或 ${ultra.plan.name}（${formatMoney(ultra.plan.price)}），但方案有用量上限，可能先用完。`,
       ].join("");
     },
   }),
@@ -136,9 +136,9 @@ export const questions: Question[] = [
       const credits =
         credited.length === all.length ? "這幾個方案都另附 API 額度。" : credited.length > 0 ? `${credited.map((row) => row.plan.name).join("、")} 另附 API 額度。` : "";
       return [
-        `只看月費，兩家的級距很接近：${max.plan.name} 約 ${formatTwd(max.monthly.twd)}，${pro100.plan.name} 是 ${formatTwd(pro100.monthly.twd)}，${priceGap(max, pro100)}；`,
-        `${ultra.plan.name} 約 ${formatTwd(ultra.monthly.twd)}，${pro200.plan.name} 是 ${formatTwd(pro200.monthly.twd)}，${priceGap(ultra, pro200)}。`,
-        `用量再大，還有 ${pro500.plan.name}（${formatTwd(pro500.monthly.twd)}）。${credits}`,
+        `只看月費，兩家的級距很接近：${max.plan.name} 是 ${formatMoney(max.plan.price)}，${pro100.plan.name} 是 ${formatMoney(pro100.plan.price)}，${priceGap(max, pro100)}；`,
+        `${ultra.plan.name} 是 ${formatMoney(ultra.plan.price)}，${pro200.plan.name} 是 ${formatMoney(pro200.plan.price)}，${priceGap(ultra, pro200)}。`,
+        `用量再大，還有 ${pro500.plan.name}（${formatMoney(pro500.plan.price)}）。${credits}`,
         "兩家都沒公開 token 用量上限，選你主要用的那家模型比較實際。",
       ].join("");
     },
