@@ -5,7 +5,7 @@ This directory is the maintained source for verifying pdzeng.com's user-facing b
 ## Baseline preconditions
 
 - `$P launch` printed `ready …` for a build of the code under test, and `$P doctor` is all `ok`.
-- Content is the checked-in snapshot (`content/writing-sources.json`, `content/writing-fulltext.json`, `content/projects/`, `lib/cv-data.ts`, `lib/uses-data.ts`). No seeding is needed.
+- Content is the checked-in snapshot (`content/writing-sources.json`, `content/writing-fulltext.json`, `content/projects/`, `content/ai-cost/prices.json`, `lib/cv-data.ts`, `lib/uses-data.ts`). No seeding is needed.
 - Every journey opens a fresh Chrome profile: no stored theme, no writing view, and the intro marked seen.
 - Never drive production (`https://pdzeng.com`) or an instance this run did not start.
 
@@ -37,6 +37,7 @@ Each feature file starts with an H1 and one paragraph of user-visible behavior, 
 - [Essay outline](./essay-toc.md) covers the essay page's 目錄: heading ids built from the text, the sticky rail beside the body from 1100px, the fold under the title below that, smooth jumps that land under the header and set `#<id>`, the marked current section, `#<id>` deep links, reduced motion, and no outline on an essay without headings. Journey: `essay-toc.mjs`.
 - [RSS feed](./rss-feed.md) covers `/rss.xml`: well-formed XML, each item's link and guid on this site, the summary in `description`, and each Substack essay's full text in `content:encoded`. Journey: `rss-feed.mjs`.
 - [Work with me](./work-with-me.md) covers `/work-with-me/` 合作方式 and `/en/work-with-me/`: six FAQ questions in one exclusive accordion, one or two paragraphs per answer, and the closing Calendly link. Journey: `work-with-me.mjs`.
+- [AI cost calculator](./ai-cost.md) covers `/tools/ai-cost/` and its five question pages: the live calculator (unit, monthly count, model), each plan's break-even and verdict, the price tables with sources and update date, layout at 1280 and 390 in light and dark, and each page's canonical, `og:image` and JSON-LD. Journey: `ai-cost.mjs`.
 - [Uses page](./uses-page.md) covers `/uses/` 工具: sectioned tool tiles, vendor links, and icons. Journey: `uses-page.mjs`.
 - [Footer layout](./footer-layout.md) covers the footer card's two link lists (頁面, 找我): same top line, 44px targets with gaps, inset from the card edge, the 新聞 ↗ label centred, no overflow across 1440–320px in zh and en, light and dark; and the menu sheet's 找我 list alignment and scrolling on short screens. Journey: `footer-layout.mjs`.
 - [Identity links](./identity-links.md) covers the personal profiles (X, LinkedIn, Telegram, Instagram, Threads) in the header menu, footer and /about/ contact with `rel="me"`, the Person `sameAs` and llms.txt Profiles, and the WalkinCat brand Instagram beside its /projects card. Journey: `identity-links.mjs`.

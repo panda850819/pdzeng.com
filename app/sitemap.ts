@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { TRANSLATED } from "@/components/lang-switch";
 import { localize } from "@/lib/i18n";
+import { pricesUpdatedAt } from "@/lib/ai-cost/prices";
+import { CALCULATOR, questionPath, questions } from "@/lib/ai-cost/questions";
 import { published } from "@/lib/content";
 import { unifiedWriting } from "@/lib/writing";
 
@@ -35,5 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  return [...pages, ...essays, ...posts];
+  const tools = [CALCULATOR.path, ...questions.map(questionPath)].map((path) => ({
+    url: `${SITE}${path}`,
+    lastModified: pricesUpdatedAt,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...pages, ...tools, ...essays, ...posts];
 }

@@ -1,0 +1,191 @@
+{
+  "fx": {
+    "usdTwd": 33.2,
+    "source": "https://rate.bot.com.tw/xrt?Lang=zh-TW",
+    "checkedAt": "2026-12-22"
+  },
+  "plans": [
+    {
+      "id": "chatgpt-free",
+      "vendor": "openai",
+      "name": "ChatGPT Free",
+      "price": { "amount": 0, "currency": "TWD" },
+      "apiCredit": null,
+      "note": null,
+      "source": "https://chatgpt.com/pricing/",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "chatgpt-go",
+      "vendor": "openai",
+      "name": "ChatGPT Go",
+      "price": { "amount": 270, "currency": "TWD" },
+      "apiCredit": null,
+      "note": "可能有廣告。",
+      "source": "https://chatgpt.com/pricing/",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "chatgpt-plus",
+      "vendor": "openai",
+      "name": "ChatGPT Plus",
+      "price": { "amount": 690, "currency": "TWD" },
+      "apiCredit": null,
+      "note": null,
+      "source": "https://chatgpt.com/pricing/",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "chatgpt-pro-100",
+      "vendor": "openai",
+      "name": "ChatGPT Pro 100",
+      "price": { "amount": 3300, "currency": "TWD" },
+      "apiCredit": { "amount": 3300, "currency": "TWD" },
+      "note": "Pro 方案的三種用量級距之一，用量比 Plus 多。API 額度需符合資格，第一個月按比例發放，當期沒用完就失效。",
+      "source": "https://chatgpt.com/pricing/",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "chatgpt-pro-200",
+      "vendor": "openai",
+      "name": "ChatGPT Pro 200",
+      "price": { "amount": 6990, "currency": "TWD" },
+      "apiCredit": { "amount": 6990, "currency": "TWD" },
+      "note": "Pro 方案的三種用量級距之一。API 額度需符合資格，第一個月按比例發放，當期沒用完就失效。",
+      "source": "https://chatgpt.com/pricing/",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "chatgpt-pro-500",
+      "vendor": "openai",
+      "name": "ChatGPT Pro 500",
+      "price": { "amount": 16500, "currency": "TWD" },
+      "apiCredit": { "amount": 16500, "currency": "TWD" },
+      "note": "Pro 方案用量最多的級距。API 額度需符合資格，第一個月按比例發放，當期沒用完就失效。",
+      "source": "https://chatgpt.com/pricing/",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "claude-free",
+      "vendor": "anthropic",
+      "name": "Claude Free",
+      "price": { "amount": 0, "currency": "USD" },
+      "apiCredit": null,
+      "note": null,
+      "source": "https://claude.com/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "claude-pro",
+      "vendor": "anthropic",
+      "name": "Claude Pro",
+      "price": { "amount": 630, "currency": "TWD" },
+      "apiCredit": null,
+      "note": "官方頁面在台灣顯示的月繳價。年繳是每月 NT$525（一次付 NT$6,300）。含 Claude Code。官方頁標示價格含 5% 營業稅。",
+      "source": "https://claude.com/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "claude-max",
+      "vendor": "anthropic",
+      "name": "Claude Max",
+      "price": { "amount": 3200, "currency": "TWD" },
+      "apiCredit": { "amount": 100, "currency": "USD" },
+      "note": "每 5 小時與每週的用量是 Pro 的 5 倍。API 額度用在 Claude Platform。官方頁標示價格含 5% 營業稅。",
+      "source": "https://claude.com/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "claude-ultra",
+      "vendor": "anthropic",
+      "name": "Claude Ultra",
+      "price": { "amount": 6300, "currency": "TWD" },
+      "apiCredit": { "amount": 200, "currency": "USD" },
+      "note": "驗證過的帳號沒有 5 小時限制，每週用量是 Pro 的 10 倍。官方頁標示價格含 5% 營業稅。",
+      "source": "https://claude.com/pricing",
+      "checkedAt": "2026-12-22"
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-fable-5-2",
+      "vendor": "anthropic",
+      "name": "Claude Fable 5.2",
+      "inputPerMTok": 8,
+      "outputPerMTok": 40,
+      "cacheReadPerMTok": 0.2,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "vendor": "anthropic",
+      "name": "Claude Opus 5.6",
+      "inputPerMTok": 4,
+      "outputPerMTok": 20,
+      "cacheReadPerMTok": 0.2,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 5.6",
+      "inputPerMTok": 2,
+      "outputPerMTok": 10,
+      "cacheReadPerMTok": 0.1,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "vendor": "anthropic",
+      "name": "Claude Haiku 5.5",
+      "inputPerMTok": 0.1,
+      "outputPerMTok": 0.5,
+      "cacheReadPerMTok": 0.01,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "vendor": "openai",
+      "name": "gpt-6.3-astra",
+      "inputPerMTok": 8,
+      "outputPerMTok": 40,
+      "cacheReadPerMTok": 0.4,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "vendor": "openai",
+      "name": "gpt-6.2-sol",
+      "inputPerMTok": 2,
+      "outputPerMTok": 10,
+      "cacheReadPerMTok": 0.1,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "vendor": "openai",
+      "name": "gpt-6.1-terra",
+      "inputPerMTok": 1,
+      "outputPerMTok": 5,
+      "cacheReadPerMTok": 0.05,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "id": "gpt-6-luna",
+      "vendor": "openai",
+      "name": "gpt-6-luna",
+      "inputPerMTok": 0.1,
+      "outputPerMTok": 0.5,
+      "cacheReadPerMTok": 0.01,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-22"
+    }
+  ]
+}
