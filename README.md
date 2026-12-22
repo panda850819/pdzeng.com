@@ -1,92 +1,82 @@
 # pdzeng.com
 
-Personal site — home / about / projects / writing / cv / uses. Glass-liquid showcase shell, readable article pages, bilingual frame (English UI, Traditional Chinese content).
+This repo builds [pdzeng.com](https://pdzeng.com), Panda Zeng's personal site: home, about, projects, writing, CV, and uses. The pages are in Traditional Chinese, with English versions under `/en/`. Essays and short posts are in Chinese only.
 
-**Stack**: Next 16 (App Router, `output: 'export'`) · Tailwind 4 · GSAP · Lenis · Velite · Bun · Cloudflare Workers Static Assets.
+The site is a static export from Next.js 16 (App Router), served by Cloudflare Workers Static Assets. It uses Tailwind 4, GSAP, Lenis, and Velite. Bun is the package manager and script runner, locally and in CI. Do not add npm or pnpm lockfiles.
 
 ## Development
 
+Run `bun run build` first on a fresh checkout. The dev server and the typecheck import `#content`, which Velite generates during the build. The e2e tests read the static export in `out/`.
+
 ```bash
 bun install
+bun run build      # velite, then next build into out/
 bun run dev        # local dev server
-bun run build      # velite + next build → out/
-bun run preview    # build + wrangler dev (serves out/ locally)
-bun run deploy     # build + wrangler deploy (manual deploy)
+bun run preview    # build, then serve out/ with wrangler dev
 bun run typecheck
 bun test
 ```
 
-On a fresh checkout, run `bun run build` before `bun run typecheck` and `bun test`. Typecheck imports Velite's generated `#content` output, and the e2e tests read the static export in `out/`, so both fail until a build has run.
-
-Bun is the package manager and script runner everywhere — local and CI. Do not mix in npm/pnpm lockfiles.
-
 ## Writing content
 
-`/writing/` is 隨口說: short posts only, all from the Telegram channel
-`@pdzeng_talk`. X posts are not synced or shown; the site only links the
-`x.com/pdzeng` profile. Substack essays are listed on `/substack/` (文章), and
-each one is read on the site at `/writing/<slug>/`: the essay's full text with
-the site header and footer, a 目錄 of its `h2`/`h3` headings when it has any
-(a sticky rail beside the text on wide screens, a fold under the title on narrow
-ones; ids come from the heading text in `lib/essay-toc.ts`, so `#<id>` links
-can be shared), a 首發於 Substack link to the original, a subscribe
-box (Substack email, Substack RSS, this site's RSS) and 上一篇／下一篇. An essay
-in `lib/substack-originals.json` keeps its old pdzeng.com slug, one in
-`lib/essay-slugs.json` uses the readable slug named there (its Substack code at
-`/writing/<code>` 301s to it), and the rest use their Substack slug
-(`essaySlug()` in `lib/writing.ts`). The page's canonical,
-its BlogPosting JSON-LD, the sitemap, `llms.txt` and `/rss.xml` all point at the
-page here; JSON-LD names the Substack original in `sameAs`. Legacy Markdown posts
-have no on-site page and do not appear in either index.
-Grid and list views render previews from Telegram link metadata or message
-media, and keep authored notes separate from linked content. A post whose text
-has a link that Telegram did not preview gets a source card named by the link's
-host (`lib/link-preview.ts`; no outside fetch). So does a post whose only
-Telegram preview is its own attached image; the image stays with the post. The
-post text links to Telegram and a card that leads elsewhere is its own link to
-that page.
+| Page | Content | Source |
+|---|---|---|
+| `/writing/` (隨口說) | Short posts | Telegram channel `@pdzeng_talk` |
+| `/substack/` (文章) | Essay list | Substack feed |
+| `/writing/<slug>/` | Full text of one essay | Substack feed |
 
-Refresh the versioned source snapshot with `bun run sync:writing`. Substack
-essays' full HTML (`content:encoded`) goes to `content/writing-fulltext.json`,
-keyed by post id; `lib/essays.ts` (the essay pages, which drop Substack's own
-subscribe widgets and turn its script-only embeds into links) and
-`app/rss.xml/route.ts` read it, so other page data stays summary-only. Every
-essay must have full text: an essay without it fails the sync and the build.
-Essays the feed no longer returns keep their stored full text. Both
-sources are public pages, so the sync needs no login. A Substack or Telegram
-failure, or a fetch that returns no entries for a non-empty archive, fails the run.
+X posts are not synced. The site only links to the `x.com/pdzeng` profile.
 
-Production scheduling is managed outside this repository: the host runs `bun run publish:writing` every 30 minutes from the canonical `main` checkout and pushes only `content/writing-sources.json` and `content/writing-fulltext.json` when either changed (steps in `scripts/publish-writing.ts`). GitHub Actions builds and deploys after the push; the host does not build the site because that can exhaust its shared memory.
+### Sync the sources
 
-Legacy posts live in `content/writing/*.md` (schema in `velite.config.ts`). Every one is either `draft: true` or listed in `lib/substack-originals.json`, so none is rendered: an essay in `lib/substack-originals.json` gets its `/writing/<slug>/` page from the Substack full text, the site Worker 301s its old `/blog/<slug>` there, and other old slugs go to the redirect map or `/substack/` (`tests/e2e-writing.test.js` fails if a legacy post becomes publishable). Never rename a slug (breaks the 301 map).
+`bun run sync:writing` refreshes two files from public pages, so it needs no login:
 
-Projects live in `content/projects/*.md` (frontmatter only: title, description, url, featured, techs) — these are the curated "Featured" cards.
+- `content/writing-sources.json` holds the post and essay summaries.
+- `content/writing-fulltext.json` holds the full HTML of each essay, keyed by post id. On the site, only the essay pages (`lib/essays.ts`) and `/rss.xml` use it.
 
-The "Open source activity" list on /projects is auto-synced: `.github/workflows/sync-github.yml` runs daily (01:00 Taipei), regenerates `content/github-repos.json` via `scripts/sync-github.ts`, and commits only when something changed — the commit triggers a redeploy. Repos already covered by a Featured card (matched by URL), forks, and archived repos are excluded. Manual refresh: `bun scripts/sync-github.ts` or trigger the workflow from the Actions tab.
+Essays that the feed no longer returns keep their stored text. The sync fails if a source fails, if a source returns no entries for a non-empty archive, or if an essay has no full text. The build also fails if an essay has no full text.
 
-CV data is maintained in `lib/cv-data.ts`. Company sites (CV, home, /about/) live only in `lib/companies.ts`. The older [personal-cv](https://github.com/panda850819/personal-cv) repo is historical and should not be synced into this site without re-verifying its facts.
+The production host runs `bun run publish:writing` every 30 minutes from its `main` checkout. The schedule lives outside this repo. The script pushes only those two files, and only when one changed. GitHub Actions then builds and deploys, because a build on the host can exhaust its shared memory.
 
-`docs/redirect-map.json` maps old Astro blog URLs to new ones and is consumed by the domain-cutover worker.
+### Essay slugs and links
+
+`essaySlug()` in `lib/writing.ts` picks the slug in this order:
+
+1. The old pdzeng.com slug, if the essay is in `lib/substack-originals.json`.
+2. The readable slug, if the essay is in `lib/essay-slugs.json`. `/writing/<Substack slug>` redirects to it with a 301.
+3. The Substack slug.
+
+Never rename a slug, because that breaks the 301 map. The canonical URL, the JSON-LD, the sitemap, `llms.txt`, and `/rss.xml` all point at the page on this site. JSON-LD names the Substack original in `sameAs`.
+
+An essay page has a table of contents when the essay has `h2` or `h3` headings. `lib/essay-toc.ts` makes each heading id from its text, so you can share `#<id>` links. The page drops Substack's subscribe widgets and turns its script-only embeds into links.
+
+### Link cards on short posts
+
+A card uses the link preview from Telegram. If Telegram did not preview a link in the text, `lib/link-preview.ts` makes a card named after the link's host, without an outside fetch. It does the same when the only Telegram preview is the post's own image. The post text links to Telegram, and the card links to its own target.
+
+### Legacy posts
+
+`content/writing/*.md` holds the old blog posts (schema in `velite.config.ts`). None has its own page or index entry: each one is a draft or is listed in `lib/substack-originals.json`. `tests/e2e-writing.test.js` fails if one becomes publishable. Old URLs redirect to the essay page, to the target in `docs/redirect-map.json`, or to `/substack/`. Both Workers read these rules from `workers/redirects.js`.
+
+## Other content
+
+- **Projects.** Edit `content/projects/*.md`. Entries with `featured: true` become the Featured cards on `/projects/`. The rest join the list below the cards.
+- **Open source repos.** `.github/workflows/sync-github.yml` refreshes `content/github-repos.json` daily at 01:00 Taipei time and commits any change. That commit does not start a deploy, so the change goes live with the next one. The list skips forks, archived repos, and repos that already have a file in `content/projects/`. To refresh by hand, run `bun scripts/sync-github.ts` or start the workflow from the **Actions** tab.
+- **CV.** Edit `lib/cv-data.ts`. The older [personal-cv](https://github.com/panda850819/personal-cv) repo is historical. Verify its facts again before you copy anything from it.
+- **Company sites.** Edit the URLs in `lib/companies.ts` only.
 
 ## Deploy
 
-- **CI (normal path)**: merge PR to `main` → `.github/workflows/deploy.yml` builds with Bun and deploys via wrangler.
-  Requires the Actions secret `CLOUDFLARE_API_TOKEN` (one-time: repo Settings → Secrets → Actions; create it in Cloudflare → My Profile → API Tokens → "Edit Cloudflare Workers" template). `account_id` is in `wrangler.jsonc`.
-  The same job then deploys the `blog-redirect` Worker (`workers/blog-redirect/wrangler.jsonc`), which owns the zone routes `blog.pdzeng.com/*`, `pdzeng.com/blog/*`, `pdzeng.com/notes/*`, `/experience` and `/bookmarks` and shares `workers/redirects.js` with the site Worker. It runs only after the site deploy succeeds; if it fails, the site stays on the new version and the redirects stay on the previous one. The token needs Workers Routes edit on the `pdzeng.com` zone for this step.
-- **Manual**: `bun run deploy` (needs `wrangler login` once per machine). The redirect Worker deploys separately: `bunx wrangler deploy -c workers/blog-redirect/wrangler.jsonc`.
-- **Rollback**: Cloudflare dashboard → Workers → `pdzeng-com` or `blog-redirect` → Deployments, or `bunx wrangler rollback --name <worker>`; or revert the PR on `main` and let the deploy job run again.
-- PRs run `.github/workflows/ci.yml` (typecheck + build) as a merge gate.
+A merge to `main` deploys to production through `.github/workflows/deploy.yml`. Changes that only touch `README.md`, `LICENSE`, `docs/**/*.md`, or `docs/pr-media/` skip the deploy. On a PR, `.github/workflows/ci.yml` runs the typecheck, the build, the comment check, and the tests that the change affects.
 
-Production: https://pdzeng.com (apex). `www.pdzeng.com` 301-redirects to the apex.
+The job deploys the site Worker (`pdzeng-com`) and then the `blog-redirect` Worker. `blog-redirect` handles `blog.pdzeng.com/*`, `/blog/*`, `/notes/*`, `/experience`, and `/bookmarks`. If its deploy fails, the site stays on the new version and the redirects stay on the previous one.
 
-## SEO / GEO
+- **Set up the token once.** Create a Cloudflare API token from the "Edit Cloudflare Workers" template, with Workers Routes edit on the `pdzeng.com` zone. Save it as the Actions secret `CLOUDFLARE_API_TOKEN`.
+- **Deploy by hand.** Run `wrangler login` once per machine. Then run `bun run deploy` for the site, or `bunx wrangler deploy -c workers/blog-redirect/wrangler.jsonc` for the redirects.
+- **Roll back.** Run `bunx wrangler rollback --name <worker>`, or use **Deployments** for that Worker in the Cloudflare dashboard. You can also revert the PR on `main`.
 
-Already in place: `sitemap.xml`, `robots.txt` (explicit allows for 14 AI crawlers), `llms.txt`, JSON-LD (WebSite/Person + BlogPosting per article), per-page canonicals, OG image, RSS.
+`www.pdzeng.com` redirects to `pdzeng.com` with a 301.
 
-Not added yet: the Cloudflare Web Analytics beacon in `app/layout.tsx` (needs the site token from the dashboard).
+## Theme
 
-## Architecture notes
-
-- Theme: dark is default; light mode via `data-theme` on `<html>`, tokens are CSS variables in `app/globals.css`, persisted in `localStorage`. No FOUC (inline script in layout).
-- Content schema keeps `locale` as a first-class field — future per-post i18n slots in without re-architecture (that's the deferred next-intl plan).
-- Glass (`backdrop-filter`) is progressive: `@supports` fallback renders a near-solid bar. `browserslist` in `package.json` keeps LightningCSS from stripping the standard property — don't remove it.
+The theme follows the system preference until the visitor uses the toggle. The toggle sets `data-theme` on `<html>` and saves the choice in `localStorage`. An inline script in `app/layout.tsx` applies the saved choice before the first paint. The color tokens are CSS variables in `app/globals.css`.
