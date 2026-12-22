@@ -27,7 +27,7 @@ export function moneyCost(money: Money, fx: Fx): Cost {
   }
 }
 
-export function apiCostPerUnitUsd(unit: UsageUnitId, model: ApiModel): number {
+function apiCostPerUnitUsd(unit: UsageUnitId, model: ApiModel): number {
   const { input, output, cacheReadShare } = usageUnits[unit].tokens;
   const cached = input * cacheReadShare;
   return ((input - cached) * model.inputPerMTok + cached * model.cacheReadPerMTok + output * model.outputPerMTok) / TOKENS_PER_MTOK;

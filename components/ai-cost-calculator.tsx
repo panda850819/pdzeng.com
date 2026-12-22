@@ -6,7 +6,7 @@ import { formatCount, formatMoney, formatTwd, formatUsd } from "@/lib/ai-cost/fo
 import { VENDORS, findModel, prices, type Vendor } from "@/lib/ai-cost/prices";
 import { usageUnitIds, usageUnits, type UsageUnitId } from "@/lib/ai-cost/usage";
 
-export const VENDOR_LABEL = { openai: "ChatGPT（OpenAI）", anthropic: "Claude（Anthropic）" } as const satisfies Record<Vendor, string>;
+const VENDOR_LABEL = { openai: "ChatGPT（OpenAI）", anthropic: "Claude（Anthropic）" } as const satisfies Record<Vendor, string>;
 
 const DEFAULT_UNIT: UsageUnitId = "chat";
 const DEFAULT_MODEL = "gpt-6.2-sol";
