@@ -4,6 +4,8 @@ import { join } from "node:path";
 import matter from "gray-matter";
 import { PERSON_ID, personJsonLd } from "../lib/json-ld";
 import { llmsTxt } from "../lib/llms";
+import { prices, pricesUpdatedAt } from "../lib/ai-cost/prices";
+import { CALCULATOR, questionPath, questions } from "../lib/ai-cost/questions";
 import { essayPath } from "../lib/writing";
 import { CF_BEACON_TOKEN, GA_MEASUREMENT_ID } from "../lib/site-meta";
 import essaySlugs from "../lib/essay-slugs.json";
@@ -66,6 +68,37 @@ describe("Person JSON-LD on home and /about/", () => {
   test("the person id is the same constant the helper exports", () => {
     expect(PERSON_ID).toBe(`${SITE}/#person`);
     expect(personJsonLd["@id"]).toBe(PERSON_ID);
+  });
+});
+
+describe("AI cost tools JSON-LD", () => {
+  const faqOf = (html) => {
+    const faqs = ofType(html, "FAQPage");
+    expect(faqs).toHaveLength(1);
+    return faqs[0].mainEntity.map((q) => ({ name: q.name, text: q.acceptedAnswer.text }));
+  };
+
+  test("the calculator is a free WebApplication by the site's person, dated by the price check", () => {
+    const [app] = ofType(read("tools/ai-cost/index.html"), "WebApplication");
+    expect(app).toMatchObject({
+      name: CALCULATOR.title,
+      url: `${SITE}${CALCULATOR.path}`,
+      operatingSystem: "Any",
+      inLanguage: "zh-TW",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
+      author: { "@id": PERSON_ID },
+      dateModified: pricesUpdatedAt,
+    });
+    expect(app.aggregateRating).toBeUndefined();
+    expect(app.review).toBeUndefined();
+  });
+
+  test("the calculator's FAQPage carries all five questions with their computed answers", () => {
+    expect(faqOf(read("tools/ai-cost/index.html"))).toEqual(questions.map((q) => ({ name: q.question, text: q.answer(prices) })));
+  });
+
+  test.each(questions.map((q) => [q.slug, q]))("%s has a FAQPage with its one question", (_, q) => {
+    expect(faqOf(read(`${questionPath(q).slice(1)}index.html`))).toEqual([{ name: q.question, text: q.answer(prices) }]);
   });
 });
 
@@ -133,12 +166,18 @@ describe("llms.txt reflects the current site", () => {
     );
   });
 
+  test("Tools lists the calculator and each question page", () => {
+    const section = llms().split("## Tools")[1].split("## Citation")[0];
+    for (const path of [CALCULATOR.path, ...questions.map(questionPath)]) expect(section).toContain(`${SITE}${path}\n`);
+  });
+
   test("has the required sections", () => {
     for (const heading of [
       "# Panda Zeng",
       "## Person",
       "## Long-form essays",
       "## Key pages",
+      "## Tools",
       "## Citation",
     ]) {
       expect(llms()).toContain(heading);

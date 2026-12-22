@@ -4,13 +4,17 @@ import { formatCount, formatMoney, formatTwd, formatUsd } from "@/lib/ai-cost/fo
 import { prices, pricesUpdatedAt } from "@/lib/ai-cost/prices";
 import { CALCULATOR, questionPath, questions, scenarioNumbers, type Question } from "@/lib/ai-cost/questions";
 import { usageUnits } from "@/lib/ai-cost/usage";
+import { faqPageJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 
 export function AiCostQuestionPage({ question }: { question: Question }) {
   const numbers = scenarioNumbers(question, prices);
   const unit = usageUnits[question.scenario.unit];
   const others = questions.filter((q) => q.slug !== question.slug);
+  const answer = question.answer(prices);
+  const path = questionPath(question);
   return (
     <article className="page page-read ai-cost ai-q" lang="zh-Hant">
+      <script {...jsonLdScriptProps(faqPageJsonLd({ path, items: [{ question: question.question, answer, path }] }))} />
       <header className="essay-head">
         <Link className="essay-back" href={CALCULATOR.path}>
           <Icon name="arrow-left" />
@@ -18,7 +22,7 @@ export function AiCostQuestionPage({ question }: { question: Question }) {
         </Link>
         <h1 className="page-title font-display text-2xl font-bold">{question.question}</h1>
       </header>
-      <p className="ai-answer">{question.answer(prices)}</p>
+      <p className="ai-answer">{answer}</p>
 
       <section className="ai-sec" aria-labelledby="ai-q-numbers">
         <h2 id="ai-q-numbers" className="text-lg font-bold">

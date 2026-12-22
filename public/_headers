@@ -6,3 +6,7 @@
   Content-Type: image/png
 /opengraph-image
   Content-Type: image/png
+/tools/ai-cost/opengraph-image
+  Content-Type: image/png
+/tools/ai-cost/:slug/opengraph-image
+  Content-Type: image/png

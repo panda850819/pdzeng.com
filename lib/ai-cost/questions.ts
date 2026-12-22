@@ -1,11 +1,15 @@
 import { compare, paidRow, type Comparison, type PlanRow } from "./compare";
 import { formatCount, formatTwd, formatUsd } from "./format";
-import { findModel, findPlan, type ApiModel, type Prices } from "./prices";
+import { findModel, findPlan, pricesUpdatedAt, type ApiModel, type Prices } from "./prices";
 import type { Usage } from "./usage";
 
 type PaidRow = Extract<PlanRow, { kind: "paid" }>;
 
-export const CALCULATOR = { path: "/tools/ai-cost/", title: "AI 訂閱 vs API 成本計算機" } as const;
+export const CALCULATOR = {
+  path: "/tools/ai-cost/",
+  title: "AI 訂閱 vs API 成本計算機",
+  description: `ChatGPT、Claude 的訂閱方案跟直接用 API，每月哪個便宜？選用量和模型，算出每個方案從幾次開始比 API 便宜。價格附官方來源，更新於 ${pricesUpdatedAt}。`,
+} as const;
 
 export type Question = {
   slug: string;

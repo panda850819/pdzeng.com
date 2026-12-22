@@ -4,6 +4,7 @@ import { ExtLink } from "@/components/ext-link";
 import { moneyCost } from "@/lib/ai-cost/compare";
 import { formatMoney, formatTwd } from "@/lib/ai-cost/format";
 import { prices, pricesUpdatedAt } from "@/lib/ai-cost/prices";
+import { faqPageJsonLd, jsonLdScriptProps, webApplicationJsonLd } from "@/lib/json-ld";
 import { CALCULATOR, questionPath, questions } from "@/lib/ai-cost/questions";
 import { usageUnitIds, usageUnits } from "@/lib/ai-cost/usage";
 
@@ -24,6 +25,19 @@ export function AiCostPage() {
   const { fx } = prices;
   return (
     <div className="page page-read ai-cost" lang="zh-Hant">
+      <script
+        {...jsonLdScriptProps(
+          webApplicationJsonLd({ name: CALCULATOR.title, path: CALCULATOR.path, description: CALCULATOR.description, dateModified: pricesUpdatedAt }),
+        )}
+      />
+      <script
+        {...jsonLdScriptProps(
+          faqPageJsonLd({
+            path: CALCULATOR.path,
+            items: questions.map((q) => ({ question: q.question, answer: q.answer(prices), path: questionPath(q) })),
+          }),
+        )}
+      />
       <header>
         <h1 className="page-title font-display text-2xl font-bold">
           {CALCULATOR.title}

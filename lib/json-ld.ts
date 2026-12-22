@@ -55,8 +55,9 @@ export function jsonLdScriptProps(data: JsonLd) {
 
 type EssayInput = { url: string; substackUrl: string; title: string; description: string; publishedAt: string; imageUrl?: string };
 
+const AUTHOR = { "@type": "Person", "@id": PERSON_ID, name: PERSON_NAME, url: `${SITE_URL}/` };
+
 export function blogPostingJsonLd(essay: EssayInput): JsonLd {
-  const author = { "@type": "Person", "@id": PERSON_ID, name: PERSON_NAME, url: `${SITE_URL}/` };
   return {
     "@context": CONTEXT,
     "@type": "BlogPosting",
@@ -68,10 +69,50 @@ export function blogPostingJsonLd(essay: EssayInput): JsonLd {
     datePublished: essay.publishedAt,
     inLanguage: "zh-TW",
     ...(essay.imageUrl ? { image: essay.imageUrl } : {}),
-    author,
-    publisher: author,
+    author: AUTHOR,
+    publisher: AUTHOR,
     isPartOf: { "@type": "Blog", name: "熊貓隨口說", url: `${SITE_URL}/substack/` },
     sameAs: essay.substackUrl,
     isBasedOn: essay.substackUrl,
+  };
+}
+
+type WebApplicationInput = { name: string; path: string; description: string; dateModified: string };
+
+export function webApplicationJsonLd(app: WebApplicationInput): JsonLd {
+  const url = `${SITE_URL}${app.path}`;
+  return {
+    "@context": CONTEXT,
+    "@type": "WebApplication",
+    "@id": `${url}#app`,
+    name: app.name,
+    url,
+    description: app.description,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    inLanguage: "zh-TW",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
+    author: AUTHOR,
+    dateModified: app.dateModified,
+  };
+}
+
+type FaqItem = { question: string; answer: string; path: string };
+
+export function faqPageJsonLd({ path, items }: { path: string; items: FaqItem[] }): JsonLd {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    inLanguage: "zh-TW",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      url: `${SITE_URL}${item.path}`,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }

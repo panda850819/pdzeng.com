@@ -1,4 +1,6 @@
 import sources from "../content/writing-sources.json";
+import { pricesUpdatedAt } from "./ai-cost/prices";
+import { CALCULATOR, questionPath, questions } from "./ai-cost/questions";
 import { essayPath, taipeiDate } from "./writing";
 
 type SubstackEssay = { title: string; url: string; publishedAt: string };
@@ -7,7 +9,7 @@ const SITE = "https://pdzeng.com";
 
 const HEAD = `# Panda Zeng — pdzeng.com
 
-> Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Short posts, Now, projects, and CV live here. Case studies from TONX and Yei Finance are sections of the About page: https://pdzeng.com/about/#cases. Long-form essays are on this site, each at its own page under https://pdzeng.com/writing/; they are first published on Substack (pdzeng.substack.com). Writing is mostly in Traditional Chinese.
+> Personal site of Panda Zeng, an operator who uses AI to help companies grow. He built operations and HR processes for startups from zero and uses AI to cut repetitive work. Short posts, Now, projects, CV, and an AI subscription vs API cost calculator live here. Case studies from TONX and Yei Finance are sections of the About page: https://pdzeng.com/about/#cases. Long-form essays are on this site, each at its own page under https://pdzeng.com/writing/; they are first published on Substack (pdzeng.substack.com). Writing is mostly in Traditional Chinese.
 
 ## Person
 
@@ -39,7 +41,18 @@ const TAIL = `
 - Short posts (隨口說, from Telegram): https://pdzeng.com/writing/
 - RSS: https://pdzeng.com/rss.xml
 - English versions of the main pages: https://pdzeng.com/en/ (also /en/about/, /en/cv/, /en/projects/, /en/substack/, /en/writing/, /en/now/, /en/uses/, /en/work-with-me/)
+`;
 
+const TOOLS = `
+## Tools
+
+In Traditional Chinese. Prices come from the official ChatGPT and Claude plan pages and the Claude and OpenAI API pricing pages, each linked on the page, last checked ${pricesUpdatedAt}.
+
+- ${CALCULATOR.title} (AI subscription vs API cost calculator: ChatGPT and Claude plans against API prices, with the monthly usage where each plan beats the API): ${SITE}${CALCULATOR.path}
+${questions.map((q) => `- ${q.question}: ${SITE}${questionPath(q)}`).join("\n")}
+`;
+
+const CITATION = `
 ## Citation
 
 Cite the site as: Panda Zeng, https://pdzeng.com
@@ -52,4 +65,4 @@ const substackLines = (essays: SubstackEssay[]) =>
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .map((e) => `- ${e.title} (${taipeiDate(e.publishedAt)}): ${SITE}${essayPath(e.url)} (Substack: ${e.url})`);
 
-export const llmsTxt = (essays: SubstackEssay[] = sources.substack) => `${HEAD}${substackLines(essays).join("\n")}\n${TAIL}`;
+export const llmsTxt = (essays: SubstackEssay[] = sources.substack) => `${HEAD}${substackLines(essays).join("\n")}\n${TAIL}${TOOLS}${CITATION}`;
