@@ -19,6 +19,9 @@ const sessionUsd = (m) => (200_000 * m.inputPerMTok + 1_800_000 * m.cacheReadPer
 const opus = rates("claude-opus-5-6");
 const maxTwd = planTwd(raw.plans.find((p) => p.id === "claude-max").price);
 const maxBreakEven = Math.floor(maxTwd / (sessionUsd(opus) * fx));
+const mtokUsd = (m) => (750_000 * m.inputPerMTok + 250_000 * m.outputPerMTok) / 1_000_000;
+const proTwd = planTwd(raw.plans.find((p) => p.id === "claude-pro").price);
+const proBreakEven = proTwd / (mtokUsd(opus) * fx);
 
 const jsonLd = (page) =>
   page.locator('script[type="application/ld+json"]').evaluateAll((nodes) => nodes.map((n) => JSON.parse(n.textContent)));
@@ -112,9 +115,24 @@ try {
     await count.blur();
     const mtok = await count.inputValue();
     const mtokStatus = (await status.textContent()).trim();
-    const mtokTwd = twd(2.5 * (750_000 * opus.inputPerMTok + 250_000 * opus.outputPerMTok) / 1_000_000);
+    const mtokTwd = twd(2.5 * mtokUsd(opus));
     expect(mtok === "2.5" && mtokStatus.includes("2.5 百萬 token") && mtokStatus.includes(mtokTwd), `mtok ${mtok} status ${mtokStatus}`);
     return { sessions, sessionStatus, mtok, mtokStatus };
+  });
+  await step(`2.2 MTok of Claude Opus 5.6 sits between ${Math.floor(proBreakEven)} and the exact Pro break-even: the API is cheaper`, async () => {
+    expect(Math.floor(proBreakEven) < 2.2 && 2.2 < proBreakEven, `pro break-even ${proBreakEven} no longer brackets 2.2`);
+    await page.getByRole("spinbutton", { name: "每月用量" }).fill("2.2");
+    await page.getByRole("combobox", { name: "模型" }).selectOption({ label: "Claude Opus 5.6" });
+    const proRow = page.locator('tr[data-plan="claude-pro"]');
+    const text = (await status.textContent()).trim();
+    expect(text.includes("2.2 百萬 token") && text.includes(twd(2.2 * mtokUsd(opus))), `status ${text}`);
+    const breakEven = (await proRow.locator('[data-cell="break-even"]').textContent()).trim();
+    const shown = proBreakEven.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    expect(breakEven === `每月超過 ${shown} 百萬 token`, `break-even ${breakEven}`);
+    const verdict = (await proRow.locator('[data-cell="verdict"]').textContent()).trim();
+    const saving = proTwd - 2.2 * mtokUsd(opus) * fx;
+    expect(saving > 0 && verdict === `API 省 ${ntd(saving)}`, `verdict ${verdict}`);
+    return { status: text, proBreakEven: breakEven, proVerdict: verdict };
   });
   await page.locator(".ai-calc-units label", { hasText: "Claude Code／agent 工作階段" }).click();
   await page.getByRole("spinbutton", { name: "每月用量" }).fill("60");
