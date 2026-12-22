@@ -1,6 +1,6 @@
 import raw from "@/content/ai-cost/prices.json";
 
-const VENDORS = ["openai", "anthropic"] as const;
+export const VENDORS = ["openai", "anthropic"] as const;
 const CURRENCIES = ["TWD", "USD"] as const;
 
 export type Vendor = (typeof VENDORS)[number];

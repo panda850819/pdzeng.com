@@ -2498,3 +2498,214 @@ a.cv-co:focus-visible {
   font-weight: 700;
   line-height: var(--leading-snug);
 }
+
+/* /tools/ai-cost/: calculator, price tables and the question pages; numbers in tabular figures, no cards */
+.ai-lede {
+  margin-top: --spacing(4);
+  color: var(--color-muted);
+}
+.ai-sec {
+  margin-top: var(--spacing-block);
+}
+.ai-sec-lede {
+  margin-top: --spacing(2);
+  color: var(--color-muted);
+}
+.ai-calc {
+  margin-top: --spacing(6);
+}
+.ai-calc-form {
+  display: grid;
+  gap: --spacing(5);
+}
+.ai-calc-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: --spacing(1);
+  padding: --spacing(1);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.ai-calc-units legend {
+  float: left;
+  width: 100%;
+  margin-bottom: --spacing(2);
+  padding: 0 --spacing(2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.ai-calc-units label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 --spacing(4);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+.ai-calc-units input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ai-calc-units label:hover {
+  color: var(--color-ink);
+}
+.ai-calc-units label:has(input:checked) {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+.ai-calc-units label:has(input:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.ai-calc-fields {
+  display: grid;
+  gap: --spacing(4);
+}
+@media (min-width: 640px) {
+  .ai-calc-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.ai-calc-field {
+  display: grid;
+  gap: --spacing(2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.ai-calc-count {
+  display: flex;
+  align-items: center;
+  gap: --spacing(3);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.ai-calc-field input,
+.ai-calc-field select {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 --spacing(3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.ai-calc-count input {
+  flex: 1;
+}
+.ai-calc-count > span {
+  white-space: nowrap;
+}
+.ai-calc-field select option,
+.ai-calc-field select optgroup {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+.ai-calc-field input:focus-visible,
+.ai-calc-field select:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.ai-calc-assumption {
+  font-size: var(--text-sm);
+  color: var(--color-faint);
+}
+.ai-calc-api {
+  margin-top: --spacing(6);
+  padding: --spacing(4) --spacing(5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-variant-numeric: tabular-nums;
+}
+.ai-calc-api strong {
+  font-size: var(--text-lg);
+}
+.ai-table-wrap {
+  margin-top: --spacing(6);
+  overflow-x: auto;
+}
+.ai-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.ai-table caption {
+  padding-bottom: --spacing(3);
+  text-align: left;
+  font-weight: 700;
+}
+.ai-table th,
+.ai-table td {
+  padding: --spacing(3) --spacing(3) --spacing(3) 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+.ai-table thead th {
+  font-weight: 500;
+  color: var(--color-faint);
+}
+.ai-table tbody th {
+  font-weight: 700;
+}
+.ai-sub {
+  display: block;
+  margin-top: --spacing(1);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-faint);
+}
+.ai-source,
+.ai-more,
+.ai-notes a,
+.ai-more-list a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-line);
+}
+.ai-source:hover,
+.ai-more:hover,
+.ai-notes a:hover,
+.ai-more-list a:hover {
+  text-decoration-color: currentColor;
+}
+.ai-notes {
+  display: grid;
+  gap: --spacing(2);
+  margin-top: --spacing(4);
+  padding-left: 1.25em;
+  list-style: disc;
+  color: var(--color-muted);
+}
+.ai-answer {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+.ai-caveat {
+  margin-top: var(--spacing-block);
+  font-size: var(--text-sm);
+  color: var(--color-faint);
+}
+.ai-more-list {
+  display: grid;
+  gap: --spacing(3);
+  margin-top: --spacing(4);
+  list-style: none;
+}
+.ai-num {
+  white-space: nowrap;
+}

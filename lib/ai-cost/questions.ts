@@ -5,6 +5,8 @@ import type { Usage } from "./usage";
 
 type PaidRow = Extract<PlanRow, { kind: "paid" }>;
 
+export const CALCULATOR = { path: "/tools/ai-cost/", title: "AI 訂閱 vs API 成本計算機" } as const;
+
 export type Question = {
   slug: string;
   question: string;
@@ -158,3 +160,5 @@ export const questions: Question[] = [
 ];
 
 export const questionBySlug = (slug: string) => questions.find((q) => q.slug === slug);
+
+export const questionPath = (q: Pick<Question, "slug">) => `${CALCULATOR.path}${q.slug}/`;
