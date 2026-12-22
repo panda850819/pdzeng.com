@@ -64,6 +64,7 @@ A card uses the link preview from Telegram. If Telegram did not preview a link i
 - **Open source repos.** `.github/workflows/sync-github.yml` refreshes `content/github-repos.json` daily at 01:00 Taipei time and commits any change. That commit does not start a deploy, so the change goes live with the next one. The list skips forks, archived repos, and repos that already have a file in `content/projects/`. To refresh by hand, run `bun scripts/sync-github.ts` or start the workflow from the **Actions** tab.
 - **CV.** Edit `lib/cv-data.ts`. The older [personal-cv](https://github.com/panda850819/personal-cv) repo is historical. Verify its facts again before you copy anything from it.
 - **Company sites.** Edit the URLs in `lib/companies.ts` only.
+- **AI cost OG images.** They use the committed Noto Sans TC subset in `lib/ai-cost/og-font/`, so the build makes no font fetch. After you change a question or the OG text, run `bun scripts/build-og-font.ts` and commit the result. `tests/ai-cost-og-font.test.js` fails when a character is missing.
 
 ## Deploy
 

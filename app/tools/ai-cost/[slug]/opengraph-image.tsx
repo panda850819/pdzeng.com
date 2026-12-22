@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
+import { questionCard } from "@/lib/ai-cost/og-cards";
 import { aiCostOgImage } from "@/lib/ai-cost/og-image";
-import { pricesUpdatedAt } from "@/lib/ai-cost/prices";
 import { CALCULATOR, questionBySlug, questions } from "@/lib/ai-cost/questions";
 
 export const dynamic = "force-static";
@@ -16,5 +16,5 @@ export function generateStaticParams() {
 export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
   const question = questionBySlug((await params).slug);
   if (!question) notFound();
-  return aiCostOgImage({ kicker: CALCULATOR.title, title: question.question, footer: `pdzeng.com · 價格更新於 ${pricesUpdatedAt}` });
+  return aiCostOgImage(questionCard(question));
 }
