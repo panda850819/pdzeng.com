@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:25:37.000Z",
+  "updatedAt": "2026-12-22T09:30:17.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,13 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5447",
+      "title": "gpt 後續的模型名稱估計是用 token name 來稱呼的 之後就會有個 gpt-btc , gpt-eth",
+      "description": "gpt 後續的模型名稱估計是用 token name 來稱呼的 之後就會有個 gpt-btc , gpt-eth",
+      "url": "https://t.me/pdzeng_talk/5447",
+      "publishedAt": "2026-12-22T09:30:17.000Z"
+    },
     {
       "id": "5446",
       "title": "https://x.com/zarazhangrui/status/2135265918620221539",
