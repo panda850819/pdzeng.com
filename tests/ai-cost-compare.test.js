@@ -61,13 +61,63 @@ describe("compare()", () => {
     ["claude-ultra", "claude-sonnet-5-6", "agentSession"],
     ["chatgpt-plus", "gpt-6.2-sol", "chat"],
     ["chatgpt-pro-200", "gpt-6.3-astra", "mtok"],
-  ])("on current prices, %s beats %s API exactly above the break-even (%s)", (planId, modelId, unit) => {
+  ])("on current prices, %s never loses to %s API above the break-even, never wins at it (%s)", (planId, modelId, unit) => {
     const model = findModel(prices, modelId);
     const row = (count) => compare({ usage: { unit, count }, model, prices }).plans.find((r) => r.plan.id === planId);
     const n = row(0).subscriptionWinsAbove;
     expect(n).toBeGreaterThan(0);
-    expect(row(n).apiMinusPlan.usd).toBeLessThanOrEqual(1e-9);
-    expect(row(n + 1).apiMinusPlan.usd).toBeGreaterThan(0);
+    expect(row(n).verdict.cheaper).not.toBe("plan");
+    expect(row(n + 1).verdict.cheaper).not.toBe("api");
+  });
+});
+
+describe("verdict", () => {
+  const maxAt = (count) => compare({ usage: { unit: "agentSession", count }, model: findModel(fixture, "a-mid"), prices: fixture }).plans[1];
+  const plusAt = (count) => compare({ usage: { unit: "mtok", count }, model: findModel(fixture, "o-mid"), prices: fixture }).plans[0];
+
+  test("whole counts: 102 sessions at NT$29.4 cost NT$2,998.8, so the API saves NT$1.2 against NT$3,000; 103 sessions and Max saves NT$28.2", () => {
+    expect(maxAt(102).subscriptionWinsAbove).toBe(102);
+    expect(maxAt(102).verdict.cheaper).toBe("api");
+    expect(maxAt(102).verdict.saving.twd).toBeCloseTo(1.2, 9);
+    expect(maxAt(103).verdict.cheaper).toBe("plan");
+    expect(maxAt(103).verdict.saving.twd).toBeCloseTo(28.2, 9);
+  });
+
+  test("million tokens: NT$690 against NT$120 a MTok breaks even at 5.75, not floored to 5", () => {
+    expect(plusAt(0).subscriptionWinsAbove).toBeCloseTo(5.75, 9);
+    expect(formatCount(plusAt(0).subscriptionWinsAbove)).toBe("5.75");
+    expect(plusAt(5.7).verdict).toEqual({ cheaper: "api", saving: { usd: expect.closeTo(0.2, 9), twd: expect.closeTo(6, 9) } });
+    expect(plusAt(5.8).verdict).toEqual({ cheaper: "plan", saving: { usd: expect.closeTo(0.2, 9), twd: expect.closeTo(6, 9) } });
+  });
+
+  test("a gap under NT$0.5 either way is a tie with no saving", () => {
+    expect(plusAt(5.75).verdict).toEqual({ cheaper: "tie" });
+    expect(plusAt(5.747).verdict).toEqual({ cheaper: "tie" });
+    expect(plusAt(5.753).verdict).toEqual({ cheaper: "tie" });
+  });
+
+  test("QA case: 2.2 MTok of Claude Opus 5.6 is below the 2.37 Pro break-even, so the API is cheaper by about NT$46", () => {
+    const opus = rate("claude-opus-5-6");
+    const perMTokTwd = (0.75 * opus.inputPerMTok + 0.25 * opus.outputPerMTok) * fx;
+    const pro = compare({ usage: { unit: "mtok", count: 2.2 }, model: findModel(prices, "claude-opus-5-6"), prices }).plans.find((r) => r.plan.id === "claude-pro");
+    expect(pro.subscriptionWinsAbove).toBeCloseTo(planTwd("claude-pro") / perMTokTwd, 9);
+    expect(Math.floor(pro.subscriptionWinsAbove)).toBeLessThan(2.2);
+    expect(pro.subscriptionWinsAbove).toBeGreaterThan(2.2);
+    expect(pro.verdict.cheaper).toBe("api");
+    expect(pro.verdict.saving.twd).toBeCloseTo(planTwd("claude-pro") - 2.2 * perMTokTwd, 9);
+    expect(formatTwd(pro.verdict.saving.twd)).toBe("NT$46");
+  });
+
+  test("a saving is never negative, whichever side wins", () => {
+    for (const model of prices.models) {
+      for (const unit of ["chat", "agentSession", "mtok"]) {
+        for (const count of [0, 0.5, 2.2, 7, 49, 50, 94.5, 300, 5000]) {
+          for (const row of compare({ usage: { unit, count }, model, prices }).plans) {
+            if (row.kind === "paid" && row.verdict.cheaper !== "tie") expect(row.verdict.saving.twd).toBeGreaterThan(0);
+          }
+        }
+      }
+    }
   });
 });
 

@@ -11,11 +11,13 @@ const VENDOR_LABEL = { openai: "ChatGPT（OpenAI）", anthropic: "Claude（Anthr
 const DEFAULT_UNIT: UsageUnitId = "chat";
 const DEFAULT_MODEL = "gpt-6.2-sol";
 
-function Verdict({ row, count }: { row: PlanRow; count: number }) {
+const SAVING_LABEL = { plan: "訂閱省", api: "API 省" } as const;
+
+function Verdict({ row }: { row: PlanRow }) {
   if (row.kind === "free") return <>免費，但用量上限最低</>;
-  if (count > row.subscriptionWinsAbove) return <>訂閱省 {formatTwd(row.apiMinusPlan.twd)}</>;
-  if (row.apiMinusPlan.twd > -0.5) return <>差不多</>;
-  return <>API 省 {formatTwd(-row.apiMinusPlan.twd)}</>;
+  const { verdict } = row;
+  if (verdict.cheaper === "tie") return <>差不多</>;
+  return <>{`${SAVING_LABEL[verdict.cheaper]} ${formatTwd(verdict.saving.twd)}`}</>;
 }
 
 export function AiCostCalculator() {
@@ -110,7 +112,7 @@ export function AiCostCalculator() {
                   {row.kind === "paid" ? `每月超過 ${formatCount(row.subscriptionWinsAbove)} ${suffix}` : "—"}
                 </td>
                 <td data-cell="verdict">
-                  <Verdict row={row} count={count} />
+                  <Verdict row={row} />
                 </td>
               </tr>
             ))}

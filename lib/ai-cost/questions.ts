@@ -110,7 +110,11 @@ export const questions: Question[] = [
       const sol = n.model("gpt-6.2-sol");
       const plus = paidRow(sol, "chatgpt-plus");
       const verdict =
-        n.usage.count > plus.subscriptionWinsAbove ? `${plus.plan.name} 比較便宜` : `API 比較便宜，每月省 ${formatTwd(-plus.apiMinusPlan.twd)}`;
+        plus.verdict.cheaper === "tie"
+          ? `${plus.plan.name} 跟 API 差不多`
+          : plus.verdict.cheaper === "plan"
+            ? `${plus.plan.name} 比較便宜`
+            : `API 比較便宜，每月省 ${formatTwd(plus.verdict.saving.twd)}`;
       return [
         `看你每月聊幾次。${plus.plan.name} 每月 ${formatTwd(plus.monthly.twd)}；改用 ${sol.model.name} 的 API，一次一般對話約 ${formatTwd(sol.perUnit.twd)}。`,
         `每月超過 ${formatCount(plus.subscriptionWinsAbove)} 次對話，${plus.plan.name} 才比較便宜。`,
