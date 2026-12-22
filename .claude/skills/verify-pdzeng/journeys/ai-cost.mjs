@@ -98,6 +98,25 @@ try {
     expect(verdict === `API 省 ${ntd(maxTwd - 40 * sessionUsd(opus) * fx)}`, `verdict ${verdict}`);
     return { status: text, maxVerdict: verdict };
   });
+  await step("a decimal session count drops to a whole number on blur; million tokens keep decimals", async () => {
+    const count = page.getByRole("spinbutton", { name: "每月用量" });
+    expect((await count.getAttribute("step")) === "1", `session step ${await count.getAttribute("step")}`);
+    await count.fill("2.9");
+    await count.blur();
+    const sessions = await count.inputValue();
+    const sessionStatus = (await status.textContent()).trim();
+    expect(sessions === "2" && sessionStatus.includes("2 次工作階段"), `sessions ${sessions} status ${sessionStatus}`);
+    await page.locator(".ai-calc-units label", { hasText: "直接輸入百萬 token" }).click();
+    expect((await count.getAttribute("step")) === "any", `mtok step ${await count.getAttribute("step")}`);
+    await count.fill("2.5");
+    await count.blur();
+    const mtok = await count.inputValue();
+    const mtokStatus = (await status.textContent()).trim();
+    const mtokTwd = twd(2.5 * (750_000 * opus.inputPerMTok + 250_000 * opus.outputPerMTok) / 1_000_000);
+    expect(mtok === "2.5" && mtokStatus.includes("2.5 百萬 token") && mtokStatus.includes(mtokTwd), `mtok ${mtok} status ${mtokStatus}`);
+    return { sessions, sessionStatus, mtok, mtokStatus };
+  });
+  await page.locator(".ai-calc-units label", { hasText: "Claude Code／agent 工作階段" }).click();
   await page.getByRole("spinbutton", { name: "每月用量" }).fill("60");
 
   for (const width of [1280, 390]) {

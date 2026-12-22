@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import raw from "../content/ai-cost/prices.json";
 import { compare } from "../lib/ai-cost/compare";
-import { formatTwd, formatUsd } from "../lib/ai-cost/format";
+import { formatCount, formatTwd, formatUsd } from "../lib/ai-cost/format";
 import { findModel, findPlan, parsePrices, prices } from "../lib/ai-cost/prices";
 import { questions, scenarioNumbers } from "../lib/ai-cost/questions";
+import { parseCount } from "../lib/ai-cost/usage";
 
 const sourced = { source: "https://example.com/pricing", checkedAt: "2026-01-01" };
 
@@ -70,6 +71,19 @@ describe("compare()", () => {
   });
 });
 
+describe("parseCount()", () => {
+  test.each([
+    ["chat", "2.9", 2],
+    ["agentSession", "60", 60],
+    ["mtok", "2.9", 2.9],
+    ["mtok", "-3", 0],
+    ["chat", "", 0],
+    ["chat", "abc", 0],
+  ])("%s %p is %p", (unit, text, expected) => {
+    expect(parseCount(unit, text)).toBe(expected);
+  });
+});
+
 describe("money formatting", () => {
   test.each([
     [formatTwd(3200), "NT$3,200"],
@@ -80,6 +94,8 @@ describe("money formatting", () => {
     [formatUsd(100), "US$100"],
     [formatUsd(0.0015), "US$0.0015"],
     [formatUsd(0), "US$0"],
+    [formatCount(2.5), "2.5"],
+    [formatCount(1234), "1,234"],
   ])("%s", (actual, expected) => {
     expect(actual).toBe(expected);
   });

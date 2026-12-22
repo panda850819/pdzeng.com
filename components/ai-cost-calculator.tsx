@@ -4,14 +4,12 @@ import { useState } from "react";
 import { compare, type PlanRow } from "@/lib/ai-cost/compare";
 import { formatCount, formatMoney, formatTwd, formatUsd } from "@/lib/ai-cost/format";
 import { VENDORS, findModel, prices, type Vendor } from "@/lib/ai-cost/prices";
-import { usageUnitIds, usageUnits, type UsageUnitId } from "@/lib/ai-cost/usage";
+import { parseCount, usageUnitIds, usageUnits, type UsageUnitId } from "@/lib/ai-cost/usage";
 
 const VENDOR_LABEL = { openai: "ChatGPT（OpenAI）", anthropic: "Claude（Anthropic）" } as const satisfies Record<Vendor, string>;
 
 const DEFAULT_UNIT: UsageUnitId = "chat";
 const DEFAULT_MODEL = "gpt-6.2-sol";
-
-const countFrom = (text: string) => Math.max(0, Math.floor(Number(text) || 0));
 
 function Verdict({ row, count }: { row: PlanRow; count: number }) {
   if (row.kind === "free") return <>免費，但用量上限最低</>;
@@ -24,9 +22,9 @@ export function AiCostCalculator() {
   const [unit, setUnit] = useState<UsageUnitId>(DEFAULT_UNIT);
   const [countText, setCountText] = useState(String(usageUnits[DEFAULT_UNIT].defaultCount));
   const [modelId, setModelId] = useState(DEFAULT_MODEL);
-  const count = countFrom(countText);
+  const count = parseCount(unit, countText);
   const result = compare({ usage: { unit, count }, model: findModel(prices, modelId), prices });
-  const suffix = usageUnits[unit].countSuffix;
+  const { countSuffix: suffix, step } = usageUnits[unit];
 
   const chooseUnit = (next: UsageUnitId) => {
     setUnit(next);
@@ -51,11 +49,12 @@ export function AiCostCalculator() {
             <span className="ai-calc-count">
               <input
                 type="number"
-                inputMode="numeric"
+                inputMode={step === 1 ? "numeric" : "decimal"}
                 min={0}
-                step={1}
+                step={step}
                 value={countText}
                 onChange={(e) => setCountText(e.target.value)}
+                onBlur={() => setCountText(String(count))}
               />
               <span aria-hidden="true">{suffix}</span>
             </span>
