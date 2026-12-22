@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:30:17.000Z",
+  "updatedAt": "2026-12-22T11:13:26.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5448",
+      "title": "▶️ 伊冬摸雞摸雞 #youtube https://www.youtube.com/watch?v=A2J0Jn7Toek",
+      "description": "▶️ 伊冬摸雞摸雞 #youtube https://www.youtube.com/watch?v=A2J0Jn7Toek",
+      "url": "https://t.me/pdzeng_talk/5448",
+      "publishedAt": "2026-12-22T11:13:26.000Z",
+      "preview": {
+        "targetUrl": "https://youtube.com/watch?v=A2J0Jn7Toek",
+        "siteName": "YouTube",
+        "title": "伊冬摸雞摸雞",
+        "description": "多拉A夢 迷宮之旅",
+        "imageUrl": "https://cdn4.telesco.pe/file/eYeGohIaTHNNP0kfWM2QbWbgS8xfAsEb3-hb1Gdbh0jb9kpXyliF07wU9ooafo-dN-Mj0BsEbMzgixAZbVeADu3c-27eylJUwE6s_P5M0ctWh-YVgDsCAgCTIlN3GeqHud2MFlpZf4_UFncJ4nLgTVA5fTZ1eO9ZY_f7-RakHsPmknzQLtqxv17jBvR9zY9h-ujEmXVo_DYXCsHCl9L8rijeTMyl6NevXGuCiwsu3pddMiKlhilelUagl8LFwSEN3rlnKR3xfB_OO--ll3rM4nMaCMvyaVXaI0GGZk9EHB3YaWybHhixEaW8bThyxCP2NbLgD1o8H6PUb-ITgaJBEA.jpg"
+      }
+    },
     {
       "id": "5447",
       "title": "gpt 後續的模型名稱估計是用 token name 來稱呼的 之後就會有個 gpt-btc , gpt-eth",
