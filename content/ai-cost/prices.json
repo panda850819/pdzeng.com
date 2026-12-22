@@ -81,7 +81,7 @@
       "name": "Claude Pro",
       "price": { "amount": 630, "currency": "TWD" },
       "apiCredit": null,
-      "note": "官方頁面在台灣顯示的月繳價。年繳是每月 NT$525（一次付 NT$6,300）。含 Claude Code。",
+      "note": "官方頁面在台灣顯示的月繳價。年繳是每月 NT$525（一次付 NT$6,300）。含 Claude Code。官方頁標示價格含 5% 營業稅。",
       "source": "https://claude.com/pricing",
       "checkedAt": "2026-12-22"
     },
@@ -91,7 +91,7 @@
       "name": "Claude Max",
       "price": { "amount": 3200, "currency": "TWD" },
       "apiCredit": { "amount": 100, "currency": "USD" },
-      "note": "每 5 小時與每週的用量是 Pro 的 5 倍。API 額度用在 Claude Platform。",
+      "note": "每 5 小時與每週的用量是 Pro 的 5 倍。API 額度用在 Claude Platform。官方頁標示價格含 5% 營業稅。",
       "source": "https://claude.com/pricing",
       "checkedAt": "2026-12-22"
     },
@@ -101,7 +101,7 @@
       "name": "Claude Ultra",
       "price": { "amount": 6300, "currency": "TWD" },
       "apiCredit": { "amount": 200, "currency": "USD" },
-      "note": "驗證過的帳號沒有 5 小時限制，每週用量是 Pro 的 10 倍。",
+      "note": "驗證過的帳號沒有 5 小時限制，每週用量是 Pro 的 10 倍。官方頁標示價格含 5% 營業稅。",
       "source": "https://claude.com/pricing",
       "checkedAt": "2026-12-22"
     }
