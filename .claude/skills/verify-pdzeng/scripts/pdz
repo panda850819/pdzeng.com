@@ -10,8 +10,8 @@ VERIFY="$REPO/.verify"
 RUNS="$VERIFY/runs"
 EVIDENCE_ROOT="$VERIFY/evidence"
 PW_VERSION="1.65.2"
-BUN_VERSION="1.4.2"
-RUNTIME_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/verify-pdzeng/pw-$PW_VERSION-bun-$BUN_VERSION"
+PW_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/verify-pdzeng/pw-$PW_VERSION"
+MIN_BUN_VERSION="1.4.0"
 JOURNEY_TIMEOUT_S="${PDZ_JOURNEY_TIMEOUT:-300}"
 
 die() { echo "pdz: $*" >&2; exit 1; }
@@ -87,19 +87,19 @@ load_state() { # shellcheck disable=SC1090
   source "$RUNS/$1/state"
 }
 
-ensure_runtime() {
-  [[ -d "$RUNTIME_DIR" ]] && return
-  mkdir -p "${RUNTIME_DIR%/*}"
-  (
-    perl -MFcntl=:flock -e 'open(my $lock, ">&=9") or die $!; flock($lock, LOCK_EX) or die $!'
-    [[ -d "$RUNTIME_DIR" ]] && exit 0
-    partial="$RUNTIME_DIR.partial"
-    rm -rf "$partial"; mkdir "$partial"; cd "$partial"
-    echo '{"private":true}' > package.json
-    bun add "playwright-core@$PW_VERSION" "bun@$BUN_VERSION" >/dev/null
-    [[ "$(node_modules/.bin/bun --version)" == "$BUN_VERSION" ]] || die "bun $BUN_VERSION did not install in $partial"
-    mv "$partial" "$RUNTIME_DIR"
-  ) 9> "$RUNTIME_DIR.lock"
+ensure_playwright() {
+  if [[ ! -f "$PW_DIR/node_modules/playwright-core/package.json" ]]; then
+    mkdir -p "$PW_DIR"
+    (cd "$PW_DIR" && echo '{"private":true}' > package.json && bun add "playwright-core@$PW_VERSION" >/dev/null)
+  fi
+}
+
+require_bun() {
+  local bun version
+  bun="$(command -v bun)" || die "bun not on PATH"
+  version="$(bun --version)"
+  printf '%s\n' "$MIN_BUN_VERSION" "$version" | sort -CV ||
+    die "$bun is $version, but journeys need $MIN_BUN_VERSION or newer. An older bun cuts the pipe to Chrome, and the journey never ends (oven-sh/bun#47561). Run \`brew upgrade bun\`, or put Homebrew's bun first on PATH."
 }
 
 cmd_launch() {
@@ -172,16 +172,17 @@ cmd_doctor() {
 }
 
 cmd_journey() {
+  require_bun
   local file="${1:?journey file}"; local id; id="$(resolve_run "${2:-}")"; load_state "$id"
   [[ "$file" = /* ]] || file="$PWD/$file"
   [[ -f "$file" ]] || die "no journey $file"
   [[ "$JOURNEY_TIMEOUT_S" =~ ^[1-9][0-9]*$ ]] || die "PDZ_JOURNEY_TIMEOUT must be whole seconds, got '$JOURNEY_TIMEOUT_S'"
   local why
   if why="$(instance_down)"; then die "FAIL instance down: $why; run \`pdz stop $id\` then \`pdz launch\`"; fi
-  ensure_runtime
-  PDZ_URL="$URL" PDZ_EVIDENCE="$EVIDENCE" PDZ_RUN_DIR="$RUNS/$id" PDZ_PW="$RUNTIME_DIR/node_modules/playwright-core" \
+  ensure_playwright
+  PDZ_URL="$URL" PDZ_EVIDENCE="$EVIDENCE" PDZ_RUN_DIR="$RUNS/$id" PDZ_PW="$PW_DIR/node_modules/playwright-core" \
     PDZ_PID="$PID" PDZ_BUILD_ID="$BUILD_ID" \
-    run_bounded "$JOURNEY_TIMEOUT_S" "journey $(basename "$file")" "$RUNTIME_DIR/node_modules/.bin/bun" "$file"
+    run_bounded "$JOURNEY_TIMEOUT_S" "journey $(basename "$file")" bun "$file"
 }
 
 cmd_http() {
@@ -201,8 +202,8 @@ cmd_stop() {
 }
 
 cmd_playwright() {
-  ensure_runtime
-  echo "$RUNTIME_DIR/node_modules/playwright-core"
+  ensure_playwright
+  echo "$PW_DIR/node_modules/playwright-core"
 }
 
 cmd_runs() {

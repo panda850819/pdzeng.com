@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -172,80 +172,26 @@ describe("pdz run_bounded", () => {
 });
 
 describe("pdz journey", () => {
-  const FIXTURE = new URL("./fixtures/child-pipes-after-gc.mjs", import.meta.url).pathname;
-  const output = async (child) => ({ code: await child.exited, out: (await new Response(child.stdout).text()).trim() });
-
-  test("keeps a live child's pipes open even when the first bun on PATH cuts them at GC", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "pdz-journey-"));
-    writeFileSync(join(dir, "package.json"), "{}");
-    await Bun.spawn([process.execPath, "add", "bun@1.3.14"], { cwd: dir, stdout: "ignore", stderr: "ignore" }).exited;
-    const defectiveBin = join(dir, "node_modules", ".bin");
-    expect(await output(Bun.spawn([join(defectiveBin, "bun"), FIXTURE]))).toEqual({ code: 1, out: "live child answered nothing" });
-
-    const server = serve(PAGE);
-    mkdirSync(join(dir, "run"));
-    writeFileSync(join(dir, "run", "state"), `PID=${process.pid}\nURL=http://127.0.0.1:${server.port}\nBUILD_ID=-abc123\nEVIDENCE=${dir}\n`);
-    const journey = Bun.spawn(["bash", "-c", `source "${PDZ}"; RUNS="$1"; cmd_journey "$2" run`, "bash", dir, FIXTURE], {
-      env: { ...process.env, PATH: `${defectiveBin}:${process.env.PATH}` },
-    });
-    const result = await output(journey);
-    server.stop(true);
-    rmSync(dir, { recursive: true });
-    expect(result).toEqual({ code: 0, out: "live child answered ping" });
-  }, 60_000);
-});
-
-describe("pdz playwright on an empty cache", () => {
-  const FAKE_BUN = `#!/bin/bash
-echo "$*" >> "$INSTALLS"
-sleep "$INSTALL_S"
-mkdir -p node_modules/.bin node_modules/playwright-core
-for package in "$@"; do
-  if [[ "$package" == bun@* ]]; then printf '#!/bin/sh\\necho %s\\n' "\${package#bun@}" > node_modules/.bin/bun; fi
-done
-chmod +x node_modules/.bin/bun
-`;
-  const emptyCache = () => {
-    const dir = mkdtempSync(join(tmpdir(), "pdz-cache-"));
-    mkdirSync(join(dir, "bin"));
-    writeFileSync(join(dir, "bin", "bun"), FAKE_BUN, { mode: 0o755 });
-    return dir;
+  const journeyOn = (version) => {
+    const bin = mkdtempSync(join(tmpdir(), "pdz-bun-"));
+    writeFileSync(join(bin, "bun"), `#!/bin/sh\necho ${version}\n`, { mode: 0o755 });
+    const r = Bun.spawnSync(["bash", PDZ, "journey", "any.mjs", "no-such-run"], { env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+    return { code: r.exitCode, err: r.stderr.toString().replace(bin, "<bin>") };
   };
-  const playwright = (dir, installSeconds) =>
-    Bun.spawn(["bash", PDZ, "playwright"], {
-      env: { ...process.env, XDG_CACHE_HOME: dir, PATH: `${dir}/bin:${process.env.PATH}`, INSTALLS: `${dir}/installs`, INSTALL_S: String(installSeconds) },
-      detached: true,
-    });
-  const result = async (child) => ({ code: await child.exited, playwrightInstalled: existsSync((await new Response(child.stdout).text()).trim()) });
-  const killGroup = async (pid) => {
-    try {
-      for (;;) {
-        process.kill(-pid, "SIGKILL");
-        await Bun.sleep(10);
-      }
-    } catch {
-      return;
-    }
-  };
-  const installs = (dir) => readFileSync(join(dir, "installs"), "utf8").trim().split("\n");
-  const runtimeDirs = (dir) => readdirSync(join(dir, "verify-pdzeng"), { withFileTypes: true }).filter((entry) => entry.isDirectory());
 
-  test("installs once for calls that start together, and all of them get the finished runtime", async () => {
-    const dir = emptyCache();
-    const results = await Promise.all(Array.from({ length: 4 }, () => result(playwright(dir, 0.5))));
-    expect(results).toEqual(Array(4).fill({ code: 0, playwrightInstalled: true }));
-    expect(installs(dir)).toHaveLength(1);
-    expect(runtimeDirs(dir)).toHaveLength(1);
-    rmSync(dir, { recursive: true });
+  test("refuses a bun older than 1.4 before it looks for an instance", () => {
+    const { code, err } = journeyOn("1.3.14");
+    expect(code).toBe(1);
+    expect(err).toStartWith("pdz: <bin>/bun is 1.3.14, but journeys need 1.4.0 or newer.");
+    expect(err).toContain("brew upgrade bun");
   });
 
-  test("installs again after an install was killed, and keeps no partial copy", async () => {
-    const dir = emptyCache();
-    const killed = playwright(dir, 60);
-    while (!existsSync(join(dir, "installs"))) await Bun.sleep(20);
-    await killGroup(killed.pid);
-    expect(await result(playwright(dir, 0))).toEqual({ code: 0, playwrightInstalled: true });
-    expect(runtimeDirs(dir)).toHaveLength(1);
-    rmSync(dir, { recursive: true });
+  test.each(["1.4.0", "1.10.0"])("accepts bun %s", (version) => {
+    expect(journeyOn(version)).toEqual({ code: 1, err: "pdz: no live run no-such-run\n" });
+  });
+
+  test("the bun that runs this suite keeps a live child's pipes open at GC", () => {
+    const r = Bun.spawnSync([process.execPath, new URL("./fixtures/child-pipes-after-gc.mjs", import.meta.url).pathname]);
+    expect({ code: r.exitCode, out: r.stdout.toString() }).toEqual({ code: 0, out: "live child answered ping\n" });
   });
 });
