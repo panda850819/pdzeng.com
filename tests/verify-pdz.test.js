@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -164,4 +164,27 @@ describe("pdz run_bounded", () => {
     for (let i = 0; i < 20 && alive(child); i += 1) await Bun.sleep(50);
     expect(alive(child)).toBe(false);
   });
+});
+
+describe("pdz journey", () => {
+  const FIXTURE = new URL("./fixtures/child-pipes-after-gc.mjs", import.meta.url).pathname;
+  const output = async (child) => ({ code: await child.exited, out: (await new Response(child.stdout).text()).trim() });
+
+  test("keeps a live child's pipes open even when the first bun on PATH cuts them at GC", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "pdz-journey-"));
+    writeFileSync(join(dir, "package.json"), "{}");
+    await Bun.spawn([process.execPath, "add", "bun@1.3.14"], { cwd: dir, stdout: "ignore", stderr: "ignore" }).exited;
+    const defectiveBin = join(dir, "node_modules", ".bin");
+    expect(await output(Bun.spawn([join(defectiveBin, "bun"), FIXTURE]))).toEqual({ code: 1, out: "live child answered nothing" });
+
+    const server = serve(PAGE);
+    mkdirSync(join(dir, "run"));
+    writeFileSync(join(dir, "run", "state"), `PID=${process.pid}\nURL=http://127.0.0.1:${server.port}\nBUILD_ID=-abc123\nEVIDENCE=${dir}\n`);
+    const journey = Bun.spawn(["bash", "-c", `source "${PDZ}"; RUNS="$1"; cmd_journey "$2" run`, "bash", dir, FIXTURE], {
+      env: { ...process.env, PATH: `${defectiveBin}:${process.env.PATH}` },
+    });
+    const result = await output(journey);
+    server.stop(true);
+    expect(result).toEqual({ code: 0, out: "live child answered ping" });
+  }, 60_000);
 });
