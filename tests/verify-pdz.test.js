@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -193,4 +193,59 @@ describe("pdz journey", () => {
     rmSync(dir, { recursive: true });
     expect(result).toEqual({ code: 0, out: "live child answered ping" });
   }, 60_000);
+});
+
+describe("pdz playwright on an empty cache", () => {
+  const FAKE_BUN = `#!/bin/bash
+echo "$*" >> "$INSTALLS"
+sleep "$INSTALL_S"
+mkdir -p node_modules/.bin node_modules/playwright-core
+for package in "$@"; do
+  if [[ "$package" == bun@* ]]; then printf '#!/bin/sh\\necho %s\\n' "\${package#bun@}" > node_modules/.bin/bun; fi
+done
+chmod +x node_modules/.bin/bun
+`;
+  const emptyCache = () => {
+    const dir = mkdtempSync(join(tmpdir(), "pdz-cache-"));
+    mkdirSync(join(dir, "bin"));
+    writeFileSync(join(dir, "bin", "bun"), FAKE_BUN, { mode: 0o755 });
+    return dir;
+  };
+  const playwright = (dir, installSeconds) =>
+    Bun.spawn(["bash", PDZ, "playwright"], {
+      env: { ...process.env, XDG_CACHE_HOME: dir, PATH: `${dir}/bin:${process.env.PATH}`, INSTALLS: `${dir}/installs`, INSTALL_S: String(installSeconds) },
+      detached: true,
+    });
+  const result = async (child) => ({ code: await child.exited, playwrightInstalled: existsSync((await new Response(child.stdout).text()).trim()) });
+  const killGroup = async (pid) => {
+    try {
+      for (;;) {
+        process.kill(-pid, "SIGKILL");
+        await Bun.sleep(10);
+      }
+    } catch {
+      return;
+    }
+  };
+  const installs = (dir) => readFileSync(join(dir, "installs"), "utf8").trim().split("\n");
+  const runtimeDirs = (dir) => readdirSync(join(dir, "verify-pdzeng"), { withFileTypes: true }).filter((entry) => entry.isDirectory());
+
+  test("installs once for calls that start together, and all of them get the finished runtime", async () => {
+    const dir = emptyCache();
+    const results = await Promise.all(Array.from({ length: 4 }, () => result(playwright(dir, 0.5))));
+    expect(results).toEqual(Array(4).fill({ code: 0, playwrightInstalled: true }));
+    expect(installs(dir)).toHaveLength(1);
+    expect(runtimeDirs(dir)).toHaveLength(1);
+    rmSync(dir, { recursive: true });
+  });
+
+  test("installs again after an install was killed, and keeps no partial copy", async () => {
+    const dir = emptyCache();
+    const killed = playwright(dir, 60);
+    while (!existsSync(join(dir, "installs"))) await Bun.sleep(20);
+    await killGroup(killed.pid);
+    expect(await result(playwright(dir, 0))).toEqual({ code: 0, playwrightInstalled: true });
+    expect(runtimeDirs(dir)).toHaveLength(1);
+    rmSync(dir, { recursive: true });
+  });
 });
