@@ -20,7 +20,7 @@ $P journey .claude/skills/verify-pdzeng/journeys/theme-toggle.mjs   # drive the 
 $P http /experience  # one line: "<status> <redirect target>"
 $P runs              # list live runs
 $P stop              # tear down the run; evidence stays
-$P playwright        # install playwright-core if needed and print its directory (used by scripts/check-prices.ts)
+$P playwright        # install the journey runtime if needed and print its playwright-core directory (used by scripts/check-prices.ts)
 ```
 
 With one live run every command finds it; with several, pass the RUN_ID as the last argument or `export PDZ_RUN=<id>`.
@@ -33,7 +33,7 @@ With one live run every command finds it; with several, pass the RUN_ID as the l
 
 On failure it prints the tail of the wrangler log, stops what it started and exits non-zero. A build failure leaves its log at `.verify/last-build.log`.
 
-There is no database, login or seed data. Content is checked-in (`content/`, `lib/*-data.ts`), so the instance is always fully populated. Building takes ~30–60s. The first `journey` installs `playwright-core@1.65.2` into `~/.cache/verify-pdzeng/` from bun's cache (no browser download; it uses `/Applications/Google Chrome.app` through `channel: "chrome"`).
+There is no database, login or seed data. Content is checked-in (`content/`, `lib/*-data.ts`), so the instance is always fully populated. Building takes ~30–60s. The first `journey` installs the journey runtime, `playwright-core@1.65.2` and `bun@1.4.2`, into `~/.cache/verify-pdzeng/` (no browser download; it uses `/Applications/Google Chrome.app` through `channel: "chrome"`). Journeys run on that bun, not on the `bun` on your PATH. bun 1.3 closes the pipes of an exited Chrome a second time at garbage collection. That cuts the DevTools pipe of the Chrome that is open by then, and the journey never ends (oven-sh/bun#47561). After you change `BUN_VERSION` in `pdz`, run `bun test tests/verify-pdz.test.js`, then the journeys that open the most Chromes: `essay-page`, `essay-toc`, `home-page` and `writing-feed`.
 
 Isolation: each run serves its own copy of `out/` (`.verify/runs/<id>/site`) on its own port with its own wrangler state dir, so two runs can live side by side, and rebuilding the repo does not change a running instance. To test new code, run `stop` and then `launch` again (doctor flags a stale snapshot).
 
