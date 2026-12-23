@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:37:38.000Z",
+  "updatedAt": "2026-12-23T03:10:54.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5450",
+      "title": "iamdin/agyx 🔗 https://github.com/iamdin/agyx #github",
+      "description": "iamdin/agyx 🔗 https://github.com/iamdin/agyx #github",
+      "url": "https://t.me/pdzeng_talk/5450",
+      "publishedAt": "2026-12-23T03:10:54.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/iamdin/agyx",
+        "siteName": "GitHub",
+        "title": "GitHub - iamdin/agyx: Run the Antigravity CLI (agy) under several Google accounts at once",
+        "description": "Run the Antigravity CLI (agy) under several Google accounts at once - iamdin/agyx",
+        "imageUrl": "https://cdn4.telesco.pe/file/T4-I2I5ZBG_h_A2bQ9_byxe0cet76GwkobXnT7EUGWXKnEaw8VFpAF37eL7xq8N-zqxsIJc7WsHqbR9cXjpedXA0YH_K4gR33fjoQkmjGI63Pn1RM6Kzn5pHcyOW1pTmuEaN094zNtbz8Eb6hjkg6eH76cA82fNGa6sUx69ynylr9CjRQHAzMh0tv0Z9I8B6irc3UxuoSu6AeBLJyJZsTBkcsrp7chQ2uX4LX76SwtGsrYjwDCYo_DIJmzY1qAuVKGH6cTMCHKzUCVHecJMPM5Jz88QzHlKfMarOUmWFDOPUKLy8f5bUCwO-AyKP63qbFE7pxoMbofqME08L525hOw.jpg"
+      }
+    },
     {
       "id": "5449",
       "title": "https://lawplayer.com/kyc/search/name",
