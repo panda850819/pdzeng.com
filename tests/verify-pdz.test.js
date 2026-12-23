@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -190,6 +190,7 @@ describe("pdz journey", () => {
     });
     const result = await output(journey);
     server.stop(true);
+    rmSync(dir, { recursive: true });
     expect(result).toEqual({ code: 0, out: "live child answered ping" });
   }, 60_000);
 });
