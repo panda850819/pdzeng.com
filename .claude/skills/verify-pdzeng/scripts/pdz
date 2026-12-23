@@ -90,10 +90,16 @@ load_state() { # shellcheck disable=SC1090
 ensure_runtime() {
   [[ -d "$RUNTIME_DIR" ]] && return
   mkdir -p "${RUNTIME_DIR%/*}"
-  local tmp; tmp="$(mktemp -d "$RUNTIME_DIR.XXXXXX")"
-  (cd "$tmp" && echo '{"private":true}' > package.json && bun add "playwright-core@$PW_VERSION" "bun@$BUN_VERSION" >/dev/null)
-  [[ "$("$tmp/node_modules/.bin/bun" --version)" == "$BUN_VERSION" ]] || die "bun $BUN_VERSION did not install in $tmp"
-  if [[ -d "$RUNTIME_DIR" ]]; then rm -rf "$tmp"; else mv "$tmp" "$RUNTIME_DIR"; fi
+  (
+    perl -MFcntl=:flock -e 'open(my $lock, ">&=9") or die $!; flock($lock, LOCK_EX) or die $!'
+    [[ -d "$RUNTIME_DIR" ]] && exit 0
+    partial="$RUNTIME_DIR.partial"
+    rm -rf "$partial"; mkdir "$partial"; cd "$partial"
+    echo '{"private":true}' > package.json
+    bun add "playwright-core@$PW_VERSION" "bun@$BUN_VERSION" >/dev/null
+    [[ "$(node_modules/.bin/bun --version)" == "$BUN_VERSION" ]] || die "bun $BUN_VERSION did not install in $partial"
+    mv "$partial" "$RUNTIME_DIR"
+  ) 9> "$RUNTIME_DIR.lock"
 }
 
 cmd_launch() {
