@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:16:42.000Z",
+  "updatedAt": "2026-12-23T04:48:46.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5452",
+      "title": "幹 感覺好好玩 https://store.steampowered.com/app/5538620/Pigeon_Agents/",
+      "description": "幹 感覺好好玩 https://store.steampowered.com/app/5538620/Pigeon_Agents/",
+      "url": "https://t.me/pdzeng_talk/5452",
+      "publishedAt": "2026-12-23T04:48:46.000Z",
+      "preview": {
+        "targetUrl": "https://store.steampowered.com/app/5538620/Pigeon_Agents",
+        "siteName": "Steampowered",
+        "title": "Pigeon Agents on Steam",
+        "description": "Online multiplayer game where you blend in, peck, shoot and win.",
+        "imageUrl": "https://cdn4.telesco.pe/file/XZmIAmJZPfVkpWWWlL9kUA-I801kt4SXFEVFo4jC9yX-a1Ool_GOLTILh5m544FM7aRPJkyyVnE86V0Uv4F1Iu1YuANHZvF8DF2nmOsruMB2fCGGaTdOH7flF-HAzX7uFktsh0q1jYHWvH0IVzlwLYPQwa4TqJMQzOJtsuDH-F1GawqBQqDEgef855ysEgNWYGyyLBWWekq14vEFXWAxjpFBZpODeZ7SjDe_qVI83Qui_sIArJv32CROZtB41vk2Wbx2i8VtD2VPUkGm4rG2CLt5XttkXetJGfNFw-cbust2tY6R4M2Hfh3mKZoDj4Wrd3LdrcDJKP3Myi1pko_SCg.jpg"
+      }
+    },
     {
       "id": "5451",
       "title": "不論是找員工還是使用 AI，其實都是一樣的道理：窮人有窮人的玩法，富人有富人的玩法，所以不用太執著於什麼樣子才是聖杯嘛。",
@@ -383,7 +397,7 @@
         "siteName": "GitHub",
         "title": "GitHub - panda850819/cs329z-zh: Stanford CS 329Z（AI 代理人）繁體中文陪讀：投影片與中文導讀並排。改編自 bohr109/cs329z-learning-notes",
         "description": "Stanford CS 329Z（AI 代理人）繁體中文陪讀：投影片與中文導讀並排。改編自 bohr109/cs329z-learning-notes - panda850819/cs329z-zh",
-        "imageUrl": "https://cdn4.telesco.pe/file/FRsEFY_5zrp3A3p8YnR-zrvJV5Q3dhnuTf32BXJBnjXbCirHWdkHcOik9AJeIVcTxljn5khDB2SyEsphDfcBQ-Na4zvMcRuYym8_PkiMnibG4TT8u1OVlND69ay1PyG-vK9hpyB3504tIKeQPXmpYSrv382zLpkA2N0x6j9_DzLcwRxOdf6wskKQo7c3k1QJwqWHcp8rsI8QuF6ao93ogZ-ttYwZ4F9NQiNGSBmKUcmUVj5H-a2aAk1I4KTa-chTjNymyu9cTk3CH-62uwykynScyRfcEleXpB1cOxLzAO-GZmm2W7bfHYnc8ouTMZPy8m5myGF8C9wcbdYwf2Zclg.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/heIwncLiM9f_StRcSxKkEA7f3euaJ2rRbOGD0-TUgA3jPazV7s8MjQ8a_khQcHrKCIGiT53_Orewm2fVGpuuPxUDV35Ow4ZuFvyYYZRHnQWfNxGuNp0Y3L8v89cRu8RPSGKcxRO1sU66BLDHqtx1c3hOCbCrkEQlc5UOOI4Ngzsuvhs2ETQPed4pncs7XTfliLcHDE46Sxw_jO4wtpHpcOMRvHNhP_zk-HjDmbFlfBwornu6TPeg1l513zoMFRQIG__-6vOOw9_QdDjhqqEJ8N2GLIXPkD41mB_sgMPwxZ454qctTfe1ByAm_9EIxfX_eW09fpNs9DSDeBF20d5V4A.jpg"
       }
     },
     {
