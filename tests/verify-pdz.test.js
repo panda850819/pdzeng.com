@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -152,16 +152,46 @@ describe("pdz run_bounded", () => {
     expect(await bounded(5, "echo hi; exit 3")).toEqual({ out: "hi\nexit=3", err: "" });
   });
 
-  test("kills a command that outlives the limit, its children too, and returns 124 with a FAIL line", async () => {
+  test.each([
+    ["exits on SIGTERM", ""],
+    ["ignores SIGTERM", "trap '' TERM; "],
+  ])("kills a command that outlives the limit and %s, its children too, and returns 124 with the elapsed time", async (_, setup) => {
     const pidFile = join(mkdtempSync(join(tmpdir(), "pdz-bounded-")), "child.pid");
     const started = Date.now();
-    const r = await bounded(1, `sleep 60 & echo $! > "${pidFile}"; wait`);
+    const r = await bounded(1, `${setup}sleep 60 & echo $! > "${pidFile}"; wait`);
     const elapsed = Date.now() - started;
-    expect(r).toEqual({ out: "exit=124", err: "FAIL journey slow.mjs timed out after 1s; killed its process tree (set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit)" });
+    expect(r.out).toBe("exit=124");
+    const [, reported] = r.err.match(/^FAIL journey slow\.mjs timed out after (\d+\.\d)s \(limit 1s\); killed its process tree \(set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit\)$/);
+    expect(Math.abs(Number(reported) * 1000 - elapsed)).toBeLessThan(1000);
     expect(elapsed).toBeGreaterThanOrEqual(1000);
-    expect(elapsed).toBeLessThan(5000);
+    expect(elapsed).toBeLessThan(4000);
     const child = Number(readFileSync(pidFile, "utf8"));
     for (let i = 0; i < 20 && alive(child); i += 1) await Bun.sleep(50);
     expect(alive(child)).toBe(false);
+  });
+});
+
+describe("pdz journey", () => {
+  const journeyOn = (version) => {
+    const bin = mkdtempSync(join(tmpdir(), "pdz-bun-"));
+    writeFileSync(join(bin, "bun"), `#!/bin/sh\necho ${version}\n`, { mode: 0o755 });
+    const r = Bun.spawnSync(["bash", PDZ, "journey", "any.mjs", "no-such-run"], { env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+    return { code: r.exitCode, err: r.stderr.toString().replace(bin, "<bin>") };
+  };
+
+  test("refuses a bun older than 1.4 before it looks for an instance", () => {
+    const { code, err } = journeyOn("1.3.14");
+    expect(code).toBe(1);
+    expect(err).toStartWith("pdz: <bin>/bun is 1.3.14, but journeys need 1.4.0 or newer.");
+    expect(err).toContain("brew upgrade bun");
+  });
+
+  test.each(["1.4.0", "1.10.0"])("accepts bun %s", (version) => {
+    expect(journeyOn(version)).toEqual({ code: 1, err: "pdz: no live run no-such-run\n" });
+  });
+
+  test("the bun that runs this suite keeps a live child's pipes open at GC", () => {
+    const r = Bun.spawnSync([process.execPath, new URL("./fixtures/child-pipes-after-gc.mjs", import.meta.url).pathname]);
+    expect({ code: r.exitCode, out: r.stdout.toString() }).toEqual({ code: 0, out: "live child answered ping\n" });
   });
 });
