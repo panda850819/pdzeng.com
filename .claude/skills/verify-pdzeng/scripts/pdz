@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Verification harness for pdzeng.com: a production-shaped local instance (static export + the site Worker
 # under `wrangler dev`) on its own port, plus a headless Chrome journey runner.
-# Usage: pdz launch [--no-build] | doctor [RUN_ID] | journey <file.mjs> [RUN_ID] | http <path> [RUN_ID] | stop [RUN_ID] | runs
+# Usage: pdz launch [--no-build] | doctor [RUN_ID] | journey <file.mjs> [RUN_ID] | http <path> [RUN_ID] | stop [RUN_ID] | runs | playwright
 set -euo pipefail
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -11,6 +11,7 @@ RUNS="$VERIFY/runs"
 EVIDENCE_ROOT="$VERIFY/evidence"
 PW_VERSION="1.65.2"
 PW_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/verify-pdzeng/pw-$PW_VERSION"
+JOURNEY_TIMEOUT_S="${PDZ_JOURNEY_TIMEOUT:-360}"
 
 die() { echo "pdz: $*" >&2; exit 1; }
 
@@ -19,6 +20,32 @@ tree() {
   local p="$1" c
   echo "$p"
   for c in $(pgrep -P "$p" 2>/dev/null); do tree "$c"; done
+}
+
+kill_tree() {
+  local pids; pids="$(tree "$1")"
+  kill -TERM $pids 2>/dev/null || true
+  for _ in $(seq 25); do kill -0 $pids 2>/dev/null || break; sleep 0.2; done
+  kill -KILL $pids 2>/dev/null || true
+}
+
+run_bounded() {
+  local limit="$1" label="$2"; shift 2
+  "$@" &
+  local pid=$! deadline=$((SECONDS + limit + 1))
+  trap 'kill_tree "$pid"; exit 130' INT TERM
+  while kill -0 "$pid" 2>/dev/null; do
+    if (( SECONDS >= deadline )); then
+      kill_tree "$pid"
+      wait "$pid" 2>/dev/null || true
+      trap - INT TERM
+      echo "FAIL $label timed out after ${limit}s; killed its process tree (set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit)" >&2
+      return 124
+    fi
+    sleep 0.2
+  done
+  trap - INT TERM
+  wait "$pid"
 }
 
 owns_port() { # $1 port, $2 root pid
@@ -135,12 +162,13 @@ cmd_journey() {
   local file="${1:?journey file}"; local id; id="$(resolve_run "${2:-}")"; load_state "$id"
   [[ "$file" = /* ]] || file="$PWD/$file"
   [[ -f "$file" ]] || die "no journey $file"
+  [[ "$JOURNEY_TIMEOUT_S" =~ ^[1-9][0-9]*$ ]] || die "PDZ_JOURNEY_TIMEOUT must be whole seconds, got '$JOURNEY_TIMEOUT_S'"
   local why
   if why="$(instance_down)"; then die "FAIL instance down: $why; run \`pdz stop $id\` then \`pdz launch\`"; fi
   ensure_playwright
   PDZ_URL="$URL" PDZ_EVIDENCE="$EVIDENCE" PDZ_RUN_DIR="$RUNS/$id" PDZ_PW="$PW_DIR/node_modules/playwright-core" \
     PDZ_PID="$PID" PDZ_BUILD_ID="$BUILD_ID" \
-    bun "$file"
+    run_bounded "$JOURNEY_TIMEOUT_S" "journey $(basename "$file")" bun "$file"
 }
 
 cmd_http() {
@@ -151,17 +179,17 @@ cmd_http() {
 cmd_stop() {
   local id; id="$(resolve_run "${1:-}")"; load_state "$id"
   # Kill only the process tree this run started; never by name
-  if kill -0 "$PID" 2>/dev/null; then
-    local pids; pids="$(tree "$PID")"
-    kill -TERM $pids 2>/dev/null || true
-    for _ in 1 2 3 4 5; do kill -0 $pids 2>/dev/null || break; sleep 1; done
-    kill -KILL $pids 2>/dev/null || true
-  fi
+  if kill -0 "$PID" 2>/dev/null; then kill_tree "$PID"; fi
   if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
     echo "pdz: port $PORT still has a listener; inspect with lsof -nP -iTCP:$PORT" >&2
   fi
   rm -rf "$RUNS/$id"   # instance + scratch only; evidence stays in $EVIDENCE
   echo "stopped $id; evidence kept at $EVIDENCE"
+}
+
+cmd_playwright() {
+  ensure_playwright
+  echo "$PW_DIR/node_modules/playwright-core"
 }
 
 cmd_runs() {
@@ -177,5 +205,6 @@ case "${1:-}" in
   http) shift; cmd_http "$@" ;;
   stop) shift; cmd_stop "$@" ;;
   runs) cmd_runs ;;
+  playwright) cmd_playwright ;;
   *) sed -n '2,4p' "$0"; exit 2 ;;
 esac

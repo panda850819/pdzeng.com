@@ -1,4 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const PDZ = new URL("../.claude/skills/verify-pdzeng/scripts/pdz", import.meta.url).pathname;
 const PAGE = '<script src="/_next/static/-abc123/_buildManifest.js"></script><p>"buildId":"Xyz_789"</p>';
@@ -124,5 +127,41 @@ describe("verify-pdzeng health", async () => {
     });
     broken.stop(true);
     expect(reason).toBe("GET / answered 503");
+  });
+});
+
+describe("pdz run_bounded", () => {
+  const bounded = async (limit, script) => {
+    const child = Bun.spawn(["bash", "-c", `source "${PDZ}"; set +e; run_bounded "$1" "journey slow.mjs" bash -c "$2"; echo "exit=$?"`, "bash", String(limit), script], {
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    const [out, err] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+    return { out: out.trim(), err: err.trim() };
+  };
+  const alive = (pid) => {
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  test("passes a command that finishes in time through, with its output and exit status", async () => {
+    expect(await bounded(5, "echo hi; exit 3")).toEqual({ out: "hi\nexit=3", err: "" });
+  });
+
+  test("kills a command that outlives the limit, its children too, and returns 124 with a FAIL line", async () => {
+    const pidFile = join(mkdtempSync(join(tmpdir(), "pdz-bounded-")), "child.pid");
+    const started = Date.now();
+    const r = await bounded(1, `sleep 60 & echo $! > "${pidFile}"; wait`);
+    const elapsed = Date.now() - started;
+    expect(r).toEqual({ out: "exit=124", err: "FAIL journey slow.mjs timed out after 1s; killed its process tree (set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit)" });
+    expect(elapsed).toBeGreaterThanOrEqual(1000);
+    expect(elapsed).toBeLessThan(5000);
+    const child = Number(readFileSync(pidFile, "utf8"));
+    for (let i = 0; i < 20 && alive(child); i += 1) await Bun.sleep(50);
+    expect(alive(child)).toBe(false);
   });
 });
