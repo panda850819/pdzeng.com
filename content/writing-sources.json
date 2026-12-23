@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T03:10:54.000Z",
+  "updatedAt": "2026-12-23T05:31:49.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,54 @@
   ],
   "telegram": [
     {
+      "id": "5454",
+      "title": "https://stridelab-run-2026.web.app/ 跑姿健檢",
+      "description": "https://stridelab-run-2026.web.app/ 跑姿健檢",
+      "url": "https://t.me/pdzeng_talk/5454",
+      "publishedAt": "2026-12-23T05:31:49.000Z",
+      "preview": {
+        "targetUrl": "https://stridelab-run-2026.web.app/",
+        "siteName": "stridelab-run-2026.web.app",
+        "title": "stridelab-run-2026.web.app",
+        "description": ""
+      }
+    },
+    {
+      "id": "5453",
+      "title": "https://x.com/xQc/status/2135241405077561582?a=izvn1QTWom5ZLvwLh4g&s=20 xqc 就是一個很好的例子，不是只有反面",
+      "description": "https://x.com/xQc/status/2135241405077561582?a=izvn1QTWom5ZLvwLh4g&s=20 xqc 就是一個很好的例子，不是只有反面",
+      "url": "https://t.me/pdzeng_talk/5453",
+      "publishedAt": "2026-12-23T05:05:59.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/xQc/status/2135241405077561582?a=izvn1QTWom5ZLvwLh4g&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "xQc (@xQc) on X",
+        "description": "Fried my machine trying to work on too many projects at once, I'll have AI do 1-2 things at once only now. Also in general we can play/do other things while AI cooks things. More elaborate tasks =…",
+        "imageUrl": "https://cdn4.telesco.pe/file/Liu3p9BFIPah90szOAzUM-SBSFWwHa0TLaXhnwScfm9PJvEezVzakLhz2oY9PzvzpBS5-nE9UXozz8r-UorwgsynydzY-V44ygt6C_wkB-i6BoeQcsKkQXVEB45BmlJHQZ5qjM_FjcW8KPaCdt30h50MlskNGY5PGEogsvRLCaVivIzrlyjwjZju3iuXMT5gMOEABWsLic9PWwu5F9_O-xFsakk0fpx25TKdbLgcNug8UtiqLyrbfBL-ynVEb3tsoECdAFDSI5RmjeUIsLojK1x_KqYtCvYaI7TCelMUxHHsjTLLUHmhfK_GOFlcPe_qYNt6aYug3S7j5s3te2-eRA.jpg"
+      }
+    },
+    {
+      "id": "5452",
+      "title": "幹 感覺好好玩 https://store.steampowered.com/app/5538620/Pigeon_Agents/",
+      "description": "幹 感覺好好玩 https://store.steampowered.com/app/5538620/Pigeon_Agents/",
+      "url": "https://t.me/pdzeng_talk/5452",
+      "publishedAt": "2026-12-23T04:48:46.000Z",
+      "preview": {
+        "targetUrl": "https://store.steampowered.com/app/5538620/Pigeon_Agents",
+        "siteName": "Steampowered",
+        "title": "Pigeon Agents on Steam",
+        "description": "Online multiplayer game where you blend in, peck, shoot and win.",
+        "imageUrl": "https://cdn4.telesco.pe/file/XZmIAmJZPfVkpWWWlL9kUA-I801kt4SXFEVFo4jC9yX-a1Ool_GOLTILh5m544FM7aRPJkyyVnE86V0Uv4F1Iu1YuANHZvF8DF2nmOsruMB2fCGGaTdOH7flF-HAzX7uFktsh0q1jYHWvH0IVzlwLYPQwa4TqJMQzOJtsuDH-F1GawqBQqDEgef855ysEgNWYGyyLBWWekq14vEFXWAxjpFBZpODeZ7SjDe_qVI83Qui_sIArJv32CROZtB41vk2Wbx2i8VtD2VPUkGm4rG2CLt5XttkXetJGfNFw-cbust2tY6R4M2Hfh3mKZoDj4Wrd3LdrcDJKP3Myi1pko_SCg.jpg"
+      }
+    },
+    {
+      "id": "5451",
+      "title": "不論是找員工還是使用 AI，其實都是一樣的道理：窮人有窮人的玩法，富人有富人的玩法，所以不用太執著於什麼樣子才是聖杯嘛。",
+      "description": "不論是找員工還是使用 AI，其實都是一樣的道理：窮人有窮人的玩法，富人有富人的玩法，所以不用太執著於什麼樣子才是聖杯嘛。",
+      "url": "https://t.me/pdzeng_talk/5451",
+      "publishedAt": "2026-12-23T04:16:42.000Z"
+    },
+    {
       "id": "5450",
       "title": "iamdin/agyx 🔗 https://github.com/iamdin/agyx #github",
       "description": "iamdin/agyx 🔗 https://github.com/iamdin/agyx #github",
@@ -243,7 +291,7 @@
         "siteName": "X (formerly Twitter)",
         "title": "pdzeng | 熊貓 (@pdzeng) on X",
         "description": "現在的世界就是逼你們變卷的，因為賣 Token 的要賺錢，希望推出更多多巴胺給你們，讓你們透過社群傳播、透過你們的力量去撐起這個泡沫 確實 AI 真的很強沒錯，但你們匹配嗎？ 你不主動學習，單純透過 AI，你要分辨對錯？ 多讀書讓自己有識別能力，多實作讓自己的想法和創意不停留在腦中 少說一堆無意義的屁話，然後無限把自己的行程拖延 沒錯 說的就是我￼",
-        "imageUrl": "https://cdn4.telesco.pe/file/p2Hj4gjAMVLkYoEQS-FZKirebWMOR3KrxUGM8IBobw3w6ajzeU7bz5X6PnLnc6erN7RPUJ4dUMO4hsDSiW06HJ7kQZX2UosBcjo8FyXCp8IVpx8TMb02opX_4qIH0bDL3K4dGWb6Khe7Mikm6bGP2YK9ZLdbfqcYQWP9kDEyhkU3qnQMZiXLLixT-0HmiIsIuY4f4KYg3ERbZa5TuuKmirP2iYGTyG5pZ63rjxNCsNOAx6RM1r0PwgX9ssHMb9SlYPn4bxSabku8dqkC1R7dPFQS9sFyqtWqn1nHlTvp6rpHx3hOOHOYeEWqhRju8VUFqg_nZvVWsmbRbJ_qF45O8g.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/nwhZBQU8lhFChh9C34edhKzW-pOUI_gP5RzSMrnfTQlw8UsW7-yywlXIBACYVU7DEfceyPGtcsv_BAvsd8uId2_QxcAnzko8PUUDMk2gCdcgCmwoT4NrKgc7wGUbPFW-ss0C4RCPGijSHMlb-A86RrfwtsXD7kgB2rs9tLM6EXRnNMpVJVGjv8FX7C25zSvsdiDEN7kQbaDBUj4uoxx1SyeDAevoPwOXNRDVfSVK44G2FMszKQtMn55-iJm4qVQNfym-mMb0a1F-XJHWyHw3m-Ep34a3FywahlSIwusUv-OuHeKA8UMmAMWffXb-0Mcr6gON3C1c1SiLjFWCd1EauQ.jpg"
       }
     },
     {
@@ -376,7 +424,7 @@
         "siteName": "GitHub",
         "title": "GitHub - panda850819/cs329z-zh: Stanford CS 329Z（AI 代理人）繁體中文陪讀：投影片與中文導讀並排。改編自 bohr109/cs329z-learning-notes",
         "description": "Stanford CS 329Z（AI 代理人）繁體中文陪讀：投影片與中文導讀並排。改編自 bohr109/cs329z-learning-notes - panda850819/cs329z-zh",
-        "imageUrl": "https://cdn4.telesco.pe/file/FRsEFY_5zrp3A3p8YnR-zrvJV5Q3dhnuTf32BXJBnjXbCirHWdkHcOik9AJeIVcTxljn5khDB2SyEsphDfcBQ-Na4zvMcRuYym8_PkiMnibG4TT8u1OVlND69ay1PyG-vK9hpyB3504tIKeQPXmpYSrv382zLpkA2N0x6j9_DzLcwRxOdf6wskKQo7c3k1QJwqWHcp8rsI8QuF6ao93ogZ-ttYwZ4F9NQiNGSBmKUcmUVj5H-a2aAk1I4KTa-chTjNymyu9cTk3CH-62uwykynScyRfcEleXpB1cOxLzAO-GZmm2W7bfHYnc8ouTMZPy8m5myGF8C9wcbdYwf2Zclg.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/heIwncLiM9f_StRcSxKkEA7f3euaJ2rRbOGD0-TUgA3jPazV7s8MjQ8a_khQcHrKCIGiT53_Orewm2fVGpuuPxUDV35Ow4ZuFvyYYZRHnQWfNxGuNp0Y3L8v89cRu8RPSGKcxRO1sU66BLDHqtx1c3hOCbCrkEQlc5UOOI4Ngzsuvhs2ETQPed4pncs7XTfliLcHDE46Sxw_jO4wtpHpcOMRvHNhP_zk-HjDmbFlfBwornu6TPeg1l513zoMFRQIG__-6vOOw9_QdDjhqqEJ8N2GLIXPkD41mB_sgMPwxZ454qctTfe1ByAm_9EIxfX_eW09fpNs9DSDeBF20d5V4A.jpg"
       }
     },
     {
