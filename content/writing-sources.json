@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:46:09.000Z",
+  "updatedAt": "2026-12-23T07:19:40.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,47 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5459",
+      "title": "如果你不願意給予他人大量的創作自由，你也無法取得好成績。因為這正是你所能獲得的回報：大量的創作自由，讓你能將玻璃罐裝滿海水，或是將 68 年的轎跑車改裝成露營車。這正是人們發揮最佳表現所需要的…",
+      "description": "如果你不願意給予他人大量的創作自由，你也無法取得好成績。因為這正是你所能獲得的回報：大量的創作自由，讓你能將玻璃罐裝滿海水，或是將 68 年的轎跑車改裝成露營車。這正是人們發揮最佳表現所需要的條件。 You also won’t do well if you’re not willing to give other people large amounts…",
+      "url": "https://t.me/pdzeng_talk/5459",
+      "publishedAt": "2026-12-23T07:19:40.000Z",
+      "preview": {
+        "targetUrl": "https://thebrowser.company/values",
+        "siteName": "www.thebrowser.company",
+        "title": "Notes on Roadtrips by The Browser Company",
+        "description": "And what they may or may not have to teach us about creativity, ingenuity, and building something entirely new."
+      }
+    },
+    {
+      "id": "5458",
+      "title": "吃足夠的碳水 + 蛋白質 絕對不會讓你餓的 （好飽）",
+      "description": "吃足夠的碳水 + 蛋白質 絕對不會讓你餓的 （好飽）",
+      "url": "https://t.me/pdzeng_talk/5458",
+      "publishedAt": "2026-12-23T07:18:31.000Z"
+    },
+    {
+      "id": "5457",
+      "title": "貼心提醒 claude code 下午四點前要花完喔",
+      "description": "貼心提醒 claude code 下午四點前要花完喔",
+      "url": "https://t.me/pdzeng_talk/5457",
+      "publishedAt": "2026-12-23T07:17:11.000Z"
+    },
+    {
+      "id": "5456",
+      "title": "https://x.com/eladgil/status/2133665154470683001?a=q5cDHnpFgfZNb7n62T0&s=20",
+      "description": "https://x.com/eladgil/status/2133665154470683001?a=q5cDHnpFgfZNb7n62T0&s=20",
+      "url": "https://t.me/pdzeng_talk/5456",
+      "publishedAt": "2026-12-23T07:15:58.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/eladgil/status/2133665154470683001?a=q5cDHnpFgfZNb7n62T0&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "Elad Gil on X: \"AI 10X acceleration in 2027\" / X",
+        "description": "",
+        "imageUrl": "https://cdn4.telesco.pe/file/gpzs_f8CAsWoujj650GY1s0t70QradwVQOg22kLgqFUtZ-vnDJLJWlnKjxFJZHZ5dU3NX18YWXW3rqRkQEaZ9697zxqSI2oqYefS5tXtYD7k-PsT5SSpJgR_KLaZ_ing7DDim-S1LYuAjXsq-K8YiP5OZ15rLCBlk5AGtd3wHVd1luZHqZmpayeHcVOtrYCBwMoWdcgw4kq7_zouJHqFs_u_wK4MHX4p3dNBdf4JvA0Rm0r0nBJDGBsIbD-S390D16JtEuh8DSIp-8LwNrR8efT2gFu3waoMSA98BLf8gKb6Y366sSdbXHC52PLb5lBhUTo091EZEbi9a9nf4C4D4w.jpg"
+      }
+    },
     {
       "id": "5455",
       "title": "逼死誰",
