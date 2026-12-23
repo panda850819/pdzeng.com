@@ -14,6 +14,10 @@ describe("prices.json parser", () => {
     }
   });
 
+  test("every subscription plan is priced in TWD, the currency the official pages show a visitor in Taiwan", () => {
+    expect(prices.plans.filter((p) => p.price.currency !== "TWD").map((p) => `${p.id} ${p.price.amount} ${p.price.currency}`)).toEqual([]);
+  });
+
   test("the update date is the latest checkedAt of any row", () => {
     const data = fixture();
     data.models[2].checkedAt = "2099-01-31";
