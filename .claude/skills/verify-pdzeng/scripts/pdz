@@ -23,10 +23,10 @@ tree() {
   for c in $(pgrep -P "$p" 2>/dev/null); do tree "$c"; done
 }
 
-kill_tree() { # $1 root pid, $2 seconds between SIGTERM and SIGKILL
-  local pids; pids="$(tree "$1")"
+kill_tree() {
+  local pids grace_s="${2:-5}"; pids="$(tree "$1")"
   kill -TERM $pids 2>/dev/null || true
-  for _ in $(seq $((${2:-5} * 5))); do kill -0 $pids 2>/dev/null || break; sleep 0.2; done
+  for _ in $(seq $((grace_s * 5))); do kill -0 $pids 2>/dev/null || break; sleep 0.2; done
   kill -KILL $pids 2>/dev/null || true
 }
 
