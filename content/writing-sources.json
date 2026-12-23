@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T05:31:49.000Z",
+  "updatedAt": "2026-12-23T06:46:09.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5455",
+      "title": "逼死誰",
+      "description": "逼死誰",
+      "url": "https://t.me/pdzeng_talk/5455",
+      "publishedAt": "2026-12-23T06:46:09.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5455",
+        "siteName": "Telegram",
+        "title": "逼死誰",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/Polt5-OvYDjkABHLOC3i26FtKzVFJEj2k8PaCRZANk5aZjxrP0EPBd34N0IUzlAEJI0IRYvcKVHYXmSwa5ijiyVljRIwD6xH_qq-PNzNayZA_ooWIJQYgWWJCvWiVcFkhJI9C0lJFSerpJfOdfmixCHswbmlhpvlFzrg_CNi-ZbyvOdkHz54-PVDjgOPLm11RcH7DskCiqADbR9cgTdC58RsCzk4RLt36BhzrMPxDQmXatGvmoiO_KFRxr3kxfUxdpUeCbhMd02_dGeYT2WOfM2DMK1UJipnvAopXO49UDRDVs4v-2AKabfQR_y4lbKiyaLml-7jw95ILDs-RtMDOg.jpg"
+      }
+    },
     {
       "id": "5454",
       "title": "https://stridelab-run-2026.web.app/ 跑姿健檢",
