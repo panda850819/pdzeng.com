@@ -65,6 +65,7 @@ A card uses the link preview from Telegram. If Telegram did not preview a link i
 - **CV.** Edit `lib/cv-data.ts`. The older [personal-cv](https://github.com/panda850819/personal-cv) repo is historical. Verify its facts again before you copy anything from it.
 - **Company sites.** Edit the URLs in `lib/companies.ts` only.
 - **AI cost OG images.** They use the committed Noto Sans TC subset in `lib/ai-cost/og-font/`, so the build makes no font fetch. After you change a question or the OG text, run `bun scripts/build-og-font.ts` and commit the result. `tests/ai-cost-og-font.test.js` fails when a character is missing.
+- **AI cost prices.** `bun scripts/check-prices.ts` compares every row of `content/ai-cost/prices.json` with the official sources and changes nothing. It exits 0 when all rows match. Otherwise it exits 1 and prints `FAIL <id> expected <value> actual <value>` for each difference, missing row, or bad source response. Vendor models that the file does not list print as `INFO` lines. Add `--json` for machine output, or `--prices <file>` to check another copy. Run it on the Mac mini, never in GitHub Actions. ChatGPT and Claude set prices by the visitor's IP, so the check needs a Taiwan IP. It reads claude.com in headless Chrome through the verify-pdzeng Playwright install (`.claude/skills/verify-pdzeng/scripts/pdz playwright`).
 
 ## Deploy
 

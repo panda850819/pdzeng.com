@@ -96,24 +96,35 @@ describe("verdict", () => {
     expect(plusAt(5.753).verdict).toEqual({ cheaper: "tie" });
   });
 
-  test("QA case: 2.2 MTok of Claude Opus 5.6 is below the 2.37 Pro break-even, so the API is cheaper by about NT$46", () => {
-    const opus = rate("claude-opus-5-6");
-    const perMTokTwd = (0.75 * opus.inputPerMTok + 0.25 * opus.outputPerMTok) * fx;
-    const pro = compare({ usage: { unit: "mtok", count: 2.2 }, model: findModel(prices, "claude-opus-5-6"), prices }).plans.find((r) => r.plan.id === "claude-pro");
-    expect(pro.subscriptionWinsAbove).toBeCloseTo(planTwd("claude-pro") / perMTokTwd, 9);
-    expect(Math.floor(pro.subscriptionWinsAbove)).toBeLessThan(2.2);
-    expect(pro.subscriptionWinsAbove).toBeGreaterThan(2.2);
+  test("QA case (2026-12-22 prices): NT$630 Pro against NT$265.6 a MTok of Opus breaks even at 2.37, so at 2.2 MTok the API saves NT$46", () => {
+    const qa = parsePrices({
+      fx: { usdTwd: 33.2, ...sourced },
+      plans: [{ id: "claude-pro", vendor: "anthropic", name: "Claude Pro", price: { amount: 630, currency: "TWD" }, apiCredit: null, note: null, ...sourced }],
+      models: [{ id: "claude-opus-5-6", vendor: "anthropic", name: "Claude Opus 5.6", inputPerMTok: 4, outputPerMTok: 20, cacheReadPerMTok: 0.2, ...sourced }],
+    });
+    const perMTokTwd = (0.75 * 4 + 0.25 * 20) * 33.2;
+    const pro = compare({ usage: { unit: "mtok", count: 2.2 }, model: findModel(qa, "claude-opus-5-6"), prices: qa }).plans[0];
+    expect(pro.subscriptionWinsAbove).toBeCloseTo(630 / perMTokTwd, 9);
+    expect(formatCount(pro.subscriptionWinsAbove)).toBe("2.37");
     expect(pro.verdict.cheaper).toBe("api");
-    expect(pro.verdict.saving.twd).toBeCloseTo(planTwd("claude-pro") - 2.2 * perMTokTwd, 9);
+    expect(pro.verdict.saving.twd).toBeCloseTo(630 - 2.2 * perMTokTwd, 9);
     expect(formatTwd(pro.verdict.saving.twd)).toBe("NT$46");
   });
 
-  test("a saving is never negative, whichever side wins", () => {
+  test("on current prices, the side named cheaper is the one with the lower monthly cost, and the saving is the gap", () => {
     for (const model of prices.models) {
       for (const unit of ["chat", "agentSession", "mtok"]) {
         for (const count of [0, 0.5, 2.2, 7, 49, 50, 94.5, 300, 5000]) {
-          for (const row of compare({ usage: { unit, count }, model, prices }).plans) {
-            if (row.kind === "paid" && row.verdict.cheaper !== "tie") expect(row.verdict.saving.twd).toBeGreaterThan(0);
+          const c = compare({ usage: { unit, count }, model, prices });
+          for (const row of c.plans) {
+            if (row.kind !== "paid") continue;
+            const gap = c.monthly.twd - row.monthly.twd;
+            if (Math.abs(gap) < 0.5) {
+              expect(row.verdict).toEqual({ cheaper: "tie" });
+            } else {
+              expect(row.verdict.cheaper).toBe(gap > 0 ? "plan" : "api");
+              expect(row.verdict.saving.twd).toBeCloseTo(Math.abs(gap), 9);
+            }
           }
         }
       }
