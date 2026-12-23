@@ -12,7 +12,7 @@ EVIDENCE_ROOT="$VERIFY/evidence"
 PW_VERSION="1.65.2"
 BUN_VERSION="1.4.2"
 RUNTIME_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/verify-pdzeng/pw-$PW_VERSION-bun-$BUN_VERSION"
-JOURNEY_TIMEOUT_S="${PDZ_JOURNEY_TIMEOUT:-360}"
+JOURNEY_TIMEOUT_S="${PDZ_JOURNEY_TIMEOUT:-300}"
 
 die() { echo "pdz: $*" >&2; exit 1; }
 
@@ -23,24 +23,28 @@ tree() {
   for c in $(pgrep -P "$p" 2>/dev/null); do tree "$c"; done
 }
 
-kill_tree() {
+kill_tree() { # $1 root pid, $2 seconds between SIGTERM and SIGKILL
   local pids; pids="$(tree "$1")"
   kill -TERM $pids 2>/dev/null || true
-  for _ in $(seq 25); do kill -0 $pids 2>/dev/null || break; sleep 0.2; done
+  for _ in $(seq $((${2:-5} * 5))); do kill -0 $pids 2>/dev/null || break; sleep 0.2; done
   kill -KILL $pids 2>/dev/null || true
 }
 
+now_ms() { perl -MTime::HiRes=time -e 'printf "%d", time * 1000'; }
+
 run_bounded() {
-  local limit="$1" label="$2"; shift 2
+  local limit="$1" label="$2" started elapsed; shift 2
+  started="$(now_ms)"
   "$@" &
-  local pid=$! deadline=$((SECONDS + limit + 1))
+  local pid=$!
   trap 'kill_tree "$pid"; exit 130' INT TERM
   while kill -0 "$pid" 2>/dev/null; do
-    if (( SECONDS >= deadline )); then
-      kill_tree "$pid"
+    if (( $(now_ms) - started >= limit * 1000 )); then
+      kill_tree "$pid" 1
       wait "$pid" 2>/dev/null || true
       trap - INT TERM
-      echo "FAIL $label timed out after ${limit}s; killed its process tree (set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit)" >&2
+      elapsed=$(($(now_ms) - started))
+      echo "FAIL $label timed out after $((elapsed / 1000)).$((elapsed % 1000 / 100))s (limit ${limit}s); killed its process tree (set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit)" >&2
       return 124
     fi
     sleep 0.2

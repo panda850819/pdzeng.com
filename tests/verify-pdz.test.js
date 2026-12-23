@@ -152,14 +152,19 @@ describe("pdz run_bounded", () => {
     expect(await bounded(5, "echo hi; exit 3")).toEqual({ out: "hi\nexit=3", err: "" });
   });
 
-  test("kills a command that outlives the limit, its children too, and returns 124 with a FAIL line", async () => {
+  test.each([
+    ["exits on SIGTERM", ""],
+    ["ignores SIGTERM", "trap '' TERM; "],
+  ])("kills a command that outlives the limit and %s, its children too, and returns 124 with the elapsed time", async (_, setup) => {
     const pidFile = join(mkdtempSync(join(tmpdir(), "pdz-bounded-")), "child.pid");
     const started = Date.now();
-    const r = await bounded(1, `sleep 60 & echo $! > "${pidFile}"; wait`);
+    const r = await bounded(1, `${setup}sleep 60 & echo $! > "${pidFile}"; wait`);
     const elapsed = Date.now() - started;
-    expect(r).toEqual({ out: "exit=124", err: "FAIL journey slow.mjs timed out after 1s; killed its process tree (set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit)" });
+    expect(r.out).toBe("exit=124");
+    const [, reported] = r.err.match(/^FAIL journey slow\.mjs timed out after (\d+\.\d)s \(limit 1s\); killed its process tree \(set PDZ_JOURNEY_TIMEOUT=<seconds> to change the limit\)$/);
+    expect(Math.abs(Number(reported) * 1000 - elapsed)).toBeLessThan(1000);
     expect(elapsed).toBeGreaterThanOrEqual(1000);
-    expect(elapsed).toBeLessThan(5000);
+    expect(elapsed).toBeLessThan(4000);
     const child = Number(readFileSync(pidFile, "utf8"));
     for (let i = 0; i < 20 && alive(child); i += 1) await Bun.sleep(50);
     expect(alive(child)).toBe(false);
