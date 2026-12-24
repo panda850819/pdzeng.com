@@ -11,7 +11,7 @@ type Role = {
 };
 
 const summaryEn =
-  "Operations and people leader with 4+ years at Web3 startups: scaled TONX from 10 to 50 people and owned legal and negotiation for a US$22.5M partnership agreement. A full-stack background lets me write PRDs, lead engineers through delivery, and bring AI agents into everyday team workflows.";
+  "Operations and people leader with 4+ years at Web3 startups: built the TONX team with the founders from 10 to 50 people, leading recruiting, and owned legal and negotiation for a US$22.5M partnership agreement. A full-stack background lets me write PRDs, lead engineers through delivery, and bring AI agents into everyday team workflows.";
 
 const experienceEn: Role[] = [
   {
@@ -34,8 +34,9 @@ const experienceEn: Role[] = [
     period: "2025/06 – 2025/12",
     location: "Hybrid",
     highlights: [
-      "Scaled the team from 10 to 50 people in 6–12 months. Screened 500–1,000 résumés, interviewed 100–200 candidates, and filled each role in about a month. Personally recruited the first ~10 core hires, including the first engineers, PMs, a senior PM, and a senior tech lead; also onboarded a team brought in through a JV.",
+      "Built the team with the founders from 10 to 50 people in 6–12 months and led recruiting. Screened 500–1,000 résumés, interviewed 100–200 candidates, and filled each role in about a month. Personally recruited the first ~10 core hires, including the first engineers, PMs, a senior PM, and a senior tech lead; also onboarded a team brought in through a JV.",
       "Built operations from scratch: implemented accounting and payroll systems that cut monthly overhead by 15%. Hired and led a two-person People & Ops team and ran company-wide performance reviews.",
+      "Handled HR operations with accountants and lawyers: labor and health insurance, pensions, payroll, terminations, employment contracts, and company policies.",
     ],
   },
   {
@@ -60,6 +61,7 @@ const experienceEn: Role[] = [
       "Led product planning and delivery of \"NFT NEO\" for Meet Taipei 2022, the first voting NFT at Asia's largest startup expo. Visitors claimed it and voted with only an email login, no wallet needed. Aligned issuance and participation plans with the organizer, drawing 510,000+ votes over 3 days from roughly 72,000 visits.",
       "Wrote PRDs and led the team to deliver 5 Web3 projects, including NFT issuance, on-chain deployment, and Web2-to-Web3 consulting for enterprises.",
       "Built the operations function as the sole operations lead in a team of fewer than 10, supporting the company's shift from contract work to product incubation.",
+      "Handled HR operations with accountants and lawyers: labor and health insurance, pensions, payroll, terminations, employment contracts, and company policies.",
     ],
   },
   {
@@ -158,8 +160,9 @@ const experienceZh: Role[] = [
     period: "2025/06 – 2025/12",
     location: "混合",
     highlights: [
-      "主導團隊從 10 人擴編到 50 人：用半年到一年的時間，篩選 500–1,000 份履歷、面試 100–200 人，平均約 1 個月補滿一個職缺。第一批約 10 位核心成員由我主導招募，包含首批工程師和 PM、資深 PM、資深技術主管；期間也透過 JV 併入另一支團隊。",
+      "和創辦人一起建立團隊，從 10 人到 50 人，由我主導招募：用半年到一年的時間，篩選 500–1,000 份履歷、面試 100–200 人，平均約 1 個月補滿一個職缺。第一批約 10 位核心成員由我主導招募，包含首批工程師和 PM、資深 PM、資深技術主管；期間也透過 JV 併入另一支團隊。",
       "從零建立營運職能：導入會計與薪資制度，每月營運開銷降低 15%；招募並帶領 2 位成員組成 People & Ops 團隊，負責全公司的績效考核。",
+      "人資實務：與會計師、律師協作，處理勞健保與勞退、薪資計算、員工資遣、勞動契約與公司規章。",
     ],
   },
   {
@@ -184,6 +187,7 @@ const experienceZh: Role[] = [
       "主導 Meet Taipei 2022「NFT NEO」的產品規劃與交付：亞洲最大新創展會第一次發行的投票 NFT，觀展者只要用 Email 登入就能領取和投票，不必另外安裝錢包。由我和主辦方對齊發行和參與規劃，展會 3 天內累計 51 萬張以上的投票，現場近 7.2 萬人次。",
       "撰寫 PRD 並帶領團隊交付 5 個 Web3 專案：涵蓋 NFT 發行、鏈上部署，以及協助企業從 Web2 轉型到 Web3 的顧問案。",
       "建立公司營運職能：在不到 10 人的團隊裡擔任唯一的營運負責人，支持公司從接案轉型成產品孵化服務。",
+      "人資實務：與會計師、律師協作，處理勞健保與勞退、薪資計算、員工資遣、勞動契約與公司規章。",
     ],
   },
   {
@@ -239,7 +243,7 @@ const experienceZh: Role[] = [
 export const cv = {
   en: {
     lang: "en",
-    name: "Panda Zeng",
+    name: "Panda Tseng",
     tagline: "Operations · People & Ops · Product Builder",
     summary: summaryEn,
     experience: experienceEn,
@@ -251,10 +255,10 @@ export const cv = {
   },
   zh: {
     lang: "zh-Hant",
-    name: "曾暐傑 Panda Zeng",
+    name: "曾暐傑 Panda Tseng",
     tagline: "營運 · 人事營運 · Product Builder",
     summary:
-      "在 Web3 新創有 4 年以上的營運與人事管理經驗：在 TONX 主導團隊從 10 人擴編到 50 人，並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週。有全端工程背景，能寫 PRD、帶工程團隊交付產品，也把 AI Agent 和知識庫導入團隊的日常工作。擅長在工程、產品與商務之間溝通協調，把從零開始的職能建成能獨立運作的流程和團隊。",
+      "在 Web3 新創有 4 年以上的營運與人事管理經驗：在 TONX 和創辦人一起把團隊從 10 人建到 50 人，由我主導招募，並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週。有全端工程背景，能寫 PRD、帶工程團隊交付產品，也把 AI Agent 和知識庫導入團隊的日常工作。擅長在工程、產品與商務之間溝通協調，把從零開始的職能建成能獨立運作的流程和團隊。",
     experience: experienceZh,
     achievements: [
       { title: "國際區塊鏈奧林匹亞（IBCOL）亞軍", year: "2019 · 香港" },
