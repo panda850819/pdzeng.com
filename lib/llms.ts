@@ -19,7 +19,7 @@ const HEAD = `# Panda Zeng — pdzeng.com
 - Role: Operator who uses AI to help companies grow (background: operations and HR)
 - Background: studied information management, then started as a full-stack engineer; in Web3 since 2018. He worked on Go-To-Market at WOO Network, was the only operations person at 發動科技 FDC, built operations at TONX (Operations, then People & Ops Lead) while the team grew from 10 to 50 people, and was Ops Manager at Yei Finance from January to August 2026, where he coached a Finance Ops and an HR Ops teammate to run month-end close and hiring with AI.
 - Now: looking for his next operations or people role after leaving Yei Finance at the end of August 2026; also running, strength training, learning AI, investment notes, and writing up past operations work as case studies.
-- WalkinCat: a media brand he co-founded in 2020; still running, updated at a slower pace. Its Instagram (https://www.instagram.com/walkincat2020/) is the brand's account, not his personal one.
+- WalkinCat: a content brand he co-founded in 2020; still running, updated at a slower pace. Its Instagram (https://www.instagram.com/walkincat2020/) is the brand's account, not his personal one.
 - Profiles: https://www.linkedin.com/in/pdzeng/ · https://x.com/pdzeng · https://pdzeng.substack.com/ · https://github.com/panda850819 · https://t.me/pdzeng · https://www.instagram.com/panda8.19/ · https://www.threads.com/@panda8.19
 
 ## Long-form essays (Substack: 熊貓隨口說)
@@ -33,7 +33,7 @@ const TAIL = `
 
 - Now: https://pdzeng.com/now/
 - About: https://pdzeng.com/about/
-- How I work (hiring or advisory: how it starts, the first month, which teams, cost): https://pdzeng.com/work-with-me/
+- Work with me (full-time, part-time or advisory: how it starts, the first month, which teams, cost): https://pdzeng.com/work-with-me/
 - TONX case (building operations from zero, team grew from 10 to 50): https://pdzeng.com/about/#tonx-ops-from-zero
 - Yei Finance case (Finance Ops and HR Ops with AI): https://pdzeng.com/about/#yei-ops-with-ai
 - CV: https://pdzeng.com/cv/

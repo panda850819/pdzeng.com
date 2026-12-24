@@ -14,7 +14,7 @@ const textOf = (html) => html.replace(/<span class="sr-only">[^<]*<\/span>/g, ""
 describe("/work-with-me/ 合作方式", () => {
   for (const [rel, title, cta] of [
     ["work-with-me/index.html", "合作方式", "預約聊聊"],
-    ["en/work-with-me/index.html", "How I work", "Book a call"],
+    ["en/work-with-me/index.html", "Work with me", "Book a call"],
   ]) {
     const main = mainOf(read(rel));
     const faqs = [...main.matchAll(/<details name="faq"( open="")?><summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)];

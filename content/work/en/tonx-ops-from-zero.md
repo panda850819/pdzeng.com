@@ -22,7 +22,7 @@ When I joined, the company had no operations function, so operations had to star
 
 I owned operations, people, finance and payroll, and everything outside engineering. Early on I helped with market research and supported the product, operations and marketing teams.
 
-By the end the People & Ops team had three members, including me. Kton.io, one of the products the team supported, managed more than US$400M in assets.
+By the end the People & Ops team had three members, including me. KTON, one of the products the team supported, peaked at more than US$400M in assets under management.
 
 ## Results
 

@@ -71,7 +71,7 @@ export const usesSections: UsesSection[] = [
     items: [
       { name: "Substack", use: "寫長文、寄電子報。", href: "https://substack.com/" },
       { name: "X", use: "發短想法，追產業動態。", href: "https://x.com/" },
-      { name: "Telegram", use: "日常聯絡，也是「隨口說」短文的來源。", href: "https://telegram.org/" },
+      { name: "Telegram", use: "日常聯絡，也是「隨口說」短貼的來源。", href: "https://telegram.org/" },
     ],
   },
 ];

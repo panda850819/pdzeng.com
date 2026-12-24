@@ -49,7 +49,7 @@ for (const [label, viewport] of [["desktop", { width: 1280, height: 900 }], ["mo
       await page.waitForURL(/\/en\/work-with-me\/$/);
       const h1 = await page.locator("h1").textContent();
       const faqs = await faqState(page);
-      expect(h1.startsWith("How I work") && faqs.length === 6, JSON.stringify({ h1, faqs }));
+      expect(h1.startsWith("Work with me") && faqs.length === 6, JSON.stringify({ h1, faqs }));
       return { url: new globalThis.URL(page.url()).pathname, h1, questions: faqs.map((f) => f.q) };
     });
     await capture("01-en");

@@ -62,22 +62,22 @@ export const offWorkByLocale: Record<Locale, OffWork[]> = {
   ],
 };
 
-export const AVAILABILITY_UPDATED = "2026-12-15";
+export const AVAILABILITY_UPDATED = "2026-12-24";
 
 export const AVAILABILITY: Record<Locale, { text: string; lead: string; call: string; tail: string; how: string; updated: string }> = {
   zh: {
-    text: "目前開放：營運與 AI 導入的全職或顧問合作。",
+    text: "目前開放：營運與 AI 導入，全職、兼職、顧問都可以談。",
     how: "合作方式 →",
     updated: "更新於 ",
-    lead: "其他合作或想法也歡迎",
-    call: "約個 Call 聊聊",
+    lead: "歡迎任何合作機會，",
+    call: "預約聊聊",
     tail: "。",
   },
   en: {
-    text: "Open now to full-time or advisory work in operations and AI adoption.",
-    how: "How I work →",
+    text: "Open now to full-time, part-time or advisory work in operations and AI adoption.",
+    how: "Work with me →",
     updated: "Updated ",
-    lead: "Any other kind of collaboration or idea is welcome too: ",
+    lead: "I welcome any opportunity to work together: ",
     call: "book a call",
     tail: ".",
   },
@@ -154,5 +154,5 @@ export const latestWriting = (items: UnifiedWritingItem[]) => ({
 
 export const caseResultBySlug: Record<string, Record<Locale, string>> = {
   "tonx-ops-from-zero": { zh: "團隊 10 → 50 人", en: "Team 10 → 50" },
-  "yei-ops-with-ai": { zh: "月結 2 週 → 3–5 天", en: "Month-end close 2 weeks → 3–5 days" },
+  "yei-ops-with-ai": { zh: "月結預計 2 週 → 3–5 天", en: "Month-end close: planned 2 weeks → 3–5 days" },
 };

@@ -3,7 +3,7 @@ import { localePage } from "@/lib/locale-page";
 
 const page = localePage(CvView, "en", "/cv/", {
   title: "CV",
-  description: "Panda Tseng — operations, people & ops, and product building at Web3 startups since 2018.",
+  description: "Panda Tseng — operations, people & ops, and AI adoption at Web3 startups.",
 });
 
 export const metadata = page.metadata;

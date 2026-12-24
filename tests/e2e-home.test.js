@@ -103,13 +103,13 @@ describe("static export of the home page", () => {
   test("案例 cards lead with one result and link to the full case on /about/", () => {
     const cases = main.slice(main.indexOf('aria-labelledby="h-cases"'), main.indexOf("</section>", main.indexOf('aria-labelledby="h-cases"')));
     const cards = [...cases.matchAll(/<a href="([^"]+)"><span class="case-result">([^<]+)<\/span>/g)].map((m) => `${m[2]} ${m[1]}`);
-    expect(cards).toEqual(["團隊 10 → 50 人 /about/#tonx-ops-from-zero", "月結 2 週 → 3–5 天 /about/#yei-ops-with-ai"]);
+    expect(cards).toEqual(["團隊 10 → 50 人 /about/#tonx-ops-from-zero", "月結預計 2 週 → 3–5 天 /about/#yei-ops-with-ai"]);
   });
 
   test("home head carries the zh positioning title, description, OG and Twitter tags", () => {
     const head = html.slice(0, html.indexOf("</head>"));
     expect(head).toContain("<title>Panda Zeng｜用 AI 幫公司成長的 Operator</title>");
-    expect(head).toContain('<meta name="description" content="我是 Panda Zeng，用 AI 幫公司成長的 Operator。在新創做過營運與人資，從 0 建流程，用 AI 讓團隊少做重複工。這裡記錄工作方法與生活。"/>');
+    expect(head).toContain('<meta name="description" content="我是 Panda Zeng，用 AI 幫公司成長的 Operator。在新創做過營運與人資，從零建流程，用 AI 讓團隊少做重複工。這裡記錄工作方法與生活。"/>');
     expect(head).toContain('<meta property="og:title" content="Panda Zeng｜用 AI 幫公司成長的 Operator"/>');
     expect(head).toContain('<meta property="og:locale" content="zh_TW"/>');
     expect(head).toContain('<meta property="og:image:alt" content="Panda Zeng｜用 AI 幫公司成長的 Operator · pdzeng.com"/>');
@@ -460,12 +460,12 @@ describe("寫作 tabs, status line and dates", () => {
     const line = hero.slice(hero.indexOf('<p class="avail"'), hero.indexOf("</p>", hero.indexOf('<p class="avail"')));
     expect(line).not.toBe("");
     expect(main).not.toContain('class="status');
-    expect(textOf(line)).toBe("目前開放：營運與 AI 導入的全職或顧問合作。其他合作或想法也歡迎約個 Call 聊聊。合作方式 →更新於 2026-12-15");
+    expect(textOf(line)).toBe("目前開放：營運與 AI 導入，全職、兼職、顧問都可以談。歡迎任何合作機會，預約聊聊。合作方式 →更新於 2026-12-24");
     expect(line).toContain('href="/work-with-me/"');
-    expect(line).toMatch(/href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>約個 Call 聊聊/);
+    expect(line).toMatch(/href="https:\/\/calendly\.com\/pdzeng\/meetings"[^>]*>預約聊聊/);
     const en = mainOf(read("en/index.html"));
     const enLine = en.slice(en.indexOf('<p class="avail"'), en.indexOf("</p>", en.indexOf('<p class="avail"')));
-    expect(textOf(enLine)).toMatch(/adoption\. Any/);
+    expect(textOf(enLine)).toMatch(/adoption\. I welcome/);
   });
 
   test("Yei Finance reads as a finished role on home and /about/", () => {
