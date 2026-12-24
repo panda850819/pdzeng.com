@@ -1,4 +1,5 @@
 import { socials } from "../../../../lib/site-links.ts";
+import { nowByLocale } from "../../../../lib/now-data.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
 const PERSONAL = ["https://www.instagram.com/panda8.19/", "https://www.threads.com/@panda8.19"];
@@ -38,6 +39,16 @@ try {
     for (const href of PERSONAL) expect(profiles.includes(href), `profiles missing ${href}`);
     expect(!profiles.some((u) => u.includes("walkincat2020")), `profiles ${profiles}`);
     return { status: res.status(), profiles };
+  });
+  await step("/llms.txt Now line matches the availability line on /en/ and the items on /en/now/", async () => {
+    const line = (await (await page.request.get("/llms.txt")).text()).match(/^- Now: (?!https:)(.+)$/m)[1];
+    await page.goto("/en/");
+    const availability = (await page.locator(".hero .avail").textContent()).match(/^[^.]+\./)[0].trim();
+    expect(line.startsWith(availability) && /full-time, part-time or advisory/.test(line), `${line} | ${availability}`);
+    await page.goto("/en/now/");
+    const main = await page.locator("main").textContent();
+    for (const { title } of nowByLocale.en) expect(main.includes(title) && line.includes(title), `missing ${title}`);
+    return { line, availability };
   });
   for (const path of ["/about/", "/en/about/"]) {
     await step(`${path}: the contact section lists Instagram and Threads with rel="me noreferrer"`, async () => {

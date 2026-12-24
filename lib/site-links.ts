@@ -39,3 +39,4 @@ export const socials = [
 ] as const;
 
 export const meetingHref = "https://calendly.com/pdzeng/meetings";
+export const SUBSTACK_SUBSCRIBE = "https://pdzeng.substack.com/subscribe";

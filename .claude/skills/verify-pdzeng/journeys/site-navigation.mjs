@@ -1,3 +1,4 @@
+import { SUBSTACK_SUBSCRIBE } from "../../../../lib/site-links.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
 const LINKS = [["寫作", "/substack/"], ["關於", "/about/"], ["合作方式", "/work-with-me/"], ["Side Projects", "/projects/"]];
@@ -44,6 +45,35 @@ const FOOTER = ["首頁", "寫作", "關於", "合作方式", "Side Projects", "
       return { tabs: names, tabCurrent: tab, headerCurrent: header };
     });
     await capture("desktop-writing-tabs");
+    await step("the four writing pages have their own title and description", async () => {
+      const seen = [];
+      for (const path of ["/substack/", "/writing/", "/en/substack/", "/en/writing/"]) {
+        await page.goto(path);
+        const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+        expect(canonical === `https://pdzeng.com${path}`, `canonical ${canonical}`);
+        seen.push({ path, title: await page.title(), description: await page.locator('meta[name="description"]').getAttribute("content") });
+      }
+      for (const key of ["title", "description"]) expect(new Set(seen.map((s) => s[key])).size === 4, JSON.stringify(seen));
+      return { seen };
+    });
+    for (const [path, name] of [["/substack/", /^到 Substack 訂閱 →/], ["/en/substack/", /^Subscribe on Substack →/]]) {
+      await step(`${path}: clicking the subscribe link and the footer Newsletter link opens the Substack subscribe page (stubbed)`, async () => {
+        await page.context().route(/^https:\/\/pdzeng\.substack\.com\//, (route) => route.fulfill({ status: 200, contentType: "text/html", body: "stub" }));
+        await page.goto(path);
+        const opened = [];
+        for (const link of [page.locator("main").getByRole("link", { name }), page.locator("footer").getByRole("link", { name: /^Newsletter/ })]) {
+          const popup = page.waitForEvent("popup");
+          await link.click();
+          const tab = await popup;
+          await tab.waitForURL(SUBSTACK_SUBSCRIBE);
+          opened.push(tab.url());
+          await tab.close();
+        }
+        return { opened };
+      });
+      await capture(`desktop-subscribe-${path.startsWith("/en/") ? "en" : "zh"}`);
+    }
+    await page.goto("/writing/");
     await step("lockup goes home", async () => {
       await page.getByRole("link", { name: "Panda Zeng 首頁" }).click();
       await page.waitForURL((u) => u.pathname === "/");

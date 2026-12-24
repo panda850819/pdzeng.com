@@ -6,6 +6,8 @@ import { PERSON_ID, personJsonLd } from "../lib/json-ld";
 import { llmsTxt } from "../lib/llms";
 import { prices, pricesUpdatedAt } from "../lib/ai-cost/prices";
 import { CALCULATOR, questionPath, questions } from "../lib/ai-cost/questions";
+import { AVAILABILITY } from "../lib/home-data";
+import { nowByLocale, nowUpdated } from "../lib/now-data";
 import { essayPath } from "../lib/writing";
 import { CF_BEACON_TOKEN, GA_MEASUREMENT_ID } from "../lib/site-meta";
 import essaySlugs from "../lib/essay-slugs.json";
@@ -102,6 +104,36 @@ describe("AI cost tools JSON-LD", () => {
   });
 });
 
+describe("/writing/ and /substack/ metadata", () => {
+  const metaOf = (rel) => {
+    const html = read(rel);
+    const content = (attr) => html.match(new RegExp(`<meta ${attr} content="([^"]*)"`))?.[1];
+    return {
+      title: html.match(/<title>([^<]*)<\/title>/)[1],
+      description: content('name="description"'),
+      ogTitle: content('property="og:title"'),
+      ogDescription: content('property="og:description"'),
+    };
+  };
+  const pages = ["writing/index.html", "substack/index.html", "en/writing/index.html", "en/substack/index.html"];
+  const metas = pages.map(metaOf);
+
+  test("the four pages have four different titles and descriptions, repeated in Open Graph", () => {
+    expect(new Set(metas.map((m) => m.title)).size).toBe(4);
+    expect(new Set(metas.map((m) => m.description)).size).toBe(4);
+    for (const m of metas) expect({ title: m.ogTitle, description: m.ogDescription }).toEqual({ title: m.title, description: m.description });
+  });
+
+  test("each title says what the reader gets, the same in both languages", () => {
+    expect(metas.map((m) => m.title)).toEqual([
+      "隨口說：AI 工具、工作與生活的短貼 · Panda Zeng",
+      "文章：管理、工作與 AI 的長文 · Panda Zeng",
+      "Notes: short posts on AI tools, work and life · Panda Zeng",
+      "Essays: long reads on management, work and AI · Panda Zeng",
+    ]);
+  });
+});
+
 const htmlPages = (rel = "") =>
   readdirSync(join(OUT, rel), { withFileTypes: true }).flatMap((d) => {
     const path = rel ? `${rel}/${d.name}` : d.name;
@@ -147,6 +179,15 @@ describe("llms.txt reflects the current site", () => {
 
   test("is served from the build", () => {
     expect(llms()).toBe(llmsTxt());
+  });
+
+  test("the Now line says what the home page and /now/ say: full-time, part-time or advisory, and every Now item", () => {
+    const line = llms().match(/^- Now: (?!https:)(.+)$/m)[1];
+    expect(line.startsWith(AVAILABILITY.en.text)).toBe(true);
+    expect(line).toContain(`(${nowUpdated})`);
+    expect(line.split(" lists: ")[1]).toBe(`${nowByLocale.en.map((item) => item.title).join("; ")}.`);
+    for (const text of [line, AVAILABILITY.en.text, nowByLocale.en[0].detail]) expect(text).toMatch(/full-time, part-time or advisory/i);
+    for (const text of [AVAILABILITY.zh.text, nowByLocale.zh[0].detail]) expect(text).toContain("全職、兼職、顧問都可以談");
   });
 
   test("lists every Substack essay from writing-sources.json, newest first, by its page on this site and its Substack original", () => {

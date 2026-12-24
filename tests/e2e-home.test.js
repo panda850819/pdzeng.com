@@ -355,10 +355,8 @@ describe("/writing/ is 隨口說", () => {
   const html = read("writing/index.html");
   const main = mainOf(html);
 
-  test("titled 隨口說 in the page and metadata", () => {
+  test("titled 隨口說 on the page", () => {
     expect(textOf(main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1])).toBe("隨口說");
-    expect(html).toContain("<title>隨口說 · Panda Zeng</title>");
-    expect(html).toMatch(/<meta property="og:title" content="隨口說 · Panda Zeng"\/>/);
   });
 
   test("lists only Telegram posts and still links the X profile, with no filter bar", () => {
