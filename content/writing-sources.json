@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:02:02.000Z",
+  "updatedAt": "2026-12-24T00:26:34.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,19 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5463",
+      "title": "https://mushoku-coe-guide.pages.dev/#/teams",
+      "description": "https://mushoku-coe-guide.pages.dev/#/teams",
+      "url": "https://t.me/pdzeng_talk/5463",
+      "publishedAt": "2026-12-24T00:26:34.000Z",
+      "preview": {
+        "targetUrl": "https://mushoku-coe-guide.pages.dev/#/teams",
+        "siteName": "mushoku-coe-guide.pages.dev",
+        "title": "mushoku-coe-guide.pages.dev",
+        "description": ""
+      }
+    },
     {
       "id": "5462",
       "title": "哈哈哈哈哈 AWS 被 Ban 惹 https://www.threads.com/share/GidtgVADP",
