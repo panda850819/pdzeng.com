@@ -90,7 +90,7 @@ const FOOTER = ["首頁", "寫作", "關於", "合作方式", "Side Projects", "
         const htmlLang = await page.evaluate(() => document.documentElement.lang);
         const nav = await page.getByRole("navigation", { name: "Main" }).getByRole("link").evaluateAll((els) => els.map((a) => a.firstChild.textContent));
         expect(htmlLang === "en", `html lang ${htmlLang}`);
-        expect(JSON.stringify(nav) === JSON.stringify(["Writing", "About", "How I work", "Side projects", "News"]), JSON.stringify(nav));
+        expect(JSON.stringify(nav) === JSON.stringify(["Writing", "About", "Work with me", "Side projects", "News"]), JSON.stringify(nav));
         const hreflang = await page.locator('link[rel="alternate"][hreflang="zh-Hant"]').getAttribute("href");
         expect(hreflang === `https://pdzeng.com${zh}`, `hreflang ${hreflang}`);
         if (en === "/en/") await capture("en-home");

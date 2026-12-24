@@ -70,7 +70,7 @@ const experienceEn: Role[] = [
     period: "2020/07 – Present",
     location: "Taipei · Remote",
     highlights: [
-      "Co-founded a blockchain education media brand and led 4 writers, owning ideation, editorial planning, and writing across 8+ channels, with about 500 members each on Telegram and X.",
+      "Co-founded a content brand covering AI, productivity and Web3, and led 4 writers, owning ideation, editorial planning, and writing across 8+ channels, with about 500 members each on Telegram and X.",
       "Monetized through a three-tier sponsorship model, delivering sponsored content for Amber Group and Matrixport, and co-hosted a STEPN AMA with Zombit.",
       "Hosted 2 offline investor meetups through invite-only referrals that fed attendees back into the online community.",
     ],
@@ -160,7 +160,7 @@ const experienceZh: Role[] = [
     period: "2025/06 – 2025/12",
     location: "混合",
     highlights: [
-      "和創辦人一起建立團隊，從 10 人到 50 人，由我主導招募：用半年到一年的時間，篩選 500–1,000 份履歷、面試 100–200 人，平均約 1 個月補滿一個職缺。第一批約 10 位核心成員由我主導招募，包含首批工程師和 PM、資深 PM、資深技術主管；期間也透過 JV 併入另一支團隊。",
+      "和創辦人一起用半年到一年，把團隊從 10 人建到 50 人，由我主導招募：篩選 500–1,000 份履歷、面試 100–200 人，平均約 1 個月補滿一個職缺。第一批約 10 位核心成員由我主導招募，包含首批工程師和 PM、資深 PM、資深技術主管；期間也透過 JV 併入另一支團隊。",
       "從零建立營運職能：導入會計與薪資制度，每月營運開銷降低 15%；招募並帶領 2 位成員組成 People & Ops 團隊，負責全公司的績效考核。",
       "人資實務：與會計師、律師協作，處理勞健保與勞退、薪資計算、員工資遣、勞動契約與公司規章。",
     ],
@@ -196,7 +196,7 @@ const experienceZh: Role[] = [
     period: "2020/07 – 至今",
     location: "台北 · 遠端",
     highlights: [
-      "共同創辦區塊鏈科普自媒體並帶領 4 位寫手：從選題發想、內容規劃到寫作全程主導，經營 8 個以上的渠道，Telegram 社群和 X 追蹤者各約 500 人。",
+      "共同創辦內容品牌，寫 AI、生產力與 Web3，並帶領 4 位寫手：從選題發想、內容規劃到寫作全程主導，經營 8 個以上的管道，Telegram 社群和 X 追蹤者各約 500 人。",
       "設計贊助方案並推動內容變現：建立 3 級贊助方案，承接 Amber Group、Matrixport 等業者的業配內容，也和 Zombit 合辦 STEPN 線上 AMA。",
       "舉辦 2 場線下投資交流會：採口碑邀請制，把參加者導回線上社群。",
     ],
@@ -244,7 +244,7 @@ export const cv = {
   en: {
     lang: "en",
     name: "Panda Tseng",
-    tagline: "Operations · People & Ops · Product Builder",
+    tagline: "Operations Lead · People & Ops · AI Adoption",
     summary: summaryEn,
     experience: experienceEn,
     achievements: achievementsEn,
@@ -256,9 +256,9 @@ export const cv = {
   zh: {
     lang: "zh-Hant",
     name: "曾暐傑 Panda Tseng",
-    tagline: "營運 · 人事營運 · Product Builder",
+    tagline: "營運主管 · 人資 · AI 導入",
     summary:
-      "在 Web3 新創有 4 年以上的營運與人事管理經驗：在 TONX 和創辦人一起把團隊從 10 人建到 50 人，由我主導招募，並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週。有全端工程背景，能寫 PRD、帶工程團隊交付產品，也把 AI Agent 和知識庫導入團隊的日常工作。擅長在工程、產品與商務之間溝通協調，把從零開始的職能建成能獨立運作的流程和團隊。",
+      "在 Web3 新創有 4 年以上的營運與人資經驗：在 TONX 和創辦人一起把團隊從 10 人建到 50 人，由我主導招募，並負責 US$22.5M 跨國合作協議的法務與談判，把簽約從 2 個月縮到 3 週。有全端工程背景，能寫 PRD、帶工程團隊交付產品，也把 AI Agent 和知識庫導入團隊的日常工作。擅長在工程、產品與商務之間溝通協調，把從零開始的職能建成能獨立運作的流程和團隊。",
     experience: experienceZh,
     achievements: [
       { title: "國際區塊鏈奧林匹亞（IBCOL）亞軍", year: "2019 · 香港" },
@@ -273,7 +273,7 @@ export const cv = {
     skills: [
       { group: "區塊鏈與 Web3", items: ["DeFi 協議", "智能合約", "Web3 整合"] },
       { group: "開發", items: ["全端", "後端", "iOS", "CLI 工具"] },
-      { group: "營運", items: ["人事營運", "財務會計", "流程設計", "內容策略"] },
+      { group: "營運", items: ["人資", "財務會計", "流程設計", "內容策略"] },
       { group: "AI 與自動化", items: ["Agent 系統", "LLM 流程", "工作流程自動化"] },
     ],
     labels: { experience: "經歷", achievements: "獲獎", education: "學歷", skills: "技能" },

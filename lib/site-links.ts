@@ -4,7 +4,7 @@ export type NavItem = { key: string; href: string; label: string; external?: boo
 
 const LABELS = {
   zh: { home: "首頁", writing: "寫作", projects: "Side Projects", about: "關於", news: "新聞", hire: "合作方式", uses: "工具", cv: "履歷" },
-  en: { home: "Home", writing: "Writing", projects: "Side projects", about: "About", news: "News", hire: "How I work", uses: "Uses", cv: "CV" },
+  en: { home: "Home", writing: "Writing", projects: "Side projects", about: "About", news: "News", hire: "Work with me", uses: "Uses", cv: "CV" },
 } as const;
 
 const NEWS = "https://news.pdzeng.com/";

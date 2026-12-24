@@ -1,6 +1,6 @@
 # Work with me
 
-`/work-with-me/` 合作方式（英文 `/en/work-with-me/` How I work）：標題下一句副標，接著 6 題 FAQ（可以怎麼合作、怎麼開始、第一個月、AI 導入、適合的團隊、費用），同時只開一題，第一題預設打開；每題答案一到兩段。頁尾一行「還有別的問題，直接約。」，下一行「預約聊聊」連 Calendly，最後是更新日期。文字在 `lib/work-with-me-data.ts`。
+`/work-with-me/` 合作方式（英文 `/en/work-with-me/` Work with me）：標題下一句副標，接著 6 題 FAQ（可以怎麼合作、怎麼開始、第一個月、AI 導入、適合的團隊、費用），同時只開一題，第一題預設打開；每題答案一到兩段。頁尾一行「還有別的問題，直接約。」，下一行「預約聊聊」連 Calendly，最後是更新日期。文字在 `lib/work-with-me-data.ts`。
 
 ## Sub-features
 
