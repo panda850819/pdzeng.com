@@ -7,6 +7,8 @@ Every page has a header with the name lockup (link home), five links (寫作, �
 - `nav-desktop`: 寫作, 關於, 合作方式 and Side Projects load their pages; the header has no 工具 or 履歷.
 - `nav-current`: the current section's link has `aria-current="page"`, after both client navigation and a direct load; 寫作 on both writing tabs, 關於 on `/cv/`.
 - `nav-writing-tabs`: `getByRole("navigation", { name: "寫作分頁" })` lists 文章 then 隨口說 on both pages, current tab marked.
+- `nav-writing-meta`: `/substack/`, `/writing/` and their `/en/` twins each have their own `<title>` and description that say what a reader gets, and a canonical to themselves. The visible h1 stays 文章 / 隨口說 (Essays / Notes).
+- `nav-subscribe`: `到 Substack 訂閱 →` on `/substack/` (`Subscribe on Substack →` on `/en/substack/`) and the footer's `Newsletter` both open `SUBSTACK_SUBSCRIBE` from `lib/site-links.ts` (`https://pdzeng.substack.com/subscribe`) in a new tab.
 - `nav-home`: the `Panda Zeng 首頁` lockup returns to `/` (`/en/` on English pages).
 - `nav-news`: `新聞` in the header, the mobile sheet and the footer links to https://news.pdzeng.com/ with `target="_blank"`, a visible ↗ (the shared `components/icon.tsx` arrow, `aria-hidden`) and a `.sr-only` `（開新分頁）`, so its accessible name is `新聞 （開新分頁）`. The journey checks the href and does not follow it.
 - `nav-footer`: footer page list = 首頁, the four header items (same names and hrefs), 工具, 履歷.
@@ -31,6 +33,8 @@ Preconditions:
 
 - **Desktop links.** At `1280×900`, open `/`. The `主選單` links are exactly `寫作, 關於, 合作方式, Side Projects, 新聞`. Click `寫作 /substack/`, `關於 /about/`, `合作方式 /work-with-me/`, `Side Projects /projects/`; each time the URL ends in that path and the link has `aria-current="page"`.
 - **Writing tabs.** On `/substack/` the `寫作分頁` tabs read `文章, 隨口說`. Click `隨口說`: URL `/writing/`, the tab and the header's 寫作 both `aria-current="page"`.
+- **Writing metadata.** Open the four pages. Titles and descriptions are all different, and each canonical is `https://pdzeng.com` plus the path.
+- **Subscribe.** With `https://pdzeng.substack.com/` answered by a route stub, click the subscribe link in `main` and `Newsletter` in the footer on `/substack/` and `/en/substack/`. Each popup's URL is `https://pdzeng.substack.com/subscribe`.
 - **Home.** Click `getByRole("link", { name: "Panda Zeng 首頁" })`. The path is `/`.
 - **News.** `getByRole("link", { name: /^新聞\s*（開新分頁）$/ })` in `主選單` has `href="https://news.pdzeng.com/"` and `target="_blank"`; the footer's has the same href.
 - **Footer and CTA.** The footer's first list (text without `.sr-only` and `aria-hidden`) is `首頁, 寫作, 關於, 合作方式, Side Projects, 新聞, 工具, 履歷`, hrefs equal to the header's for shared names. Visible `a.cta` are two `預約聊聊` links to Calendly.
@@ -41,7 +45,7 @@ Preconditions:
 - **Esc.** Press `Escape`. The dialog hides and focus is on `開啟選單`.
 - **Mobile link.** Reopen the sheet and click `Side Projects` inside the dialog. The URL ends in `/projects/` and the sheet is hidden.
 - **Page enter.** With `page.emulateMedia({ reducedMotion })`, open `/` and then click `關於`. With `no-preference`, `.page-enter` has `animation-name: page-enter` (0.32s). With `reduce`, it has `animation-name: none`, no running animations and `transform: none`.
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/site-navigation.mjs`. It writes `site-navigation/desktop/` (10 PASS, `desktop-writing-tabs`), `site-navigation/language/` (6 PASS, `en-home`), `site-navigation/mobile/` (5 PASS, `mobile-open`, `mobile-closed`), and `site-navigation/page-enter-no-preference/` and `site-navigation/page-enter-reduce/` (2 PASS each).
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/site-navigation.mjs`. It writes `site-navigation/desktop/` (14 PASS, `desktop-writing-tabs`, `desktop-subscribe-zh`, `desktop-subscribe-en`), `site-navigation/language/` (6 PASS, `en-home`), `site-navigation/mobile/` (5 PASS, `mobile-open`, `mobile-closed`), and `site-navigation/page-enter-no-preference/` and `site-navigation/page-enter-reduce/` (2 PASS each).
 
 ## Gotchas
 

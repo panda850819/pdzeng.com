@@ -3,7 +3,6 @@ import { ESSAY_PAGE_IDS, withHeadingIds, type TocItem } from "./essay-toc";
 import { essayPath, essaySlug, unifiedWriting, type UnifiedWritingItem } from "./writing";
 
 const SITE = "https://pdzeng.com";
-export const SUBSTACK_SUBSCRIBE = "https://pdzeng.substack.com/subscribe";
 export const SUBSTACK_FEED = "https://pdzeng.substack.com/feed";
 export const BLOG_FEED = `${SITE}/rss.xml`;
 

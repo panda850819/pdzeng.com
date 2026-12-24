@@ -2,7 +2,8 @@ import Link from "next/link";
 import { EssayToc } from "@/components/essay-toc";
 import { ExtLink } from "@/components/ext-link";
 import { Icon } from "@/components/icon";
-import { BLOG_FEED, SUBSTACK_FEED, SUBSTACK_SUBSCRIBE, neighboursOf, type Essay } from "@/lib/essays";
+import { BLOG_FEED, SUBSTACK_FEED, neighboursOf, type Essay } from "@/lib/essays";
+import { SUBSTACK_SUBSCRIBE } from "@/lib/site-links";
 import { blogPostingJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 import { taipeiDate } from "@/lib/writing";
 

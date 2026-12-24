@@ -4,6 +4,7 @@ import { ExtLink } from "@/components/ext-link";
 import { Icon } from "@/components/icon";
 import { WritingTabs } from "@/components/writing-tabs";
 import { HTML_LANG, copy, ui, type Locale } from "@/lib/i18n";
+import { SUBSTACK_SUBSCRIBE } from "@/lib/site-links";
 import { taipeiDate, unifiedWriting } from "@/lib/writing";
 
 const dotted = (iso: string) => iso.replaceAll("-", ".");
@@ -30,7 +31,7 @@ export function SubstackPage({ locale }: { locale: Locale }) {
             <br />
             {`${t.latest}${dotted(essays[0]?.date ?? "")}`}
           </p>
-          <ExtLink className="art-subscribe" href="https://pdzeng.substack.com/" locale={locale}>
+          <ExtLink className="art-subscribe" href={SUBSTACK_SUBSCRIBE} locale={locale}>
             {t.subscribe}
           </ExtLink>
         </div>

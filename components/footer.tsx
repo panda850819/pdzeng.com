@@ -6,11 +6,11 @@ import { ContactCta } from "@/components/contact-cta";
 import { ExtLink } from "@/components/ext-link";
 import type { ReactNode } from "react";
 import { HTML_LANG, localeOf, ui } from "@/lib/i18n";
-import { footerPages, socials } from "@/lib/site-links";
+import { SUBSTACK_SUBSCRIBE, footerPages, socials } from "@/lib/site-links";
 
 const feeds = [
   { href: "/rss.xml", label: "RSS" },
-  { href: "https://pdzeng.substack.com/subscribe", label: "Newsletter" },
+  { href: SUBSTACK_SUBSCRIBE, label: "Newsletter" },
 ];
 
 export function Footer({ route, signature }: { route: ReactNode; signature: ReactNode }) {
