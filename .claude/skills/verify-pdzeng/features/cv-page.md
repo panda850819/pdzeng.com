@@ -24,7 +24,7 @@ Preconditions:
 
 - A live run with `$P doctor` all `ok`.
 
-- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/cv-page.mjs`. It writes 10 PASS lines into `cv-page/`: both languages with 9 roles and 26 bullets each, the company links in each (checked against `companyUrl()`), the TONX group in each, the KTON wording in each (summary plus the one bullet containing `US$22.5M`), and the header language switch both ways. Captures: `cv-zh-top`, `cv-zh-tonx`, `cv-en-top`, `cv-en-tonx`. It then writes 2 PASS lines each into `cv-page-light/` and `cv-page-dark/` (Yei Finance hovered, underline shown) with `cv-{zh,en}-experience-{light,dark}` captures.
+- **Proof.** Run `$P journey .claude/skills/verify-pdzeng/journeys/cv-page.mjs`. It writes 10 PASS lines into `cv-page/`: both languages with 9 roles and 28 bullets each, the company links in each (checked against `companyUrl()`), the TONX group in each, the KTON wording in each (summary plus the one bullet containing `US$22.5M`), and the header language switch both ways. Captures: `cv-zh-top`, `cv-zh-tonx`, `cv-en-top`, `cv-en-tonx`. It then writes 2 PASS lines each into `cv-page-light/` and `cv-page-dark/` (Yei Finance hovered, underline shown) with `cv-{zh,en}-experience-{light,dark}` captures.
 
 ## Gotchas
 
