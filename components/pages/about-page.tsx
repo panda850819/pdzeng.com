@@ -22,7 +22,7 @@ function ProseZh() {
         我是資管出身，第一份工作是全端工程師，幫人力仲介公司做系統，讓上傳資料、下載資料到追蹤媒合狀態，都能在網頁上完成。
       </p>
       <p>
-        碩士念到一半，我決定不把時間花在論文上，回北部學區塊鏈，一邊經營社群一邊投資。2018 年進入 Web3，之後一直待在這個產業；2020 年也和朋友一起創立了 <ExtLink href={walkincat}>WalkinCat</ExtLink>，寫 AI、生產力與 Web3，目前暫停中。
+        碩士念到一半，我決定不把時間花在論文上，回北部學區塊鏈，一邊經營社群一邊投資。2018 年進入 Web3，之後一直待在這個產業；2020 年也和朋友一起創立了 <ExtLink href={walkincat}>WalkinCat</ExtLink>，寫 AI、生產力與 Web3，目前還在經營，只是更新得比較慢。
       </p>
 
       <h2 className="about-h3">一路做營運</h2>
@@ -38,7 +38,7 @@ function ProseZh() {
 
       <h2 className="about-h3">現在</h2>
       <p>
-        8 月底離開 Yei，剛好遇上 30 歲的關口。這幾年的時間大多給了工作和 AI，現在想先找回自己的狀態，從健康和運動開始。最近在做什麼寫在 <Link href="/now/">Now</Link>，筆記和文章在<Link href="/substack/">寫作</Link>。
+        8 月底離開 Yei，剛好遇上 30 歲的關口。這幾年的時間大多給了工作和 AI，這段時間我把健康和運動的習慣建立起來，也繼續用 AI 做自己的工具。現在正在找下一個團隊，想做營運、人資，以及把 AI 帶進日常工作。最近在做什麼寫在 <Link href="/now/">Now</Link>，筆記和文章在<Link href="/substack/">寫作</Link>。
       </p>
     </div>
   );
@@ -60,7 +60,7 @@ function ProseEn() {
         <ExtLink href={walkincat} locale="en">
           WalkinCat
         </ExtLink>{" "}
-        with friends, writing about AI, productivity and Web3; it is paused for now.
+        with friends, writing about AI, productivity and Web3; it is still running, at a slower pace.
       </p>
 
       <h2 className="about-h3">Operations all the way</h2>
@@ -76,7 +76,7 @@ function ProseEn() {
 
       <h2 className="about-h3">Now</h2>
       <p>
-        I left Yei at the end of August, right as I turned 30. Most of the past few years went to work and AI, so for now I want to get back to myself, starting with health and exercise. What I&apos;m up to lives on <Link href="/en/now/">Now</Link>, and my notes and essays are under <Link href="/en/substack/">Writing</Link>.
+        I left Yei at the end of August, right as I turned 30. Most of the past few years went to work and AI, so I took some time to build habits around health and exercise, and kept making my own tools with AI. I&apos;m now looking for my next team, working on operations, people, and bringing AI into everyday work. What I&apos;m up to lives on <Link href="/en/now/">Now</Link>, and my notes and essays are under <Link href="/en/substack/">Writing</Link>.
       </p>
     </div>
   );

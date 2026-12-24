@@ -186,7 +186,7 @@ describe("llms.txt reflects the current site", () => {
 
   test("names, pronoun, Substack origin and WalkinCat status", () => {
     const text = llms();
-    for (const s of ["Panda Zeng", "Panda Tseng", "WEI-CHIEH TSENG", "he/him", "pdzeng.substack.com", "paused"]) {
+    for (const s of ["Panda Zeng", "Panda Tseng", "WEI-CHIEH TSENG", "he/him", "pdzeng.substack.com", "still running"]) {
       expect(text).toContain(s);
     }
     expect(text).toMatch(/Long-form essays are on this site, each at its own page under https:\/\/pdzeng\.com\/writing\/; they are first published on Substack \(pdzeng\.substack\.com\)/);

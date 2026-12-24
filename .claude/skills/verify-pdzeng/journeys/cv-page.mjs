@@ -72,7 +72,7 @@ const ktonStep = (path) =>
   });
 
 try {
-  await step("open /cv/ (Chinese, default)", () => checkCv("/cv/", "曾暐傑 Panda Zeng", "監事"));
+  await step("open /cv/ (Chinese, default)", () => checkCv("/cv/", "曾暐傑 Panda Tseng", "監事"));
   await capture("cv-zh-top");
   await companyLinksStep("/cv/");
   await tonxStep();
@@ -85,7 +85,7 @@ try {
     return { url: new globalThis.URL(page.url()).pathname };
   });
   await step("open /en/cv/ (English)", async () => {
-    const r = await checkCv("/en/cv/", "Panda Zeng", "Board Supervisor");
+    const r = await checkCv("/en/cv/", "Panda Tseng", "Board Supervisor");
     const htmlLang = await page.evaluate(() => document.documentElement.lang);
     expect(htmlLang === "en", `html lang ${htmlLang}`);
     return { ...r, htmlLang };
