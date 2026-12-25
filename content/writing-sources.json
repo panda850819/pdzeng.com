@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T00:26:34.000Z",
+  "updatedAt": "2026-12-25T09:08:46.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,13 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5464",
+      "title": "聖誕快樂 🎄",
+      "description": "聖誕快樂 🎄",
+      "url": "https://t.me/pdzeng_talk/5464",
+      "publishedAt": "2026-12-25T09:08:46.000Z"
+    },
     {
       "id": "5463",
       "title": "https://mushoku-coe-guide.pages.dev/#/teams",
