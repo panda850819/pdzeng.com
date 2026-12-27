@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:08:46.000Z",
+  "updatedAt": "2026-12-27T04:33:44.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5465",
+      "title": "https://syrtis.nyanako.com/zh-tw/",
+      "description": "https://syrtis.nyanako.com/zh-tw/",
+      "url": "https://t.me/pdzeng_talk/5465",
+      "publishedAt": "2026-12-27T04:33:44.000Z",
+      "preview": {
+        "targetUrl": "https://syrtis.nyanako.com/zh-tw",
+        "siteName": "Syrtis",
+        "title": "積沙成洲｜Syrtis（原名 TokenBar）",
+        "description": "Syrtis（原名 TokenBar）是免費開源的 macOS 選單列軟體（另有 Windows 系統匣版），直接讀本機既有的 AI 寫程式工具紀錄，算累積 token 與花費。支援 25 個以上 agent，不用帳號、零遙測，也不上傳雲端。",
+        "imageUrl": "https://cdn4.telesco.pe/file/DBNW5z_P0GOdliYZ0Fu5gOgPdLT2Fe_P0cVyO6ZMJ3aBX4aPfVn-fcXqQiQdEq4Wk4-IufBWOqTDfZzTWQy5yxXgrpu3ixrYjBDZltOLmQv8n8DZ6JePpKlHlDs6jf1LjgZaYuyH6OcKJh5oqyQYhlaWT3KzNUIUIwY15qssVJlyMFWWlXSfsTDY4eBioV6tn_Csd8b-7pFB5axIJLWJHbsusrKQghUBC78BjyDChmZhxBEx-MNUvqk3gsB0Z0etHvEdILX1uuJ5N5eejh6xUz-RgMjK7IvX2cQaWr_GEhr-_thV4-pZBeAyYDO7t5zdJwjnrgQDRMrXlJB-45s_Tw.jpg"
+      }
+    },
     {
       "id": "5464",
       "title": "聖誕快樂 🎄",
