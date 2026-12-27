@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T04:33:44.000Z",
+  "updatedAt": "2026-12-27T05:40:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,20 @@
   ],
   "telegram": [
     {
+      "id": "5467",
+      "title": "infinitary-labs/infinitary-apps 🔗 https://github.com/infinitary-labs/infinitary-apps #github",
+      "description": "infinitary-labs/infinitary-apps 🔗 https://github.com/infinitary-labs/infinitary-apps #github",
+      "url": "https://t.me/pdzeng_talk/5467",
+      "publishedAt": "2026-12-27T05:40:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/infinitary-labs/infinitary-apps",
+        "siteName": "GitHub",
+        "title": "GitHub - infinitary-labs/infinitary-apps: Your own AI studio with a crew of AI agents. Open-source desktop app with an iPhone and…",
+        "description": "Your own AI studio with a crew of AI agents. Open-source desktop app with an iPhone and iPad companion. - infinitary-labs/infinitary-apps",
+        "imageUrl": "https://cdn4.telesco.pe/file/jSxrOMkpcziaubKEHIaxNMLXBKlYoZESJyMNyud8MLU7zTlA83in_yUxlMK0O2Kc8rorPB4svYgfXaxXphQ8cV4jQBWvOxjhvo3-58C0WhOkRqMPEqjK3X-SRk-bdms78koy9USlpaSCpPt3eGiOiVpvvhCAgFVpjFSWelcbzTmuvRaBaPhR2Wnxe-LjtyJ4spmsYDQXCvRO8vSSfGUW2J1PI-S7leq96FXxxRn5ztO-UPfLGiaqGZgvThDxFRKcjgW9l95mD3cOVwHDpzn0ce2GRuSezwUMC7a6b-fUBeBYnakvFjoy1OTqjs08v9AgJs7xvepxnPQ48MCOcWLLQQ.jpg"
+      }
+    },
+    {
       "id": "5465",
       "title": "https://syrtis.nyanako.com/zh-tw/",
       "description": "https://syrtis.nyanako.com/zh-tw/",
@@ -270,7 +284,7 @@
         "siteName": "Telegram",
         "title": "逼死誰",
         "description": "",
-        "imageUrl": "https://cdn5.telesco.pe/file/pAycb8AwMkaSdDBKmMzO7wniyFR8ae5OW8JxSVbceIYP5j2ZtFBkfjJn6za7br1IsKxv7O9a1zQv6xNNiH5oIGVKLiPtZ80xcGyNd8Pgnapvkd_M6nRMY_0hNilXYt9Ko3meGqKG_mhMwqHt9FduFxTiipkt5cKUPNaVm3E1F3CSKPNbhDNduHUAAMfTkNAeTiKW_DssA_Q4GNQpfLiu8kgjCEz8pCtRMJ_4A0DqHguBmVyLJ7hmOiCDM9_PRcteqbMz57cV6H3FQMcaS_0022ltzw3FLGT3fB7wdvRYTyJgxukyiMZHYAHppiOlsYEBRDWC_hA307qpct4pSI3YLw.jpg"
+        "imageUrl": "https://cdn5.telesco.pe/file/rmDUeexzLW3AaqsLm5UWkxDIrLcDwFO-J5nLyEqfzsNH7cMiIQyTqRA83sfyMJPBSqDqL7KCvsU9deSChYiLzJosllDSO1-MnDwVf-w5_HP_MZZBmOXfIbRw_Tu40HPv7z838U-kkvk9pQ5mbybEEFQmHRMF916yVNIjhQqJaUwine3piEXpp7xlDhQ8B4WltWOdDYF99lgqtw9cGQ9-T3rnyl-0p9MVcpHs2A2MmpBdQSySjNOR-uAG4q_OP3mJzBY4784o3u9VKZol4RhcmBG4AV5xvBoc0VbVoiI3E3osnJtG7sPo1S2HCpxYL-KDXCq16IwRKQDe3MUZ-gp2uA.jpg"
       }
     },
     {
