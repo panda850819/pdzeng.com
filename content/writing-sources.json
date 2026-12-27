@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T06:10:53.000Z",
+  "updatedAt": "2026-12-27T08:29:13.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5470",
+      "title": "▶️ 随机采访硅谷AI从业者：AI越来越强，他们给自己留了什么后路？ #youtube https://www.youtube.com/watch?v=z-igfO64emY",
+      "description": "▶️ 随机采访硅谷AI从业者：AI越来越强，他们给自己留了什么后路？ #youtube https://www.youtube.com/watch?v=z-igfO64emY",
+      "url": "https://t.me/pdzeng_talk/5470",
+      "publishedAt": "2026-12-27T08:29:13.000Z",
+      "preview": {
+        "targetUrl": "https://youtube.com/watch?v=z-igfO64emY",
+        "siteName": "YouTube",
+        "title": "随机采访硅谷AI从业者：AI越来越强，他们给自己留了什么后路？",
+        "description": "本期视频，是我在旧金山硅谷AI大会现场，和三位年轻 AI 从业者的线下对话。 三位随机嘉宾： - 苹果工程师：在Foundation Model组做AI智能体后训练，前公司被英伟达收购。 - Jaden：加拿大滑铁卢大学本科，毕业进Meta做大模型推理。 - Isaac：UCSD数据科学研究生，正在Salesforce实习，做智能体后训练。 他们在AI最前线工作，对工作和未来的判断也很直接，一定要看到最后～ 🎤",
+        "imageUrl": "https://cdn4.telesco.pe/file/OnYGdVPUCh-vBZiKtCWlfs96JX_L5gKvU0cr68Ycq6K-52EOgWYfHXKy1xGI71p0dF4CvXZwK4gEdfEnwq1odBWMz3UELE7Y26owfZgTE0x36YGecT9EPltwKo6NNs-zPwNChvlOIj9SZYWxnO5bcqmAzM9sLUfwU5KbIIn7uYrIX1-wbM2Svb0GpB9KUrGV7-04H7coNPEd5T3-1b5xQXe3WJCC5EZPrGShH0eMCxGPM-zbJWcEXE6iG1Qfv20kGeMKYjESpUHd8srnMi4QDH283jpph2W9QniiqyzEXrO0H6ZDeRznnBLN3cLxc-r6YxKE9XFKS9yqs017Zg6SRw.jpg"
+      }
+    },
     {
       "id": "5469",
       "title": "chatwoot/chatwoot 🔗 https://github.com/chatwoot/chatwoot #github",
@@ -353,7 +367,7 @@
         "siteName": "Steampowered",
         "title": "Pigeon Agents on Steam",
         "description": "Online multiplayer game where you blend in, peck, shoot and win.",
-        "imageUrl": "https://cdn4.telesco.pe/file/o9j39ona3siRojb-ErWDhd36JHnYQWNHz5hzjVDre46nxYmns0v41si1w4NHrGlKTX8KOMmp3f_3HXCSLzsnha2mmLRVyH1qIXfGn72dI4K2SFKdQxiQWo9MKq21k6B680XYeyxMMKD_k5b4JV1EUBj9E6ZXKb1sb0Y0ocvgNlqClE88WkS5E_3wVpWeLVyVlEil0fRrdsyFivZvYPk594FnQ90LoidQ_ul2i7d0o9FSpQqNsi8WgpvDpK5uDpsf_0HrzE5_CgjiD-quxpo-4JINxWDr3gokbUI8FsXyn6g9_A8gfcX02rO0RyprSlK5ETPkZ5M23Nsjp_xOHJgs5Q.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/b7Uhhq5xDSrhuhVl921DtcSJOXoxDrmeVx58MXRVAVLskQiqEoY3SoE_dp4PYVF7iEh17TJR2fgCr6r4Z8l94BAXyfYv8P7RaD3AgKkQpa0VZV_rBl9MDZc1b-uLZk06BsKAs8blip-jc0W7UkhkiWlUPHCZ07ZOxvtYIAkHKu4K1aLDByxiqFUKsnwg8sdQ6YuJCYriOz02HdG6ftdmFKAfEez8Yjc1cSpBc5rC3CAb639qIMiU7GP55TmLvfiDrXpTZ5CAExu01jALmyX1ObuZOLQ7ApFDbPICA9TmLOjUzPyxqr07Axhc4yFWaL4t-s_pWtDq0t6G1fSKGmQJOQ.jpg"
       }
     },
     {
