@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:16:36.000Z",
+  "updatedAt": "2026-12-28T02:51:27.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5475",
+      "title": "https://tanstack.com/",
+      "description": "https://tanstack.com/",
+      "url": "https://t.me/pdzeng_talk/5475",
+      "publishedAt": "2026-12-28T02:51:27.000Z",
+      "preview": {
+        "targetUrl": "https://tanstack.com/",
+        "siteName": "TanStack",
+        "title": "TanStack | The open-source application stack for the web.",
+        "description": "Headless, type-safe, composable tools for building modern web applications that work naturally for developers and reliably for agents.",
+        "imageUrl": "https://cdn4.telesco.pe/file/voNXCyIGh220_VTyey0bjmJDWCOKzwPwySOqEWhnLCNOEqMAxG_fgVl8VVVvGY_06tiG2AnLVmxyc3qRSMsKYHlox3QdA1Mt31Cbr1jrwOo3l-LUEwjZA-jworAkkq6yhtzuV1naOd062GEhk3pOVs7TG4JwgXhAJ0bLSxI1Cbto-tRAbJ9BJLqTWF-nTND_TLPj_b0NVNE2480hhm9GEL69HCqlTt579I-m3ZMcVXzbMAutHdefIu-AHrzGPRa3yR0w4t7CmsQsrrDITMcwJoq7ea81Eut-aZj7p0DJQECGlfzoksUI9_fiLO7YE18eLYVypKqMJ3QepPc8DFBYWw.jpg"
+      }
+    },
     {
       "id": "5474",
       "title": "我只需要做好的事情就是好好整理我的資訊源，並且讓我持續往前進步就好，如果無法進步就好好休息",
