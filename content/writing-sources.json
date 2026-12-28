@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:49:19.000Z",
+  "updatedAt": "2026-12-28T01:36:47.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5472",
+      "title": "確實",
+      "description": "確實",
+      "url": "https://t.me/pdzeng_talk/5472",
+      "publishedAt": "2026-12-28T01:36:47.000Z",
+      "preview": {
+        "targetUrl": "https://t.me/pdzeng_talk/5472",
+        "siteName": "Telegram",
+        "title": "確實",
+        "description": "",
+        "imageUrl": "https://cdn5.telesco.pe/file/lP_loxyHp1bTbemxvxGZx0kWbvyvrRDnt6VpZp0iBYQ4F5Uhywy0AJTitjjQkqBsIYsFbCxsu_Mcjm0-que4vyl8M0RoQWQZNoVbUoBIL5N9LPiUB6o3-sc7DcZt5kWAYi3x758V_P3WnmbaxQxIPJU8DZuDYd9YjNQCFsLFHSp9bU0cgkoZrgRtPjtGi1QNNLGsJpiF93ba6bddGgiIh6uf4IVdzJ8sBVf2xHOxLRtcz7X-fwS_e5yvRMhtGjGKS1ZCZQXXg0NAWBwRA4E1WEvYnFJwm3kDstD6xW0JH5MaNnzN__2HmM8P8lZLynjX8mQNTJ9wyLZZnILpphiezw.jpg"
+      }
+    },
     {
       "id": "5471",
       "title": "https://gaocegege.com/Blog/genai/fly-sprites",
