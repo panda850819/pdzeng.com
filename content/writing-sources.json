@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T03:47:14.000Z",
+  "updatedAt": "2026-12-28T08:51:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,48 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5479",
+      "title": "https://innei.in/zh-TW/notes/2026/12/27/2026-between-reality-and-fiction",
+      "description": "https://innei.in/zh-TW/notes/2026/12/27/2026-between-reality-and-fiction",
+      "url": "https://t.me/pdzeng_talk/5479",
+      "publishedAt": "2026-12-28T08:51:53.000Z",
+      "preview": {
+        "targetUrl": "https://innei.in/zh-TW/notes/2026/12/27/2026-between-reality-and-fiction",
+        "siteName": "Innei",
+        "title": "2026 · 在真实与虚构之间 - Innei",
+        "description": "又到了写年终总结的时候了。 今年是在三亚写的。去年写年终总结的时候，应该怎么也不会想到，今年年底的自己会在这里。 2026 年，真的是很魔幻的一年。 寒冬未尽 今年的年终总结怎么也绕不开 AI。原本想把工作和生活分开来写，写着写着发现，很多事情都和 AI 有关系。 这几天在三亚，冬天有很多",
+        "imageUrl": "https://cdn4.telesco.pe/file/qzcMkGKJ5_3Fle806sdabUvPhU2jSuMsGg_pR5daikFXk0bSy-kISoKw9t1SJ9yMf28_H5c6yd4KF7mlPjEmWCCIkuon1FzmLPZwborOM68iQDotZmotfwTVhOv0oyFeO-JuBqbG6SX2eC8uUo9kQjNkjKMn4Abu40HSRTnQzmq0VtvaqjNP4yLx13FTqWlHA3gVi4Wx6guxPFKAx9RIEDKs5ADnFD1R8yKxaYF9AeLWn0QelDg10qQ6i-UVAFIn92wyfVPdrL9uRbioIZgg7NqYJ2s-cde4XYBwWn-tBOVLF6J9GppBqtevTtAwlAzMtt8VlVAo5BEUWHjUg_g_gA.jpg"
+      }
+    },
+    {
+      "id": "5478",
+      "title": "google/meridian 🔗 https://github.com/google/meridian #github",
+      "description": "google/meridian 🔗 https://github.com/google/meridian #github",
+      "url": "https://t.me/pdzeng_talk/5478",
+      "publishedAt": "2026-12-28T08:50:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/google/meridian",
+        "siteName": "GitHub",
+        "title": "GitHub - google/meridian: Meridian is an MMM framework that enables advertisers to set up and run their own in-house models.",
+        "description": "Meridian is an MMM framework that enables advertisers to set up and run their own in-house models. - google/meridian",
+        "imageUrl": "https://cdn4.telesco.pe/file/N1X6pPzziznqLoZu0QMNNkZ6QIuEjFGOWWtz6_2RaXvq178-o59f-vywNU6NQ3G_-Bi69tkr3ykiYHxbRK35gWyxlqzlbP8BDpRxhp13gHGRycVRSImQJIgI7UH2_VFXWJ1BpsjhRQ7kbODLZB-PDKExCB5_8Jp3JR4_c5CZGbEhGm3Sm8L_VOkDdfi-IttR4xOmb4IzkPUmYsCMNey0yXqeeDeMtK-Y50fmI2bjzYBA8S3zvno6ox9zCTgDuS54_L-V48L3YsrMIHPYu5x79CkQnR1_ZmXqV5Inrx4sdjUQ8XyjWKE9oEf5qJCEep-CHt-QZeu4kRJtrYeh31vhpg.jpg"
+      }
+    },
+    {
+      "id": "5477",
+      "title": "https://x.com/rarirurestn/status/2137367967151354248?Ow=XnuWq8i-EQq0WeyJ_Qg&s=20",
+      "description": "https://x.com/rarirurestn/status/2137367967151354248?Ow=XnuWq8i-EQq0WeyJ_Qg&s=20",
+      "url": "https://t.me/pdzeng_talk/5477",
+      "publishedAt": "2026-12-28T08:48:36.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/rarirurestn/status/2137367967151354248?Ow=XnuWq8i-EQq0WeyJ_Qg&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "野中藍@ラリルれ (@rarirurestn) on X",
+        "description": "#CLANNAD 再放送決定、とっても嬉しいです ⭐️",
+        "imageUrl": "https://cdn4.telesco.pe/file/vi8nN1V0sZfHRLkNvaA4z0ooRdH3t1FmGdANVn7zBKHyGOgbf2lbGrXsOsOh6oiv3qmbjOywOUGko8UekbkZXK3SM-6e4rq723iHWxxURW8gwlz7udjo5K6LhTh1H2wOgVLotQfr1DqQP8Car5eWkEdGEYnrvTdg9Mu6uA2dHPVaHbTwVbSFDKU6yhe-1wi35IoiNomYQBLCXH2Xr1dQfmv3Ul5teiheMtvMCpwkkheFLXgr2wFCf5hUnZ1ULS6ELl13bMTi2aKrLhUEFFEUr5a769DfXcnVNx5wPIX3hzRDlU1WdzRwRso_sbdMuJgRtJI3xmSp7qiLAf6qSzTECA.jpg"
+      }
+    },
     {
       "id": "5476",
       "title": "▶️ LM.C - BOYS&GIRLS / Music Video (HD ver.) #youtube https://www.youtube.com/watch?v=6cUzxkr6JL…",
