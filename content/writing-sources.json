@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T01:36:47.000Z",
+  "updatedAt": "2026-12-28T02:16:36.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5474",
+      "title": "我只需要做好的事情就是好好整理我的資訊源，並且讓我持續往前進步就好，如果無法進步就好好休息",
+      "description": "我只需要做好的事情就是好好整理我的資訊源，並且讓我持續往前進步就好，如果無法進步就好好休息",
+      "url": "https://t.me/pdzeng_talk/5474",
+      "publishedAt": "2026-12-28T02:16:36.000Z"
+    },
+    {
+      "id": "5473",
+      "title": "https://cuvii.dev/notes/zh/typography/",
+      "description": "https://cuvii.dev/notes/zh/typography/",
+      "url": "https://t.me/pdzeng_talk/5473",
+      "publishedAt": "2026-12-28T02:15:25.000Z",
+      "preview": {
+        "targetUrl": "https://cuvii.dev/notes/zh/typography",
+        "siteName": "cuvii.dev",
+        "title": "字体排版 / Notes by Cuvii",
+        "description": "聊聊界面里的文字怎么排：层级与间距、行高与字距、断行、中英混排，还有怎么挑字体、定字号。",
+        "imageUrl": "https://cdn4.telesco.pe/file/tZeORa0SXx2A8OQWIcjuvSpXrhl5-GLIt8uxT-b1aW-pw_nXE7lTA1AmWbsMVbYgJe4Q-p4N2woTuAAjlMtfh4RcE0KrGff-Pr-uPbY9jK_J5m5fM43yIjYI6wrXPJUdypgwfaQoA80ADkJu2fsYheWx3ec_lDoZQuiaMtrfyAFT84gKn3SFpAcKV-aUsGxiB5Si3nyS9XrBvCED6z7jCwO4JZPAhgUE-s3ALJ5ZyfUCSRAznJHtRjtrjSf89PdCEADUHBw0J9KEsVLuTCRpIMqFBbo725sP1AprqmlCs2eT4Fu8qU28sHF8SaFVDT5Zfln7ovIjCjmDVHD9Ad_K3g"
+      }
+    },
     {
       "id": "5472",
       "title": "確實",
