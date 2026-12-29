@@ -292,7 +292,7 @@
         "siteName": "gaocegege",
         "title": "为什么 Agent 需要持久化运行环境，从 Fly.io Sprites 说起",
         "description": "从 Muse、Instinct 和 Today 等个人 Agent 的运行需求出发，聊聊为什么我看好持久化运行环境与 Fly.io Sprites 2.0，介绍 Inside-out 编排、JuiceFS 到 SBD 块设备、跨宿主机唤醒与 Connectors 的底层实现。",
-        "imageUrl": "https://cdn4.telesco.pe/file/tYt9byF27Hef4y_dvOyMrxXfOMxlya-M-ZBnBksKQvGTXjRHQOmhfsqWhEA_H5bAWD4HVR2XmHiqcCcHSRxSGDFWwRIGYuhDdxA6-uP1fMQurFfab-wHxFIceH7TjAWMkQoe0HJ-Gxbm28bS2SG5poqfv89p6haTuYjluh37R46UURWhpMMo1f_23Ou7ir7qB_gIHymhevQoMZdv133v9nMVTZ9_Q3XSNN6HmJr-tcQwaQnmJqVr_n_lJCYhWsC74F7gdnsweFhweGFnZExvoX_py8u0m2YcdeR2g435qbrKEeFqsvEi2sFC5ygLHuBDby4RU78IkSHjmqww93xMAQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/qDL3NXDzCHiR42gvVIenEhCJ7HCvqWwPLWEl2ZYdVWHx_aNwYdqAsXpZva1sEd-h_7Z8C8aarX0xW-IFzqMxirogseWBYynXTAkmFJKhlJN7SlS7aZQwEQ0I5ANXdqe5tIj7FY5dVC4G0PPdUpkB6vQ4l1ADbw6ZaSAQIs__iikVdd_rcEqW9jzLBXRnaNSfPiH4oDaqjLTLpuOnBUmwh_8EfC0xR5haYXWIGuLfJvkk817jk4EdORncD4fFanodXU0TmUMA7kCbf3xvT5TKOdoLXwbp4pgezeFihaEAFgLz3D6Zr4ByTl9BRavs-NfejrJkaH20ZsJixYVZACNkbQ.jpg"
       }
     },
     {
