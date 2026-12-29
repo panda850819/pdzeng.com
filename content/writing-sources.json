@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T15:27:08.000Z",
+  "updatedAt": "2026-12-29T15:35:18.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5484",
+      "title": "https://sprocade.github.io/#menu",
+      "description": "https://sprocade.github.io/#menu",
+      "url": "https://t.me/pdzeng_talk/5484",
+      "publishedAt": "2026-12-29T15:35:18.000Z",
+      "preview": {
+        "targetUrl": "https://sprocade.github.io/",
+        "siteName": "Sprocade",
+        "title": "Sprocade｜AI 遊戲平台，免下載網頁遊戲打開就能玩",
+        "description": "Sprocade 是免費的 AI 遊戲平台與網頁遊戲入口：打開瀏覽器就能玩，不用下載。收錄 RPG、卡牌、沙盒、射擊等遊戲，開發者可以請自己的 AI 幫忙上架作品。",
+        "imageUrl": "https://cdn4.telesco.pe/file/RGKybiF9tPfUidbjiT9ZXLkdZ1PUeHHsdo2TyegEwD_bzCRNMVz5k0V7WKbR-L8Mre3kVsCJS7-a_d2jACu6SMubCo34LayVgpOoOQf0hZfRT-vvlUseEkNxznjdvMpvoa2e3VLkGzEvq3knEXcz7O6urb8pkGZYfXrMX8p_RndK4__TmwNEdIA-4G7JnUrsxe12nksSQ4_ZGqt8TCUEIXgI15tZxVNLRXT5NIzUHblwlrsu5u8BWbCtSOZO1YGRhPXXchSCYJOy2LloUVznCVzPBMtPFwhmbP-XPW1A3qm1plSAXSDpsDyG345kAlrbUl6MH5c6XXrYc0KlTxi_UA.jpg"
+      }
+    },
     {
       "id": "5483",
       "title": "https://manga-rumble.pages.dev/",
