@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:27:02.000Z",
+  "updatedAt": "2026-12-29T13:40:53.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5482",
+      "title": "noobnooc/searchkeep 🔗 https://github.com/noobnooc/searchkeep #github",
+      "description": "noobnooc/searchkeep 🔗 https://github.com/noobnooc/searchkeep #github",
+      "url": "https://t.me/pdzeng_talk/5482",
+      "publishedAt": "2026-12-29T13:40:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/noobnooc/searchkeep",
+        "siteName": "GitHub",
+        "title": "GitHub - noobnooc/searchkeep: Your search data, kept. Self-hosted SEO, GEO and ASO analytics in your own Cloudflare account: Search…",
+        "description": "Your search data, kept. Self-hosted SEO, GEO and ASO analytics in your own Cloudflare account: Search Console, Bing, AI crawlers, plus App Store Connect and Google Play store funnels, search terms,...",
+        "imageUrl": "https://cdn4.telesco.pe/file/SziTmCMluEQ0Eo400ahVhS85bjZXNJFOBnfRWNYxBBsSBl3mdggtiSed5unb1g1gz6vtuVwgMyrSGkfRVbcLND9KRHJnY1Wy4Od-FzEAkWO-oL1jcPSeh230nakmdFKMS5pkBRzFSD-rOkfEenpQdUtP4myQ2cdzcfO95tBsx0lCkrQ9y7Th1Fm8YCwr70L_1EcZ31Buu5E-dAzqOMp0Sa4-gtKBpKABRu_Lwl3YB6AYB-l5-UBPuweUnxUphvELeKcXEm-BkMtZSLv6Ljzp3E8-0_UqHLhqVeblva2_DfgXaPKyNnt_qc4gvLOMZ-Ef03BFUbtAPSUHOBCpPGx8Hg.jpg"
+      }
+    },
     {
       "id": "5481",
       "title": "現在的長任務真的蠻持久的… 已經跑了兩天還三天了",
