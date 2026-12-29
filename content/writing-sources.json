@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T13:40:53.000Z",
+  "updatedAt": "2026-12-29T15:27:08.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,9 +143,23 @@
   ],
   "telegram": [
     {
+      "id": "5483",
+      "title": "https://manga-rumble.pages.dev/",
+      "description": "https://manga-rumble.pages.dev/",
+      "url": "https://t.me/pdzeng_talk/5483",
+      "publishedAt": "2026-12-29T15:27:08.000Z",
+      "preview": {
+        "targetUrl": "https://manga-rumble.pages.dev/",
+        "siteName": "MANGA RUMBLE",
+        "title": "MANGA RUMBLE 漫畫大亂鬥（非官方同人）",
+        "description": "免費網頁割草生存遊戲，手機、電腦免安裝即玩。非官方二次創作、非營利。",
+        "imageUrl": "https://cdn4.telesco.pe/file/KqHhyEwZLgwJBjHqzGwhAm5GfvHMiZSNG5l4oXK6aKvvNEhNFh6Uu-k6sXNxxz-sUVmlsiiWRVuVqOFhY0E4X-TKjfMaOBURChNrI4C802gLcLXIGF1X6trxCEKZ_Dvsger97L9-hdc0o54HW1IoI_fStOSWsmEQ1PhJlThJezqGKo-AuMVCJ1WtHXuKOS6aXzPCjLXeT3TeKaGjp7EYgU5LkMFxu-pSKt9YX5CVaTBY0bFsJttp3xU-V_CHvDoMbtKY-fz2NneY1NV0Z4QDxXOULhJAgGV52beWwY6ViHdsdz1UaGjdKj46SYcImC90TRCp7yRoNBjxkYTqTiIOeA.jpg"
+      }
+    },
+    {
       "id": "5482",
-      "title": "noobnooc/searchkeep 🔗 https://github.com/noobnooc/searchkeep #github",
-      "description": "noobnooc/searchkeep 🔗 https://github.com/noobnooc/searchkeep #github",
+      "title": "酷東西 SEO / GEO 聚合站 noobnooc/searchkeep 🔗 https://github.com/noobnooc/searchkeep #github",
+      "description": "酷東西 SEO / GEO 聚合站 noobnooc/searchkeep 🔗 https://github.com/noobnooc/searchkeep #github",
       "url": "https://t.me/pdzeng_talk/5482",
       "publishedAt": "2026-12-29T13:40:53.000Z",
       "preview": {
