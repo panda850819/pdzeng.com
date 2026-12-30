@@ -104,6 +104,24 @@ try {
     });
     await capture(`projects-walkincat-${path.includes("/en/") ? "en" : "zh"}`, page.locator("li").filter({ has: page.locator('a.proj-tile[href="https://walkincat.org/"]') }));
   }
+  for (const [path, selector, clicks] of [["/", "footer.foot", 1], ["/en/about/", 'section[aria-labelledby="about-contact"]', 1], ["/", "footer.foot", 0]]) {
+    await step(`${path}: ${clicks ? `clicking Email in ${selector}` : "clicking GitHub and 關於"} queues ${clicks} email_click with no parameters, next to one js and one config`, async () => {
+      await page.goto(path);
+      await page.waitForFunction(() => window.dataLayer?.length >= 2);
+      await page.evaluate(() => window.addEventListener("click", (e) => e.target.closest("a[href^='mailto:'], a[target='_blank']") && e.preventDefault()));
+      if (clicks) await page.locator(`${selector} a[href="${email.href}"]`).click();
+      else {
+        await page.locator(`${selector} a[href="${github.href}"]`).click();
+        await page.locator(selector).getByRole("link", { name: "關於" }).click();
+        await page.waitForURL(/\/about\/$/);
+      }
+      const calls = await page.evaluate(() => window.dataLayer.map((a) => Array.from(a)));
+      const events = calls.filter(([command]) => command === "event");
+      expect(JSON.stringify(events) === JSON.stringify(Array(clicks).fill(["event", "email_click"])), JSON.stringify(events));
+      expect(calls.length === 2 + clicks && calls[0][0] === "js" && calls[1][0] === "config", JSON.stringify(calls));
+      return { events, commands: calls.map(([command]) => command) };
+    });
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   await step("/about/ at 390px: the contact links wrap inside the viewport", async () => {
     await page.goto("/about/");
