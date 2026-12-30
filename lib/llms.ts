@@ -3,6 +3,7 @@ import { pricesUpdatedAt } from "./ai-cost/prices";
 import { CALCULATOR, questionPath, questions } from "./ai-cost/questions";
 import { AVAILABILITY } from "./home-data";
 import { nowByLocale, nowUpdated } from "./now-data";
+import { CONTACT_EMAIL } from "./site-links";
 import { essayPath, taipeiDate } from "./writing";
 
 type SubstackEssay = { title: string; url: string; publishedAt: string };
@@ -25,6 +26,7 @@ const HEAD = `# Panda Zeng — pdzeng.com
 ${NOW_LINE}
 - WalkinCat: a content brand he co-founded in 2020; still running, updated at a slower pace. Its Instagram (https://www.instagram.com/walkincat2020/) is the brand's account, not his personal one.
 - Profiles: https://www.linkedin.com/in/pdzeng/ · https://x.com/pdzeng · https://pdzeng.substack.com/ · https://github.com/panda850819 · https://t.me/pdzeng · https://www.instagram.com/panda8.19/ · https://www.threads.com/@panda8.19
+- Contact email: ${CONTACT_EMAIL}
 
 ## Long-form essays (Substack: 熊貓隨口說)
 

@@ -6,7 +6,7 @@ import { aboutCases, aboutCasesEn } from "@/lib/content";
 import { jobs } from "@/lib/home-data";
 import { HTML_LANG, localize, copy, type Locale } from "@/lib/i18n";
 import { aboutPersonJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
-import { socials } from "@/lib/site-links";
+import { email, socials } from "@/lib/site-links";
 import { POSITIONING, POSITIONING_EN } from "@/lib/site-meta";
 import sources from "@/content/writing-sources.json";
 
@@ -187,6 +187,9 @@ export function AboutPage({ locale }: { locale: Locale }) {
               </ExtLink>
             </li>
           ))}
+          <li>
+            <a href={email.href}>{email.label}</a>
+          </li>
         </ul>
       </section>
     </div>

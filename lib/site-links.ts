@@ -38,5 +38,10 @@ export const socials = [
   { href: "https://www.threads.com/@panda8.19", label: "Threads" },
 ] as const;
 
+export const github = { href: "https://github.com/panda850819", label: "GitHub" } as const;
+
+export const CONTACT_EMAIL = "pandap.d819@gmail.com";
+export const email = { href: `mailto:${CONTACT_EMAIL}`, label: "Email" } as const;
+
 export const meetingHref = "https://calendly.com/pdzeng/meetings";
 export const SUBSTACK_SUBSCRIBE = "https://pdzeng.substack.com/subscribe";

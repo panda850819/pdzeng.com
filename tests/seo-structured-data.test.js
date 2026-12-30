@@ -55,6 +55,7 @@ describe("Person JSON-LD on home and /about/", () => {
       ]),
     );
     expect(person.sameAs.filter((url) => url.includes("walkincat2020"))).toEqual([]);
+    expect(JSON.stringify(person)).not.toContain("pandap.d819@gmail.com");
   });
 
   test("/about/ ties the two case sections to the Person", () => {
@@ -175,6 +176,10 @@ describe("llms.txt reflects the current site", () => {
     const profiles = llms().match(/^- Profiles: (.+)$/m)[1].split(" · ");
     expect(profiles).toEqual(expect.arrayContaining(["https://www.instagram.com/panda8.19/", "https://www.threads.com/@panda8.19"]));
     expect(profiles.filter((url) => url.includes("walkincat2020"))).toEqual([]);
+  });
+
+  test("lists the contact email on one line", () => {
+    expect(llms().match(/^.*pandap\.d819@gmail\.com.*$/gm)).toEqual(["- Contact email: pandap.d819@gmail.com"]);
   });
 
   test("is served from the build", () => {
