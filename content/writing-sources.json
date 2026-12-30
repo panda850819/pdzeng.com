@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:52:06.000Z",
+  "updatedAt": "2026-12-30T15:45:25.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5495",
+      "title": "https://luroufan-tts.jakevin.uk/ 雖然聽起來沒有很順",
+      "description": "https://luroufan-tts.jakevin.uk/ 雖然聽起來沒有很順",
+      "url": "https://t.me/pdzeng_talk/5495",
+      "publishedAt": "2026-12-30T15:45:25.000Z",
+      "preview": {
+        "targetUrl": "https://luroufan-tts.jakevin.uk/",
+        "siteName": "luroufan-tts.jakevin.uk",
+        "title": "luroufan-tts：台灣國語端側語音合成",
+        "description": "輸入一句台灣中文，瀏覽器直接在本地唸出來。純 chibi-runtime 執行期＋台灣原生前端，首次下載僅 3.33 MiB（gzip 3.02 MiB），文字不會離開你的裝置。",
+        "imageUrl": "https://cdn4.telesco.pe/file/jU76gwn53k2cGUEQ2oKKB_5ktdI27w7no6U9KjdyGT2C--U1dGFW-vzr8Cej9MYA8JZEqVew7pFlPjhwdt_Kg7YXpUoS7T_qaxZOLRNFaiDfpeH1DYZ9rKeW1WK-Agvij0iXwpg184fOx9gfj-qNex868i2oILWKSBA6ZrON1ztqq8A_16dPiaYZqncoVwSRtPAhqSARTTeCwWVWWYFc5QXCVli5CBFJxq4i99BELPMlrIzBFd1p42iWE8VvbyavqMYmVJ22IV7is0mr8GCzcujKQ3lJXAAtz00EM5mjlQW29SvfYNrP9yQkw8YJIFifjKtupnBKcWRJePctqMQmaQ.jpg"
+      }
+    },
+    {
+      "id": "5494",
+      "title": "不回你訊息不是沒讀到或是不想回，只是在想怎麼拐彎抹角的噴你，你不會玻璃心碎",
+      "description": "不回你訊息不是沒讀到或是不想回，只是在想怎麼拐彎抹角的噴你，你不會玻璃心碎",
+      "url": "https://t.me/pdzeng_talk/5494",
+      "publishedAt": "2026-12-30T15:36:54.000Z"
+    },
     {
       "id": "5493",
       "title": "https://x.com/pdzeng/status/2138286963853758471?M5=TnSngHEpGbGKDASyrSQ&s=20",
