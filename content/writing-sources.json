@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T06:35:13.000Z",
+  "updatedAt": "2026-12-30T07:37:39.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -143,6 +143,13 @@
   ],
   "telegram": [
     {
+      "id": "5489",
+      "title": "一波三折，今天原本要領養的貓貓，突然在中途咖啡廳生病了 QQ 原本還在規劃跟貓貓一起跨年",
+      "description": "一波三折，今天原本要領養的貓貓，突然在中途咖啡廳生病了 QQ 原本還在規劃跟貓貓一起跨年",
+      "url": "https://t.me/pdzeng_talk/5489",
+      "publishedAt": "2026-12-30T07:37:39.000Z"
+    },
+    {
       "id": "5488",
       "title": "上海商銀外洩1.4萬筆個資 遭罰1000萬； 數發部MyData平臺45萬筆個資外洩 數發部：抱歉，自己查。",
       "description": "上海商銀外洩1.4萬筆個資 遭罰1000萬； 數發部MyData平臺45萬筆個資外洩 數發部：抱歉，自己查。",
@@ -242,8 +249,8 @@
     },
     {
       "id": "5480",
-      "title": "https://pdzeng-design.pages.dev",
-      "description": "https://pdzeng-design.pages.dev",
+      "title": "Design Library https://pdzeng-design.pages.dev",
+      "description": "Design Library https://pdzeng-design.pages.dev",
       "url": "https://t.me/pdzeng_talk/5480",
       "publishedAt": "2026-12-28T11:57:34.000Z",
       "preview": {
@@ -383,7 +390,7 @@
         "siteName": "YouTube",
         "title": "随机采访硅谷AI从业者：AI越来越强，他们给自己留了什么后路？",
         "description": "本期视频，是我在旧金山硅谷AI大会现场，和三位年轻 AI 从业者的线下对话。 三位随机嘉宾： - 苹果工程师：在Foundation Model组做AI智能体后训练，前公司被英伟达收购。 - Jaden：加拿大滑铁卢大学本科，毕业进Meta做大模型推理。 - Isaac：UCSD数据科学研究生，正在Salesforce实习，做智能体后训练。 他们在AI最前线工作，对工作和未来的判断也很直接，一定要看到最后～ 🎤",
-        "imageUrl": "https://cdn4.telesco.pe/file/csfUm5Q-hHiM3Vo5MrRTGZY_L6L8zFff7D6uYIUDPNm4i41RIJycOw8vzK9TnzvFMKE9bNBIQN-g7oWJia0Ug3zs2KchRGQECQ8RCnmIE1tdIIYOI74mhmZ2ButhBF-vjv-cek-xOIkBpGi0ZkGGDm5Wt2WqV04KlJt0RZzWtiUTI8wm69OrJA5tliutMZDLk0Daam8JlfVKGKuO2rpela3bG7R6XHb_KmXLLUJu6EBgV0EUc1f-V7poNKsLdfSrYEFT2hKjhUBL3lsrPzPvxRL_6lqkf5nk7MedHWAAmlhRPlWHUs-QinF5KKJeH61Wm0pEQ0aCVhOb4cv_rjdfxA.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/IpC3P1nLb4RkFo9d4amvT5UjKLd4_vjkC7KsNfQRfIThOgfc3uRD39qKtGLTUi0WbPRYq-d3If8PV5jACSPPvZZuDvNHMe-KeHIPiaGkUaCd-qKlJbUVPxHw5hSt0pLKgoWh0Mm0Vvt-vpSl6b8wcanwT8Dg9LDwDclEDnN0ZoN_tlEgCi6Tepm5PwDm_A09XEjvTbHUyUcR4qVtBPGG3sZbUGY-Bv4muMut2rldLtJZcW79SnlgQOOuygTYCXjzrzwzsI5HY-AMi8fl9iyQByMM3Wxp98pRoiPm75iXxDnvRZnLG76df6D7mIzfPpmBts3dEu-rYhCJP_VrwCzuaQ.jpg"
       }
     },
     {
