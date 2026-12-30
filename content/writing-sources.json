@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T15:35:18.000Z",
+  "updatedAt": "2026-12-30T01:04:14.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5485",
+      "title": "https://x.com/pdzeng/status/2138078622997168496?EC=AqxG1WtbKKie9IRhNN0&s=20",
+      "description": "https://x.com/pdzeng/status/2138078622997168496?EC=AqxG1WtbKKie9IRhNN0&s=20",
+      "url": "https://t.me/pdzeng_talk/5485",
+      "publishedAt": "2026-12-30T01:04:14.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/pdzeng/status/2138078622997168496?EC=AqxG1WtbKKie9IRhNN0&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "pdzeng | 熊貓 (@pdzeng) on X",
+        "description": "人生過了 30 歲後，很多事情就會開始 Auto Pilot，你會日復一日地過著相似的日子，直到結束。 所以，請主動去讀書、增進知識、鍛鍊身體、去見人，就算沒把握也要先行動，想辦法讓事情發生。 別讓你的人生，就這樣在無聊中結束。",
+        "imageUrl": "https://cdn4.telesco.pe/file/j4kn3OIVybY5_jsoUdix5_lpeAI3Pd6sI4FNZt-OH1MVYupruWuUAeSCEfRxiieiedbFHA7dA-AgwupT3HDEFqW3FJgqtyZDttNnyi6eIOG2GqkZLPel9W8mLx8CN66N4H27_rgQDd94AKcF6wpwkcNk4rXRu_DITU3LLwoa7SrWaHOE81d1Kp76dcOV2diOfRqk8KG47OuLUZ5WVtWUg5F1IDDNp7MsxSEW7Ac2YJQ2LsF7GygEhvlmxvSeB-SEaJSLvSZinJ8B5rJkiKqnctrE7oLuauJAjRgTrP4JxrYkVhhf5bS3CC7hlThvfnUwWQEGA2xrTyvbN6q1SvqyyA.jpg"
+      }
+    },
     {
       "id": "5484",
       "title": "https://sprocade.github.io/#menu",
@@ -306,7 +320,7 @@
         "siteName": "Telegram",
         "title": "確實",
         "description": "",
-        "imageUrl": "https://cdn5.telesco.pe/file/GUAzZ2aFFkhg1G8d8IQp6vN-ztZwxkU_fqViRm-HpfIguDPr3RIYYroYm3MUJ9ntAoGJIpcCkk2WPF45pw-Eeq6owb8wyxXOHYhgAw7Yfd9zCvNL6skDO14jsXYPm5TMvJ3b10_LMmyvPLRG3Law13BDaE4P8_Xq8uF-w1x5iKAfdHezfn02HL553dRGqFqT5PQwjEx_jqb1Kd4LP-eHZTCCBiOBkOBglfgp-WZilpZQYtzTvom9xruahV-I7UTEf-iMuCJ-9q5QCYDr2JPfclA1WeQkncLf8T0bORp8bo2vBMmFr670TbSVQaa02wt2IDZ4i-XIQIfvwi0KjtcR0A.jpg"
+        "imageUrl": "https://cdn5.telesco.pe/file/mUEZPRMMZo0fwLVDIZ71XVviR16wkmNCYFJNkL0-4pynsQeS2ZlHh3w_uzIM6bSmWKrzlMdq91fhsS7lbwdLg6CU5jSQL8jIdkEYEsFODuMzWCjD2REoRe52gP1PhFgAcVmoEMUlTOlKD1YJ1xLpla_dLuYskd3RXsnVxtG7O7KLJ8TRWl6cTPom0gfYF5wKGzWyAu4-5ja5WHGVtfeFMXj3reAGrMs5qyTbGlOE_dYIP_H37SjrFfd3-nDfO7zIoFzuu7p0ZwiWl1bcwokekOsFlx7BkB1rxR66TY_Ka4I0M2LeKHytAT1Xo3mzFB7Q5u3HZpQL9879C5TuylEjPQ.jpg"
       }
     },
     {
