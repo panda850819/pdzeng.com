@@ -6,7 +6,7 @@ import { ContactCta } from "@/components/contact-cta";
 import { ExtLink } from "@/components/ext-link";
 import type { ReactNode } from "react";
 import { HTML_LANG, localeOf, ui } from "@/lib/i18n";
-import { SUBSTACK_SUBSCRIBE, footerPages, socials } from "@/lib/site-links";
+import { SUBSTACK_SUBSCRIBE, email, footerPages, github, socials } from "@/lib/site-links";
 
 const feeds = [
   { href: "/rss.xml", label: "RSS" },
@@ -48,13 +48,16 @@ export function Footer({ route, signature }: { route: ReactNode; signature: Reac
             <li>
               <span className="kicker">{t.findMe}</span>
             </li>
-            {socials.map(({ href, label }) => (
+            {[...socials, github].map(({ href, label }) => (
               <li key={href}>
                 <ExtLink href={href} locale={locale} me>
                   {label}
                 </ExtLink>
               </li>
             ))}
+            <li>
+              <a href={email.href}>{email.label}</a>
+            </li>
           </ul>
         </div>
       </div>

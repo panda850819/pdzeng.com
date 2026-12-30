@@ -35,6 +35,9 @@ const textOf = (html) =>
     .replace(/<[^>]*>/g, "")
     .replaceAll("&amp;", "&");
 
+const headerOf = (html) => html.slice(html.indexOf('<header class="site-header"'), html.indexOf("</header>"));
+const footerOf = (html) => html.slice(html.indexOf('<footer class="foot"'), html.indexOf("</footer>"));
+
 describe("static export of the home page", () => {
   const html = read("index.html");
   const main = mainOf(html);
@@ -182,8 +185,6 @@ describe("heading outline on every exported page", () => {
 
 describe("every page shares the new header and footer", () => {
   const pages = ["index.html", "work-with-me/index.html", "now/index.html", "about/index.html", "writing/index.html", "substack/index.html", "cv/index.html", "uses/index.html", "projects/index.html"];
-  const headerOf = (html) => html.slice(html.indexOf('<header class="site-header"'), html.indexOf("</header>"));
-  const footerOf = (html) => html.slice(html.indexOf('<footer class="foot"'), html.indexOf("</footer>"));
   const navLinks = (fragment) => [...fragment.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => `${m[2]} ${m[1]}`);
 
   for (const rel of pages) {
@@ -250,6 +251,28 @@ describe("every page shares the new header and footer", () => {
     expect(current("cv/index.html")).toEqual(["關於", "關於"]);
     expect(current("uses/index.html")).toEqual([]);
   });
+});
+
+describe("contact links: email and GitHub", () => {
+  const EMAIL_LINK = '<a href="mailto:pandap.d819@gmail.com">Email</a>';
+
+  for (const rel of ["index.html", "en/index.html", "about/index.html", "en/about/index.html"]) {
+    test(`${rel} has a plain email link and GitHub in the footer, and neither in the header`, () => {
+      const html = read(rel);
+      expect(footerOf(html)).toContain(EMAIL_LINK);
+      expect(footerOf(html)).toContain('href="https://github.com/panda850819" target="_blank" rel="me noreferrer"');
+      expect(headerOf(html)).not.toContain("mailto:");
+      expect(headerOf(html)).not.toContain('href="https://github.com/panda850819"');
+    });
+  }
+
+  for (const rel of ["about/index.html", "en/about/index.html"]) {
+    test(`${rel} contact section has the plain email link`, () => {
+      const html = read(rel);
+      const start = html.indexOf('aria-labelledby="about-contact"');
+      expect(html.slice(start, html.indexOf("</section>", start))).toContain(EMAIL_LINK);
+    });
+  }
 });
 
 describe("personal profiles are marked rel=me, and the WalkinCat brand account is not one of them", () => {

@@ -1,10 +1,9 @@
-import { socials } from "./site-links";
+import { github, socials } from "./site-links";
 
 const SITE_URL = "https://pdzeng.com";
 export const PERSON_ID = `${SITE_URL}/#person`;
 const PERSON_NAME = "Panda Zeng";
 const SUBSTACK_URL = "https://pdzeng.substack.com/";
-const GITHUB_URL = "https://github.com/panda850819";
 
 type JsonLd = Record<string, unknown>;
 
@@ -27,7 +26,7 @@ export const personJsonLd: JsonLd = {
     "DeFi",
   ],
   url: `${SITE_URL}/`,
-  sameAs: [...socials.map((s) => s.href), SUBSTACK_URL, GITHUB_URL],
+  sameAs: [...socials.map((s) => s.href), SUBSTACK_URL, github.href],
 };
 
 type CaseInput = { slug: string; title: string; summary: string; company: string; role: string; period: string };

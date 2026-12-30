@@ -1,9 +1,14 @@
-import { socials } from "../../../../lib/site-links.ts";
+import { email, github, socials } from "../../../../lib/site-links.ts";
 import { nowByLocale } from "../../../../lib/now-data.ts";
 import { open, expect } from "../scripts/lib.mjs";
 
 const PERSONAL = ["https://www.instagram.com/panda8.19/", "https://www.threads.com/@panda8.19"];
 const BRAND = "https://www.instagram.com/walkincat2020/";
+const expectPlainEmail = (links, where) => {
+  const mail = links.filter((l) => l.href?.startsWith("mailto:"));
+  expect(mail.length === 1 && mail[0].href === "mailto:pandap.d819@gmail.com" && mail[0].rel === null && mail[0].target === null, `${where} email ${JSON.stringify(mail)}`);
+  return mail[0];
+};
 const linksIn = (page, selector) =>
   page.locator(selector).evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href"), rel: a.getAttribute("rel"), target: a.getAttribute("target") })));
 
@@ -25,12 +30,25 @@ try {
       return { header: header.map((l) => l.href), footerPersonal: footer.filter((l) => PERSONAL.includes(l.href)).map((l) => `${l.href} ${l.rel}`) };
     });
   }
-  await step("JSON-LD Person sameAs on / has Instagram and Threads and not the WalkinCat brand account", async () => {
+  for (const path of ["/", "/en/"]) {
+    await step(`${path}: the footer has GitHub (rel="me noreferrer", new tab) and a plain mailto Email link; the header has neither`, async () => {
+      await page.goto(path);
+      const header = await linksIn(page, "header.site-header a");
+      const footer = await linksIn(page, "footer.foot a");
+      const gh = footer.find((l) => l.href === github.href);
+      expect(gh && gh.rel === "me noreferrer" && gh.target === "_blank", `github ${JSON.stringify(gh)}`);
+      const mail = expectPlainEmail(footer, "footer");
+      expect(!header.some((l) => l.href === email.href || l.href === github.href), "email or GitHub in the header");
+      return { gh, mail };
+    });
+  }
+  await step("JSON-LD Person sameAs on / has Instagram and Threads and neither the WalkinCat brand account nor the email", async () => {
     const sameAs = await page.evaluate(() =>
       [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)).find((n) => n["@type"] === "Person").sameAs,
     );
     for (const href of PERSONAL) expect(sameAs.includes(href), `sameAs missing ${href}`);
     expect(!sameAs.some((u) => u.includes("walkincat2020")), `sameAs ${sameAs}`);
+    expect(!sameAs.some((u) => u.includes("@gmail.com")), `email in sameAs ${sameAs}`);
     return { sameAs };
   });
   await step("/llms.txt Profiles line has Instagram and Threads", async () => {
@@ -39,6 +57,11 @@ try {
     for (const href of PERSONAL) expect(profiles.includes(href), `profiles missing ${href}`);
     expect(!profiles.some((u) => u.includes("walkincat2020")), `profiles ${profiles}`);
     return { status: res.status(), profiles };
+  });
+  await step("/llms.txt has one contact email line", async () => {
+    const lines = (await (await page.request.get("/llms.txt")).text()).split("\n").filter((l) => l.includes("@gmail.com"));
+    expect(lines.length === 1 && lines[0] === "- Contact email: pandap.d819@gmail.com", JSON.stringify(lines));
+    return { line: lines[0] };
   });
   await step("/llms.txt Now line matches the availability line on /en/ and the items on /en/now/", async () => {
     const line = (await (await page.request.get("/llms.txt")).text()).match(/^- Now: (?!https:)(.+)$/m)[1];
@@ -51,7 +74,7 @@ try {
     return { line, availability };
   });
   for (const path of ["/about/", "/en/about/"]) {
-    await step(`${path}: the contact section lists Instagram and Threads with rel="me noreferrer"`, async () => {
+    await step(`${path}: the contact section lists Instagram and Threads with rel="me noreferrer" and a plain mailto Email link`, async () => {
       await page.goto(path);
       const contact = page.locator('section[aria-labelledby="about-contact"]');
       const links = await linksIn(page, 'section[aria-labelledby="about-contact"] a');
@@ -59,6 +82,7 @@ try {
         const link = links.find((l) => l.href === href);
         expect(link && link.rel === "me noreferrer" && link.target === "_blank", `${href}: ${JSON.stringify(link)}`);
       }
+      expectPlainEmail(links, "contact");
       await contact.scrollIntoViewIfNeeded();
       return { contact: links.map((l) => l.href) };
     });
@@ -90,6 +114,28 @@ try {
     return { overflow };
   });
   await capture("about-contact-390", page.locator('section[aria-labelledby="about-contact"]'));
+  for (const [locale, path] of [["zh", "/"], ["en", "/en/"]]) {
+    await step(`${path} at 390px: the footer's GitHub and Email links are ≥44px targets, below the signature, clear of the pages list, inside the card`, async () => {
+      await page.goto(path);
+      await page.locator(".fcard").scrollIntoViewIfNeeded();
+      const m = await page.evaluate(([mail, gh]) => {
+        const rect = (el) => el.getBoundingClientRect();
+        const [pages, findMe] = document.querySelectorAll(".fcols ul");
+        const card = document.querySelector(".fcard");
+        return {
+          heights: [gh, mail].map((href) => Math.round(rect(findMe.querySelector(`a[href="${href}"]`)).height)),
+          belowSignature: Math.round(rect(findMe).top - rect(document.querySelector(".fsig")).bottom),
+          columnGap: Math.round(rect(findMe).left - rect(pages).right),
+          cardBottomRoom: Math.round(rect(card).bottom - rect(findMe).bottom),
+          overflow: document.documentElement.scrollWidth - innerWidth,
+        };
+      }, [email.href, github.href]);
+      expect(Math.min(...m.heights) >= 44 && m.belowSignature > 0 && m.columnGap > 0 && m.cardBottomRoom > 0 && m.overflow <= 0, JSON.stringify(m));
+      return m;
+    });
+    await page.waitForFunction(() => document.querySelector(".sig-reveal")?.getAttribute("width") === "760", null, { timeout: 5000 });
+    await capture(`footer-${locale}-390`, page.locator("footer.foot"));
+  }
 } finally {
   await done();
 }
