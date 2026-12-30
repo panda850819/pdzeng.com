@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:50:14.000Z",
+  "updatedAt": "2026-12-30T14:52:06.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5493",
+      "title": "https://x.com/pdzeng/status/2138286963853758471?M5=TnSngHEpGbGKDASyrSQ&s=20",
+      "description": "https://x.com/pdzeng/status/2138286963853758471?M5=TnSngHEpGbGKDASyrSQ&s=20",
+      "url": "https://t.me/pdzeng_talk/5493",
+      "publishedAt": "2026-12-30T14:52:06.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/pdzeng/status/2138286963853758471?M5=TnSngHEpGbGKDASyrSQ&s=20",
+        "siteName": "X (formerly Twitter)",
+        "title": "pdzeng | 熊貓 (@pdzeng) on X",
+        "description": "我的 2026 年度回顧：自動化實作派。今年新建 43 個 GitHub 專案、合併 2,328 筆 PR、發了 114 則 X 原創貼文，也在年底跑進 10K 一小時內。 對你的 Grok Bot 説：幫我製作 2026 年度回顧",
+        "imageUrl": "https://cdn4.telesco.pe/file/VZWI5mOpxkr54XLWr8MBdVsqMn5vSUM6UA7Nu6ebNnY8gMgoEPom7rxmGhWhsTw8wmuFuQ6_F_-e4ih-C26DFL8tWgI7hnxAkuZ9rzgxNjaV9oekqOG3gm8LKoGgCrzPIKbRjzIPNxWThMTjk-jZnMHmmOf7PPvuLu6PL3lxpWr78RHYizjECOD4u4j6dIojTcDWNtqyYaD10RNGDdoptSqBpb2Z41JasWVJgBzCVPDkk37DW01I8cGNHprXjwHaAkODaRkWeWRnJ9Z0ABoAKIC3y8Ma7hMDSFHoZapYtgOMLMPn2gu7ga4uWlrCxOLnl42-xRqTuPrxRZrdOE__Gw.jpg"
+      }
+    },
+    {
+      "id": "5492",
+      "title": "看起來在 token 足夠的情況下，ci 跟你的硬體設施就會是你的上限",
+      "description": "看起來在 token 足夠的情況下，ci 跟你的硬體設施就會是你的上限",
+      "url": "https://t.me/pdzeng_talk/5492",
+      "publishedAt": "2026-12-30T14:35:59.000Z"
+    },
     {
       "id": "5491",
       "title": "昨天看了芋頭離世，然後剛剛接到電話講說外公狀態不太好",
