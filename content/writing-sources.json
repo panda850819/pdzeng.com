@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:47:47.000Z",
+  "updatedAt": "2026-12-30T05:46:23.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5487",
+      "title": "https://x.com/laiso/status/2137875958342553975?P7=RURtqKL3ZRzXIsFqhIQ&s=46",
+      "description": "https://x.com/laiso/status/2137875958342553975?P7=RURtqKL3ZRzXIsFqhIQ&s=46",
+      "url": "https://t.me/pdzeng_talk/5487",
+      "publishedAt": "2026-12-30T05:46:23.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/laiso/status/2137875958342553975?P7=RURtqKL3ZRzXIsFqhIQ&s=46",
+        "siteName": "X (formerly Twitter)",
+        "title": "Iaiso (@laiso) on X",
+        "description": "pstackの検証記事を書きました。Playbookに書かれた手順には実際にどのような効果があるのか、サブエージェントの呼び出しは指示通りに行われるのかなど、Claude Codeの実行ログをもとに調べています。 blog.lai.so/pstack/ ハーネスエンジニアリングを考える際に参考になるプロジェクトなので是非お試しください",
+        "imageUrl": "https://cdn4.telesco.pe/file/KMrlahu1tWMgc9tqGZMHizc4AkT20rPyZmY4ov7ZrG6iCGP_Y182g1zjN3byWxaonX2MAN_6d1SBWMr1qfWZrgON_W8PPPXpStu9wwiOVmXa-YlTlIcKwGEzV_YZpHV4e_Q0ne1c5ai8UuHEQLVy27TpqrnLz9tHzDBeUsrcCf7VKPQohDf1Wa3lPVRg-qD-OjvOzCZ6qMM_nEyBMVLG-jFcMNAcySzSIF25hGtGgUpvjvlsOeS0v99g96gLmgCkZaiLElURmvu10P0m3Om772Xu8lNEBGdwxA7tO67Gv-WXDPCkWxX5GSZTtJpa6mklfXIV0kHzlQRpOd59ceQJfg.jpg"
+      }
+    },
     {
       "id": "5486",
       "title": "https://bug2bounty.com",
@@ -376,7 +390,7 @@
         "siteName": "GitHub",
         "title": "GitHub - chatwoot/chatwoot: Open-source live-chat, email support, omni-channel desk. An alternative to Intercom, Zendesk, Salesforce…",
         "description": "Open-source live-chat, email support, omni-channel desk. An alternative to Intercom, Zendesk, Salesforce Service Cloud etc. 🔥",
-        "imageUrl": "https://cdn4.telesco.pe/file/XFVdTUqzXZXWghHwJyqKW5zr4DwgBKBA2zyRmP0O6RWZEZkaOyZdh0Z7NLGxPLf0r-Cd0PsqD5IC7vAM3wFUSgTj1vLLY4cyuOXtgzCGhThLmgj2kO7NTLYpLU5HdifkVZKCFv2gs8BgUKFBfCKBg3ox2vG7r8wfZmSHpJncXzbN62uaaarp9LMVTQqcC8T1GIrdJu5cZnBDGc8qLUYu-SgKrByqWgD4Sjw625jTiwPLdGgRwztpLDIsG9PFPwucnM3tl-v6wmYc6D-7qJXZc0d7NjrWqBSqKOgRCZ5fy6Wh7j8AXCHwYwL38vG3vo4eK3uJsZ827pJOA0AlV9jsBQ.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/sMwCSNuWjP70XB4SdTLtB77WjWbz0xqDLwg3zE97RVabwwI-KUmaAzJICL9-vC6129dy3LY0b8Jq26XqomG92W4xF71dEWB3kF0IxqXVSofzF28wVe_f52EfMR4iv2N4Nw8esA7i7vnGdlIgChQxytlGIhDzOerjLocfNefW8J_UpA_qlyb6ke_VQ72b2OKmUOhLMQ9cUweHAv_6rlywliVbLgdEVOU2F7HMXe_B1OMrVqtoCRajuaosQIcr4miOuaXv6BxEME0W1D4TM-IRreFR-ET4Ljs2sBcFsZMvmpZi8G4nXX979by7kSa8TnZ-l8Uq0MBJnkrdyDhrxiC33Q.jpg"
       }
     },
     {
@@ -390,7 +404,7 @@
         "siteName": "X (formerly Twitter)",
         "title": "AP (@paul_writes0) on X",
         "description": "@thedankoe when did you start to hate it if I may ask...",
-        "imageUrl": "https://cdn4.telesco.pe/file/tTv9j_jTBaZnlNb2qaiu9eKA3lK5cxUr61RlMnJipv0PPOHEtYjgiIwgL0owAW5QZoXL-w3Ny6UOTCR_TNLtEuDw-mirlLzwU2PhL1IjcWU1jYKSqg5lO20n4G-4XdbMMc67pksQfUoaHmpDHMhpdPIyKs2nXbwqOX0QVv_kXVP5Xw6_jeX8QekOmhSHPUDd-bYBQi8yJz9dK7bYGG6SgK_OVly0ur5uBie37A0HIjPsNpvh8WQzeyY2GI9a0a-kMgA324hA2edtmtNPqUM8h-f_I5AC37nEsK7yXlz1wG_6EKlEsx6IAKI8CRAdj3INA8QTUjwgVD9t2TJH7NPWjg.jpg"
+        "imageUrl": "https://cdn4.telesco.pe/file/sn33al2t8qC4-1FImKuEuCwU1HfmTcgc4Zq585ZUiwEqJs2adFNFd_GDB6oU1I_wKcPaoBGCot419FQHsa_t_BALJDAGJdaYmAlxzwe0VxAist1FpUE-1EO1cKF1pWfJ1HLBmZd8HFbBvqsY8T5BHlmoSsSexo72pZEJ4b03hsdEF6jgssgzaT7Y6YTVX71oA2V3erfGIwJ2YwqvGE5B5UILz8nnlqudmd51Eckqu4eiawceprCb1Wig7fBKVffFZaZtz93nv0kNNs196k3JeCtBcERHGObDEa55FpVmjy7JIEkVEOFYEl9vfvMFvkTuWd70GN96tM0ARZ51iTz9PQ.jpg"
       }
     },
     {
