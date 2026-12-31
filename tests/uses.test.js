@@ -33,6 +33,14 @@ const FORBIDDEN = [
   /\d\s*(元|萬|美元|美金|台幣|塊)/,
 ];
 
+const CEO_REAL_NAME = /Elon/i;
+
+const visibleTextOf = (html) =>
+  html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<[^>]*>/g, "");
+
 const strings = usesSections.flatMap((s) => [s.id, s.title, s.intro, ...s.items.flatMap((i) => [i.name, i.alias ?? "", i.use])]);
 
 describe("uses data", () => {
@@ -52,11 +60,24 @@ describe("uses data", () => {
     const ceo = usesSections.find((s) => s.id === "team")?.items.find((i) => i.name === "執行長");
     expect(ceo).toBeDefined();
     expect(ceo?.alias).toBeUndefined();
-    expect(`${ceo?.name}${ceo?.alias ?? ""}${ceo?.use}`).not.toMatch(/Elon/i);
+    expect(`${ceo?.name}${ceo?.alias ?? ""}${ceo?.use}`).not.toMatch(CEO_REAL_NAME);
   });
 
   test.each(FORBIDDEN.map((r) => [String(r), r]))("never mentions %s", (_, pattern) => {
     expect(strings.filter((s) => pattern.test(s))).toEqual([]);
+  });
+});
+
+describe("the CEO name guard on page HTML", () => {
+  const pageWith = (tile) =>
+    `<head><title>Uses</title><script src="/_next/static/chunks/0eLon1.js" async=""></script></head><body><p class="uses-use">${tile}</p><script>self.__next_f.push([1,"0:{\\"b\\":\\"03h2Hwi7JPSW40uwELoN1\\"}"])</script></body>`;
+
+  test("ignores a random build ID and chunk name that happen to spell it", () => {
+    expect(visibleTextOf(pageWith("管公司。"))).not.toMatch(CEO_REAL_NAME);
+  });
+
+  test.each(["由 Elon 管公司。", "由 elon 管公司。", "由 <b>El</b>on 管公司。", "由 El<!-- -->on 管公司。"])("catches it written on the page: %s", (tile) => {
+    expect(visibleTextOf(pageWith(tile))).toMatch(CEO_REAL_NAME);
   });
 });
 
@@ -76,7 +97,8 @@ describe("static export of /uses/", () => {
       expect(html).toMatch(new RegExp(`<h2 id="uses-${s.id}"[^>]*>${s.title}</h2>`));
       for (const item of s.items) expect(html).toContain(item.use);
     }
-    expect(html).not.toMatch(/Elon/i);
+    expect(visibleTextOf(html)).toContain(usesSections[0].items[0].use);
+    expect(visibleTextOf(html)).not.toMatch(CEO_REAL_NAME);
   });
 
   test("items with an official site link out to it in a new tab; the rest stay plain text", () => {
