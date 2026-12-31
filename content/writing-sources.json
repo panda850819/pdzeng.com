@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T11:04:52.000Z",
+  "updatedAt": "2026-12-31T17:10:54.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,61 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5503",
+      "title": "poteto/noodle 🔗 https://github.com/poteto/noodle #github",
+      "description": "poteto/noodle 🔗 https://github.com/poteto/noodle #github",
+      "url": "https://t.me/pdzeng_talk/5503",
+      "publishedAt": "2026-12-31T17:10:54.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/poteto/noodle",
+        "siteName": "GitHub",
+        "title": "GitHub - poteto/noodle: Orchestrate agents using skills",
+        "description": "Orchestrate agents using skills. Contribute to poteto/noodle development by creating an account on GitHub.",
+        "imageUrl": "https://cdn4.telesco.pe/file/QTw8K4_ubvlYCneiTUnPDswo9lf4UB-ekcSJ-3r6uvdF317vx3e29i6HCwGj01n56AkLv2R2cZ7k7uJHov16BpuHSZyJNEQBrWOTKgawRhyBWMzd3XGJqlM3xYTqQttwJ5cpMQY_Yid-gfZ5SMz-hjq_6L14XXYtZKUzSItpt8eJchF0lMMsj-Kq9LxY7S31FuP1vwJjGRhUFvfAU7gLu5wEuorjL4D9YakB0Q_f7jJY1yHBg6BJlYgcc1-9qYpc4vPDFQDoxorMU0TkpN3cjcqjjMP3DavKyEoabtZC-_1QqnRu0yf-IfRcP67LV3PcH3ptY8febxbBdhYtUcdOdg.jpg"
+      }
+    },
+    {
+      "id": "5502",
+      "title": "musubicho/nyatabi-app 🔗 https://github.com/musubicho/nyatabi-app #github",
+      "description": "musubicho/nyatabi-app 🔗 https://github.com/musubicho/nyatabi-app #github",
+      "url": "https://t.me/pdzeng_talk/5502",
+      "publishedAt": "2026-12-31T17:10:53.000Z",
+      "preview": {
+        "targetUrl": "https://github.com/musubicho/nyatabi-app",
+        "siteName": "GitHub",
+        "title": "GitHub - musubicho/nyatabi-app: Nyatabi (にゃ旅) iOS app — travel ledger, trip planning and footprints",
+        "description": "Nyatabi (にゃ旅) iOS app — travel ledger, trip planning and footprints - musubicho/nyatabi-app"
+      }
+    },
+    {
+      "id": "5501",
+      "title": "https://x.com/dotey/status/2138570246747234407?Ow=h6paSLgPQOevFDEasY4&s=46",
+      "description": "https://x.com/dotey/status/2138570246747234407?Ow=h6paSLgPQOevFDEasY4&s=46",
+      "url": "https://t.me/pdzeng_talk/5501",
+      "publishedAt": "2026-12-31T17:08:36.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/dotey/status/2138570246747234407?Ow=h6paSLgPQOevFDEasY4&s=46",
+        "siteName": "X (formerly Twitter)",
+        "title": "宝玉 on X: \"Remy Gaskell 对谈实录：搭建个人 AI 操作系统完整实战课\" / X",
+        "description": "",
+        "imageUrl": "https://cdn4.telesco.pe/file/uzzXlQuOKfDrsdIdgEt-78iPH8Nlsi-cPYSz2sXFA6oXQXOAvjsSLlGeA5ISncVJdHgkOL1o98XHD1qRy6sQkHaMefb1yvgJobtLrDpn_mlpGZET0oDGLGcpqBr6HO-opR0cUM_hGy1_uNQcHXSxtBhLG9HlhwnkcxKWJ7IpVtsD7h18xnYf-Kqit3nMJ0tUrZO-ZtD6exwwmMAqVh7zuPpcl-GEsIZS_KZCRkwGyCn4gLkeMmTkaqctkFrrBSe3XCLSVONU06DKCx9QKs8lI3D3a5mmHnySnFy2JvVafShs8QmxAM52EudlRSMsol36GSOaz4BPBWyUspuGGCxKrQ.jpg"
+      }
+    },
+    {
+      "id": "5500",
+      "title": "https://x.com/thedankoe/status/2138661934849540135?SJ=Lyzryxm3Q5YlNXYKqLE&s=46",
+      "description": "https://x.com/thedankoe/status/2138661934849540135?SJ=Lyzryxm3Q5YlNXYKqLE&s=46",
+      "url": "https://t.me/pdzeng_talk/5500",
+      "publishedAt": "2026-12-31T17:06:20.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/thedankoe/status/2138661934849540135?SJ=Lyzryxm3Q5YlNXYKqLE&s=46",
+        "siteName": "X (formerly Twitter)",
+        "title": "DAN KOE on X: \"How to build a personal brand as an introvert\" / X",
+        "description": "",
+        "imageUrl": "https://cdn4.telesco.pe/file/r1qhYxAb1ihhJYC5wtu9ECkl-40T8vLGUal7YM65aNgQ5hwJBD5zslXHlKSvfGu-SJslyumPdZbOrbawgnH2iYKP4uyVBqAl446LFy64tZ1LVxwupOLoQ69jE_4wDzNmp--DRMD6tYuzaFDop4R0b4Q8EfnnGATpt1lUlsP3ivmSM4KRDvSsEUPTujdwkTnt90EnWL8QyyE2J1gvq5IoPQ-bixHxD9uK5xZMQktclaSFVb6u8xwsRYiS5NQap6cS-dRZA5ERsgfF5qAhexOhQYJONKu4OE8OX_PYqVqozHLvWS85cR3L218fQStak4HPiMZdnVIhXzWE5fvYwWSKkA.jpg"
+      }
+    },
     {
       "id": "5499",
       "title": "雖然我很菜也很愛私下 murmur，但感謝大家不離不棄一樣觀看這個頻道，看我發發牢騷 新年快樂，大家 2027 見 🐼",
