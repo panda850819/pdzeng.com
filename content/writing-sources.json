@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:47:14.000Z",
+  "updatedAt": "2027-01-02T12:16:40.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/2026",
@@ -156,6 +156,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5507",
+      "title": "https://x.com/pdzeng/status/2139334978999869926?P7=JVqDNSPe2vrfzCewmIs&s=46",
+      "description": "https://x.com/pdzeng/status/2139334978999869926?P7=JVqDNSPe2vrfzCewmIs&s=46",
+      "url": "https://t.me/pdzeng_talk/5507",
+      "publishedAt": "2027-01-02T12:16:40.000Z",
+      "preview": {
+        "targetUrl": "https://x.com/pdzeng/status/2139334978999869926?P7=JVqDNSPe2vrfzCewmIs&s=46",
+        "siteName": "X (formerly Twitter)",
+        "title": "pdzeng | 熊貓 (@pdzeng) on X",
+        "description": "大家都在聊 Grok 5，但在大家都能用之前先來看看我花很多時間寫的 2026 回顧嗎？ - 工作方面：離開了 TONX 加入了 Yei，然後離開了 Yei 正式成為新北閒人 - 生活方面：去了釜山跟大阪，所有體驗都很棒 - 家庭方面：和老婆依舊每天會因為一些雞毛蒜皮的小事吵架但我們依然相愛，龐龐離開我們了，但即將迎接新貓 - 運動方面；找了阿奇和冠宇陪我進行訓練半馬，在最近 Fr…",
+        "imageUrl": "https://cdn4.telesco.pe/file/Rvu3y1KlIXLGSSVWi1uyIJ27GqjkAs5e3_x0Z2c9qy1AbX_RRp54cDMMRKfTp9cXZyrYaKgZL6qRtZXrWp34RX9Tk9U31gAS7t7QdOp9dZA5GcKqEvEAWGtSqSetDpoknZ0dj5aqLAEOKp4Qj_n6un7j2LlrEX6Vl474kPEPAs-JSAjpCK9_7GFEtnu2SPAFrnlWF_yguLbswG45OqiOkxEvq8a0VvVe-Xtqm7DtR3bsKsAIutx_D3ExiUvVIaIWo0A64RnjWegaSwC-FlG0jCB6ySBwaRs4eOznz-nJq47Am_-gw2sq3MGB6ZMHBCm0uIk-n79OJktw96LVSoiehw.jpg"
+      }
+    },
     {
       "id": "5506",
       "title": "https://foster-cat-cafes.pages.dev/",
