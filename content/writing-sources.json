@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T07:38:17.000Z",
+  "updatedAt": "2027-01-02T10:10:14.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
@@ -142,6 +142,20 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5506",
+      "title": "https://foster-cat-cafes.pages.dev/",
+      "description": "https://foster-cat-cafes.pages.dev/",
+      "url": "https://t.me/pdzeng_talk/5506",
+      "publishedAt": "2027-01-02T10:10:14.000Z",
+      "preview": {
+        "targetUrl": "https://foster-cat-cafes.pages.dev/",
+        "siteName": "foster-cat-cafes.pages.dev",
+        "title": "台灣中途貓咖地圖",
+        "description": "全台 22 家中途貓咖，看領養條件、營業時間，還有能不能帶筆電去坐。",
+        "imageUrl": "https://cdn4.telesco.pe/file/qJCP_8Yvieyy5Am1A_To_NbZDGgaSBRNdb_-IP_iP9NFZ1H3RN-uiPjt5us9ZkaRbzzHJEj4W_UuZlClSr9-VbxieU-GXzfeMDEk5Xde37EzEiZgw20tytT1T4ne5PAnoiHs04o1Mr33aZRjVlDgBKIN3ju3Qj4yNLJDb61-buqxyiOPPAFpl_XaGAz13wSGcWHG4ls-miJ8A8VFmix-tEE_PII3Uk7vDHQ8pOpXEsTIxh2QijcspFxBW6NFcBrq2OxxB5Y9bkp9wUZqO1Q5W-6_Ey_xqGfh7-lw3mb0yhj8AcMVQ48zHK4wCoYpPe0tlyaUXlRJHXQyJ61UPPDKMg.jpg"
+      }
+    },
     {
       "id": "5505",
       "title": "▶️ 爭議型網紅其實有在避免炎上 ft. ⁨ @alisasa_official ⁩ #網紅 #炎上 #爭議 #youtube https://www.youtube.com/watch?v=…",
