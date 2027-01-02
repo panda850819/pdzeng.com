@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import substackOriginals from "../lib/substack-originals.json";
 import worker from "../workers/site/index.js";
 import { essayPath } from "../lib/writing";
+import { withoutPosts } from "./helpers-posts.js";
 
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, "out");
@@ -117,7 +118,7 @@ describe("Substack essays have their own page on this site", () => {
       const listed = hrefsIn(read(rel)).filter((href) => /^\/writing\/[^/]+\/$/.test(href));
       expect(listed).toEqual(essays.map((post) => post.path));
     }
-    const home = hrefsIn(read("index.html"));
+    const home = hrefsIn(withoutPosts(read("index.html")));
     for (const post of essays.slice(0, 3)) expect(home).toContain(post.path);
     expect(home.filter((href) => href.startsWith("https://pdzeng.substack.com/p/"))).toEqual([]);
   });
