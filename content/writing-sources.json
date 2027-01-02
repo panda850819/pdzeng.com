@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2027-01-02T10:10:14.000Z",
+  "updatedAt": "2027-01-02T10:47:14.000Z",
   "substack": [
+    {
+      "id": "https://pdzeng.substack.com/p/2026",
+      "title": "2026 年度回顧",
+      "description": "歸零及重新開始",
+      "url": "https://pdzeng.substack.com/p/2026",
+      "publishedAt": "2027-01-02T10:47:14.000Z",
+      "preview": {
+        "targetUrl": "https://pdzeng.substack.com/p/2026",
+        "siteName": "Substack",
+        "title": "2026 年度回顧",
+        "description": "歸零及重新開始",
+        "imageUrl": "https://substackcdn.com/image/fetch/$s_!PVqw!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb027c0f7-c367-4ab7-8ea4-542746b25266_1536x2048.jpeg"
+      }
+    },
     {
       "id": "https://pdzeng.substack.com/p/1-1-on-1",
       "title": "管理隨筆 #1：空降之後，我花兩週跟每個人 1 on 1",
