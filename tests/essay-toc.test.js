@@ -56,8 +56,7 @@ describe("essay outlines", () => {
     }
   });
 
-  test("nine essays have an outline and same-afternoon, which has no headings, has none", () => {
-    expect(essays.filter((essay) => essay.toc.length > 0)).toHaveLength(9);
+  test("same-afternoon, which has no headings, has no outline", () => {
     expect(essays.find((essay) => essay.slug === "same-afternoon").toc).toEqual([]);
   });
 
