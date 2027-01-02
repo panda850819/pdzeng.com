@@ -527,7 +527,11 @@ describe("English pages", () => {
   test("every main page in both languages keeps the OG image and its own og:url", () => {
     for (const rel of [...EN, ...EN.map((r) => r.replace(/^en\//, ""))]) {
       const html = read(rel);
-      expect(html, rel).toMatch(/<meta property="og:image" content="https:\/\/pdzeng\.com\/opengraph-image[^"]*"\/>/);
+      const image = `https://pdzeng.com/${rel.startsWith("en/") ? "en/" : ""}opengraph-image`;
+      for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+        const url = html.match(new RegExp(`<meta ${tag} content="([^"]*)"/>`))?.[1];
+        expect(url?.split("?")[0], `${rel} ${tag}`).toBe(image);
+      }
       expect(html, rel).toContain(`<meta property="og:url" content="https://pdzeng.com/${rel.replace(/index\.html$/, "")}"/>`);
     }
   });
@@ -587,15 +591,16 @@ describe("about and OG image", () => {
     expect(read("about/index.html")).toContain('<meta property="og:title" content="關於 · Panda Zeng"/>');
   });
 
-  test("the OG image is the 2400×1260 cover, as the page says", () => {
-    const png = readFileSync(join(OUT, "opengraph-image"));
-    expect(png.subarray(1, 4).toString()).toBe("PNG");
-    expect(png.readUInt32BE(16)).toBe(2400);
-    expect(png.readUInt32BE(20)).toBe(1260);
-    for (const page of ["index.html", "en/index.html"]) {
+  test("the OG images are 2400×1260 covers, as the pages say", () => {
+    for (const [file, page] of [["opengraph-image", "index.html"], ["en/opengraph-image", "en/index.html"]]) {
+      const png = readFileSync(join(OUT, file));
+      expect(png.subarray(1, 4).toString()).toBe("PNG");
+      expect(png.readUInt32BE(16)).toBe(2400);
+      expect(png.readUInt32BE(20)).toBe(1260);
       expect(read(page)).toContain('<meta property="og:image:width" content="2400"/>');
       expect(read(page)).toContain('<meta property="og:image:height" content="1260"/>');
     }
   });
+
 
 });
