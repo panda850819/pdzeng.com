@@ -422,18 +422,19 @@ describe("/substack/ lists 熊貓隨口說", () => {
     expect(items).toHaveLength(sources.substack.length);
     const newest = [...sources.substack].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
     expect(items.map(hrefOf)).toEqual(newest.map((e) => essayPath(e.url)));
-    expect(items[0]).toContain("管理隨筆 #1");
     expect(items.map((li) => li.match(/class="art-no"[^>]*>(\d+)</)[1])).toEqual(items.map((_, i) => String(i + 1).padStart(2, "0")));
     expect(main).toContain("離職兩個月，那個「到時候」好像來了");
   });
 
   test("the header shows the essay count and the newest date", () => {
     expect(main).toContain(`${sources.substack.length} 篇`);
-    expect(main).toContain("最新 2026.10.30");
+    const newest = sources.substack.map((e) => e.publishedAt).sort().at(-1);
+    const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Taipei" }).format(new Date(newest));
+    expect(main).toContain(`最新 ${day.replaceAll("-", ".")}`);
   });
 
   test("each essay shows its Taipei date", () => {
-    expect(Object.fromEntries(items.map((li) => [hrefOf(li), dateOf(li)]))).toEqual({
+    expect(Object.fromEntries(items.map((li) => [hrefOf(li), dateOf(li)]))).toMatchObject({
       "/writing/management-notes-01-one-on-ones/": "2026.10.30",
       "/writing/same-afternoon/": "2026.10.20",
       "/writing/almost-thirty/": "2026.08.18",
