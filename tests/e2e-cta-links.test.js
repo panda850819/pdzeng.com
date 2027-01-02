@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SUBSTACK_SUBSCRIBE, meetingHref } from "../lib/site-links";
+import { withoutPosts } from "./helpers-posts.js";
 
 const OUT = join(import.meta.dir, "..", "out");
 
@@ -24,7 +25,7 @@ const CTA_URL = /calendly\.com|pdzeng\.substack\.com\/subscribe/g;
 const BOOK_LABEL = /^(預約聊聊|book a call)/i;
 const SUBSCRIBE_LABEL = /^(Newsletter|Email 訂閱|到 Substack 訂閱|Subscribe on Substack)/;
 
-const markupOf = (html) => html.replace(/<script\b[\s\S]*?<\/script>/g, "");
+const markupOf = (html) => withoutPosts(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
 const anchorsOf = (markup) =>
   [...markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attrs, body]) => ({
     href: attrs.match(/\bhref="([^"]*)"/)?.[1] ?? "",

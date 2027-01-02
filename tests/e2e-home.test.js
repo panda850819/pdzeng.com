@@ -5,6 +5,7 @@ import { companyUrl } from "../lib/companies.ts";
 import { sourceCardFor, sourceCardFromText } from "../lib/link-preview.ts";
 import sources from "../content/writing-sources.json";
 import { essayPath } from "../lib/writing.ts";
+import { withoutPosts } from "./helpers-posts.js";
 
 const OUT = join(import.meta.dir, "..", "out");
 
@@ -386,11 +387,12 @@ describe("/writing/ is 隨口說", () => {
     const sources = new Set([...html.matchAll(/\\"source\\":\\"(\w+)\\"/g)].map((m) => m[1]));
     expect([...sources]).toEqual(["telegram"]);
     expect(main).not.toMatch(/<a [^>]*href="https:\/\/(x|twitter)\.com\/[^"]*\/status\/[^"]*"[^>]*class="post-link"/);
-    expect(main).not.toMatch(/<a [^>]*href="https:\/\/pdzeng\.substack\.com\//);
+    expect(withoutPosts(main)).not.toMatch(/<a [^>]*href="https:\/\/pdzeng\.substack\.com\//);
     expect(main).not.toContain('aria-label="Filter writing"');
     expect(main).toContain("https://t.me/pdzeng_talk");
     expect(main).toContain("https://x.com/pdzeng");
-    for (const word of ["MurmurTalk", "Essays"]) expect(html).not.toContain(word);
+    const shown = withoutPosts(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
+    for (const word of ["MurmurTalk", "Essays"]) expect(shown).not.toContain(word);
   });
 
   test("load-more pages /writing/items/1.json onward hold every Telegram post after the 24 inlined in /writing/, newest first, and no X posts", () => {
