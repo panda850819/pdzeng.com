@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FEED_ALTERNATES, OG_ALT } from "@/lib/site-meta";
+import { FEED_ALTERNATES, OG_ALT, OG_SIZE } from "@/lib/site-meta";
 
 export type Locale = "zh" | "en";
 
@@ -31,7 +31,7 @@ export const pageMeta = (zhPath: string, locale: Locale): Pick<Metadata, "altern
       siteName: "Panda Zeng",
       locale: "en_US",
       type: "website",
-      images: [{ url: "/opengraph-image", type: "image/png", width: 1200, height: 630, alt: OG_ALT }],
+      images: [{ url: "/opengraph-image", type: "image/png", ...OG_SIZE, alt: OG_ALT }],
     },
   }),
 });

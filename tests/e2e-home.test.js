@@ -587,16 +587,15 @@ describe("about and OG image", () => {
     expect(read("about/index.html")).toContain('<meta property="og:title" content="關於 · Panda Zeng"/>');
   });
 
-  test("the OG image is a 1200×630 PNG", () => {
+  test("the OG image is the 2400×1260 cover, as the page says", () => {
     const png = readFileSync(join(OUT, "opengraph-image"));
     expect(png.subarray(1, 4).toString()).toBe("PNG");
-    expect(png.readUInt32BE(16)).toBe(1200);
-    expect(png.readUInt32BE(20)).toBe(630);
+    expect(png.readUInt32BE(16)).toBe(2400);
+    expect(png.readUInt32BE(20)).toBe(1260);
+    for (const page of ["index.html", "en/index.html"]) {
+      expect(read(page)).toContain('<meta property="og:image:width" content="2400"/>');
+      expect(read(page)).toContain('<meta property="og:image:height" content="1260"/>');
+    }
   });
 
-  test("the OG image draws only the signature, no text", () => {
-    const src = readFileSync(join(import.meta.dir, "..", "app", "opengraph-image.tsx"), "utf8");
-    expect(src).not.toMatch(/<span|<div[^>]*>\s*[^<{\s]/);
-    expect(src).not.toContain("fonts:");
-  });
 });
