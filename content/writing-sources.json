@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T12:16:40.000Z",
+  "updatedAt": "2027-01-02T12:53:10.000Z",
   "substack": [
     {
       "id": "https://pdzeng.substack.com/p/2026",
@@ -156,6 +156,27 @@
     }
   ],
   "telegram": [
+    {
+      "id": "5509",
+      "title": "明天還有場馬拉松 🏃 要來準備睡覺了 💤",
+      "description": "明天還有場馬拉松 🏃 要來準備睡覺了 💤",
+      "url": "https://t.me/pdzeng_talk/5509",
+      "publishedAt": "2027-01-02T12:53:10.000Z"
+    },
+    {
+      "id": "5508",
+      "title": "寫文章就是要對自己負責 https://pdzeng.substack.com/p/2026",
+      "description": "寫文章就是要對自己負責 https://pdzeng.substack.com/p/2026",
+      "url": "https://t.me/pdzeng_talk/5508",
+      "publishedAt": "2027-01-02T12:35:48.000Z",
+      "preview": {
+        "targetUrl": "https://pdzeng.substack.com/p/2026",
+        "siteName": "Substack",
+        "title": "2026 年度回顧",
+        "description": "歸零及重新開始",
+        "imageUrl": "https://cdn4.telesco.pe/file/t775ArEcj2G9LyCvswYMbR1kuwm43YV8wdwqFbhlsB5JJaFAdROF74JIXowX48k2hk0qBpX-9KsVFQqdUfx9socAju_TNs1LuZVB1eI2-QIzoliq5qg6iqfuJSj7ion0YSbXHOuDJnCv_WR54iic-Y3-TEmSxyc5_rqGnAAzfBPB3hlcCdxt0hmtTCzJS6y3BKE1z8SoK4FVO-_hZt2CBKdZST3wgBsFOK06Fxw80QGjNjlue9ItSeEykrW-u1mHlqcLzzVfsbUV7hnoAS27e7Xiz_WqsTV3dsnDrIiQWth3l768NYGmvt_CxSlAuNTW2VMcUL-eLXaVE2nJURg3wg.jpg"
+      }
+    },
     {
       "id": "5507",
       "title": "https://x.com/pdzeng/status/2139334978999869926?P7=JVqDNSPe2vrfzCewmIs&s=46",
